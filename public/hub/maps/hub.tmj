@@ -1,0 +1,2551 @@
+{
+ "type": "map",
+ "version": "1.10",
+ "tiledversion": "1.12.2",
+ "orientation": "orthogonal",
+ "renderorder": "right-down",
+ "infinite": false,
+ "width": 36,
+ "height": 26,
+ "tilewidth": 16,
+ "tileheight": 16,
+ "nextlayerid": 5,
+ "nextobjectid": 78,
+ "tilesets": [
+  {
+   "firstgid": 1,
+   "name": "floor",
+   "image": "tiles/floor.png",
+   "imagewidth": 352,
+   "imageheight": 417,
+   "tilewidth": 16,
+   "tileheight": 16,
+   "columns": 22,
+   "tilecount": 572,
+   "margin": 0,
+   "spacing": 0
+  },
+  {
+   "firstgid": 573,
+   "name": "objects",
+   "columns": 0,
+   "tilecount": 7,
+   "tilewidth": 64,
+   "tileheight": 48,
+   "margin": 0,
+   "spacing": 0,
+   "grid": {
+    "orientation": "orthogonal",
+    "width": 1,
+    "height": 1
+   },
+   "tiles": [
+    {
+     "id": 0,
+     "image": "tiles/house-orange.png",
+     "imagewidth": 64,
+     "imageheight": 48
+    },
+    {
+     "id": 1,
+     "image": "tiles/house-red.png",
+     "imagewidth": 64,
+     "imageheight": 48
+    },
+    {
+     "id": 2,
+     "image": "tiles/shop-teal.png",
+     "imagewidth": 48,
+     "imageheight": 48
+    },
+    {
+     "id": 3,
+     "image": "tiles/shop-green.png",
+     "imagewidth": 64,
+     "imageheight": 48
+    },
+    {
+     "id": 4,
+     "image": "tiles/house-round.png",
+     "imagewidth": 48,
+     "imageheight": 48
+    },
+    {
+     "id": 5,
+     "image": "tiles/tree-pine.png",
+     "imagewidth": 32,
+     "imageheight": 32
+    },
+    {
+     "id": 6,
+     "image": "tiles/tree-round.png",
+     "imagewidth": 32,
+     "imageheight": 32
+    }
+   ]
+  }
+ ],
+ "layers": [
+  {
+   "id": 1,
+   "name": "ground",
+   "type": "tilelayer",
+   "width": 36,
+   "height": 26,
+   "x": 0,
+   "y": 0,
+   "opacity": 1,
+   "visible": true,
+   "data": [
+    245,
+    265,
+    265,
+    246,
+    265,
+    265,
+    267,
+    265,
+    265,
+    268,
+    245,
+    265,
+    265,
+    246,
+    265,
+    265,
+    267,
+    265,
+    265,
+    268,
+    245,
+    265,
+    265,
+    246,
+    265,
+    265,
+    267,
+    265,
+    265,
+    268,
+    245,
+    265,
+    265,
+    246,
+    265,
+    265,
+    268,
+    245,
+    265,
+    265,
+    246,
+    265,
+    265,
+    267,
+    265,
+    265,
+    268,
+    245,
+    265,
+    265,
+    246,
+    265,
+    265,
+    267,
+    265,
+    265,
+    268,
+    245,
+    265,
+    265,
+    246,
+    265,
+    265,
+    267,
+    265,
+    265,
+    268,
+    245,
+    265,
+    265,
+    246,
+    265,
+    265,
+    268,
+    245,
+    265,
+    265,
+    246,
+    265,
+    265,
+    267,
+    265,
+    265,
+    268,
+    245,
+    265,
+    265,
+    246,
+    265,
+    265,
+    267,
+    265,
+    265,
+    268,
+    245,
+    265,
+    265,
+    246,
+    265,
+    265,
+    267,
+    265,
+    265,
+    268,
+    245,
+    265,
+    265,
+    246,
+    265,
+    265,
+    268,
+    245,
+    265,
+    265,
+    246,
+    265,
+    265,
+    267,
+    265,
+    265,
+    268,
+    245,
+    265,
+    265,
+    246,
+    265,
+    265,
+    267,
+    265,
+    265,
+    268,
+    245,
+    265,
+    265,
+    246,
+    265,
+    265,
+    267,
+    265,
+    265,
+    268,
+    245,
+    265,
+    265,
+    267,
+    265,
+    265,
+    268,
+    245,
+    265,
+    265,
+    246,
+    265,
+    265,
+    267,
+    265,
+    265,
+    268,
+    245,
+    265,
+    265,
+    246,
+    265,
+    265,
+    267,
+    265,
+    265,
+    268,
+    245,
+    265,
+    265,
+    246,
+    265,
+    265,
+    267,
+    265,
+    265,
+    268,
+    245,
+    265,
+    265,
+    267,
+    265,
+    265,
+    268,
+    245,
+    265,
+    265,
+    246,
+    265,
+    265,
+    267,
+    265,
+    265,
+    268,
+    245,
+    265,
+    265,
+    246,
+    265,
+    265,
+    267,
+    265,
+    265,
+    268,
+    245,
+    265,
+    265,
+    246,
+    265,
+    265,
+    267,
+    265,
+    265,
+    268,
+    245,
+    265,
+    265,
+    267,
+    265,
+    265,
+    268,
+    245,
+    265,
+    265,
+    246,
+    265,
+    265,
+    267,
+    265,
+    265,
+    268,
+    155,
+    156,
+    157,
+    246,
+    265,
+    265,
+    267,
+    265,
+    265,
+    268,
+    245,
+    265,
+    265,
+    246,
+    265,
+    265,
+    267,
+    265,
+    265,
+    268,
+    246,
+    265,
+    265,
+    267,
+    265,
+    265,
+    268,
+    155,
+    157,
+    265,
+    246,
+    265,
+    265,
+    267,
+    265,
+    265,
+    177,
+    178,
+    179,
+    265,
+    246,
+    265,
+    265,
+    267,
+    265,
+    265,
+    155,
+    157,
+    265,
+    265,
+    246,
+    265,
+    265,
+    267,
+    265,
+    265,
+    265,
+    246,
+    265,
+    265,
+    267,
+    265,
+    265,
+    177,
+    179,
+    265,
+    265,
+    246,
+    265,
+    265,
+    267,
+    265,
+    177,
+    178,
+    179,
+    265,
+    265,
+    246,
+    265,
+    265,
+    267,
+    265,
+    177,
+    179,
+    245,
+    265,
+    265,
+    246,
+    265,
+    265,
+    267,
+    265,
+    265,
+    265,
+    246,
+    265,
+    265,
+    267,
+    265,
+    177,
+    179,
+    245,
+    265,
+    265,
+    246,
+    265,
+    265,
+    267,
+    177,
+    178,
+    179,
+    245,
+    265,
+    265,
+    246,
+    265,
+    265,
+    267,
+    177,
+    179,
+    268,
+    245,
+    265,
+    265,
+    246,
+    265,
+    265,
+    267,
+    245,
+    265,
+    265,
+    246,
+    265,
+    265,
+    267,
+    177,
+    179,
+    268,
+    245,
+    265,
+    155,
+    156,
+    156,
+    156,
+    178,
+    178,
+    178,
+    156,
+    156,
+    156,
+    156,
+    157,
+    265,
+    265,
+    177,
+    179,
+    265,
+    268,
+    245,
+    265,
+    265,
+    246,
+    265,
+    265,
+    268,
+    245,
+    265,
+    155,
+    156,
+    156,
+    156,
+    178,
+    178,
+    156,
+    156,
+    156,
+    178,
+    178,
+    178,
+    178,
+    178,
+    178,
+    178,
+    178,
+    178,
+    178,
+    178,
+    178,
+    156,
+    156,
+    178,
+    178,
+    156,
+    156,
+    156,
+    156,
+    157,
+    265,
+    246,
+    265,
+    265,
+    268,
+    245,
+    199,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    178,
+    178,
+    178,
+    178,
+    178,
+    178,
+    178,
+    178,
+    178,
+    178,
+    178,
+    178,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    201,
+    265,
+    265,
+    246,
+    265,
+    265,
+    268,
+    245,
+    265,
+    265,
+    246,
+    265,
+    265,
+    267,
+    265,
+    265,
+    177,
+    178,
+    178,
+    178,
+    178,
+    178,
+    178,
+    178,
+    178,
+    178,
+    178,
+    179,
+    265,
+    265,
+    246,
+    265,
+    265,
+    267,
+    265,
+    265,
+    268,
+    245,
+    265,
+    265,
+    267,
+    265,
+    265,
+    268,
+    245,
+    265,
+    265,
+    246,
+    265,
+    265,
+    267,
+    265,
+    199,
+    200,
+    200,
+    200,
+    200,
+    178,
+    178,
+    200,
+    200,
+    200,
+    200,
+    201,
+    245,
+    265,
+    265,
+    246,
+    265,
+    265,
+    267,
+    265,
+    265,
+    268,
+    245,
+    265,
+    265,
+    267,
+    265,
+    265,
+    268,
+    245,
+    265,
+    265,
+    246,
+    265,
+    265,
+    267,
+    265,
+    265,
+    268,
+    245,
+    265,
+    177,
+    179,
+    265,
+    265,
+    267,
+    265,
+    265,
+    268,
+    245,
+    265,
+    265,
+    246,
+    265,
+    265,
+    267,
+    265,
+    265,
+    268,
+    245,
+    265,
+    265,
+    267,
+    265,
+    265,
+    268,
+    245,
+    265,
+    265,
+    246,
+    265,
+    265,
+    267,
+    265,
+    265,
+    268,
+    245,
+    177,
+    179,
+    246,
+    265,
+    265,
+    267,
+    265,
+    265,
+    268,
+    245,
+    265,
+    265,
+    246,
+    265,
+    265,
+    267,
+    265,
+    265,
+    268,
+    246,
+    265,
+    265,
+    267,
+    265,
+    265,
+    268,
+    245,
+    265,
+    265,
+    246,
+    265,
+    265,
+    267,
+    265,
+    265,
+    268,
+    177,
+    179,
+    265,
+    246,
+    265,
+    265,
+    267,
+    265,
+    265,
+    268,
+    245,
+    265,
+    265,
+    246,
+    265,
+    265,
+    267,
+    265,
+    265,
+    265,
+    246,
+    265,
+    265,
+    267,
+    265,
+    265,
+    268,
+    245,
+    265,
+    265,
+    246,
+    265,
+    265,
+    267,
+    265,
+    265,
+    177,
+    179,
+    265,
+    265,
+    246,
+    265,
+    265,
+    267,
+    265,
+    265,
+    268,
+    245,
+    265,
+    265,
+    246,
+    265,
+    265,
+    267,
+    265,
+    265,
+    265,
+    246,
+    265,
+    265,
+    267,
+    265,
+    265,
+    268,
+    245,
+    265,
+    265,
+    246,
+    265,
+    265,
+    267,
+    265,
+    177,
+    179,
+    245,
+    265,
+    265,
+    246,
+    265,
+    265,
+    267,
+    265,
+    265,
+    268,
+    245,
+    265,
+    265,
+    246,
+    265,
+    265,
+    267,
+    245,
+    265,
+    265,
+    246,
+    265,
+    265,
+    267,
+    265,
+    155,
+    157,
+    245,
+    265,
+    265,
+    246,
+    265,
+    265,
+    267,
+    177,
+    179,
+    268,
+    245,
+    265,
+    265,
+    246,
+    265,
+    155,
+    157,
+    265,
+    265,
+    268,
+    245,
+    265,
+    265,
+    246,
+    265,
+    265,
+    268,
+    245,
+    265,
+    155,
+    156,
+    156,
+    156,
+    156,
+    178,
+    178,
+    156,
+    156,
+    156,
+    156,
+    156,
+    156,
+    156,
+    178,
+    178,
+    156,
+    156,
+    156,
+    156,
+    156,
+    156,
+    178,
+    178,
+    156,
+    156,
+    156,
+    156,
+    156,
+    157,
+    265,
+    246,
+    265,
+    265,
+    268,
+    245,
+    199,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    201,
+    265,
+    265,
+    246,
+    265,
+    265,
+    268,
+    245,
+    265,
+    265,
+    246,
+    265,
+    265,
+    267,
+    265,
+    265,
+    268,
+    245,
+    265,
+    265,
+    246,
+    265,
+    265,
+    267,
+    265,
+    265,
+    268,
+    245,
+    265,
+    265,
+    246,
+    265,
+    265,
+    267,
+    265,
+    265,
+    268,
+    245,
+    265,
+    265,
+    267,
+    265,
+    265,
+    268,
+    245,
+    265,
+    265,
+    246,
+    265,
+    265,
+    267,
+    265,
+    265,
+    268,
+    245,
+    265,
+    265,
+    246,
+    265,
+    265,
+    267,
+    265,
+    265,
+    268,
+    245,
+    265,
+    265,
+    246,
+    265,
+    265,
+    267,
+    265,
+    265,
+    268,
+    245,
+    265,
+    265,
+    267,
+    265,
+    265,
+    268,
+    245,
+    265,
+    265,
+    246,
+    265,
+    265,
+    267,
+    265,
+    265,
+    268,
+    245,
+    265,
+    265,
+    246,
+    265,
+    265,
+    267,
+    265,
+    265,
+    268,
+    245,
+    265,
+    265,
+    246,
+    265,
+    265,
+    267,
+    265,
+    265,
+    268,
+    245
+   ]
+  },
+  {
+   "id": 2,
+   "name": "objects",
+   "type": "objectgroup",
+   "draworder": "topdown",
+   "opacity": 1,
+   "visible": true,
+   "x": 0,
+   "y": 0,
+   "objects": [
+    {
+     "id": 1,
+     "gid": 574,
+     "x": 96,
+     "y": 112,
+     "width": 64,
+     "height": 48,
+     "name": "hiphop",
+     "type": "building",
+     "visible": true,
+     "rotation": 0,
+     "properties": [
+      {
+       "name": "solid",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 3,
+     "gid": 575,
+     "x": 256,
+     "y": 96,
+     "width": 48,
+     "height": 48,
+     "name": "gaming",
+     "type": "building",
+     "visible": true,
+     "rotation": 0,
+     "properties": [
+      {
+       "name": "solid",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 5,
+     "gid": 576,
+     "x": 400,
+     "y": 112,
+     "width": 64,
+     "height": 48,
+     "name": "eighties",
+     "type": "building",
+     "visible": true,
+     "rotation": 0,
+     "properties": [
+      {
+       "name": "solid",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 7,
+     "gid": 573,
+     "x": 112,
+     "y": 320,
+     "width": 64,
+     "height": 48,
+     "name": "studio",
+     "type": "building",
+     "visible": true,
+     "rotation": 0,
+     "properties": [
+      {
+       "name": "solid",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 9,
+     "gid": 577,
+     "x": 400,
+     "y": 320,
+     "width": 48,
+     "height": 48,
+     "name": "arcade",
+     "type": "building",
+     "visible": true,
+     "rotation": 0,
+     "properties": [
+      {
+       "name": "solid",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 11,
+     "gid": 579,
+     "x": 0,
+     "y": 32,
+     "width": 32,
+     "height": 32,
+     "name": "",
+     "type": "tree",
+     "visible": true,
+     "rotation": 0,
+     "properties": [
+      {
+       "name": "solid",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 12,
+     "gid": 579,
+     "x": 0,
+     "y": 416,
+     "width": 32,
+     "height": 32,
+     "name": "",
+     "type": "tree",
+     "visible": true,
+     "rotation": 0,
+     "properties": [
+      {
+       "name": "solid",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 13,
+     "gid": 578,
+     "x": 32,
+     "y": 32,
+     "width": 32,
+     "height": 32,
+     "name": "",
+     "type": "tree",
+     "visible": true,
+     "rotation": 0,
+     "properties": [
+      {
+       "name": "solid",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 14,
+     "gid": 578,
+     "x": 32,
+     "y": 416,
+     "width": 32,
+     "height": 32,
+     "name": "",
+     "type": "tree",
+     "visible": true,
+     "rotation": 0,
+     "properties": [
+      {
+       "name": "solid",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 15,
+     "gid": 578,
+     "x": 64,
+     "y": 32,
+     "width": 32,
+     "height": 32,
+     "name": "",
+     "type": "tree",
+     "visible": true,
+     "rotation": 0,
+     "properties": [
+      {
+       "name": "solid",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 16,
+     "gid": 578,
+     "x": 64,
+     "y": 416,
+     "width": 32,
+     "height": 32,
+     "name": "",
+     "type": "tree",
+     "visible": true,
+     "rotation": 0,
+     "properties": [
+      {
+       "name": "solid",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 17,
+     "gid": 579,
+     "x": 96,
+     "y": 32,
+     "width": 32,
+     "height": 32,
+     "name": "",
+     "type": "tree",
+     "visible": true,
+     "rotation": 0,
+     "properties": [
+      {
+       "name": "solid",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 18,
+     "gid": 579,
+     "x": 96,
+     "y": 416,
+     "width": 32,
+     "height": 32,
+     "name": "",
+     "type": "tree",
+     "visible": true,
+     "rotation": 0,
+     "properties": [
+      {
+       "name": "solid",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 19,
+     "gid": 578,
+     "x": 128,
+     "y": 32,
+     "width": 32,
+     "height": 32,
+     "name": "",
+     "type": "tree",
+     "visible": true,
+     "rotation": 0,
+     "properties": [
+      {
+       "name": "solid",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 20,
+     "gid": 578,
+     "x": 128,
+     "y": 416,
+     "width": 32,
+     "height": 32,
+     "name": "",
+     "type": "tree",
+     "visible": true,
+     "rotation": 0,
+     "properties": [
+      {
+       "name": "solid",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 21,
+     "gid": 578,
+     "x": 160,
+     "y": 32,
+     "width": 32,
+     "height": 32,
+     "name": "",
+     "type": "tree",
+     "visible": true,
+     "rotation": 0,
+     "properties": [
+      {
+       "name": "solid",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 22,
+     "gid": 578,
+     "x": 160,
+     "y": 416,
+     "width": 32,
+     "height": 32,
+     "name": "",
+     "type": "tree",
+     "visible": true,
+     "rotation": 0,
+     "properties": [
+      {
+       "name": "solid",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 23,
+     "gid": 579,
+     "x": 192,
+     "y": 32,
+     "width": 32,
+     "height": 32,
+     "name": "",
+     "type": "tree",
+     "visible": true,
+     "rotation": 0,
+     "properties": [
+      {
+       "name": "solid",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 24,
+     "gid": 579,
+     "x": 192,
+     "y": 416,
+     "width": 32,
+     "height": 32,
+     "name": "",
+     "type": "tree",
+     "visible": true,
+     "rotation": 0,
+     "properties": [
+      {
+       "name": "solid",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 25,
+     "gid": 578,
+     "x": 224,
+     "y": 32,
+     "width": 32,
+     "height": 32,
+     "name": "",
+     "type": "tree",
+     "visible": true,
+     "rotation": 0,
+     "properties": [
+      {
+       "name": "solid",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 26,
+     "gid": 578,
+     "x": 224,
+     "y": 416,
+     "width": 32,
+     "height": 32,
+     "name": "",
+     "type": "tree",
+     "visible": true,
+     "rotation": 0,
+     "properties": [
+      {
+       "name": "solid",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 27,
+     "gid": 578,
+     "x": 256,
+     "y": 32,
+     "width": 32,
+     "height": 32,
+     "name": "",
+     "type": "tree",
+     "visible": true,
+     "rotation": 0,
+     "properties": [
+      {
+       "name": "solid",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 28,
+     "gid": 578,
+     "x": 256,
+     "y": 416,
+     "width": 32,
+     "height": 32,
+     "name": "",
+     "type": "tree",
+     "visible": true,
+     "rotation": 0,
+     "properties": [
+      {
+       "name": "solid",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 29,
+     "gid": 579,
+     "x": 288,
+     "y": 32,
+     "width": 32,
+     "height": 32,
+     "name": "",
+     "type": "tree",
+     "visible": true,
+     "rotation": 0,
+     "properties": [
+      {
+       "name": "solid",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 30,
+     "gid": 579,
+     "x": 288,
+     "y": 416,
+     "width": 32,
+     "height": 32,
+     "name": "",
+     "type": "tree",
+     "visible": true,
+     "rotation": 0,
+     "properties": [
+      {
+       "name": "solid",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 31,
+     "gid": 578,
+     "x": 320,
+     "y": 32,
+     "width": 32,
+     "height": 32,
+     "name": "",
+     "type": "tree",
+     "visible": true,
+     "rotation": 0,
+     "properties": [
+      {
+       "name": "solid",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 32,
+     "gid": 578,
+     "x": 320,
+     "y": 416,
+     "width": 32,
+     "height": 32,
+     "name": "",
+     "type": "tree",
+     "visible": true,
+     "rotation": 0,
+     "properties": [
+      {
+       "name": "solid",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 33,
+     "gid": 578,
+     "x": 352,
+     "y": 32,
+     "width": 32,
+     "height": 32,
+     "name": "",
+     "type": "tree",
+     "visible": true,
+     "rotation": 0,
+     "properties": [
+      {
+       "name": "solid",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 34,
+     "gid": 578,
+     "x": 352,
+     "y": 416,
+     "width": 32,
+     "height": 32,
+     "name": "",
+     "type": "tree",
+     "visible": true,
+     "rotation": 0,
+     "properties": [
+      {
+       "name": "solid",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 35,
+     "gid": 579,
+     "x": 384,
+     "y": 32,
+     "width": 32,
+     "height": 32,
+     "name": "",
+     "type": "tree",
+     "visible": true,
+     "rotation": 0,
+     "properties": [
+      {
+       "name": "solid",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 36,
+     "gid": 579,
+     "x": 384,
+     "y": 416,
+     "width": 32,
+     "height": 32,
+     "name": "",
+     "type": "tree",
+     "visible": true,
+     "rotation": 0,
+     "properties": [
+      {
+       "name": "solid",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 37,
+     "gid": 578,
+     "x": 416,
+     "y": 32,
+     "width": 32,
+     "height": 32,
+     "name": "",
+     "type": "tree",
+     "visible": true,
+     "rotation": 0,
+     "properties": [
+      {
+       "name": "solid",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 38,
+     "gid": 578,
+     "x": 416,
+     "y": 416,
+     "width": 32,
+     "height": 32,
+     "name": "",
+     "type": "tree",
+     "visible": true,
+     "rotation": 0,
+     "properties": [
+      {
+       "name": "solid",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 39,
+     "gid": 578,
+     "x": 448,
+     "y": 32,
+     "width": 32,
+     "height": 32,
+     "name": "",
+     "type": "tree",
+     "visible": true,
+     "rotation": 0,
+     "properties": [
+      {
+       "name": "solid",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 40,
+     "gid": 578,
+     "x": 448,
+     "y": 416,
+     "width": 32,
+     "height": 32,
+     "name": "",
+     "type": "tree",
+     "visible": true,
+     "rotation": 0,
+     "properties": [
+      {
+       "name": "solid",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 41,
+     "gid": 579,
+     "x": 480,
+     "y": 32,
+     "width": 32,
+     "height": 32,
+     "name": "",
+     "type": "tree",
+     "visible": true,
+     "rotation": 0,
+     "properties": [
+      {
+       "name": "solid",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 42,
+     "gid": 579,
+     "x": 480,
+     "y": 416,
+     "width": 32,
+     "height": 32,
+     "name": "",
+     "type": "tree",
+     "visible": true,
+     "rotation": 0,
+     "properties": [
+      {
+       "name": "solid",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 43,
+     "gid": 578,
+     "x": 512,
+     "y": 32,
+     "width": 32,
+     "height": 32,
+     "name": "",
+     "type": "tree",
+     "visible": true,
+     "rotation": 0,
+     "properties": [
+      {
+       "name": "solid",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 44,
+     "gid": 578,
+     "x": 512,
+     "y": 416,
+     "width": 32,
+     "height": 32,
+     "name": "",
+     "type": "tree",
+     "visible": true,
+     "rotation": 0,
+     "properties": [
+      {
+       "name": "solid",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 45,
+     "gid": 578,
+     "x": 544,
+     "y": 32,
+     "width": 32,
+     "height": 32,
+     "name": "",
+     "type": "tree",
+     "visible": true,
+     "rotation": 0,
+     "properties": [
+      {
+       "name": "solid",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 46,
+     "gid": 578,
+     "x": 544,
+     "y": 416,
+     "width": 32,
+     "height": 32,
+     "name": "",
+     "type": "tree",
+     "visible": true,
+     "rotation": 0,
+     "properties": [
+      {
+       "name": "solid",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 47,
+     "gid": 579,
+     "x": 0,
+     "y": 64,
+     "width": 32,
+     "height": 32,
+     "name": "",
+     "type": "tree",
+     "visible": true,
+     "rotation": 0,
+     "properties": [
+      {
+       "name": "solid",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 48,
+     "gid": 579,
+     "x": 544,
+     "y": 64,
+     "width": 32,
+     "height": 32,
+     "name": "",
+     "type": "tree",
+     "visible": true,
+     "rotation": 0,
+     "properties": [
+      {
+       "name": "solid",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 49,
+     "gid": 578,
+     "x": 0,
+     "y": 96,
+     "width": 32,
+     "height": 32,
+     "name": "",
+     "type": "tree",
+     "visible": true,
+     "rotation": 0,
+     "properties": [
+      {
+       "name": "solid",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 50,
+     "gid": 578,
+     "x": 544,
+     "y": 96,
+     "width": 32,
+     "height": 32,
+     "name": "",
+     "type": "tree",
+     "visible": true,
+     "rotation": 0,
+     "properties": [
+      {
+       "name": "solid",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 51,
+     "gid": 579,
+     "x": 0,
+     "y": 128,
+     "width": 32,
+     "height": 32,
+     "name": "",
+     "type": "tree",
+     "visible": true,
+     "rotation": 0,
+     "properties": [
+      {
+       "name": "solid",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 52,
+     "gid": 579,
+     "x": 544,
+     "y": 128,
+     "width": 32,
+     "height": 32,
+     "name": "",
+     "type": "tree",
+     "visible": true,
+     "rotation": 0,
+     "properties": [
+      {
+       "name": "solid",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 53,
+     "gid": 578,
+     "x": 0,
+     "y": 160,
+     "width": 32,
+     "height": 32,
+     "name": "",
+     "type": "tree",
+     "visible": true,
+     "rotation": 0,
+     "properties": [
+      {
+       "name": "solid",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 54,
+     "gid": 578,
+     "x": 544,
+     "y": 160,
+     "width": 32,
+     "height": 32,
+     "name": "",
+     "type": "tree",
+     "visible": true,
+     "rotation": 0,
+     "properties": [
+      {
+       "name": "solid",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 55,
+     "gid": 579,
+     "x": 0,
+     "y": 192,
+     "width": 32,
+     "height": 32,
+     "name": "",
+     "type": "tree",
+     "visible": true,
+     "rotation": 0,
+     "properties": [
+      {
+       "name": "solid",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 56,
+     "gid": 579,
+     "x": 544,
+     "y": 192,
+     "width": 32,
+     "height": 32,
+     "name": "",
+     "type": "tree",
+     "visible": true,
+     "rotation": 0,
+     "properties": [
+      {
+       "name": "solid",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 57,
+     "gid": 578,
+     "x": 0,
+     "y": 224,
+     "width": 32,
+     "height": 32,
+     "name": "",
+     "type": "tree",
+     "visible": true,
+     "rotation": 0,
+     "properties": [
+      {
+       "name": "solid",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 58,
+     "gid": 578,
+     "x": 544,
+     "y": 224,
+     "width": 32,
+     "height": 32,
+     "name": "",
+     "type": "tree",
+     "visible": true,
+     "rotation": 0,
+     "properties": [
+      {
+       "name": "solid",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 59,
+     "gid": 579,
+     "x": 0,
+     "y": 256,
+     "width": 32,
+     "height": 32,
+     "name": "",
+     "type": "tree",
+     "visible": true,
+     "rotation": 0,
+     "properties": [
+      {
+       "name": "solid",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 60,
+     "gid": 579,
+     "x": 544,
+     "y": 256,
+     "width": 32,
+     "height": 32,
+     "name": "",
+     "type": "tree",
+     "visible": true,
+     "rotation": 0,
+     "properties": [
+      {
+       "name": "solid",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 61,
+     "gid": 578,
+     "x": 0,
+     "y": 288,
+     "width": 32,
+     "height": 32,
+     "name": "",
+     "type": "tree",
+     "visible": true,
+     "rotation": 0,
+     "properties": [
+      {
+       "name": "solid",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 62,
+     "gid": 578,
+     "x": 544,
+     "y": 288,
+     "width": 32,
+     "height": 32,
+     "name": "",
+     "type": "tree",
+     "visible": true,
+     "rotation": 0,
+     "properties": [
+      {
+       "name": "solid",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 63,
+     "gid": 579,
+     "x": 0,
+     "y": 320,
+     "width": 32,
+     "height": 32,
+     "name": "",
+     "type": "tree",
+     "visible": true,
+     "rotation": 0,
+     "properties": [
+      {
+       "name": "solid",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 64,
+     "gid": 579,
+     "x": 544,
+     "y": 320,
+     "width": 32,
+     "height": 32,
+     "name": "",
+     "type": "tree",
+     "visible": true,
+     "rotation": 0,
+     "properties": [
+      {
+       "name": "solid",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 65,
+     "gid": 578,
+     "x": 0,
+     "y": 352,
+     "width": 32,
+     "height": 32,
+     "name": "",
+     "type": "tree",
+     "visible": true,
+     "rotation": 0,
+     "properties": [
+      {
+       "name": "solid",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 66,
+     "gid": 578,
+     "x": 544,
+     "y": 352,
+     "width": 32,
+     "height": 32,
+     "name": "",
+     "type": "tree",
+     "visible": true,
+     "rotation": 0,
+     "properties": [
+      {
+       "name": "solid",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 67,
+     "gid": 579,
+     "x": 0,
+     "y": 384,
+     "width": 32,
+     "height": 32,
+     "name": "",
+     "type": "tree",
+     "visible": true,
+     "rotation": 0,
+     "properties": [
+      {
+       "name": "solid",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 68,
+     "gid": 579,
+     "x": 544,
+     "y": 384,
+     "width": 32,
+     "height": 32,
+     "name": "",
+     "type": "tree",
+     "visible": true,
+     "rotation": 0,
+     "properties": [
+      {
+       "name": "solid",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 69,
+     "gid": 579,
+     "x": 48,
+     "y": 144,
+     "width": 32,
+     "height": 32,
+     "name": "",
+     "type": "tree",
+     "visible": true,
+     "rotation": 0,
+     "properties": [
+      {
+       "name": "solid",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 70,
+     "gid": 579,
+     "x": 480,
+     "y": 160,
+     "width": 32,
+     "height": 32,
+     "name": "",
+     "type": "tree",
+     "visible": true,
+     "rotation": 0,
+     "properties": [
+      {
+       "name": "solid",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 71,
+     "gid": 579,
+     "x": 208,
+     "y": 304,
+     "width": 32,
+     "height": 32,
+     "name": "",
+     "type": "tree",
+     "visible": true,
+     "rotation": 0,
+     "properties": [
+      {
+       "name": "solid",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 72,
+     "gid": 579,
+     "x": 336,
+     "y": 304,
+     "width": 32,
+     "height": 32,
+     "name": "",
+     "type": "tree",
+     "visible": true,
+     "rotation": 0,
+     "properties": [
+      {
+       "name": "solid",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 73,
+     "gid": 579,
+     "x": 496,
+     "y": 272,
+     "width": 32,
+     "height": 32,
+     "name": "",
+     "type": "tree",
+     "visible": true,
+     "rotation": 0,
+     "properties": [
+      {
+       "name": "solid",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 74,
+     "gid": 579,
+     "x": 48,
+     "y": 272,
+     "width": 32,
+     "height": 32,
+     "name": "",
+     "type": "tree",
+     "visible": true,
+     "rotation": 0,
+     "properties": [
+      {
+       "name": "solid",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 75,
+     "gid": 579,
+     "x": 192,
+     "y": 112,
+     "width": 32,
+     "height": 32,
+     "name": "",
+     "type": "tree",
+     "visible": true,
+     "rotation": 0,
+     "properties": [
+      {
+       "name": "solid",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 76,
+     "gid": 579,
+     "x": 352,
+     "y": 112,
+     "width": 32,
+     "height": 32,
+     "name": "",
+     "type": "tree",
+     "visible": true,
+     "rotation": 0,
+     "properties": [
+      {
+       "name": "solid",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "name": "doors",
+   "type": "objectgroup",
+   "draworder": "topdown",
+   "opacity": 1,
+   "visible": true,
+   "x": 0,
+   "y": 0,
+   "objects": [
+    {
+     "id": 2,
+     "name": "hiphop",
+     "type": "door",
+     "x": 112.0,
+     "y": 112,
+     "width": 32,
+     "height": 16,
+     "visible": true,
+     "rotation": 0,
+     "properties": [
+      {
+       "name": "label",
+       "type": "string",
+       "value": "The Hip-Hop Stand"
+      },
+      {
+       "name": "pattern",
+       "type": "string",
+       "value": "hiphop"
+      }
+     ]
+    },
+    {
+     "id": 4,
+     "name": "gaming",
+     "type": "door",
+     "x": 264.0,
+     "y": 96,
+     "width": 32,
+     "height": 16,
+     "visible": true,
+     "rotation": 0,
+     "properties": [
+      {
+       "name": "label",
+       "type": "string",
+       "value": "The Gaming Shed"
+      },
+      {
+       "name": "pattern",
+       "type": "string",
+       "value": "gaming"
+      }
+     ]
+    },
+    {
+     "id": 6,
+     "name": "eighties",
+     "type": "door",
+     "x": 416.0,
+     "y": 112,
+     "width": 32,
+     "height": 16,
+     "visible": true,
+     "rotation": 0,
+     "properties": [
+      {
+       "name": "label",
+       "type": "string",
+       "value": "The 80s Stand"
+      },
+      {
+       "name": "pattern",
+       "type": "string",
+       "value": "eighties"
+      }
+     ]
+    },
+    {
+     "id": 8,
+     "name": "studio",
+     "type": "door",
+     "x": 128.0,
+     "y": 320,
+     "width": 32,
+     "height": 16,
+     "visible": true,
+     "rotation": 0,
+     "properties": [
+      {
+       "name": "label",
+       "type": "string",
+       "value": "jah's Studio"
+      },
+      {
+       "name": "pattern",
+       "type": "string",
+       "value": "studio"
+      }
+     ]
+    },
+    {
+     "id": 10,
+     "name": "arcade",
+     "type": "door",
+     "x": 408.0,
+     "y": 320,
+     "width": 32,
+     "height": 16,
+     "visible": true,
+     "rotation": 0,
+     "properties": [
+      {
+       "name": "label",
+       "type": "string",
+       "value": "The Arcade (platformer)"
+      },
+      {
+       "name": "pattern",
+       "type": "string",
+       "value": "arcade"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "name": "spawn",
+   "type": "objectgroup",
+   "draworder": "topdown",
+   "opacity": 1,
+   "visible": true,
+   "x": 0,
+   "y": 0,
+   "objects": [
+    {
+     "id": 77,
+     "name": "spawn",
+     "type": "spawn",
+     "point": true,
+     "x": 288,
+     "y": 208,
+     "width": 0,
+     "height": 0,
+     "visible": true,
+     "rotation": 0
+    }
+   ]
+  }
+ ]
+}

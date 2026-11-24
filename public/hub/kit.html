@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>jaime hub kit</title>
+  <script type="module" crossorigin src="./assets/kit-CssrAld8.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/tokens-BstyU6S9.js">
+  <link rel="stylesheet" crossorigin href="./assets/tokens-CpgwnFBv.css">
+  <link rel="stylesheet" crossorigin href="./assets/kit-B6mYc9TP.css">
+</head>
+<body>
+  <main class="kit">
+    <header class="frame head">
+      <h1>jaime hub kit</h1>
+      <p>Stage 0: identity tokens, fonts and UI frames for the hub. Palette Resurrect 64, frames from
+        Kenney Pixel UI Pack (CC0) recoloured on-palette.</p>
+      <label class="toggle"><input type="checkbox" id="readable" /> readable text (Inter)</label>
+    </header>
+
+    <section class="frame">
+      <h2>Palette · Resurrect 64</h2>
+      <div id="palette" class="swatches"></div>
+      <h3>Ramps</h3>
+      <div id="ramps"></div>
+      <p class="note">Crimson is for fills, borders and big headings. Small accent text uses orange
+        (<span class="accent">#F79617</span>, <span class="accent-soft">#FBB954</span>).</p>
+    </section>
+
+    <section class="frame">
+      <h2>Type</h2>
+      <div class="spec"><span class="tag">title · Press Start 2P 16/24</span>
+        <p class="t-title">JAIME.STREAM</p><p class="t-title small">Olá! Ação, canção, você</p></div>
+      <div class="spec"><span class="tag">title alt · Jersey 10 40</span>
+        <p class="t-jersey">The Hip-Hop Stand · Ação</p></div>
+      <div class="spec"><span class="tag">dialogue · monogram (extended) 32</span>
+        <p class="t-dialogue">Olá, visitante! Aqui a gente faz batidas de hip-hop. Quer entrar?</p></div>
+      <div class="spec"><span class="tag">body · Pixelify Sans 18</span>
+        <p class="t-body">The composition room is open: three people are jamming on a boom-bap loop.</p></div>
+      <div class="spec"><span class="tag">reading · Inter 15</span>
+        <p class="t-read">Long chat history reads best in a plain face. marco: can you make the
+          hats swing a bit more? @jah: try .swingBy(1/3, 8) on the hi-hats.</p></div>
+      <div class="spec"><span class="tag">code · Departure Mono 22</span>
+        <pre class="t-code">s("bd ~ sd ~").bank("RolandTR909")
+  .swingBy(1/3, 8) // ação</pre></div>
+    </section>
+
+    <section class="frame">
+      <h2>Frames and buttons</h2>
+      <div class="row">
+        <div class="frame demo">frame</div>
+        <div class="frame-inlay demo">inlay</div>
+        <button class="btn">Enter</button>
+        <button class="btn secondary">Back</button>
+      </div>
+    </section>
+
+    <section class="frame">
+      <h2>Scene card (mock-up)</h2>
+      <div class="scene">
+        <div class="room"><div class="portrait">host<br />portrait</div></div>
+        <div class="dialog frame">
+          <div class="nameplate frame">JAH</div>
+          <p class="t-dialogue" id="line"></p>
+          <span class="more">▼</span>
+          <div class="choices"><button class="btn">Enter</button><button class="btn secondary">Back</button></div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="note">Credits: Resurrect 64 palette by Kerrie Lake (Lospec). UI frames by Kenney
+      (kenney.nl, CC0). monogram by Vinícius Menézio (CC0). Departure Mono by Helena Zhang (OFL).
+      Press Start 2P, Jersey 10, Pixelify Sans, Inter via Fontsource (OFL).</footer>
+  </main>
+</body>
+</html>
