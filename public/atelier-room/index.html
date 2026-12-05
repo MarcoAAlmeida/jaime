@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <title>Tia's Atelier Room</title>
+    <!-- Installed from the home screen it opens without browser bars, in landscape (the only way
+         to get fullscreen on an iPhone; Android also gets it from the first tap). -->
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icon-192.png" />
+    <link rel="apple-touch-icon" href="icon-192.png" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="theme-color" content="#2b2233" />
+    <style>
+      html, body { margin: 0; height: 100%; background: #2b2233; overflow: hidden; overscroll-behavior: none;
+        touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+      /* the canvas keeps 16:9 and fills the screen's long side; the rest is a dark letterbox */
+      #game { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+        padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+      #game canvas { image-rendering: pixelated; aspect-ratio: 16 / 9; width: 100%; height: auto; max-height: 100%; }
+      @media (min-aspect-ratio: 16/9) { #game canvas { width: auto; height: 100%; } }
+      /* phones held upright: ask to rotate (the game pauses meanwhile) */
+      #rotate { display: none; position: fixed; inset: 0; z-index: 10; background: #2b2233; color: #f7e3d4;
+        font: 600 20px system-ui, sans-serif; text-align: center; align-items: center; justify-content: center;
+        flex-direction: column; gap: 18px; }
+      #rotate .phone { width: 46px; height: 80px; border: 4px solid #f7e3d4; border-radius: 9px; animation: turn 2s ease-in-out infinite; }
+      @keyframes turn { 0%, 30% { transform: rotate(0) } 60%, 100% { transform: rotate(90deg) } }
+      @media (orientation: portrait) and (pointer: coarse) { #rotate { display: flex; } }
+    </style>
+    <script type="module" crossorigin src="./assets/index-2a4UWDmL.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/CanvasPool-Cfb3bE1m.js">
+    <link rel="modulepreload" crossorigin href="./assets/State-CaNxuNWE.js">
+    <link rel="modulepreload" crossorigin href="./assets/canvasUtils-lXJyCf9E.js">
+    <link rel="modulepreload" crossorigin href="./assets/Cache-ER5T3Vyf.js">
+    <link rel="modulepreload" crossorigin href="./assets/getPo2TextureFromSource-C5BGthLK.js">
+    <link rel="modulepreload" crossorigin href="./assets/GCManagedHash-NAeBcN-m.js">
+    <link rel="modulepreload" crossorigin href="./assets/getTextureBatchBindGroup-iNhddnPE.js">
+    <link rel="modulepreload" crossorigin href="./assets/GraphicsContext-DIcZ8SG3.js">
+    <link rel="modulepreload" crossorigin href="./assets/BatchableSprite-x7pAPAKd.js">
+    <link rel="modulepreload" crossorigin href="./assets/Graphics-DUZkCuLH.js">
+    <link rel="modulepreload" crossorigin href="./assets/TextStyle-Dp-kgc-E.js">
+  </head>
+  <body>
+    <div id="game"></div>
+    <div id="rotate"><div class="phone"></div><div>Turn your phone sideways</div></div>
+  </body>
+</html>
