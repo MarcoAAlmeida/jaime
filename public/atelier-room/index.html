@@ -16,11 +16,9 @@
     <style>
       html, body { margin: 0; height: 100%; background: #2b2233; overflow: hidden; overscroll-behavior: none;
         touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-      /* the canvas keeps 16:9 and fills the screen's long side; the rest is a dark letterbox */
-      #game { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
-        padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
-      #game canvas { image-rendering: pixelated; aspect-ratio: 16 / 9; width: 100%; height: auto; max-height: 100%; }
-      @media (min-aspect-ratio: 16/9) { #game canvas { width: auto; height: 100%; } }
+      /* the canvas fills the screen; its width follows the screen shape (screen.js fit) */
+      #game { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+      #game canvas { image-rendering: pixelated; } /* size set by screen.js fit() */
       /* phones held upright: ask to rotate (the game pauses meanwhile) */
       #rotate { display: none; position: fixed; inset: 0; z-index: 10; background: #2b2233; color: #f7e3d4;
         font: 600 20px system-ui, sans-serif; text-align: center; align-items: center; justify-content: center;
@@ -29,7 +27,7 @@
       @keyframes turn { 0%, 30% { transform: rotate(0) } 60%, 100% { transform: rotate(90deg) } }
       @media (orientation: portrait) and (pointer: coarse) { #rotate { display: flex; } }
     </style>
-    <script type="module" crossorigin src="./assets/index-BoO1ACXC.js"></script>
+    <script type="module" crossorigin src="./assets/index-Ds-s7zc3.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/CanvasPool-Cfb3bE1m.js">
     <link rel="modulepreload" crossorigin href="./assets/State-CaNxuNWE.js">
     <link rel="modulepreload" crossorigin href="./assets/canvasUtils-lXJyCf9E.js">
