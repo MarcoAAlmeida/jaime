@@ -22,13 +22,14 @@ export interface Game {
 
 export const GAMES: Game[] = [
   {
-    id: 'dead-air',
-    title: 'Dead Air',
-    started: '2026-12-05',
-    description: 'A pulp crime-noir playable novel: São Paulo, 1954, a radio reporter hunts a midnight voice that announces each murder before it happens.',
-    status: 'coming-soon',
-    thumbnail: '/game-thumbs/dead-air.png',
-    controls: 'Not playable yet',
+    id: 'last-fare',
+    title: 'A Última Corrida (The Last Fare)',
+    url: '/last-fare/',
+    started: '2026-12-06',
+    description: 'A pulp noir playable novel, episode 1: Dalva, a reporter out of work driving a night cab, takes a passenger with a humming suitcase. Placeholder pictures for now; the music and sound are in.',
+    status: 'in-progress',
+    thumbnail: '/game-thumbs/last-fare.png',
+    controls: 'Tap or click; Portuguese only for now',
   },
   {
     id: 'pet-chase',
