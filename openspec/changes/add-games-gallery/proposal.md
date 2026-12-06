@@ -17,7 +17,7 @@ abandoned in favour of a newer one stays playable and listed.
 - Each game lives in its own static folder and is updated in place (no version folders). A new
   game may copy assets from an older one into its own folder; the older game keeps its folder,
   its URL and its card.
-- Thumbnails are static images under `public/games/`.
+- Thumbnails are static images under `public/game-thumbs/`.
 - The game builds themselves stay outside the Nuxt app (built in boterie, copied into
   `public/<game>/`); this change only adds new folders `public/pet-chase/` and
   `public/jah-platformer/` and the runner's fullscreen update in `public/atelier/`.
@@ -26,5 +26,5 @@ abandoned in favour of a newer one stays playable and listed.
 
 - New capability spec `games-gallery`.
 - New page `app/pages/games.vue`, data `app/utils/games.ts`, header link in
-  `app/layouts/landing.vue`, images in `public/games/`.
+  `app/layouts/landing.vue`, images in `public/game-thumbs/`.
 - No server, database or auth changes.

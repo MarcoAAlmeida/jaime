@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>jah platformer</title>
+    <style>
+      html, body { margin: 0; height: 100%; background: #1d1a24; color: #eee; font: 14px system-ui, sans-serif; }
+      #wrap { display: flex; gap: 12px; padding: 12px; align-items: flex-start; }
+      #left { display: flex; flex-direction: column; align-items: center; gap: 8px; flex: 1; min-width: 0; }
+      #game canvas { image-rendering: pixelated; width: min(100%, 1440px); height: auto; display: block; }
+      #panel { width: 300px; flex: none; }
+      #hud { opacity: 0.8; }
+      kbd { background: #333; border-radius: 3px; padding: 0 4px; }
+    </style>
+    <script type="module" crossorigin src="./assets/index-CbPNowQ0.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/_commonjsHelpers-_d1bhYXs.js">
+    <link rel="modulepreload" crossorigin href="./assets/Geometry-B1FdoekU.js">
+    <link rel="modulepreload" crossorigin href="./assets/State-KW40nHz6.js">
+    <link rel="modulepreload" crossorigin href="./assets/ImageSource-ovuFs4u9.js">
+    <link rel="modulepreload" crossorigin href="./assets/Cache-BrDFIl8o.js">
+    <link rel="modulepreload" crossorigin href="./assets/init-BypdilK7.js">
+    <link rel="modulepreload" crossorigin href="./assets/GCManagedHash-CYyLGoK3.js">
+    <link rel="modulepreload" crossorigin href="./assets/getTextureBatchBindGroup-SR9fud-F.js">
+    <link rel="modulepreload" crossorigin href="./assets/GraphicsContext-1NJFv7rd.js">
+    <link rel="modulepreload" crossorigin href="./assets/colorToUniform-e2nY93er.js">
+    <link rel="modulepreload" crossorigin href="./assets/Graphics-B5WULlHP.js">
+    <link rel="modulepreload" crossorigin href="./assets/index-ZFjmvZYp.js">
+    <link rel="modulepreload" crossorigin href="./assets/dist-CX3d4DnC.js">
+    <link rel="modulepreload" crossorigin href="./assets/dist-TSyimB2A.js">
+  </head>
+  <body>
+    <div id="wrap">
+      <div id="left">
+        <div id="game"></div>
+        <div id="hud">
+          <kbd>←</kbd><kbd>→</kbd> / <kbd>A</kbd><kbd>D</kbd> run ·
+          <kbd>Space</kbd> / <kbd>W</kbd> / <kbd>↑</kbd> jump ·
+          <kbd>Shift</kbd> / <kbd>X</kbd> dash ·
+          <kbd>F2</kbd> hitboxes
+        </div>
+      </div>
+      <div id="panel"></div>
+    </div>
+  </body>
+</html>

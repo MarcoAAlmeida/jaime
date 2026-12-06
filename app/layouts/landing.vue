@@ -7,6 +7,7 @@ const items: NavigationMenuItem[] = [
   { label: 'Features', to: '/#features' },
   { label: 'Docs', to: '/docs' },
   { label: 'Articles', to: '/articles' },
+  { label: 'Games', to: '/games' },
   { label: 'Community', to: '/signup' }
 ]
 </script>
