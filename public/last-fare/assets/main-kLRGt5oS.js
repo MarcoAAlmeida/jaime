@@ -168,7 +168,7 @@ import{i as e,n as t,r as n,t as r}from"./screen-ySOtU8ee.js";var i=Object.defin
         <div class="menu"></div>
         ${gt()}
       </div>
-    </section>`;let e=J.querySelector(`.menu`),t=(t,n,r=!1)=>{let i=document.createElement(`button`);i.textContent=t,i.disabled=r,i.onclick=e=>{e.stopPropagation(),n()},e.append(i)};for(let[e,n]of Object.entries(tt))t(xe[e]?`${Y.start} · ${n.name}`:`${n.name} (${n.soon})`,()=>vt(e)||yt(),!xe[e]);_t(J.querySelector(`.volume`))}function gt(){return`<div class="volume">
+    </section>`;let e=J.querySelector(`.menu`),t=(t,n,r=!1)=>{let i=document.createElement(`button`);i.textContent=t,i.disabled=r,i.onclick=e=>{e.stopPropagation(),n()},e.append(i)};for(let[e,n]of Object.entries(tt))t(xe[e]?`${Y.start} · ${n.name}`:`${n.name} (${n.soon})`,()=>vt(e)||yt(),!xe[e]);t(Y.credits,()=>location.href=`credits.html`),_t(J.querySelector(`.volume`))}function gt(){return`<div class="volume">
     <button class="b-sound" title="${Y.sound}"></button>
     <div class="vol-panel" hidden>
       <button class="b-mute"></button>
