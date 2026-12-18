@@ -64,6 +64,11 @@ changes in jaime and jaime-games, session files in `boterie/studio/sessions/`.
 Each one names the workstream it serves. This page keeps only status,
 decisions and open questions.
 
+The state of the work across the three repos is on the Trello board
+[jaime.stream](https://trello.com/b/SaSDl0es/jaimestream) (private): one card
+per workstream or task, labelled by repo. This page stays the source of
+truth for goals and decisions.
+
 ## Open questions
 
 1. Scope of the rebranding: jaime.stream only, or games.jaime.stream too?
@@ -82,3 +87,5 @@ decisions and open questions.
 | 2026-12-18 | One roadmap, here; the other repos point to it. |
 | 2026-12-18 | Same docs layout in every repo (`docs/index.md`). |
 | 2026-12-18 | Repos refer to each other through `refers_to/` submodules, full mesh, `update = none`. |
+| 2026-12-18 | The platformer is completely redesigned in jaime-games; the old one in boterie is phased out. Other games will follow. |
+| 2026-12-18 | Work across the three repos is tracked on the Trello board jaime.stream. |
