@@ -5,7 +5,7 @@
 Turns Strudel's own documentation — JSDoc comments in its source and the
 prose pages of its documentation site, both read from the `refers_to/strudel`
 git submodule at a pinned commit — into a versioned, attributed, validated
-set of knowledge chunks that later phases of `docs/04-roadmap/jah-intelligence/`
+set of knowledge chunks that later phases of `docs/99-archive/jah-intelligence/`
 load into a runtime store and use to ground `@jah`'s replies. It is a
 developer workflow, refreshed rarely and deliberately; it does not run at
 deploy time and it does not, by itself, change anything `@jah` says.

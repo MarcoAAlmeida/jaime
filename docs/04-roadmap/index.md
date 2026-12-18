@@ -1,42 +1,84 @@
-# Roadmap
+# Roadmap: jaime.stream as a creative AI showcase
 
-One active roadmap: **`@jah` intelligence** — turn `@jah` from a
-placeholder into an assistant that knows Strudel from its own
-documentation, sees the script in the editor, explains code, finds library
-patterns, debugs and composes. It always proposes; a human applies.
-Past roadmaps and plans are in [`01-archive/`](./01-archive/).
+The one roadmap for the jaime universe (`jaime`, `jaime-games`, `boterie`).
+Set 2026-12-18. Every earlier roadmap and plan is archived and no longer
+applies (`docs/99-archive/` in each repo).
 
-**Start here:** [`jah-intelligence/README.md`](./jah-intelligence/README.md)
-— decisions already made, open decisions, a codebase map and the ground
-rules for whoever builds it. Each phase has its own brief with the
-OpenSpec changes to propose, in order.
+## Goal
 
-| Phase | Capability | Changes | Brief |
-|---|---|---|---|
-| 0 | Foundations: measure `@jah`, make its reply code ready for context | `add-jah-eval-harness`, `add-jah-retrieval-seam` | [phase-0](./jah-intelligence/phase-0-foundations.md) |
-| 1 | `@jah` knows Strudel (docs from the submodule, sources cited) | `add-strudel-knowledge-corpus`, `add-knowledge-store`, `add-jah-knowledge-retrieval` | [phase-1](./jah-intelligence/phase-1-knows-strudel.md) |
-| 2 | `@jah` sees your script and selection — **the explainer** | `add-jah-script-context` | [phase-2](./jah-intelligence/phase-2-sees-your-script.md) |
-| 3 | `@jah` knows the patterns (code analysis, musical features, similarity) | `add-strudel-code-analysis`, `add-pattern-musical-features`, `add-pattern-similarity-search` | [phase-3](./jah-intelligence/phase-3-knows-the-patterns.md) |
-| 4 | Patterns get functional descriptions | `add-pattern-functional-descriptions` | [phase-4](./jah-intelligence/phase-4-enrich-the-patterns.md) |
-| 5 | `@jah` the debugger (error context, fix cards with Apply) | `add-jah-error-context`, `add-jah-fix-cards` (+ a spike) | [phase-5](./jah-intelligence/phase-5-debugger.md) |
-| 6 | `@jah` the composer | `add-jah-composer` | [phase-6](./jah-intelligence/phase-6-composer.md) |
+Use two weeks of PTO to turn jaime.stream into a showcase of AI used for
+creative work, using what the experiments so far taught us, then build
+more games on top of it. Two parts:
 
-Phases 1 and 2 can overlap. The UX for sources, the selection indicator,
-Apply and error surfacing is **not yet designed** — discuss with the
-developer before building it. Deliberately out of scope: per-room memory
-and the Cloudflare Agents SDK, LangChain, audio analysis, `@jah` editing
-the document itself.
+1. **Rebranding** (about 2 days): the new look and the showcase home page.
+2. **Games** (the remaining days): more mini-games, or an overarching game
+   that lets visitors play some of the mini-games as part of one
+   storyline. Not decided yet.
 
-## Follow-ups
+- jaime is a personal studio for exploring AI outside corporate work
+  (document extraction, payroll). It is not a product and not a career
+  move; branding gets no more investment than it needs.
+- The site works as a portfolio of experiments: Strudel music and live
+  coding, the `@jah` chat, generative art (LoRAs, images, video, audio)
+  and games.
+- Presentable enough to share with fellow engineers; open to friends and
+  people in creative AI too.
+- Visitors playing the games, hearing patterns and joining the chat is
+  welcome where it already works. No plans at a larger scale: it is not a
+  high-visibility project.
 
-Small, known pieces of work that are not scheduled.
+## Direction (decided)
 
-- **Share the session cookie with `games.jaime.stream`.** The
-  `jaime_session` cookie is host-only on `jaime.stream` (no `Domain`
-  attribute), so the games site never receives it. Scope it to
-  `.jaime.stream` — in `setSessionCookie` and `clearSessionCookie`
-  (`server/utils/auth.ts`) — so a jaime sign-in carries over. Considerations:
-  existing host-only cookies stay valid until users sign in again, and
-  sign-out must clear the cookie with the same `Domain`. The games side
-  resolves the cookie through `POST /api/session/verify`
-  (`add-session-verify-api`).
+- **Showcase with a mascot.** The home page presents the experiments.
+  jah, the relaxed lion, is the mascot. The site itself tells no story,
+  has no band of characters, and its home page is not a game. (A story
+  may live inside a game in part 2; that is the game's business, not the
+  site's.)
+- **Complete visual overhaul**, with a new palette (not today's pine
+  green).
+- **Dark mode first, light mode fully supported.**
+- jah's canon character sheet is picked from the attempts in boterie, as a
+  task of its own. jah is a nod to the Lion of Judah: keep everything
+  about him respectful.
+
+## Part 1: rebranding (about 2 days)
+
+| # | Workstream | Repo | Status |
+| --- | --- | --- | --- |
+| 1 | Repo setup: common docs layout, archived plans, one roadmap, shared AGENTS.md section, `refers_to/` mesh | all three | done 2026-12-18 |
+| 2 | Pick jah's canon character sheet from the attempts | boterie | next |
+| 3 | Design system: palette (dark first, light too), type, mascot use, tokens | Design System artifact, then `jaime/design/tokens` | not started |
+| 4 | Showcase home page | jaime (OpenSpec change) | not started |
+| 5 | Restyle the existing pages (Composition Room, Pattern Library, articles, docs, account) | jaime (OpenSpec changes) | not started |
+| 6 | Bring the new look to games.jaime.stream | jaime-games | not started, if in scope |
+
+## Part 2: games (remaining days)
+
+To shape once part 1 is done. The choice: more stand-alone mini-games, or
+one overarching game that strings some of them into a storyline.
+
+## Tracking
+
+Implementation is tracked where each repo already tracks it: OpenSpec
+changes in jaime and jaime-games, session files in `boterie/studio/sessions/`.
+Each one names the workstream it serves. This page keeps only status,
+decisions and open questions.
+
+## Open questions
+
+1. Scope of the rebranding: jaime.stream only, or games.jaime.stream too?
+2. The boterie experiments (LoRAs, images, video, audio): shown on the site
+   as galleries and write-ups, or only mentioned?
+3. `@jah` chat and the Composition Room: open to visitors, or sign-in only
+   with the showcase describing them?
+
+## Decisions
+
+| Date | Decision |
+| --- | --- |
+| 2026-12-18 | Showcase with a mascot, not the hub world as home page. |
+| 2026-12-18 | Rebranding takes about 2 days; the rest of the PTO goes to games (more mini-games, or an overarching game). |
+| 2026-12-18 | Earlier roadmaps are moot and archived: jaime's `@jah` intelligence roadmap, jaime-games' games roadmap, boterie's unified roadmap, hub-world vision and studio plans. |
+| 2026-12-18 | One roadmap, here; the other repos point to it. |
+| 2026-12-18 | Same docs layout in every repo (`docs/index.md`). |
+| 2026-12-18 | Repos refer to each other through `refers_to/` submodules, full mesh, `update = none`. |

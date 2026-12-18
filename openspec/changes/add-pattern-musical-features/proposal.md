@@ -7,7 +7,7 @@ described first, as deterministic numbers and a plain-language feature
 line, and similarity search (the next change) can then work on that.
 
 This is change 2 of 3 in Phase 3 of the `@jah` intelligence roadmap
-(`docs/04-roadmap/jah-intelligence/phase-3-knows-the-patterns.md`). It
+(`docs/99-archive/jah-intelligence/phase-3-knows-the-patterns.md`). It
 builds on `strudel-code-analysis` (just shipped). It also resolves the
 roadmap's Open Decision 3 as the developer chose on 2026-11-08: features
 are computed **by the deploy, incrementally**, so only patterns whose

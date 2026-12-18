@@ -43,5 +43,5 @@ including the ones who make music with code.
 | Hosting and CI | Cloudflare Workers, Workers Builds |
 | Repo | https://github.com/MarcoAAlmeida/jaime |
 
-Background: [`02-architecture-backend`](../02-architecture-backend/index.md)
-and [`03-architecture-frontend`](../03-architecture-frontend/index.md).
+Background: [`02-architecture/backend`](../02-architecture/backend/index.md)
+and [`02-architecture/frontend`](../02-architecture/frontend/index.md).

@@ -15,9 +15,9 @@ More panels and features are planned for future updates.
 
 Live at `https://jaime.stream` — a Nuxt 4 + Nuxt UI 4 app on one
 Cloudflare Worker (Durable Objects for rooms, D1 for content and domain
-data, Workers AI for `@jah`). The one active roadmap is `@jah`
-intelligence (`docs/04-roadmap/`); the specs describe what the app does
-today, and this section is orientation. What exists:
+data, Workers AI for `@jah`). The roadmap is `docs/04-roadmap/index.md`
+(jaime.stream as a creative AI showcase); the specs describe what the app
+does today, and this section is orientation. What exists:
 
 - **Composition Room** (`/app/composition`) — the main room. One shared
   Yjs document (`y-codemirror.next`, the single Durable Object as
@@ -55,18 +55,46 @@ today, and this section is orientation. What exists:
 - `openspec/specs/` — current behavior contracts, by capability
 - `openspec/changes/` — in-flight work, one OpenSpec change per unit of
   work (finished ones move to `openspec/changes/archive/`)
-- `docs/04-roadmap/` — the active `@jah` intelligence roadmap (start at
-  `jah-intelligence/README.md`); planned work, not current behavior
-- `docs/0N-*/index.md` (01–03) are background; treat them as
-  informative, not authoritative — if they conflict with
-  `openspec/specs/`, the spec wins. See `docs/99-openspec-adoption/index.md`
-  for how the OpenSpec transition happened.
+- `docs/04-roadmap/index.md` — the roadmap for all three repos; planned
+  work, not current behavior
+- `docs/index.md` maps the docs; `docs/01-overview/` and
+  `docs/02-architecture/` are background; treat them as informative, not
+  authoritative — if they conflict with `openspec/specs/`, the spec wins.
 
-**Ignore every archive folder** — `docs/04-roadmap/01-archive/` and
-`openspec/changes/archive/`. They are frozen history, not current
-scope: do not read them for context, search them, cite them, or act on
-anything found in them, and do not edit them unless explicitly asked.
-Exclude them from searches. Current behavior is in `openspec/specs/`.
+Archive folders are ignored (see "jaime universe" below).
+
+## jaime universe
+
+Three repos, one project: jaime.stream, a personal studio and showcase for
+AI used for creative work. This section is the same in all three
+AGENTS.md files; change it in all three at once.
+
+| Repo | What it is | Real clone (Marco's machine) |
+| --- | --- | --- |
+| `jaime` | The site, jaime.stream: Nuxt 4 on a Cloudflare Worker; `@jah` chat, Strudel composition rooms, Pattern Library | `/c/Users/marco/pub/jaime` |
+| `jaime-games` | The games, games.jaime.stream: Nuxt + PartyServer on Cloudflare Workers | `/c/Users/marco/pub/jaime-games` |
+| `boterie` | The art studio: character art, LoRAs, image, video and audio experiments on rented GPUs | `/c/Users/marco/pub/boterie` |
+
+- **One roadmap** for all three: `jaime/docs/04-roadmap/index.md` (from
+  another repo: `refers_to/jaime/docs/04-roadmap/index.md`). Earlier
+  roadmaps and plans are archived and no longer apply.
+- **Same docs layout** in every repo: `docs/index.md`, `01-overview/`,
+  `02-architecture/`, `03-knowledge/` (lessons, research, references),
+  `04-roadmap/` (the roadmap in jaime; a pointer elsewhere), `99-archive/`.
+- **Ignore every archive folder** (`docs/99-archive/`,
+  `openspec/changes/archive/`): frozen history, not current scope. Do not
+  read, search, cite or act on it, and do not edit it, unless asked.
+- **`refers_to/`** holds the other two repos, plus any outside code this
+  repo reads (jaime: Strudel, Hydra, airton), as git submodules with
+  `update = none`, so a plain clone, `git submodule update`, CI and deploys
+  never fetch them. Read code there; never edit or commit inside it.
+  Change a sibling in its real clone: the table above locally, or the
+  repo attached to the session in a cloud session (`/home/user/<repo>`).
+  Not recursive: a submodule's own `refers_to/` stays empty.
+  To read the latest of one:
+  `git submodule update --init --checkout --remote --depth 1 refers_to/<repo>`,
+  and `git submodule deinit -f refers_to/<repo>` when done. Build and test
+  tools exclude `refers_to/`.
 
 
 ## App
@@ -123,7 +151,8 @@ primary) — do not use it.
 
 Single project, not a monorepo — no nested `AGENTS.md` files. A sibling
 project, `jaime-games`, lives in its own repo and deploys to
-`games.jaime.stream`; jaime's palette and logo are copied there by hand.
+`games.jaime.stream`; jaime's palette and logo are copied there by hand
+for now (the new design system replaces both; see the roadmap).
 
 ## Commits
 

@@ -4,7 +4,7 @@
 // refresh add-strudel-knowledge-corpus adds. NEVER run by `npm test`,
 // `npm run deploy`, or CI (spec: "Refreshing Is A Deliberate, Offline-Safe,
 // Developer-Run Act"). See design.md decision 9 for the pipeline order and
-// docs/04-roadmap/jah-intelligence/phase-1-knows-strudel.md for context.
+// docs/99-archive/jah-intelligence/phase-1-knows-strudel.md for context.
 //
 //   node scripts/knowledge/refresh.mjs [--skip-submodule-update] [--out <file>]
 //

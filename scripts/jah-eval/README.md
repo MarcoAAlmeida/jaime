@@ -1,7 +1,7 @@
 # `@jah` eval harness
 
 Measures how good `@jah`'s answers are, against the real model, so every
-later change to `@jah` (see `docs/04-roadmap/jah-intelligence/`) can be
+later change to `@jah` (see `docs/99-archive/jah-intelligence/`) can be
 judged against a number instead of an opinion. Full behaviour contract:
 `openspec/specs/jah-eval/spec.md` (once synced) or
 `openspec/changes/add-jah-eval-harness/specs/jah-eval/spec.md` until then.
@@ -126,7 +126,7 @@ usable code block at all is **no code**.
 ## The function-existence check
 
 Every report includes a check that every function a reply's code calls
-actually exists in Strudel. Until `docs/04-roadmap/jah-intelligence/`
+actually exists in Strudel. Until `docs/99-archive/jah-intelligence/`
 Phase 1 builds a documentation index, this always reports **unavailable**
 — visible in the report's `unavailable` list, never silently skipped, and
 never counted as a pass or a fail for any case.

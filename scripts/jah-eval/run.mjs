@@ -14,7 +14,7 @@
 // to see what grounding changed. Never saved as the baseline itself
 // (--save-baseline is for the ungrounded, Phase 0 measurement).
 //
-// See docs/04-roadmap/jah-intelligence/phase-0-foundations.md and
+// See docs/99-archive/jah-intelligence/phase-0-foundations.md and
 // openspec/changes/add-jah-eval-harness/design.md for what this measures and why.
 
 import { fileURLToPath } from 'node:url'

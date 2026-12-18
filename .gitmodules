@@ -12,3 +12,13 @@
 	path = refers_to/airton
 	url = https://github.com/MarcoAAlmeida/airton.git
 	update = none
+
+[submodule "refers_to/jaime-games"]
+	path = refers_to/jaime-games
+	url = https://github.com/MarcoAAlmeida/jaime-games.git
+	update = none
+
+[submodule "refers_to/boterie"]
+	path = refers_to/boterie
+	url = https://github.com/MarcoAAlmeida/boterie.git
+	update = none

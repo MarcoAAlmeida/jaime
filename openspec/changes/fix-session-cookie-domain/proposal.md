@@ -8,7 +8,7 @@ site `games.jaime.stream` never receives it, which makes its
 shipped) unreachable in practice — it has a valid contract to resolve a
 session identifier, but games.jaime.stream never has one to send. This
 was already identified as a known follow-up
-(`docs/04-roadmap/index.md`).
+(`docs/99-archive/jah-intelligence/roadmap-index.md`).
 
 ## What Changes
 
