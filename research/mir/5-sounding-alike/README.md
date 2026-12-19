@@ -1,0 +1,120 @@
+---
+title: Why doesn't it sound alike?
+description: A similarity score said our Strudel matched the recording. Listening said otherwise. What the score missed, and what it took to get closer.
+published: true
+publishedAt: "2026-12-19"
+coverImage: versions.png
+---
+
+# Why doesn't it sound alike?
+
+*Chapter 5 of the MIR series.*
+
+The last four chapters gave us hits, a tempo, drum labels and notes. That is enough to write Strudel patterns,
+play them, and ask the question that matters: do they sound like the recording?
+
+## The recording
+
+<audio controls src="clip.mp3"></audio>
+
+*Lady Gaga, “Fashion”. Excerpt, 0:02.5 to 0:15.*
+
+The excerpt is here for study and commentary, and the rights stay with their owners:
+see [music samples and copyright](/copyright).
+Times below count from the start of the song.
+
+This is the pattern built from [chapter 4](/notes/mir/4-notes)'s notes, with nothing corrected by hand. We had no
+idea of the bass's sound, so we used a sawtooth through a low-pass filter:
+
+<audio controls src="first.mp3"></audio>
+
+## The score said yes
+
+We compared recordings of three patterns with their clips, and with the five wrong clips as a baseline. Each number is a
+correlation, where 1 is identical:
+
+| Clip | Rhythm | Wrong clips | Notes | Wrong clips | Sound | Wrong clips |
+| --- | --- | --- | --- | --- | --- | --- |
+| audio1-a | 0.69 | 0.08 | 0.72 | -0.01 | 0.86 | 0.80 |
+| audio2-a | 0.61 | 0.05 | 0.39 | 0.07 | 0.90 | 0.79 |
+| audio4-a | 0.63 | 0.05 | 0.36 | 0.08 | 0.90 | 0.85 |
+
+Rhythm and notes beat the baseline easily. (`audio2-a` and `audio4-a` are Chico Science & Nação Zumbi, “Praieira”, and Gal Costa, “Azul”.)
+
+## Listening said no
+
+**They did not sound alike at all.** On the best of the three, the one above, three faults stood out by ear:
+
+1. The melody sounds rushed at the end.
+2. New instruments come in, and the pattern never changes.
+3. A filtered sawtooth is not what that bass sounds like.
+
+A correlation asks whether two curves rise and fall together. It says little about an instrument that is missing, and a comparison of average
+sound could not even tell the right song from a wrong one.
+
+## What was actually wrong
+
+![Spectrograms of the recording, the first version and the second](versions.png)
+
+The dashed line, at 10.8 seconds, is where the drums come in.
+
+**The ending.** One of the drums falls in pitch, from about 130 Hz to 50. The pitch tracker followed it, and other fragments, instead of the
+bass. Those fragments are the "rushed" melody.
+
+**But the bass never stops.** We took the riff from before the drums and, at each moment it should play a note, compared nine
+possible pitches by how well their overtones stand out. The expected note came first for 8 of 10, under all the drums.
+
+**The riff itself was wrong.** Every bar ends with the same note struck twice. We had written it once, as [chapter 4](/notes/mir/4-notes)
+explains.
+
+**The sound can be measured.** These are the first eight overtones of the bass, in decibels below the first:
+
+| 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 0 | -16 | -12 | -24 | -18 | -29 | -21 | -32 |
+
+Odd overtones are stronger than even ones, and the balance is the same on every note. Strudel can build a tone from such a list, with `partials`.
+
+**The drums can be read off the spectrogram**, because we now know where each 16th note falls. Measuring which
+frequencies jump at each step gave a kick on every beat, a clap on the fourth, hi-hats in between, the falling drum, and a
+wash of noise that swells before the change.
+
+## The second version
+
+```js
+const bass = note("<[c2@2 ~ ~ c2@2 ~ g#1@2 ~ g#1@2 g#1@2 ~ ~] [a#1@2 ~ ~ a#1@2 ~ c2@2 ~ c2@2 c2@2 ~ ~]>")
+  .s("user").partials(tone).attack(.004).release(.02).clip(.95).gain(.6)
+```
+
+With the drums and the noise added (the full pattern is in `preview.py`):
+
+<audio controls src="second.mp3"></audio>
+
+By ear, it is much better.
+
+## A better score
+
+The second score is simpler. It measures the difference in decibels between the two recordings, over 64 frequency bands,
+every 12 milliseconds, and reports it bar by bar. Zero is identical, and anything missing counts against it.
+
+| | Average | Bar 1 | 2 | 3 | 4 | 5 | 6 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| First version | 4.8 | 2.6 | 2.2 | 2.3 | 3.4 | **10.1** | 7.7 |
+| Second version | 2.5 | 1.1 | 1.1 | 1.4 | 2.4 | 5.1 | 3.7 |
+| Wrong clips | 5.7 to 11.2 | | | | | | |
+
+It puts the worst of the first version where the drums enter, which is where the ear did. It also
+rates the pattern for `audio2-a` at 8.1, further from its own song than one of the wrong clips is.
+
+## Limitations
+
+- **The second version was put together by hand.** Each part comes from a measurement, but no program made the decisions. Automating that is the next step.
+- **An instrument is still missing.** By ear, something joins at about 7 seconds, when the riff starts its second time round. Our score hardly reacts there.
+- One listener, one song. And the second score was designed after hearing what the first one missed.
+- A low difference is not the same as sounding right. The score helps find faults; listening decides.
+
+## Reproduce
+
+From the repository root, after the earlier chapters: `uv run research/mir/preview.py` serves a page with each clip next to its pattern. With it running,
+`record.py` records the patterns and `compare.py` gives the bar-by-bar score. In this note's folder, `measure.py` has the measurements and
+`first_score.py` the score that misled us.

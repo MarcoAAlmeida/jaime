@@ -20,11 +20,22 @@ Everything here was computed with two general-purpose Python libraries:
 `soundfile` to decode the audio and NumPy for the arithmetic. Neither knows
 anything about music.
 
+## The recording
+
+Every figure and number below comes from one recording, and mostly from these 15 seconds of it:
+
+<audio controls src="clip.mp3"></audio>
+
+*Synth-generated, no copyright. Excerpt, 0:55 to 1:10.*
+
+Listen to the bass: it fades out and comes back. We come to that below.
+The music is synth-generated, so it is free of copyright.
+
 ## A recording is a list of numbers
 
 ![The same sound at three zoom levels](waveform.png)
 
-This is one 15-second clip at three zoom levels. At the bottom are the
+This is the clip at three zoom levels. At the bottom are the
 samples themselves: 48,000 per second, so 480 of them in those 10
 milliseconds. The top view shows roughly how loud the clip is over time.
 None of the three shows which instruments are playing, or which notes.
@@ -55,7 +66,7 @@ bass = power[freqs < 150].sum() / power.sum()
 
 ## A first attempt, and what it missed
 
-We ran those lines over a whole song in 10-second windows, to choose which
+We ran those lines over the whole song in 10-second windows, to choose which
 parts to study:
 
 | Window | Energy below 150 Hz |
@@ -123,17 +134,19 @@ bass returning.
 But a curve with peaks is not yet a list of hits. Which peaks count? How high
 must one be, and compared to what? When two are close together, is that one
 event or two? This is where music-specific libraries begin, and it is the
-subject of chapter 1, where librosa and Essentia each answer on the same clips.
+subject of [chapter 1](/notes/mir/1-hits), where librosa and Essentia each answer on the same clips.
 
 ## Limitations
 
 - The figures come from one clip, chosen because it shows the problem well.
+- Only the 15-second clip is shared here. The table of 10-second windows needs the full recording.
 - "Melody" and "bass" are our reading of the pictures. The analysis finds
   energy at frequencies; it does not know what produced it.
 
 ## Reproduce
 
-`uv run research/mir/introduction/figures.py` draws every figure, given the clips.
+`uv run research/mir/introduction/figures.py` draws every figure, given the
+recording, cut with `research/mir/cut_clips.py`. The clip's times in the figures count from its start, at 0:55 in the song.
 
 ## References
 

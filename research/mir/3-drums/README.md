@@ -1,0 +1,128 @@
+---
+title: Kick, snare or hi-hat?
+description: Labelling drum hits with one simple rule, and what a bass line does to it. Chapter 3 of the series on music information retrieval.
+published: true
+publishedAt: "2026-12-19"
+coverImage: bars.png
+---
+
+# Kick, snare or hi-hat?
+
+*Chapter 3 of the MIR series.*
+
+In Strudel, kick, snare and hi-hat are three
+names, `bd`, `sd` and `hh`. In a recording they are three shapes of energy.
+
+## How it works
+
+Neither library gave us a ready-made drum labeller that works without a trained model, so we wrote one
+rule and fed it from each library in turn. For every hit from [chapter 1](/notes/mir/1-hits):
+
+- **Kick:** the energy below 120 Hz jumps.
+- **Snare:** the energy from 200 to 2,000 Hz is still ringing 30 to 60 ms later, and the top jumped too.
+- **Hi-hat:** the energy above 6,000 Hz jumps, and it is not a snare.
+
+"Jumps" means reaching a quarter of that band's strong hits in the same clip.
+
+librosa has one more tool. **Harmonic-percussive separation** uses the fact that held notes
+are horizontal lines in a spectrogram and drum hits are vertical ones. A median filter along each
+direction keeps one and suppresses the other [1]. We ran librosa with and without it. We found no
+equivalent in Essentia.
+
+## First, a known answer
+
+On the synthetic loop, precision is the share of labels that are right, and recall the
+share of real hits that were labelled.
+
+| Loop | Version | Kick P / R | Snare P / R | Hi-hat P / R |
+| --- | --- | --- | --- | --- |
+| Drums | librosa, separated | 0.60 / 1.00 | 1.00 / 1.00 | 1.00 / 1.00 |
+| Drums | librosa | 0.95 / 1.00 | 1.00 / 1.00 | 1.00 / 1.00 |
+| Drums | Essentia | 0.91 / 1.00 | 1.00 / 1.00 | 1.00 / 0.98 |
+| Drums and bass | librosa, separated | 0.55 / 1.00 | 0.30 / 1.00 | 1.00 / 0.24 |
+| Drums and bass | librosa | 0.75 / 1.00 | 0.29 / 1.00 | 1.00 / 0.17 |
+| Drums and bass | Essentia | 0.75 / 1.00 | 0.35 / 1.00 | 1.00 / 0.36 |
+
+Drums alone are nearly solved. **Add a bass line and the rule collapses.** A bass note's overtones
+ring between 200 and 2,000 Hz just as a snare does, so most "snares" are kicks or hats with a bass
+note underneath.
+
+The drums-only scores flatter us: an earlier version of the snare rule failed on this same loop, and
+we fixed it there. The drop when bass is added is the more honest number.
+
+## On real music
+
+| Name here | Recording | Part used |
+| --- | --- | --- |
+| audio1-a | Lady Gaga, “Fashion” | 0:00 to 0:15 |
+| audio2-a | Chico Science & Nação Zumbi, “Praieira” | 1:20 to 1:35 |
+| audio3-a, audio3-b | George Gershwin, *Rhapsody in Blue* | 3:00 to 3:15, 7:40 to 7:55 |
+| audio4-a | Gal Costa, “Azul” | 0:00 to 0:15 |
+| audio5-a | Synth-generated, no copyright | 0:55 to 1:10 |
+
+The excerpts you can play are here for study and commentary, and the rights stay with their owners:
+see [music samples and copyright](/copyright).
+
+With no answer key, we asked whether the labels **repeat**. Drum patterns usually do, so if the
+rule finds something real, neighbouring bars should look alike. Here each hit is placed on the grid
+from [chapter 2](/notes/mir/2-tempo), and all the bars of a clip are laid on top of each other:
+
+![Share of bars in which each step was labelled kick, snare or hi-hat, from Essentia](bars.png)
+
+How alike neighbouring bars are, from 0 to 1, with the score of the same bars deliberately misaligned in
+brackets:
+
+| Clip | Kick, librosa | Kick, Essentia | Snare, librosa | Snare, Essentia |
+| --- | --- | --- | --- | --- |
+| audio1-a | 0.83 (0.28) | 0.81 (0.29) | 0.70 (0.14) | 0.70 (0.14) |
+| audio2-a | 0.78 (0.37) | 0.74 (0.31) | 0.57 (0.39) | 0.56 (0.42) |
+| audio4-a | 0.70 (0.15) | 0.64 (0.18) | 0.93 (0.20) | 0.86 (0.15) |
+| audio5-a | 0.25 (0.37) | 0.21 (0.28) | 0.38 (0.34) | 0.17 (0.28) |
+
+Three clips repeat well above chance. In `audio2-a` there is a kick on every beat, and a snare
+on beats 2 and 4 of every bar. That is the most common drum pattern in popular music, and nothing in
+the code looks for it. Keeping the steps labelled in at least 60% of bars gives our first lines of Strudel:
+
+```js
+setcpm(102.7 / 4)
+stack(
+  s("bd ~ ~ ~ bd ~ ~ ~ bd ~ ~ ~ bd ~ bd bd"),
+  s("~ ~ ~ ~ sd ~ ~ ~ sd ~ ~ ~ sd ~ ~ sd"),
+  s("~ ~ ~ ~ ~ ~ ~ hh ~ ~ ~ ~ ~ ~ hh ~"),
+)
+```
+
+This is the rule's output from Essentia's data, unedited. The recording, then the pattern playing in Strudel:
+
+<audio controls src="clip.mp3"></audio>
+
+*Chico Science & Nação Zumbi, “Praieira”. Excerpt, 1:20 to 1:30.*
+
+<audio controls src="strudel.mp3"></audio>
+
+**They do not sound alike.** The kick and the backbeat are in the right places, but a few labels that repeat
+are a long way from a drum part. The snare on beat 3 is suspect, and most of the hi-hats are missing.
+
+## What failed
+
+- **Repeating is not the same as correct.** `audio1-a` repeats best of all, but that clip is almost all bass,
+  so its "kicks" are probably bass notes. The rule cannot tell them apart.
+- **`audio5-a` found no pattern**, with a good grid. Its labels do no better than misaligned bars.
+- **`audio3`** has no reliable grid, so we left it out of the table.
+- **Separation made the kick worse**, from 0.95 to 0.60 precision on drums alone. A likely reason is that a kick's low tone lasts
+  long enough to look like a held note.
+
+## Verdict
+
+**A tie, and neither is good enough.** The two libraries give nearly the same labels, because the difficulty
+is not in the library. Drums and bass share the same frequencies, and a rule looking at bands cannot pull them apart.
+This is the point where separating the instruments first, with a trained model such as Demucs, should help most. That is for later in the project.
+
+## Reproduce
+
+`uv run research/mir/3-drums/drums.py` on Linux or WSL, after chapter 2. `listen/3-drums/` has every clip with
+a different sound for each label.
+
+## References
+
+1. D. FitzGerald, [Harmonic/Percussive Separation Using Median Filtering](http://dafx10.iem.at/papers/DerryFitzGerald_DAFx10_P15.pdf), DAFx 2010.

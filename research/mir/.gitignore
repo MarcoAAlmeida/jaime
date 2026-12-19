@@ -1,0 +1,5 @@
+# Audio with clicks: made from commercial music, never commit
+/listen/
+__pycache__/
+# Built by preview.py
+/preview.html

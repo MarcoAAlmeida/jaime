@@ -18,7 +18,7 @@ test('the home page shows the newest notes from the index', async ({ page }) => 
   expect(await hrefs(page)).toEqual(all.slice(0, 3))
 })
 
-test('a published note renders, with its images; a draft does not', async ({ page }) => {
+test('a published note renders, with its files; a topic\'s plan does not', async ({ page }) => {
   await page.goto('/notes/mir/introduction')
   await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1)
   const images = page.locator('main img[src^="/research/mir/introduction/"]')
@@ -28,5 +28,9 @@ test('a published note renders, with its images; a draft does not', async ({ pag
 
   await expect(page.getByText('[1]').first()).toBeVisible()
 
-  expect((await page.goto('/notes/mir/1-hits'))?.status()).toBe(404)
+  const clip = await page.locator('main audio').first().getAttribute('src')
+  expect((await page.request.get(clip!)).headers()['content-type']).toBe('audio/mpeg')
+
+  // research/mir/README.md is the plan, not a note.
+  expect((await page.goto('/notes/mir'))?.status()).toBe(404)
 })
