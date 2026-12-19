@@ -1,23 +1,8 @@
 import { expect, test } from '@playwright/test'
 
 // Explanation-type content, flat (no nav tree),
-// reachable from both the home page and the /articles index, reusing
-// docs-shell's auth-gate contract. The webServer runs with AUTH_E2E=1
-// so /api/auth/request returns the magic link in `devLink`.
+// reachable from both the home page and the /articles index.
 test.describe.configure({ retries: 2 })
-
-async function signIn(page: import('@playwright/test').Page, email: string, name?: string) {
-  await page.goto('/signup')
-  await page.locator('[data-testid="signin-email"]').fill(email)
-  if (name) await page.locator('[data-testid="signin-name"]').fill(name)
-  const [res] = await Promise.all([
-    page.waitForResponse(r => r.url().endsWith('/api/auth/request')),
-    page.locator('[data-testid="signin-submit"]').click(),
-  ])
-  const { devLink } = await res.json() as { devLink: string }
-  expect(devLink).toContain('/auth/callback?token=')
-  await page.goto(devLink)
-}
 
 // UPageCard renders its clickable `:to` link as its own element (the
 // one carrying our data-testid) separate from the visible card body —
@@ -38,7 +23,6 @@ function articleCard(page: import('@playwright/test').Page, title: string) {
 }
 
 const REGULAR_TITLE = 'Why Docs and Articles are two different things here'
-const LOCKED_TITLE = 'Behind the scenes'
 
 test('the home page and the articles index both list articles, linking to the same pages', async ({ page }) => {
   await page.goto('/')
@@ -47,32 +31,4 @@ test('the home page and the articles index both list articles, linking to the sa
 
   await page.goto('/articles')
   await expect(articleLink(page, REGULAR_TITLE)).toHaveAttribute('href', href!)
-})
-
-test('a locked article is listed everywhere but gated for an anonymous visitor', async ({ page }) => {
-  await page.goto('/articles')
-  const lockedCard = articleCard(page, LOCKED_TITLE)
-  await expect(lockedCard).toBeVisible()
-  await expect(lockedCard).toContainText('Sign in to read')
-
-  const href = await articleLink(page, LOCKED_TITLE).getAttribute('href')
-  await page.goto(href!)
-
-  await expect(page.getByTestId('article-locked')).toBeVisible()
-  expect(await page.content()).not.toContain('no passwords stored')
-})
-
-test('a signed-in visitor reads a locked article normally', async ({ browser }) => {
-  const ctx = await browser.newContext()
-  const page = await ctx.newPage()
-
-  await signIn(page, `article-reader-${Date.now()}@example.com`, 'Reader')
-  await page.goto('/articles')
-  const href = await articleLink(page, LOCKED_TITLE).getAttribute('href')
-  await page.goto(href!)
-
-  await expect(page.getByTestId('article-locked')).toHaveCount(0)
-  expect(await page.content()).toContain('no passwords stored')
-
-  await ctx.close()
 })

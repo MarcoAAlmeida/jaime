@@ -62,7 +62,7 @@ Strudel engine does and doesn't support. Useful, correct, and entirely
 information-oriented — exactly what Reference should be.
 
 The one exception was `behind-the-scenes.md` — a page about the
-project's own stack and its spec-driven workflow, which is squarely
+project's own stack and how it was built, which is squarely
 Explanation (understanding *why*, not looking something up while
 working). It was also thin, and gated behind sign-in, so it was easy
 to overlook as "the one page that doesn't quite fit the pattern of the

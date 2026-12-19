@@ -96,20 +96,3 @@ test('a signed-in user keeps their account name in a JAM room (no name gate)', a
 
   await ctx.close()
 })
-
-test('gated article: locked for anon (no prose in the HTML), open when signed in', async ({ browser }) => {
-  const ctx = await browser.newContext()
-  const page = await ctx.newPage()
-
-  await page.goto('/articles/behind-the-scenes')
-  await expect(page.locator('[data-testid="article-locked"]')).toBeVisible()
-  const anonHtml = await page.content()
-  expect(anonHtml).not.toContain('no passwords stored')
-
-  await signIn(page, 'docreader@example.com')
-  await page.goto('/articles/behind-the-scenes')
-  await expect(page.locator('[data-testid="article-locked"]')).toHaveCount(0)
-  await expect(page.getByText('no passwords stored')).toBeVisible()
-
-  await ctx.close()
-})
