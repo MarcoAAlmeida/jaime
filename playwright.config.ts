@@ -1,7 +1,10 @@
 import { defineConfig, devices } from '@playwright/test'
+import { ROOM_SPECS, ROOMS_ENABLED } from './e2e/rooms'
 
 export default defineConfig({
   testDir: './e2e',
+  // The chat rooms are switched off; their specs come back with them.
+  testIgnore: ROOMS_ENABLED ? [] : ROOM_SPECS,
   fullyParallel: false,
   workers: 1,
   reporter: 'list',

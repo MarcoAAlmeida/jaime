@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test'
+import { ROOMS_ENABLED } from './rooms'
 
 // user-account + identity + docs-shell deltas. The webServer runs with
 // AUTH_E2E=1 so /api/auth/request returns the magic link in `devLink`.
@@ -82,6 +83,7 @@ test('delete account, then a fresh sign-in makes a new account', async ({ browse
 })
 
 test('a signed-in user keeps their account name in a JAM room (no name gate)', async ({ browser }) => {
+  test.skip(!ROOMS_ENABLED, 'the rooms are switched off')
   const ctx = await browser.newContext()
   const page = await ctx.newPage()
   await signIn(page, 'jammer@example.com', 'Jammer')

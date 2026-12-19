@@ -16,9 +16,13 @@ what the app does today, and this section is orientation. What exists:
 - **Homepage** (`/`) — a studio front door: headline, essays as the
   primary action, three doors (Articles, Games, Pattern library) and a
   grid of recent work from `app/utils/games.ts`.
-- **Composition Room** (`/app/composition`) — the chat room. Out of the
-  navigation and the homepage until it is refactored (Trello Backlog);
-  the route still works. One shared
+- **Chat rooms switched off** — the Composition Room, JAM and @jah
+  answer 404 until they are refactored (Trello Backlog). The switch is
+  `NUXT_PUBLIC_ROOMS_ENABLED` (off unless `true`, read at build time;
+  `shared/rooms.ts`), and it also brings back their tests, which
+  `playwright.config.ts` and `vitest.config.ts` skip while it is off.
+  The code below stays, as it was.
+- **Composition Room** (`/app/composition`) — the chat room. One shared
   Yjs document (`y-codemirror.next`, the single Durable Object as
   authority) with live cursors, presence and room-synced playback, in
   three tabs: Chat (the default), Composition, ASCII Art. Everyone who
@@ -37,10 +41,10 @@ what the app does today, and this section is orientation. What exists:
   scraped into `PATTERNS_DB` (`scripts/scrape-ascii-gallery.mjs`).
 - **Pattern library** (`/app/patterns`) — curated Strudel patterns
   authored as `content/patterns/*.md` and reconciled into `PATTERNS_DB`;
-  "Load into Composition Room" (and JAM) seeds a room with one via
-  `?load=<patternId>`.
-- **JAM** (`/app/jam`) — the older per-track jam room. Still works,
-  unlinked; being phased out.
+  with the rooms on, "Load into Composition Room" (and JAM) seeds a room
+  with one via `?load=<patternId>`.
+- **JAM** (`/app/jam`) — the older per-track jam room; being phased
+  out.
 - **Accounts** — passwordless email link and GitHub OAuth
   (`jaime_session` cookie; tables in `PATTERNS_DB`), an account page,
   and an operator-only `/admin` (`@jah` access, usage).

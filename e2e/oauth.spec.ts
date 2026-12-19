@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test'
+import { ROOMS_ENABLED } from './rooms'
 
 // the OAUTH_E2E flag (.dev.vars) short-circuits the
 // GitHub callback with a canned, query-parameterisable profile, so the
@@ -45,6 +46,7 @@ test('a second GitHub sign-in returns to the same account', async ({ browser }) 
 })
 
 test('a signed-in GitHub user joins rooms with no name prompt, avatar shown', async ({ browser }) => {
+  test.skip(!ROOMS_ENABLED, 'the rooms are switched off')
   test.setTimeout(180_000)
   const ctx = await browser.newContext()
   const page = await ctx.newPage()
@@ -92,6 +94,7 @@ test('a signed-in GitHub user joins rooms with no name prompt, avatar shown', as
 })
 
 test('a signed-in GitHub user joins a JAM room with no name prompt', async ({ browser }) => {
+  test.skip(!ROOMS_ENABLED, 'the rooms are switched off')
   test.setTimeout(120_000)
   const ctx = await browser.newContext()
   const page = await ctx.newPage()

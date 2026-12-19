@@ -64,6 +64,12 @@ export default defineNuxtConfig({
   css: ['~/assets/css/main.css'],
   // Dark first: a visitor's system setting is not followed until they
   // pick a theme with the color mode button.
+  runtimeConfig: {
+    public: {
+      // The chat rooms and @jah are off until refactored; see shared/rooms.ts.
+      roomsEnabled: process.env.NUXT_PUBLIC_ROOMS_ENABLED === 'true',
+    },
+  },
   colorMode: {
     preference: 'dark',
     fallback: 'dark'
@@ -101,8 +107,9 @@ export default defineNuxtConfig({
     // Vite's client bundling, not Nitro's dev-SSR vite-node runner.
     '/app/jam/room/**': { ssr: false },
     '/app/composition/**': { ssr: false },
-    // JAM moved under the dashboard shell; keep older links alive.
-    '/app': { redirect: '/app/jam' },
+    // The dashboard root lands on the pattern library; JAM moved under
+    // the dashboard shell, so older /room links follow it.
+    '/app': { redirect: '/app/patterns' },
     '/room/**': { redirect: '/app/jam/room/**' }
   },
   nitro: {

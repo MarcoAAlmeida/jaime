@@ -73,6 +73,9 @@ function sourceLabel(pattern: Pattern): string {
   }
 }
 
+// The load buttons open a room, so they hide while the rooms are off.
+const roomsEnabled = useRuntimeConfig().public.roomsEnabled
+
 // Open a fresh JAM room with this pattern on the loader's track A. The
 // room page reads ?load and seeds track A once (see the room [id].vue).
 function loadIntoJam(pattern: Pattern) {
@@ -192,7 +195,7 @@ function loadIntoCompositionRoom(pattern: Pattern) {
                 :error="preview.error.value?.id === pattern.id ? preview.error.value.message : null"
                 @preview="preview.toggle(pattern.id, pattern.code)"
               >
-                <template #actions>
+                <template v-if="roomsEnabled" #actions>
                   <UButton
                     label="Load into JAM"
                     icon="i-lucide-radio"

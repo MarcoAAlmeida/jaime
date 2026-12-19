@@ -3,6 +3,15 @@ import { defineConfig } from 'vitest/config'
 import { buildKnowledgeReconcileSql } from './scripts/lib/knowledge-store.mjs'
 import { buildReconcileSql } from './scripts/lib/patterns-manifest.mjs'
 
+// Unit tests of the chat rooms and of @jah, which lives in them.
+const ROOM_TESTS = [
+  'test/chat-markdown.test.ts',
+  'test/chat-messages.test.ts',
+  'test/composition.test.ts',
+  'test/room.test.ts',
+  'test/jah-*.test.ts',
+]
+
 export default defineConfig(async () => {
   // The pool provisions empty local D1 databases per test run; hand the
   // PATTERNS_DB migrations (schema) to a setup file that applies them
@@ -31,7 +40,10 @@ export default defineConfig(async () => {
       // not ours to run; without this, once a submodule is checked out,
       // vitest's default glob silently starts sweeping up and failing on
       // its unrelated tests (found running the real pipeline, 2026-09-22).
-      exclude: ['**/node_modules/**', 'e2e/**', 'scripts/**', 'refers_to/**'],
+      // The chat rooms and @jah are switched off (shared/rooms.ts); their
+      // tests come back with NUXT_PUBLIC_ROOMS_ENABLED=true.
+      exclude: ['**/node_modules/**', 'e2e/**', 'scripts/**', 'refers_to/**',
+        ...(process.env.NUXT_PUBLIC_ROOMS_ENABLED === 'true' ? [] : ROOM_TESTS)],
       setupFiles: ['./test/apply-migrations.ts'],
     },
     plugins: [
