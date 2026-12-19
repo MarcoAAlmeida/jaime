@@ -1,28 +1,35 @@
-# Serve the design/ folder's click-through mocks locally and open the
-# app kit in your browser. Ctrl+C to stop.
-design:
-	#!/usr/bin/env bash
-	set -euo pipefail
-	port=8899
-	url="http://127.0.0.1:$port/ui_kits/app/index.html"
-	if netstat -ano | grep -q ":$port .*LISTENING"; then
-		echo "Port $port is already in use — run 'just design-stop' first, or edit the port in justfile."
-		exit 1
-	fi
-	( sleep 1 && explorer.exe "$url" ) &
-	echo "Design system: http://127.0.0.1:$port/  (opening $url)"
-	echo "Also try: http://127.0.0.1:$port/ui_kits/site/index.html (marketing/docs mock)"
-	echo "Press Ctrl+C to stop."
-	python3 -m http.server "$port" --directory design
+# Shortcuts for the development environment in localdev/.
+# Each one is a plain docker compose command, so `just` is optional.
 
-# Stop whatever's listening on the design server's port (8899)
-design-stop:
-	#!/usr/bin/env bash
-	set -euo pipefail
-	port=8899
-	pid=$(netstat -ano | grep ":$port " | grep LISTENING | awk '{print $NF}' | head -1)
-	if [ -z "${pid:-}" ]; then
-		echo "Nothing listening on $port."
-	else
-		taskkill //F //PID "$pid"
-	fi
+set windows-shell := ["powershell.exe", "-NoLogo", "-NoProfile", "-Command"]
+
+compose := "docker compose -f localdev/docker-compose.yaml"
+
+# List the recipes
+default:
+    @just --list
+
+# Build and start every service, or just one, and wait until it's ready
+up *service:
+    {{compose}} up -d --build --wait {{service}}
+
+# Stop every service, or just one
+down *service:
+    {{compose}} down {{service}}
+
+# Follow the logs of every service, or just one
+logs *service:
+    {{compose}} logs -f --tail 100 {{service}}
+
+# Show what is running
+ps:
+    {{compose}} ps
+
+# Open a shell inside a service
+sh service="site":
+    {{compose}} exec {{service}} sh
+
+# Stop everything and wipe the packages and local database in Docker
+[confirm("Wipe the local database and installed packages in Docker? Your files stay. [y/N]")]
+reset:
+    {{compose}} down --volumes

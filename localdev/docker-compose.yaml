@@ -1,0 +1,47 @@
+# jaime's development environment. Only Docker is needed:
+#
+#   docker compose -f localdev/docker-compose.yaml up      (or: just up)
+#
+# One folder per service (its Dockerfile and assets). Parameters go in
+# localdev/.env; .env.example lists them, and every one has a default here.
+
+# Fixed, so the other repos' localdev/ folders don't share a project name.
+name: jaime-localdev
+
+services:
+  # The site, in dev mode, on http://localhost:3000
+  site:
+    build: ./site
+    init: true
+    ports:
+      - "127.0.0.1:${SITE_PORT:-3000}:3000"
+    environment:
+      # File events don't cross a Windows or Mac mount, so watch by polling.
+      CHOKIDAR_USEPOLLING: "${SITE_WATCH_POLLING:-true}"
+      CHOKIDAR_INTERVAL: "${SITE_WATCH_INTERVAL:-1000}"
+      # Signs local session cookies only; not a secret.
+      NUXT_SESSION_PASSWORD: "${NUXT_SESSION_PASSWORD:-jaime-localdev-only-session-password}"
+      NUXT_PUBLIC_ROOMS_ENABLED: "${NUXT_PUBLIC_ROOMS_ENABLED:-false}"
+      # Optional: only @jah's AI needs a Cloudflare account.
+      CLOUDFLARE_API_TOKEN: "${CLOUDFLARE_API_TOKEN:-}"
+      CLOUDFLARE_ACCOUNT_ID: "${CLOUDFLARE_ACCOUNT_ID:-}"
+    volumes:
+      # The local clone: edit on the host, see it in the site.
+      - ..:/workspace
+      # Generated for Linux, so kept out of the clone.
+      - site_node_modules:/workspace/node_modules
+      - site_nuxt:/workspace/.nuxt
+      - site_data:/workspace/.data
+      - site_wrangler:/workspace/.wrangler
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/patterns').then(r => process.exit(r.ok ? 0 : 1), () => process.exit(1))"]
+      interval: 15s
+      timeout: 10s
+      start_period: 10m
+      start_interval: 2s
+
+volumes:
+  site_node_modules:
+  site_nuxt:
+  site_data:
+  site_wrangler:

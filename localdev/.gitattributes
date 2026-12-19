@@ -1,0 +1,2 @@
+# Scripts run inside Linux containers, also from a Windows clone.
+*.sh text eol=lf
