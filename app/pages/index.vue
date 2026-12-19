@@ -1,280 +1,184 @@
 <script setup lang="ts">
-import type { PatternListResult } from '#shared/catalog'
-import { nanoid } from 'nanoid'
+import type { GameStatus } from '~/utils/games'
 
 definePageMeta({ layout: 'landing' })
 
-const TAGLINE = 'Your dev hangout — live-code, chat, and let @jah keep watch.'
-
 useSeoMeta({
-  title: 'jaime — your dev hangout',
-  description:
-    "jaime is a browser-based hangout for developers: chat with each other and with @jah, a lion who's read the docs, and live-code Strudel patterns together."
+  title: "jaime.stream — what I build when nobody's asking for a feature",
+  description: 'Side projects built with AI: small games, music experiments, and notes on how they came together.'
 })
 
-// game-icons.net icons on this page, with the author of each — one list
-// feeds both the icon names and the credit line at the foot of the page,
-// so an icon cannot be used without being credited. Each name must also
-// be in GAME_ICONS_IN_USE (nuxt.config.ts) and content/credits/game-icons.md.
-const ICON_AUTHORS = {
-  'lion': 'Lorc',
-  'chat-bubble': 'Delapouite',
-  'musical-notes': 'Delapouite',
-  'rune-stone': 'Lorc',
-  'scroll-unfurled': 'Lorc',
-  'laptop': 'Delapouite',
-  'campfire': 'Lorc',
-  'sound-waves': 'Skoll',
-  'console-controller': 'Skoll'
-} as const
-type GameIcon = keyof typeof ICON_AUTHORS
-const gi = (name: GameIcon) => `game-icons:${name}`
-const iconCredits = Object.entries(ICON_AUTHORS).map(([name, author]) => ({ name, author }))
-
-// A fresh room, straight in — the Chat tab is the room's default tab.
-function startRoom() {
-  return navigateTo(`/app/composition/${nanoid(10)}`)
-}
-
-// A fresh room seeded with a starter pattern (the room reads ?load=).
-function openStarter(patternId: string) {
-  return navigateTo(`/app/composition/${nanoid(10)}?load=${encodeURIComponent(patternId)}`)
-}
-
-// The starter patterns are the favorited catalog rows. A failed fetch
-// leaves `starters` empty, which hides the section — a secondary section
-// never shows an error.
-const { data: starterData } = await useFetch<PatternListResult>('/api/patterns', {
-  query: { favorite: 'true' },
-  key: 'home-starters',
-  default: () => ({ patterns: [], page: 1, pageSize: 0, total: 0 }),
-})
-const starters = computed(() => starterData.value?.patterns ?? [])
-
-// a handful of teasers here, the full list at /articles.
-const ARTICLE_TEASER_COUNT = 3
 const { data: articles } = await useAsyncData('home-articles', () =>
-  queryCollection('articles').order('publishedAt', 'DESC').limit(ARTICLE_TEASER_COUNT).all(),
+  queryCollection('articles').order('publishedAt', 'DESC').all(),
 )
+const latestCover = computed(() => articles.value?.[0]?.coverImage)
 
-const features = [
-  {
-    icon: gi('chat-bubble'),
-    title: 'Chat, with @jah in the room',
-    description: 'Every room opens on its chat. Ask @jah about Strudel, patterns, or whatever you are stuck on — right where the conversation is.'
-  },
-  {
-    icon: gi('musical-notes'),
-    title: 'Live-code together',
-    description: 'One shared Strudel document with live cursors and playback that stays in sync for everyone in the room.'
-  },
-  {
-    icon: gi('rune-stone'),
-    title: 'An ASCII art panel',
-    description: 'Art that swaps on the beat, next to the code. Decoration for the room, in the room.'
-  },
-  {
-    icon: gi('scroll-unfurled'),
-    title: 'A pattern library',
-    description: 'Curated Strudel patterns to read, play, and send straight into a room.',
-    to: '/app/patterns'
-  }
+// The work wall: every game that can be opened, newest first, as GAMES
+// lists them. The first tile is the big one.
+const work = computed(() => GAMES.filter(game => game.url && game.status !== 'retired').slice(0, 6))
+const STATUS_LABEL: Record<GameStatus, string> = {
+  'playable': 'Game',
+  'in-progress': 'Game · in progress',
+  'retired': 'Game · retired',
+  'coming-soon': 'Game · coming soon'
+}
+// Grid spans for the six tiles: one large, two medium, three small.
+const TILE_CLASS = [
+  'md:col-span-7 md:row-span-2 min-h-80 md:min-h-[38rem]',
+  'md:col-span-5 min-h-72',
+  'md:col-span-5 min-h-72',
+  'md:col-span-4 min-h-64',
+  'md:col-span-4 min-h-64',
+  'md:col-span-4 min-h-64'
 ]
 </script>
 
 <template>
-  <UPageHero
-    :title="TAGLINE"
-    description="jaime is a browser-based place for developers to hang out and chat — with @jah, a lion who's read the docs, and live Strudel coding together. Nothing to install."
-    :links="[
-      { label: 'Start a room', icon: gi('campfire'), size: 'lg', onClick: startRoom },
-      { label: 'Pattern library', to: '/app/patterns', icon: 'i-lucide-library', color: 'neutral', variant: 'subtle', size: 'lg' },
-      { label: 'Read the docs', to: '/docs', color: 'neutral', variant: 'subtle', trailingIcon: 'i-lucide-arrow-right', size: 'lg' }
-    ]"
-    :ui="{ links: 'gap-3' }"
-  />
-
-  <UPageSection
-    v-if="starters.length"
-    id="starters"
-    data-testid="starters-section"
-    headline="Starter patterns"
-    title="Start from a pattern"
-    :icon="gi('laptop')"
-    description="Open any of these in a fresh Composition Room, with the pattern already in the shared editor."
-  >
-    <UPageGrid>
-      <UPageCard
-        v-for="pattern in starters"
-        :key="pattern.id"
-        :title="pattern.title"
-        :description="pattern.source.author ? `by ${pattern.source.author}` : undefined"
-        :ui="{ container: 'lg:flex-col' }"
-        data-testid="starter-card"
-      >
-        <div v-if="pattern.tags.length" class="flex flex-wrap gap-1">
-          <UBadge
-            v-for="tag in pattern.tags"
-            :key="tag"
-            color="neutral"
-            variant="subtle"
-          >
-            {{ tag }}
-          </UBadge>
-        </div>
-        <template #footer>
-          <UButton
-            label="Open in Composition Room"
-            color="neutral"
-            variant="subtle"
-            trailing-icon="i-lucide-arrow-right"
-            data-testid="starter-open"
-            @click="openStarter(pattern.id)"
-          />
-        </template>
-      </UPageCard>
-    </UPageGrid>
-  </UPageSection>
-
-  <UPageSection
-    id="jah"
-    data-testid="jah-section"
-    headline="Meet @jah"
-    title="A lion in the room"
-    :icon="gi('lion')"
-    description="@jah is the AI in every Composition Room's chat. Mention it at the start of a message and it answers — Strudel questions, pattern ideas, explanations."
-  >
-    <div class="mx-auto flex max-w-3xl flex-col items-center gap-8 md:flex-row md:items-start">
-      <img
-        src="/jah-avatar.svg"
-        alt="@jah, a red lion"
-        title="Lion icon by Lorc (game-icons.net, CC BY 3.0), recoloured"
-        class="size-32 shrink-0 md:size-40"
-        data-testid="jah-lion"
-      >
-      <div class="flex w-full flex-col gap-4">
-        <p class="text-muted text-sm font-medium uppercase tracking-wide">
-          Example
+  <div>
+    <section class="mx-auto grid max-w-6xl items-center gap-12 px-4 pt-12 pb-20 sm:px-6 md:grid-cols-12 lg:px-8 lg:pt-16">
+      <div class="flex flex-col gap-7 md:col-span-7">
+        <p class="text-(--mint-text) font-mono text-xs tracking-[0.12em] uppercase">
+          Side projects · built with AI
         </p>
-        <div class="flex flex-col gap-2 text-sm">
-          <div class="bg-elevated self-start rounded-lg px-3 py-2">
-            <code>@jah how does .fast work?</code>
-          </div>
-          <div class="border-primary/25 bg-primary/5 self-end rounded-lg border px-3 py-2">
-            <strong>@jah</strong> — <code>.fast(n)</code> speeds a pattern up by a factor of n, so
-            <code>s("bd sn").fast(2)</code> plays it twice per cycle.
-          </div>
-        </div>
-        <div class="flex flex-wrap items-center gap-3">
-          <UBadge color="neutral" variant="subtle" icon="i-lucide-lock">
-            Invite-only for now
-          </UBadge>
+        <h1 class="text-highlighted text-5xl leading-[0.95] font-extrabold tracking-[-0.035em] sm:text-6xl lg:text-7xl">
+          What I build when nobody's asking <span class="text-(--brand-text)">for a feature.</span>
+        </h1>
+        <p class="text-muted max-w-xl text-lg leading-relaxed sm:text-xl">
+          Small games, music experiments, and notes on how they came together.
+        </p>
+        <div class="flex flex-wrap gap-4">
           <UButton
-            label="Start a room"
+            label="Start with the essays"
+            to="/articles"
+            size="xl"
+            class="sticker rounded-full px-6"
+            data-testid="hero-articles"
+          />
+          <UButton
+            label="Play a game"
+            to="/games"
+            size="xl"
             color="neutral"
             variant="outline"
-            :icon="gi('chat-bubble')"
-            data-testid="jah-start-room"
-            @click="startRoom"
+            class="rounded-full px-6"
           />
         </div>
       </div>
-    </div>
-  </UPageSection>
+      <div class="relative mx-auto aspect-square w-full max-w-md md:col-span-5">
+        <div class="bg-cream sticker-lg absolute inset-[6%] rounded-full" aria-hidden="true" />
+        <img
+          src="/jah/jah-thumbs-up.webp"
+          alt="jah, the studio's lion, in a denim jacket, giving a thumbs up"
+          class="absolute inset-0 size-full object-contain"
+          width="640"
+          height="871"
+          data-testid="jah-hero"
+        >
+      </div>
+    </section>
 
-  <UPageSection
-    id="features"
-    headline="Features"
-    title="What's in a room"
-    :icon="gi('sound-waves')"
-    description="A room is a chat first, with the rest a tab away."
-  >
-    <UPageGrid class="lg:grid-cols-4">
-      <UPageCard
-        v-for="feature in features"
-        :key="feature.title"
-        :title="feature.title"
-        :description="feature.description"
-        :icon="feature.icon"
-        :to="feature.to"
-        :ui="{ container: 'lg:flex-col' }"
-      />
-    </UPageGrid>
-  </UPageSection>
-
-  <div class="mx-auto max-w-xl px-4 py-4">
-    <UAlert
-      color="neutral"
-      variant="subtle"
-      :icon="gi('console-controller')"
-      title="Games — coming soon"
-      data-testid="games-notice"
-    />
-  </div>
-
-  <UPageSection
-    v-if="articles?.length"
-    id="articles"
-    headline="Articles"
-    title="Ideas behind jaime"
-    description="Long-form pieces on the research and decisions behind jaime — the why, not just the how."
-  >
-    <UPageGrid>
-      <UPageCard
-        v-for="article in articles"
-        :key="article.path"
-        :title="article.title"
-        :description="article.description"
-        :to="article.path"
-        :ui="{ container: 'lg:flex-col' }"
-        data-testid="article-card"
-      >
-        <template #header>
+    <section class="bg-muted border-default border-y">
+      <div class="mx-auto grid max-w-6xl gap-7 px-4 py-20 sm:px-6 md:grid-cols-3 lg:px-8">
+        <NuxtLink to="/articles" class="bg-elevated sticker-lg group flex flex-col overflow-hidden rounded-2xl" data-testid="door-read">
           <img
-            :src="article.coverImage"
-            :alt="article.title"
-            class="aspect-video w-full rounded-md object-cover"
+            v-if="latestCover"
+            :src="latestCover"
+            alt=""
+            class="aspect-[16/10] w-full border-b-2 border-(--color-outline) object-cover"
           >
-        </template>
-        <template v-if="article.authRequired" #footer>
-          <UBadge color="neutral" variant="subtle" icon="i-lucide-lock">
-            Sign in to read
-          </UBadge>
-        </template>
-      </UPageCard>
-    </UPageGrid>
+          <span class="flex flex-col gap-2.5 p-6">
+            <span class="text-(--mint-text) font-mono text-xs tracking-widest uppercase">Read · {{ articles?.length ?? 0 }} essays</span>
+            <span class="font-display text-highlighted text-2xl font-bold group-hover:underline">Notes</span>
+            <span class="text-muted leading-relaxed">Strudel's mental model, documentation done right, and why jaime uses no animation library.</span>
+          </span>
+        </NuxtLink>
+        <NuxtLink to="/games" class="bg-elevated sticker-lg group flex flex-col overflow-hidden rounded-2xl" data-testid="door-play">
+          <img src="/game-thumbs/hub.png" alt="" class="aspect-[16/10] w-full border-b-2 border-(--color-outline) object-cover">
+          <span class="flex flex-col gap-2.5 p-6">
+            <span class="text-(--accent-text) font-mono text-xs tracking-widest uppercase">Play · in the browser</span>
+            <span class="font-display text-highlighted text-2xl font-bold group-hover:underline">Small games</span>
+            <span class="text-muted leading-relaxed">A pixel town, platformers, a story — and two-player classics on games.jaime.stream.</span>
+          </span>
+        </NuxtLink>
+        <NuxtLink to="/app/patterns" class="bg-elevated sticker-lg group flex flex-col overflow-hidden rounded-2xl" data-testid="door-listen">
+          <span class="flex aspect-[16/10] w-full items-center justify-center border-b-2 border-(--color-outline) bg-(--color-mane-500)">
+            <span class="bg-cream flex size-24 items-center justify-center rounded-full border-2 border-(--color-outline)">
+              <UIcon name="i-lucide-play" class="size-9 text-(--color-mane-950)" />
+            </span>
+          </span>
+          <span class="flex flex-col gap-2.5 p-6">
+            <span class="text-(--denim-text) font-mono text-xs tracking-widest uppercase">Listen · live code</span>
+            <span class="font-display text-highlighted text-2xl font-bold group-hover:underline">The pattern library</span>
+            <span class="text-muted leading-relaxed">Strudel patterns that play right in the page, each one linked to where it came from.</span>
+          </span>
+        </NuxtLink>
+      </div>
+    </section>
 
-    <div class="mt-6 text-center">
-      <UButton
-        label="All articles"
-        to="/articles"
-        color="neutral"
-        variant="subtle"
-        trailing-icon="i-lucide-arrow-right"
-      />
-    </div>
-  </UPageSection>
+    <section v-if="articles?.length" class="mx-auto max-w-6xl px-4 pt-20 sm:px-6 lg:px-8" data-testid="latest-essays">
+      <div class="mb-8 flex flex-wrap items-baseline justify-between gap-4">
+        <h2 class="text-highlighted text-4xl font-extrabold tracking-[-0.03em]">
+          Latest essays
+        </h2>
+        <NuxtLink to="/articles" class="text-(--accent-text) font-bold hover:underline">
+          All essays →
+        </NuxtLink>
+      </div>
+      <div class="grid gap-6 md:grid-cols-3">
+        <UPageCard
+          v-for="article in articles.slice(0, 3)"
+          :key="article.path"
+          :title="article.title"
+          :description="article.description"
+          :to="article.path"
+          class="sticker rounded-2xl"
+          data-testid="essay-card"
+        >
+          <template #header>
+            <img
+              :src="article.coverImage"
+              :alt="article.title"
+              class="aspect-video w-full rounded-md object-cover"
+            >
+          </template>
+          <template v-if="article.authRequired" #footer>
+            <UBadge color="neutral" variant="subtle" icon="i-lucide-lock">
+              Sign in to read
+            </UBadge>
+          </template>
+        </UPageCard>
+      </div>
+    </section>
 
-  <UPageCTA
-    title="Stay in the loop"
-    description="Join the community list. It's the only thing we'll email you about."
-    :links="[
-      { label: 'Join the community', to: '/signup', icon: 'i-lucide-mail', color: 'neutral', variant: 'solid' },
-      { label: 'Start a room', color: 'neutral', variant: 'subtle', onClick: startRoom }
-    ]"
-  />
-
-  <p
-    class="text-muted mx-auto max-w-3xl px-4 pb-8 text-center text-xs"
-    data-testid="icon-credits"
-  >
-    Icons from
-    <ULink to="https://game-icons.net" target="_blank" class="underline">
-      game-icons.net
-    </ULink>
-    (CC BY 3.0):
-    <template v-for="(credit, i) in iconCredits" :key="credit.name">
-      {{ credit.name }} by {{ credit.author }}<template v-if="i < iconCredits.length - 1">, </template>
-    </template>.
-  </p>
+    <section class="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:px-8" data-testid="recent-work">
+      <div class="mb-8 flex flex-wrap items-baseline justify-between gap-4">
+        <h2 class="text-highlighted text-4xl font-extrabold tracking-[-0.03em]">
+          Recent work
+        </h2>
+        <NuxtLink to="/games" class="text-(--accent-text) font-bold hover:underline">
+          See everything →
+        </NuxtLink>
+      </div>
+      <div class="grid gap-5 md:grid-cols-12">
+        <a
+          v-for="(game, i) in work"
+          :key="game.id"
+          :href="game.url"
+          class="group relative block overflow-hidden rounded-2xl border-2 border-(--color-outline)"
+          :class="TILE_CLASS[i]"
+          data-testid="work-tile"
+        >
+          <img
+            :src="game.thumbnail"
+            :alt="game.title"
+            class="absolute inset-0 size-full object-cover transition-transform duration-300 group-hover:scale-[1.03] motion-reduce:transition-none"
+          >
+          <span class="absolute bottom-4 left-4 flex max-w-[85%] flex-col gap-0.5 rounded-lg bg-(--color-bark-950) px-3.5 py-2.5 text-(--color-bark-50)">
+            <strong>{{ game.title }}</strong>
+            <span class="font-mono text-xs text-(--color-bark-300)">{{ STATUS_LABEL[game.status] }}</span>
+          </span>
+        </a>
+      </div>
+    </section>
+  </div>
 </template>

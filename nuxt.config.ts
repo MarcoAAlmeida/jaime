@@ -15,19 +15,9 @@ const require = createRequire(import.meta.url)
 //
 // Using a new icon takes TWO edits, both required: add its name here,
 // and add its icon → author line to content/credits/game-icons.md (CC BY
-// 3.0 needs per-icon attribution — see the `icon-library` spec). A name
+// 3.0 needs per-icon attribution). A name
 // missing from this list renders nothing, in dev as well as production.
-const GAME_ICONS_IN_USE: string[] = [
-  'lion',
-  'chat-bubble',
-  'musical-notes',
-  'rune-stone',
-  'scroll-unfurled',
-  'laptop',
-  'campfire',
-  'sound-waves',
-  'console-controller'
-]
+const GAME_ICONS_IN_USE: string[] = []
 
 const gameIconsSubset = GAME_ICONS_IN_USE.length > 0
   ? getIcons(
@@ -46,9 +36,8 @@ export default defineNuxtConfig({
         { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' },
         { rel: 'icon', type: 'image/png', sizes: '16x16', href: '/favicon-16x16.png' },
         { rel: 'icon', type: 'image/png', sizes: '32x32', href: '/favicon-32x32.png' },
-        { rel: 'icon', type: 'image/png', sizes: '96x96', href: '/favicon-96x96.png' },
-        { rel: 'icon', type: 'image/png', sizes: '192x192', href: '/android-icon-192x192.png' },
-        { rel: 'apple-touch-icon', sizes: '180x180', href: '/apple-icon-180x180.png' },
+        { rel: 'icon', type: 'image/png', sizes: '192x192', href: '/icon-192.png' },
+        { rel: 'apple-touch-icon', sizes: '180x180', href: '/apple-touch-icon.png' },
         { rel: 'manifest', href: '/manifest.json' }
       ],
       meta: [
@@ -59,12 +48,10 @@ export default defineNuxtConfig({
         // hidden underneath the keyboard (reported on the Composition
         // Room's mobile chat tab, 2026-09-27).
         { name: 'viewport', content: 'width=device-width, initial-scale=1, interactive-widget=resizes-content' },
-        { name: 'msapplication-TileColor', content: '#f1f4ec' },
-        { name: 'msapplication-TileImage', content: '/ms-icon-144x144.png' },
-        // Match the app surface (green-tinted paper light / graphite dark)
+        // Match the page color in each theme (design/tokens/tokens.json)
         // so a PWA launch doesn't flash white.
-        { name: 'theme-color', media: '(prefers-color-scheme: light)', content: '#f1f4ec' },
-        { name: 'theme-color', media: '(prefers-color-scheme: dark)', content: '#191817' }
+        { name: 'theme-color', media: '(prefers-color-scheme: light)', content: '#faf4ea' },
+        { name: 'theme-color', media: '(prefers-color-scheme: dark)', content: '#16110f' }
       ]
     }
   },
@@ -75,11 +62,17 @@ export default defineNuxtConfig({
   // D1 `sessions` table + `jaime_session` cookie stay authoritative.
   modules: ['@nuxt/ui', '@nuxt/content', 'nuxt-auth-utils'],
   css: ['~/assets/css/main.css'],
+  // Dark first: a visitor's system setting is not followed until they
+  // pick a theme with the color mode button.
+  colorMode: {
+    preference: 'dark',
+    fallback: 'dark'
+  },
   // Bundle only the icons we actually use, into both the client JS and
   // the server render, so nothing is fetched from the Iconify API at
   // runtime (it isn't reachable from the Cloudflare Worker). `scan`
-  // catches icons named literally in templates; `icons` lists the ones
-  // that only appear in app/utils/tools.ts, which the scan globs miss.
+  // catches icons named literally in templates; `icons` adds any
+  // game-icons in use, which may be named only in a .ts file.
   //
   // The server bundle embeds each listed collection WHOLE as a chunk in
   // the Worker (lucide: ~0.5 MB, accepted). `serverBundle: 'local'`
@@ -95,7 +88,7 @@ export default defineNuxtConfig({
     },
     clientBundle: {
       scan: true,
-      icons: ['lucide:radio', 'lucide:users', ...GAME_ICONS_IN_USE.map(name => `game-icons:${name}`)],
+      icons: GAME_ICONS_IN_USE.map(name => `game-icons:${name}`),
       includeCustomCollections: true
     },
     fallbackToApi: false

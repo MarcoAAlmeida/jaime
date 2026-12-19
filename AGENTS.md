@@ -1,14 +1,8 @@
 # jaime
 
-A browser-based app for multiple people to hang out and chat.
-
-The chat has:
-
-- AI chat participant named @jah
-- support for [Strudel](https://strudel.cc) pattern code in real time
-- ASCII art panel, synced to music
-
-More panels and features are planned for future updates.
+jaime.stream: side projects built with AI. Small games, music
+experiments, and notes on how they came together. jah, a relaxed chibi
+lion, is the house mascot.
 
 
 ## Status
@@ -16,10 +10,15 @@ More panels and features are planned for future updates.
 Live at `https://jaime.stream` — a Nuxt 4 + Nuxt UI 4 app on one
 Cloudflare Worker (Durable Objects for rooms, D1 for content and domain
 data, Workers AI for `@jah`). The roadmap is `docs/04-roadmap/index.md`
-(jaime.stream as a creative AI showcase); the specs describe what the app
-does today, and this section is orientation. What exists:
+(jaime.stream as a creative AI showcase); the code and its tests describe
+what the app does today, and this section is orientation. What exists:
 
-- **Composition Room** (`/app/composition`) — the main room. One shared
+- **Homepage** (`/`) — a studio front door: headline, essays as the
+  primary action, three doors (Articles, Games, Pattern library) and a
+  grid of recent work from `app/utils/games.ts`.
+- **Composition Room** (`/app/composition`) — the chat room. Out of the
+  navigation and the homepage until it is refactored (Trello Backlog);
+  the route still works. One shared
   Yjs document (`y-codemirror.next`, the single Durable Object as
   authority) with live cursors, presence and room-synced playback, in
   three tabs: Chat (the default), Composition, ASCII Art. Everyone who
@@ -40,14 +39,14 @@ does today, and this section is orientation. What exists:
   authored as `content/patterns/*.md` and reconciled into `PATTERNS_DB`;
   "Load into Composition Room" (and JAM) seeds a room with one via
   `?load=<patternId>`.
-- **JAM** (`/app/jam`) — the older per-track jam room. Still works;
-  being phased out.
+- **JAM** (`/app/jam`) — the older per-track jam room. Still works,
+  unlinked; being phased out.
 - **Accounts** — passwordless email link and GitHub OAuth
   (`jaime_session` cookie; tables in `PATTERNS_DB`), an account page,
   and an operator-only `/admin` (`@jah` access, usage).
 - **Content** — `/docs` (docs shell), `/articles` (long-form pieces),
   and the game-icons set bundled locally, with attribution in
-  `content/credits/game-icons.md` (`icon-library` spec).
+  `content/credits/game-icons.md`.
 - **CI/CD** — Cloudflare Workers Builds; see Branching and deploys.
 
 ## Source of truth
@@ -141,18 +140,27 @@ pattern under `content/patterns/` (see its `README.md`), not SQL. The
 deploy/`db:migrate:local` sync upserts them into D1 and prunes curated
 rows dropped from the manifest; `origin='user'` rows are never touched.
 
-The logo is the interlocked "ja" monogram — `design/assets/logo.png`
-(source), `public/logo.png` (served), the favicon/PWA icon set. In-app
-it's the mark alone via `<Logo>` (`app/components/Logo.vue`), no
-wordmark. `design/assets/jaime-logo.jpg` is an old concept render (blue
-primary) — do not use it.
+The design system lives in `design/`: `design/tokens/tokens.json` and
+`tokens.css` (role colors for dark and light, fonts, the "sticker" look:
+2px black outline plus a hard offset shadow) and `design/assets/` (jah
+logo disc, favicon head, jah poses). `app/assets/css/main.css` maps the
+roles onto Nuxt UI (`mane` primary, `bark` neutral, in `app.config.ts`);
+Nuxt UI toggles a `.dark` class, so the role values are repeated there
+under `:root` (light) and `.dark`. Dark is the default theme
+(`colorMode` in `nuxt.config.ts`), light is supported. Fonts: Bricolage
+Grotesque (display), Atkinson Hyperlegible Next (body), JetBrains Mono.
+
+The logo is jah's head in a cream disc: `public/jah/logo-disc.png`,
+rendered by `<Logo>` (`app/components/Logo.vue`, `wordmark` adds
+"jaime.stream"). Favicons and PWA icons are in `public/` (`favicon.ico`,
+`icon-192.png`, `icon-512.png`, `apple-touch-icon.png`).
 
 ## Layout
 
 Single project, not a monorepo — no nested `AGENTS.md` files. A sibling
 project, `jaime-games`, lives in its own repo and deploys to
-`games.jaime.stream`; jaime's palette and logo are copied there by hand
-for now (the new design system replaces both; see the roadmap).
+`games.jaime.stream`; it does not use jaime's design system yet (copy
+from `design/` by hand when it does).
 
 ## Commits
 

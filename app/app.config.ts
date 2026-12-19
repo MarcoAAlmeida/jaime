@@ -1,12 +1,20 @@
 export default defineAppConfig({
   ui: {
-    // pine / graphite are registered in app/assets/css/main.css's @theme
-    // block from design/tokens/palette.css values. Nav menus pass
-    // color="neutral" at the call site so plain links don't shout in the
-    // brand color — pine (forest green) is for buttons and real accents.
+    // mane / bark are registered in app/assets/css/main.css's @theme
+    // block, from the design system (design/tokens/tokens.json). Nav
+    // menus pass color="neutral" at the call site so plain links don't
+    // shout in the brand red — mane is for buttons and real accents.
     colors: {
-      primary: 'pine',
-      neutral: 'graphite'
+      primary: 'mane',
+      neutral: 'bark'
+    },
+    button: {
+      // White on jah's mane red passes contrast in both themes; Nuxt UI's
+      // default (the inverted page color) would put near-black on red in
+      // dark mode.
+      compoundVariants: [
+        { color: 'primary', variant: 'solid', class: 'text-white' }
+      ]
     }
   }
 })

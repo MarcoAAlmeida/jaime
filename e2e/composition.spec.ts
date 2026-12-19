@@ -87,17 +87,13 @@ async function docText(page: Page): Promise<string> {
   })
 }
 
-test('the sidebar links to the real room; create + join-by-link land in the same room', async ({ browser }) => {
+test('create + join-by-link land in the same room', async ({ browser }) => {
   test.setTimeout(180_000)
   const context = await browser.newContext()
   const pageA = await context.newPage()
 
-  // Sidebar entry for Composition Room is a live link (no "Soon" badge).
-  await pageA.goto('/app/jam')
-  const navLink = pageA.getByRole('navigation').getByRole('link', { name: 'Composition Room' })
-  await expect(navLink).toBeVisible()
-  await navLink.click()
-  await expect(pageA).toHaveURL(/\/app\/composition$/)
+  // The rooms are out of the navigation; the route itself still works.
+  await pageA.goto('/app/composition')
 
   await pageA.getByTestId('create-room-button').click()
   await expect(pageA).toHaveURL(/\/app\/composition\/[\w-]+$/)

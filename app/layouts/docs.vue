@@ -31,16 +31,13 @@ function toItem(node: DocNode): NavigationMenuItem {
   }
 }
 
-// Quick links to every tool, at menu level — not just a generic "back
-// to tools" link — so docs never dead-ends into a single room type.
-// Same TOOLS source as the dashboard sidebar, plus Patterns; the demoted
-// tools (JAM) come last.
+// Quick links out of the docs, at menu level, so docs never dead-ends.
 const items = computed<NavigationMenuItem[][]>(() => [
   sections.value.map(toItem),
   [
-    ...TOOLS.map(tool => ({ label: tool.label, icon: tool.icon, to: tool.to })),
+    { label: 'Home', icon: 'i-lucide-house', to: '/' },
     { label: 'Patterns', icon: 'i-lucide-library', to: '/app/patterns' },
-    ...DEMOTED_TOOLS.map(tool => ({ label: tool.label, icon: tool.icon, to: tool.to })),
+    { label: 'Articles', icon: 'i-lucide-newspaper', to: '/articles' },
   ],
 ])
 </script>

@@ -1,18 +1,24 @@
 <script setup lang="ts">
-// jaime's mark — the interlocked "ja" monogram (design/assets/logo.png,
-// the same art the favicons come from). Used on its own; the wordmark
-// is the URL and the tab.
-withDefaults(defineProps<{ size?: 'sm' | 'md' }>(), { size: 'md' })
+// jaime.stream's mark — jah's head on a cream disc (design/assets/jah-logo-disc.png),
+// with the type wordmark beside it where there is room. The favicons are
+// cropped from the same art.
+withDefaults(defineProps<{ size?: 'sm' | 'md', wordmark?: boolean }>(), { size: 'md', wordmark: false })
 </script>
 
 <template>
-  <img
-    src="/logo.png"
-    alt="jaime"
-    draggable="false"
-    class="shrink-0 select-none"
-    :class="size === 'sm' ? 'size-7' : 'size-9'"
-    width="36"
-    height="36"
-  >
+  <span class="inline-flex shrink-0 items-center gap-2.5 select-none">
+    <img
+      src="/jah/logo-disc.png"
+      alt="jaime.stream"
+      draggable="false"
+      :class="size === 'sm' ? 'size-7' : 'size-9'"
+      width="36"
+      height="36"
+    >
+    <span
+      v-if="wordmark"
+      class="font-display text-highlighted text-xl font-extrabold tracking-tight"
+      aria-hidden="true"
+    >jaime.stream</span>
+  </span>
 </template>

@@ -47,9 +47,9 @@ more games on top of it. Two parts:
 | --- | --- | --- | --- |
 | 1 | Repo setup: common docs layout, archived plans, one roadmap, shared AGENTS.md section, `refers_to/` mesh | all three | done 2026-12-18 |
 | 2 | Pick jah's canon character sheet from the attempts | boterie | done 2026-12-18 (`boterie/studio/characters/jah/canon.md`) |
-| 3 | Design system: palette (dark first, light too), type, mascot use, tokens | Design System artifact, then `jaime/design/tokens` | in progress |
-| 4 | Showcase home page | jaime | not started |
-| 5 | Restyle the existing pages (Composition Room, Pattern Library, articles, docs, account) | jaime | not started |
+| 3 | Design system: palette (dark first, light too), type, mascot use, tokens | Design System artifact, then `jaime/design/tokens` | done 2026-12-19 |
+| 4 | Showcase home page (studio front door; chat rooms out of the nav) | jaime | done 2026-12-19 |
+| 5 | Restyle the existing pages (Pattern Library, articles, docs, account; the Composition Room waits for its refactor) | jaime | not started |
 | 6 | Bring the new look to games.jaime.stream | jaime-games | not started, if in scope |
 
 ## Part 2: games (remaining days)

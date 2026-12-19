@@ -1,14 +1,13 @@
 <script setup lang="ts">
 import type { NavigationMenuItem } from '@nuxt/ui'
 
-// Public marketing shell (site root + signup). Patterned after
-// landing-template.nuxt.dev: UHeader / UMain / UFooter.
+// Public shell (site root, articles, games, signup): the jah logo with
+// the wordmark, the site's sections, and a quiet footer.
 const items: NavigationMenuItem[] = [
-  { label: 'Features', to: '/#features' },
-  { label: 'Docs', to: '/docs' },
   { label: 'Articles', to: '/articles' },
   { label: 'Games', to: '/games' },
-  { label: 'Community', to: '/signup' }
+  { label: 'Patterns', to: '/app/patterns' },
+  { label: 'Docs', to: '/docs' }
 ]
 </script>
 
@@ -16,7 +15,7 @@ const items: NavigationMenuItem[] = [
   <div class="min-h-screen flex flex-col">
     <UHeader :ui="{ center: 'hidden' }">
       <template #title>
-        <Logo />
+        <Logo wordmark />
       </template>
 
       <UNavigationMenu :items="items" color="neutral" variant="link" />
@@ -38,25 +37,25 @@ const items: NavigationMenuItem[] = [
     <UFooter>
       <template #left>
         <p class="text-muted text-sm">
-          jaime — a hangout for developers. © {{ new Date().getFullYear() }}
+          A studio by Marco Almeida. jah is the house lion. © {{ new Date().getFullYear() }}
         </p>
       </template>
       <template #right>
         <UButton
-          v-for="tool in DEMOTED_TOOLS"
-          :key="tool.to"
-          :label="tool.label"
-          :to="tool.to"
+          label="games.jaime.stream"
+          to="https://games.jaime.stream"
+          target="_blank"
           color="neutral"
           variant="link"
           size="xs"
-          class="text-muted"
+          class="text-muted font-mono"
         />
         <UButton
           label="Strudel"
           icon="i-lucide-external-link"
           color="neutral"
           variant="ghost"
+          size="xs"
           to="https://strudel.cc"
           target="_blank"
         />
