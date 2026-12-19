@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { splitReply } from '../app/lib/chatSegments'
 
-// add-jah-code-cards — an @jah reply splits into text and code segments;
+// an @jah reply splits into text and code segments;
 // Strudel fences become cards, everything else stays Markdown text.
 
 const FENCE = '```'

@@ -1,10 +1,8 @@
 import type { AiUsageRecord } from '#shared/admin'
 import { nanoid } from 'nanoid'
 
-// `@jah` usage records (add-admin-console owns the read side; the write
-// helper `recordUsage` lands with add-jah-chat / Phase 1). Rows are
-// denormalized on `github_login` and outlive account deletion — see
-// design.md decision 6.
+// `@jah` usage records. Rows are denormalized on `github_login` and
+// outlive account deletion, for billing attribution.
 
 export type { AiUsageRecord }
 
@@ -57,15 +55,15 @@ export interface RecordUsageInput {
   promptTokens: number
   completionTokens: number
   costEstimateUsd: number
-  /** `sources.length` from retrieval (add-jah-knowledge-retrieval); `0` for an ungrounded reply. */
+  /** `sources.length` from retrieval; `0` for an ungrounded reply. */
   retrievalChunksUsed: number
   /** Reserved: always `0` today — see migration 0011's comment. */
   embeddingTokens: number
-  /** Characters of script actually included (add-jah-script-context); `0` for `JAH_E2E`. */
+  /** Characters of script actually included; `0` for `JAH_E2E`. */
   scriptCharsSent: number
 }
 
-/** One row per real `@jah` model call — never written for a decline (design decision 2/6). */
+/** One row per real `@jah` model call — never written for a decline. */
 export async function recordUsage(db: D1Database, input: RecordUsageInput): Promise<void> {
   await db
     .prepare(

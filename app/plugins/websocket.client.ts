@@ -156,10 +156,10 @@ export default defineNuxtPlugin(() => {
   // with no full page reload in between. Phase 6 adds a second
   // dependency: the display name, gated by the room page's own join
   // screen — the WebSocket doesn't open at all until both a room ID and
-  // a display name exist (see design.md in add-identity-and-transport-ui).
+  // a display name exist.
   //
   // Restricted to JAM room routes: `route.params.id` also exists on
-  // `/app/composition/[id]` (add-composition-room), which runs its own
+  // `/app/composition/[id]`, which runs its own
   // `/composition` WebSocket via compositionProvider.ts — without this
   // guard every composition room visit also opened a phantom `/room`
   // connection and spun up an empty JAM room DO entry under the same ID.

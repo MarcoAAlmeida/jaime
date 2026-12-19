@@ -113,8 +113,7 @@ from JAM's independent-tracks model.
     I know who I'm collaborating with in real time.
 17. As an editor, I want to see other editors' live cursor/selection,
     so that I can avoid colliding with what someone else is doing right
-    now. *(companion to core editing, not required for it — per
-    design.md.)*
+    now. *(companion to core editing, not required for it.)*
 18. As an editor, I want a chat panel next to the editor, so that I
     have a place to ask for coding help. The panel/UI exists in this
     phase even though the AI behind it doesn't arrive until Phase 7,

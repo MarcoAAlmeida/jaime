@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 
-// add-articles — Explanation-type content, flat (no nav tree),
+// Explanation-type content, flat (no nav tree),
 // reachable from both the home page and the /articles index, reusing
 // docs-shell's auth-gate contract. The webServer runs with AUTH_E2E=1
 // so /api/auth/request returns the magic link in `devLink`.

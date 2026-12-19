@@ -43,7 +43,7 @@ It says nothing about whether answers are *right*.
 Aim for roughly 40 cases to begin with, spread across the kinds. Seed
 `fix` cases with real errors (e.g. an undefined function, a bad
 mini-notation string, a missing sound). Keep the case files small and
-human-readable; where they live is decided in `design.md`.
+human-readable; where they live is decided with the change.
 
 **Build on what exists.** Reuse the model call setup and metrics in
 `scripts/jah-prompt-eval.mjs` (remote Workers AI binding through
@@ -80,7 +80,7 @@ no change in behaviour.
 - **MODIFIES `jah-chat`**, requirement "Every `@jah` Reply Is Recorded":
   the audit record also captures how much retrieval a reply used
   (extend `ai_usage` with a new migration `0009_…` in
-  `migrations/patterns/`; columns are decided in `design.md`, e.g.
+  `migrations/patterns/`; columns are decided with the change, e.g.
   retrieval count and embedding tokens, defaulting to 0).
 
 **Touch points**
@@ -92,7 +92,7 @@ no change in behaviour.
 - `server/routes/composition.ts` — `handleJahMention` passes context in.
 - `server/auth/aiUsage.ts` — `recordUsage` writes the new fields.
 - A test stub flag following `JAH_E2E`, so later retrieval can be faked
-  (name decided in `design.md`).
+  (name decided with the change).
 
 **Tests.** Existing `test/jah-chat.test.ts`, `jah-reply.test.ts`,
 `jah-route.test.ts`, `jah-caps.test.ts` pass **unchanged**; add tests that

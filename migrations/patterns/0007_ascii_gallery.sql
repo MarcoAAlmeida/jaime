@@ -1,12 +1,11 @@
--- Scraped ASCII-art catalog for the Composition Room's ASCII panel
--- (add-ascii-overlay). Populated by scripts/scrape-ascii-gallery.mjs —
+-- Scraped ASCII-art catalog for the Composition Room's ASCII panel.
+-- Populated by scripts/scrape-ascii-gallery.mjs —
 -- a manual, one-off operator command, never run on deploy/migrate.
 --
 -- `id` reuses asciiart.eu's own `data-id` verbatim (natural key).
 -- `width`/`height` are the piece's character-grid dimensions (from the
 -- site's `data-width`/`data-height`), used client-side to fit each
--- piece to the panel. `source_url` backs the required attribution link
--- — see design.md.
+-- piece to the panel. `source_url` backs the required attribution link.
 
 CREATE TABLE ascii_art (
   id           TEXT PRIMARY KEY,

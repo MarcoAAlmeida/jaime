@@ -1,6 +1,5 @@
 // ascii-overlay bounded context — Ascii Art read model. All D1 access
-// for the scraped gallery lives here; the API routes stay thin. See
-// openspec/changes/add-ascii-overlay/design.md.
+// for the scraped gallery lives here; the API routes stay thin.
 
 import type { AsciiArtPiece } from '#shared/asciiArt'
 
@@ -34,8 +33,7 @@ const SELECT_COLUMNS = 'id, title, artist, width, height, text, source_url'
 
 /**
  * A random, unfiltered batch of up to `count` pieces (clamped to
- * [1, 100]) — no curation, no category filter (design.md: "Selection
- * Is Unfiltered And Random"). `ORDER BY RANDOM()` is fine at this
+ * [1, 100]) — no curation, no category filter. `ORDER BY RANDOM()` is fine at this
  * table's size (low tens of thousands of rows).
  */
 export async function getRandomAsciiArt(db: D1Database, count: number): Promise<AsciiArtPiece[]> {

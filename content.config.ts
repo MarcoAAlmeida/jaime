@@ -19,9 +19,8 @@ export default defineContentConfig({
         authRequired: z.boolean().optional()
       })
     }),
-    // add-articles — Diátaxis Explanation-type content: long-form,
-    // screenshot-rich pieces, flat (no nav tree, unlike docs/). See
-    // openspec/changes/add-articles/design.md for why this is a
+    // Articles — Diátaxis Explanation-type content: long-form,
+    // screenshot-rich pieces, flat (no nav tree, unlike docs/), hence a
     // separate collection rather than a flag on `docs`.
     articles: defineCollection({
       type: 'page',

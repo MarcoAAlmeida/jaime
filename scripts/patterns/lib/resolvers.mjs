@@ -1,6 +1,6 @@
 // Turn a source (link, repo, file, stdin) into Strudel code candidates —
-// the deterministic half of the add-patterns skill's "Resolve" step
-// (add-pattern-ingestion-skill, design decision 3). Network and disk are
+// the deterministic half of the add-patterns skill's "Resolve" step.
+// Network and disk are
 // injected (`deps`) so every branch is testable offline.
 //
 // resolveSource() never throws for an expected failure; it returns

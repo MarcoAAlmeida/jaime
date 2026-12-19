@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest'
 
 // server/middleware/workers-dev-redirect.ts — the default *.workers.dev
 // URL stays deployed only to 301 onward to the canonical jaime.stream
-// domain (frontend-editor spec: "Static Deployment").
+// domain.
 describe('workers.dev → jaime.stream redirect', () => {
   it('301s a *.workers.dev request to the same path + query on jaime.stream', async () => {
     const res = await SELF.fetch(

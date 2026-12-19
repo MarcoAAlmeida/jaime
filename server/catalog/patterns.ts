@@ -1,6 +1,5 @@
 // Catalog bounded context — Pattern read model. All D1 access for the
-// pattern library lives here; the API routes stay thin. See
-// openspec/changes/add-pattern-library/design.md.
+// pattern library lives here; the API routes stay thin.
 
 import type { Pattern, PatternListResult } from '#shared/catalog'
 

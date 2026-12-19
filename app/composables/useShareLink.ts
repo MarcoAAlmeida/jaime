@@ -1,7 +1,7 @@
 /**
  * Share a URL in one action: the device's native share sheet where it
  * exists, otherwise copy-to-clipboard with a short-lived "copied"
- * confirmation. Used for room invite links (add-responsive-rooms).
+ * confirmation. Used for room invite links.
  * Also exposes a direct `copyLink` for devices with a share sheet —
  * some people just want the raw link, not the OS picker every time.
  */

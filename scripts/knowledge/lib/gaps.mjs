@@ -1,6 +1,5 @@
 // Passes the submodule's own undocumented-exports record through into the
-// run's report, unchanged in meaning (add-strudel-knowledge-corpus task
-// 7.1; spec: "Documented Gaps Are Reported, Not Hidden"). This repo does
+// run's report, unchanged in meaning. This repo does
 // not recompute what jsdoc failed to document — Strudel's own
 // `report-undocumented` script already produced `undocumented.json`;
 // disagreeing with its own accounting would help no one.

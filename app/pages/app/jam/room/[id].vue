@@ -118,7 +118,7 @@ function isUnowned(track: TrackName) {
   return tracks.value[track].owner === null
 }
 
-// Ownership only ever carries a connection ID (see design.md — presence
+// Ownership only ever carries a connection ID (presence
 // is the single source of truth for names, so ownership_update never
 // needed to grow a name field too); resolved here via a lookup into the
 // presence roster this client already holds.

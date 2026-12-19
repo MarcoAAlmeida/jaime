@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// add-games-gallery — every game, newest first; a record of how the games evolved.
+// every game, newest first; a record of how the games evolved.
 import { GAMES, type GameStatus } from '~/utils/games'
 
 definePageMeta({ layout: 'landing' })

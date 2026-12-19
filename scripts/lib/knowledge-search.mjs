@@ -1,7 +1,7 @@
-// Semantic search over the knowledge corpus (add-knowledge-search): what
+// Semantic search over the knowledge corpus: what
 // text gets embedded, change detection so an unchanged chunk is never
 // re-embedded, and the actual embed/upsert/prune against Workers AI +
-// Vectorize. See design.md decisions 3-4. Pure functions here have no
+// Vectorize. Pure functions here have no
 // I/O and are fully offline-testable; embedAndUpsert is the one function
 // that actually calls the real bindings.
 
@@ -10,7 +10,7 @@ import { sq } from './patterns-manifest.mjs'
 
 export const EMBEDDING_MODEL = '@cf/baai/bge-base-en-v1.5'
 // ~512 tokens for English text is roughly 2,000 characters — a
-// conservative heuristic, not a token-exact count (design.md decision 4).
+// conservative heuristic, not a token-exact count.
 const MAX_EMBED_CHARS = 2000
 
 /**
@@ -70,8 +70,8 @@ function chunksOf(array, size) {
 
 /**
  * Embeds every new/changed chunk and upserts into Vectorize — the
- * network-calling half of the reconcile step's embedding phase
- * (design.md decisions 3-4). Deliberately has NO D1 access of its own:
+ * network-calling half of the reconcile step's embedding phase.
+ * Deliberately has NO D1 access of its own:
  * every other Node script in this repo reads/writes PATTERNS_DB through
  * `wrangler d1 execute` subprocess calls (never a JS binding), so this
  * takes the current hashes as plain data and returns plain data for the
@@ -116,8 +116,7 @@ export async function embedAndUpsert(ai, vectorize, existingHashes, chunks) {
 }
 
 /**
- * SQL to persist embedAndUpsert's result into `knowledge_chunk_embeddings`
- * — the same `wrangler d1 execute --file` mechanism
+ * SQL to persist embedAndUpsert's result into `knowledge_chunk_embeddings` — the same `wrangler d1 execute --file` mechanism
  * `scripts/lib/knowledge-store.mjs` already uses for the chunk tables.
  *
  * @param {Array<{ chunkId: string, textHash: string }>} updatedHashes

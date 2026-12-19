@@ -1,12 +1,10 @@
 # Bucket list
 
 Desired features and problems worth solving — **described, not
-scheduled**. Nothing here is committed to a roadmap phase or an
-OpenSpec change yet. This is the holding area between "good idea" and
+scheduled**. Nothing here is committed to a roadmap phase yet. This is the holding area between "good idea" and
 "next roadmap".
 
-When an item gets picked up it graduates to a roadmap phase and then an
-OpenSpec change; the note here stays as the origin.
+When an item gets picked up it graduates to a roadmap phase; the note here stays as the origin.
 
 ## Contents
 

@@ -51,7 +51,7 @@ const { data: starterData } = await useFetch<PatternListResult>('/api/patterns',
 })
 const starters = computed(() => starterData.value?.patterns ?? [])
 
-// add-articles — a handful of teasers here, the full list at /articles.
+// a handful of teasers here, the full list at /articles.
 const ARTICLE_TEASER_COUNT = 3
 const { data: articles } = await useAsyncData('home-articles', () =>
   queryCollection('articles').order('publishedAt', 'DESC').limit(ARTICLE_TEASER_COUNT).all(),

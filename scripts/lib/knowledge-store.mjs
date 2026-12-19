@@ -1,8 +1,8 @@
 // Reconciles the committed knowledge corpus (content/knowledge/strudel.json,
-// built by add-strudel-knowledge-corpus) into PATTERNS_DB (add-knowledge-store).
+// built by scripts/knowledge/refresh.mjs) into PATTERNS_DB.
 // Mirrors scripts/lib/patterns-manifest.mjs's toReconcileSql/buildReconcileSql
 // split exactly: a pure SQL builder over already-parsed data, plus a thin
-// file-reading wrapper — see design.md decisions 1-2.
+// file-reading wrapper.
 
 import { readFileSync } from 'node:fs'
 import { sq } from './patterns-manifest.mjs'
@@ -13,8 +13,7 @@ const DEFAULT_CORPUS_PATH = 'content/knowledge/strudel.json'
  * SQL that brings `knowledge_chunks` (and its child tables) into exact
  * agreement with `chunks`. Idempotent in outcome: every chunk's row is
  * always re-upserted and its child rows always rebuilt from scratch,
- * the same non-diffing shape patterns' own reconcile uses (design.md's
- * note on "idempotent").
+ * the same non-diffing shape patterns' own reconcile uses (idempotent).
  *
  * @param {object[]} chunks the corpus file's `chunks` array
  * @returns {string}

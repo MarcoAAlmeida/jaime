@@ -43,7 +43,7 @@ with one taxonomy, pinned to the version the engine runs.
 1. **Function chunks** from JSDoc. Run Strudel's own `jsdoc` + `jsdoc-json`
    with `jsdoc/jsdoc.config.json` from the submodule against its
    `packages/` (add `jsdoc` and `jsdoc-json` as dev dependencies of this
-   repo, or run them in place — decide in `design.md`). Each entry has
+   repo, or run them in place — decide with the change). Each entry has
    `@name`, `@param`, `@synonyms`, `@example`, `@memberof`. Collapse
    synonyms into the one chunk.
 2. **Category from the site structure.** Parse the MDX pages under
@@ -63,7 +63,7 @@ roughly 100k tokens), so no clever splitting is needed: cut along the
 existing seams.
 
 **Touch points.** New `scripts/knowledge/` (extract, chunk, refresh),
-the committed output file (location decided in `design.md`),
+the committed output file (location decided with the change),
 `package.json` script, reuse of `scripts/patterns/lib/triage.mjs`.
 
 **Tests.** `scripts/**/*.test.mjs` with fixture JSDoc and MDX (the

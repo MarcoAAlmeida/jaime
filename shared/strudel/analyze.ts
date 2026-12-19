@@ -7,8 +7,7 @@ import type { EsNode } from './walk.ts'
 import { walk } from './walk.ts'
 
 /**
- * Static, evaluation-free analysis of Strudel source (strudel-code-analysis
- * spec): the names it uses, its named calls, every mini-notation string's
+ * Static, evaluation-free analysis of Strudel source: the names it uses, its named calls, every mini-notation string's
  * tree, and positioned syntax errors. Never runs the code.
  */
 export function analyzeStrudel(source: string): StrudelAnalysis {

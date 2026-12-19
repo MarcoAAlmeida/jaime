@@ -1,4 +1,4 @@
-// Model-free scoring (add-jah-eval-harness task 3.2): a pure function of a
+// Model-free scoring: a pure function of a
 // case, the model's reply text and the outcome of evaluating its code.
 // Never calls a model or the network — see model.mjs and the evaluation
 // adapter (evaluate.mjs) for the pieces that do, which the runner (run.mjs)
@@ -40,11 +40,11 @@ function containsFragment(code, fragment) {
 }
 
 /**
- * The function-existence check (task 3.1's seam consumed here). While no
+ * The function-existence check (functions.mjs's seam, consumed here). While no
  * documentation index exists, this is always `{ result: 'unavailable' }` —
  * see functions.mjs. `extractCalledFunctions` is left undefined until a
  * phase that needs it supplies one; inventing extraction ahead of that need
- * would be throwaway work (see design.md decision 7).
+ * would be throwaway work.
  */
 function functionExistenceCheck(functionIndex, code, extractCalledFunctions) {
   if (!functionIndex.available) return { result: 'unavailable', reason: functionIndex.reason }

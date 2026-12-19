@@ -1,7 +1,7 @@
 import type { Page } from '@playwright/test'
 import { expect, test } from '@playwright/test'
 
-// add-responsive-rooms — the JAM room and Composition Room work on a
+// the JAM room and Composition Room work on a
 // phone held vertically: header stays unobstructed, code reads without
 // horizontal scroll, sharing is one action.
 test.use({ viewport: { width: 375, height: 667 } }) // iPhone-ish portrait
@@ -76,7 +76,7 @@ test('Composition Room: header collapses to a menu, code wraps, share reachable'
   // still readable from the Play/Stop button's own state.
   await expect(page.locator('[data-testid="connection-status"]')).toBeHidden()
 
-  // Chat is the default landing tab (add-jah-chat) — switch to
+  // Chat is the default landing tab — switch to
   // Composition for the rest of this test.
   await page.locator('[data-testid="tab-composition"]').click()
   await expect(page.locator('[data-testid="composition-editor"] .cm-content')).toBeVisible({ timeout: 60_000 })
@@ -178,7 +178,7 @@ test('Composition Room: usable on a short landscape viewport', async ({ page }) 
   await page.locator('[data-testid="display-name-input"]').fill('La')
   await page.locator('[data-testid="submit-name-button"]').click()
   await expect(page.locator('[data-testid="chat-panel"]')).toBeVisible({ timeout: 60_000 })
-  // Chat is the default landing tab (add-jah-chat) — switch to
+  // Chat is the default landing tab — switch to
   // Composition for the rest of this test.
   await page.locator('[data-testid="tab-composition"]').click()
   await expect(page.locator('[data-testid="composition-editor"] .cm-content')).toBeVisible({ timeout: 60_000 })
@@ -189,7 +189,7 @@ test('Composition Room: usable on a short landscape viewport', async ({ page }) 
   // screen). Lower than before refactor-composition-header: Zone 2 (tab
   // bar) and Zone 3 (context toolbar) are now their own rows above the
   // content area rather than nested inside it, an accepted trade-off
-  // (see that change's design.md Risks) — ~100px is still several lines
+  // — ~100px is still several lines
   // of monospace at this viewport.
   const editorHeight = (await page.locator('[data-testid="composition-editor"]').boundingBox())!.height
   expect(editorHeight).toBeGreaterThan(90)
@@ -243,7 +243,7 @@ test('Composition Room: at a wide viewport lines are not force-wrapped', async (
   // The connection pill is back at this width — it's mobile-only noise.
   await expect(page.locator('[data-testid="connection-status"]')).toBeVisible()
 
-  // Chat is the default landing tab (add-jah-chat) — switch to
+  // Chat is the default landing tab — switch to
   // Composition for the rest of this test.
   await page.locator('[data-testid="tab-composition"]').click()
   await expect(page.locator('[data-testid="composition-editor"] .cm-content')).toBeVisible({ timeout: 60_000 })

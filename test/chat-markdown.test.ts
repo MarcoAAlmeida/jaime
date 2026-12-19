@@ -1,8 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { renderChatMarkdown } from '../app/lib/chatMarkdown'
 
-// The composition-room spec's "Chat Messages Render Markdown Safely"
-// requirement, one test per scenario. The output is injected with v-html,
+// Chat messages render Markdown safely, one test per scenario. The output is injected with v-html,
 // so these are the guard rails — not a library's defaults.
 describe('renderChatMarkdown — spec scenarios', () => {
   it('formats inline code and fenced blocks, text exactly as typed', () => {

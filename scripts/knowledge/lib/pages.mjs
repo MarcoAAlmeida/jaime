@@ -2,10 +2,8 @@ import { readdirSync as fsReaddirSync } from 'node:fs'
 
 // Parses a documentation page from the submodule's website into category
 // associations, concept chunks, and example chunks — with small, targeted
-// regexes rather than a full MDX/Astro parser (add-strudel-knowledge-corpus
-// tasks 4.1-4.3; see design.md decision 4 for why, and decision 5 for how
-// category/tags are split between page structure and each function's own
-// `@tags`).
+// regexes rather than a full MDX/Astro parser. Category
+// comes from page structure, tags from each function's own `@tags`.
 
 // The five English documentation sections, in a fixed order — this order,
 // not filesystem order, is what makes "first page wins" (buildCategoryMap)
@@ -58,8 +56,7 @@ function splitSections(body) {
  */
 export function parsePage(filePath, mdxText) {
   const warnings = []
-  // The real pages are CRLF (verified against the submodule, 2026-09-22)
-  // — every regex below assumes bare \n, so normalize once up front
+  // The real pages are CRLF (verified against the submodule, 2026-09-22) — every regex below assumes bare \n, so normalize once up front
   // rather than special-casing line endings throughout.
   const normalized = mdxText.replace(/\r\n/g, '\n')
   const { title: frontmatterTitle, body: withoutFrontmatter } = splitFrontmatter(normalized)
@@ -78,7 +75,7 @@ export function parsePage(filePath, mdxText) {
         if (nameMatch) associations.push({ functionName: nameMatch[1], category: title })
         else warnings.push(`${filePath}: <JsDoc> tag with no "name" attribute in section "${section.heading}" — skipped`)
       }
-      continue // a function-reference section, never also a concept (design.md decision 4)
+      continue // a function-reference section, never also a concept
     }
 
     let exampleIndex = 0

@@ -60,9 +60,7 @@ sent; bounded length.
 **Why.** Diagnosis is not enough; the user wants the fix in the editor.
 
 **Specs**
-- **MODIFIES the code-cards behaviour** (defined by `add-jah-code-cards`;
-  find where it now lives in `openspec/specs/` before editing — likely
-  `jah-chat` or `composition-room`): a `@jah` card offers **Apply to
+- **MODIFIES the code-cards behaviour** (defined by `add-jah-code-cards`): a `@jah` card offers **Apply to
   editor**. It **replaces the entire document** with the card's code and
   **stops playback**. It is offered to **editors only** (hidden for
   viewers, as Preview already is). No targeted patch, no merge.
@@ -79,7 +77,7 @@ sent; bounded length.
 run inside a Cloudflare Worker (the room's Durable Object or the Nitro
 server)? If yes, verify server-side; if not, the static check runs
 server-side and evaluation stays in the browser (Preview already
-evaluates client-side). Record the outcome in the change's `design.md`.
+evaluates client-side). Record the outcome with the change.
 This is research, not a spec.
 
 **Model.** This phase may need a stronger model than Llama 3.3 70B; route

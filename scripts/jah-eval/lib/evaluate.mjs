@@ -1,4 +1,4 @@
-// Evaluation adapter (add-jah-eval-harness task 3.3): turns a reply into the
+// Evaluation adapter: turns a reply into the
 // `evalOutcome` shape score.mjs expects, by running the reply's primary code
 // block through the same headless Strudel evaluator `pattern:check --fast`
 // uses (scripts/patterns/lib/triage.mjs). Triage mutates `globalThis.samples`

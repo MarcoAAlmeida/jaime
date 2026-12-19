@@ -6,7 +6,7 @@
   "name": "jah-prompt-eval",
   "compatibility_date": "2025-07-15",
   "ai": { "binding": "AI", "remote": true },
-  // For --grounded (add-jah-knowledge-retrieval task 6.2): the same
+  // For --grounded: the same
   // retrieval realRetrievalDeps(env) needs. Neither has a local
   // simulation, so getPlatformProxy needs `remote: true` on the binding
   // itself (see scripts/knowledge-search.wrangler.jsonc's comment, and

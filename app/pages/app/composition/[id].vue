@@ -57,10 +57,10 @@ $: s("bd*4, ~ cp*<1 2>").bank("RolandTR909")
 $: note("<c2 eb2 g2 bb1>").s("sawtooth").lpf(sine.range(400, 1400).slow(8)).lpq(6).gain(.7)
 `
 
-// add-ascii-overlay slice 3: a per-viewer-random batch fetched once
+// a per-viewer-random batch fetched once
 // (and refilled when exhausted) so the beat-driven swap never depends
-// on network latency — see design.md ("Selection: ORDER BY RANDOM()
-// server-side, batched client-side").
+// on network latency: ORDER BY RANDOM() server-side,
+// batched client-side.
 const ASCII_BATCH_SIZE = 30
 const SWAP_INTERVAL_KEY = 'jaime:ascii-swap-interval'
 const SWAP_INTERVAL_MIN = 1
@@ -102,16 +102,15 @@ const participants = ref<CompositionPresenceEntry[]>([])
 const chat = ref<ChatMessage[]>([])
 const chatInput = ref('')
 const chatLog = ref<HTMLDivElement>()
-// Whether the editor currently has a non-empty selection
-// (add-jah-script-context) — drives the "selection attached" label next
+// Whether the editor currently has a non-empty selection — drives the "selection attached" label next
 // to the chat input; updated live by the editor's onSelectionChange, so
 // it stays correct even after focus moves away from the editor.
 const hasSelection = ref(false)
-// @jah is generating a reply (add-jah-chat) — cleared once the reply
+// @jah is generating a reply — cleared once the reply
 // (or a decline) lands, or immediately by the next 'jah_typing: false'.
 const jahTyping = ref(false)
 // This connection's id (from every `welcome`) — decides which chat
-// messages are "mine" (uplift-chat-interface design decision 2).
+// messages are "mine".
 const ownClientId = ref<string>()
 // Whether @jah can reply to this participant, told at join. Until the
 // first `welcome` arrives assume the most restrictive answer.
@@ -143,12 +142,12 @@ function modelNotImplemented() {
   })
 }
 
-// add-composition-tabs: Composition (editor + canvas), Chat (roster +
+// Composition (editor + canvas), Chat (roster +
 // messages), and ASCII Art are three mutually-exclusive tabs rather
 // than independently-toggleable docked panels — exactly one is visible
-// per viewer at a time, and the choice is local/unsynced (design.md).
+// per viewer at a time, and the choice is local/unsynced.
 type TabId = 'composition' | 'chat' | 'ascii'
-// Chat is first and the default landing tab (add-jah-chat) — @jah
+// Chat is first and the default landing tab — @jah
 // lives there, including its one-time welcome message, so a new
 // entrant sees it immediately rather than behind an extra click.
 const activeTab = ref<TabId>('chat')
@@ -227,7 +226,7 @@ const currentAsciiArt = computed<AsciiArtPiece | null>(() => asciiBatch.value[as
 // the font size drift wildly oversized on some swaps).
 watch(currentAsciiArt, () => { void nextTick(syncAsciiFontSize) })
 // Per-viewer only — never sent over the WS connection or stored in
-// room state (design.md: swap cadence is a personal preference, not
+// room state (swap cadence is a personal preference, not
 // something the room needs to agree on).
 const swapInterval = ref(DEFAULT_SWAP_INTERVAL)
 
@@ -283,8 +282,8 @@ function adjustSwapInterval(delta: number) {
 
 // Beat-driven swap loop: a plain wall-clock timer derived from the
 // room's own bpm, not a hook into Strudel's internal scheduler (which,
-// per investigation, doesn't expose a per-hap callback to host apps —
-// see design.md). Runs only while playing; a fresh loop starts on
+// per investigation, doesn't expose a per-hap callback to host apps).
+// Runs only while playing; a fresh loop starts on
 // every play so it always uses the current bpm. Keeps running
 // regardless of which tab is active — only the visual fitting is
 // skipped while the ASCII Art tab isn't visible (see syncAsciiFontSize).
@@ -324,7 +323,7 @@ watch(playing, (isPlaying) => {
 /**
  * The current selection's text, read fresh at send time (never cached
  * from the `hasSelection` label's own state) — `undefined` for no
- * selection, never an empty string (add-jah-script-context).
+ * selection, never an empty string.
  */
 function currentSelection(): { text: string } | undefined {
   const sel = editor?.view.state.selection.main
@@ -359,7 +358,7 @@ function loadPreset(code: string) {
 }
 
 // Composition Room starters are just favorited patterns from the
-// pattern-library (add-favorite-patterns) — fetched once on mount,
+// pattern-library — fetched once on mount,
 // filtered client-side by the picker's own search box (the favorites
 // list is a small curated showcase, not worth a request per keystroke).
 const favoritePatterns = ref<Pattern[]>([])
@@ -413,7 +412,7 @@ function openCurrentInStrudel() {
 // Blanks the shared document for everyone — same collaborative-action
 // path as loadPreset, just with nothing to insert. Destructive and
 // irreversible across clients, so it's role-gated and requires an
-// explicit confirm step (design.md), mirroring the account page's
+// explicit confirm step, mirroring the account page's
 // inline confirm/cancel pattern rather than a modal.
 const confirmingClear = ref(false)
 function clearDocument() {
@@ -456,8 +455,7 @@ let wrapDebounce: ReturnType<typeof setTimeout> | undefined
 const ASCII_FONT_MIN = 6
 const ASCII_FONT_MAX = 48
 // Rough monospace glyph metrics — good enough to fit text to the pane
-// without measuring the DOM (design.md decision: "computed, not
-// measured"). CHAR_WIDTH is deliberately conservative (measured
+// without measuring the DOM (computed, not measured). CHAR_WIDTH is deliberately conservative (measured
 // ui-monospace advance is closer to 0.55em; 0.6 undershoots slightly,
 // which is safe). LINE_HEIGHT must match the `<pre>`'s actual
 // `leading-tight` (1.25) exactly — a mismatch here compounds over many
@@ -543,8 +541,8 @@ function requestStop() {
   if (isEditor.value) provider?.sendStop()
 }
 
-// --- @jah code cards (add-jah-code-cards) ------------------------------------
-// Previewing a card pauses the room for EVERYONE (design decision 4): stopping
+// --- @jah code cards ------------------------------------
+// Previewing a card pauses the room for EVERYONE: stopping
 // only the previewer would leave them out of sync with their mates. The stop
 // is the ordinary broadcast — the server relays it, every editor's repl stops
 // and `playing` goes false — so wait for that to land before the preview
@@ -638,7 +636,7 @@ async function start() {
   // beforeStart. The broadcast carries only { atCycle }, never code.
   provider.on('eval', () => {
     // Someone pressed Play: it ends any running card preview, so two
-    // sounds never overlap (add-jah-code-cards).
+    // sounds never overlap.
     void preview.stop()
     playing.value = true
     if (activeTab.value !== 'composition') compositionActivity.value = true
@@ -1168,8 +1166,7 @@ onBeforeUnmount(() => {
           ASCII art
         </h2>
 
-        <!-- Per-viewer only — never synced to other participants; see
-             add-ascii-overlay design.md. -->
+        <!-- Per-viewer only — never synced to other participants. -->
         <div class="text-muted flex items-center justify-center gap-1.5 text-xs">
           <span>swap every</span>
           <UButton

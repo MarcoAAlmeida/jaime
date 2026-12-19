@@ -18,7 +18,7 @@ export const docsCases = [
   { id: 'lpf-basic', kind: 'docs', message: 'how do I filter a sound with lpf?', expect: ['lpf'] },
   // Either the simple `note(...)` chord-stacking approach or the dedicated
   // `chord`+`voicing` functions is a genuinely correct answer (found via
-  // add-jah-knowledge-retrieval task 6.2's grounded eval run, 2026-09-25:
+  // the grounded eval run of 2026-09-25:
   // grounding surfaced `chord`/`voicing` and the model correctly switched
   // to them, which the original note-only check then failed).
   { id: 'chord-progression', kind: 'docs', message: 'how do I make a chord progression?', expect: [['note', 'chord']] },
@@ -33,7 +33,7 @@ export const docsCases = [
   { id: 'bank-basic', kind: 'docs', message: 'how do I switch to a different drum machine sound set?', expect: ['bank'] },
   { id: 'scale-basic', kind: 'docs', message: 'how do I use scale degrees instead of writing out note names?', expect: ['scale'] },
 
-  // "What does this do?" cases (add-jah-script-context task 7.4): the
+  // "What does this do?" cases: the
   // question only makes sense with the room's script — and, when present,
   // the asker's selection — in the prompt. `expect` names what the
   // selected (or, with no selection, the whole) code actually uses.

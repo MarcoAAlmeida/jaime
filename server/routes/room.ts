@@ -23,8 +23,7 @@ interface RoomState {
 // What actually gets written to durable storage — deliberately excludes
 // presence. A restored presence list would go stale the instant a
 // connection that was open before the restart actually drops; presence
-// is always rebuilt from whichever WebSockets are still connected (see
-// design.md in add-room-persistence).
+// is always rebuilt from whichever WebSockets are still connected.
 interface PersistedRoomState {
   tracks: Record<TrackName, TrackState>
   bpm: number
@@ -33,7 +32,7 @@ interface PersistedRoomState {
 
 // One Durable Object instance serves the entire Worker — Nitro's
 // cloudflare-durable preset always addresses a single hardcoded
-// instance (see design.md in add-multi-room-presence), so there's no
+// instance, so there's no
 // per-room DO here. Rooms are isolated from each other purely by
 // keying this map by room ID and scoping every crossws topic to that
 // ID, not by separate DO instances.
@@ -86,8 +85,7 @@ async function getRoom(roomId: string): Promise<RoomState> {
 }
 
 // Writes the room's entire current in-memory state as one snapshot, not
-// a per-field diff — see design.md's "Whole-room snapshot writes"
-// decision for why that's what makes this safe under Durable Objects'
+// a per-field diff. That is what makes this safe under Durable Objects'
 // interleaved async execution, not just simpler.
 async function persistRoom(roomId: string, room: RoomState): Promise<void> {
   const persisted: PersistedRoomState = {
@@ -108,8 +106,7 @@ function getRoomIdFromPeer(peer: Peer): string | null {
 }
 
 // The join screen is supposed to guarantee a name always exists before a
-// connection is ever attempted (see design.md in
-// add-identity-and-transport-ui) — trimmed to a real, non-empty string
+// connection is ever attempted — trimmed to a real, non-empty string
 // here so the server stays the actual enforcement point rather than
 // trusting client UI alone, same posture as room ID and ownership.
 function getNameFromPeer(peer: Peer): string | null {
@@ -191,7 +188,7 @@ async function pruneStalePresence(peer: Peer, roomId: string, room: RoomState): 
 // Stops a track (playback) and clears ownership, broadcasting both. Used
 // by release_track and by close() so a track never ends up ownerless but
 // still marked as playing — with no owner left, nothing could ever send
-// stop_track for it again. Persists before broadcasting (see design.md)
+// stop_track for it again. Persists before broadcasting
 // so a restart right after can never lose a change others already saw.
 async function releaseAndStop(peer: Peer, roomId: string, room: RoomState, name: TrackName): Promise<void> {
   const track = getTrack(room, name)

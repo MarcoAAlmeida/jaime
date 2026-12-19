@@ -2,7 +2,7 @@
 import type { ContentNavigationItem } from '@nuxt/content'
 import type { NavigationMenuItem } from '@nuxt/ui'
 
-// Docs shell — a distinct layout with its own nav (docs-shell spec),
+// Docs shell — a distinct layout with its own nav,
 // but sharing the dashboard's collapsible/resizable sidebar UX so the
 // two shells feel like one product.
 const { data: navigation } = await useAsyncData('docs-navigation', () =>

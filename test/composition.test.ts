@@ -151,7 +151,7 @@ describe('composition room', () => {
     b.ws.send(JSON.stringify({ t: 'join', role: 'editor', name: 'Bo', color: '#00f', sv: toBase64(Y.encodeStateVector(new Y.Doc())) }))
     const welcome = await b.next()
     // Ada's "ephemeral" message is gone — the empty chat immediately
-    // gets @jah's one-time welcome again (add-jah-chat), since the
+    // gets @jah's one-time welcome again, since the
     // room's chat is empty at the moment Bo joins.
     expect(welcome.chat).toMatchObject([{ name: '@jah' }])
     expect(welcome.playing).toBe(false)
@@ -176,7 +176,7 @@ describe('composition room', () => {
     expect(chatOnB).toMatchObject({ t: 'chat', message: { name: 'Ada', text: 'yo' } })
   })
 
-  it('never relays a selection sent alongside an ordinary chat message (add-jah-script-context)', async () => {
+  it('never relays a selection sent alongside an ordinary chat message', async () => {
     const roomId = freshRoomId()
     const a = await connect(roomId, 'Ada')
     a.ws.send(JSON.stringify({ t: 'join', role: 'editor', name: 'Ada', color: '#0f0', sv: toBase64(Y.encodeStateVector(new Y.Doc())) }))

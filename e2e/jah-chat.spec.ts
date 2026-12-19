@@ -1,7 +1,7 @@
 import type { Page } from '@playwright/test'
 import { expect, test } from '@playwright/test'
 
-// add-jah-chat (JAH_E2E) — @jah as a discussion-only AI participant in
+// @jah chat (JAH_E2E) — @jah as a discussion-only AI participant in
 // the Composition Room's chat. Never asserts on real reply content
 // beyond the canned JAH_E2E string; access/cap/kill-switch logic and
 // the busy lock have their own pool-workers coverage
@@ -28,7 +28,7 @@ async function sendChat(page: Page, text: string): Promise<void> {
 }
 
 function jahRow(page: Page) {
-  // @jah's messages are the assistant's (uplift-chat-interface).
+  // @jah's messages are the assistant's.
   return page.locator('[data-testid="chat-message-row"][data-role="assistant"]')
 }
 
@@ -61,7 +61,7 @@ test('an allowlisted signed-in user gets a real @jah reply, visible to everyone'
   await ctx.close()
 })
 
-test('a selection made in Composition survives switching to Chat, and is attached to a @jah mention (add-jah-script-context)', async ({ page }) => {
+test('a selection made in Composition survives switching to Chat, and is attached to a @jah mention', async ({ page }) => {
   test.setTimeout(90_000)
   await signInAllowlisted(page)
 
@@ -126,7 +126,7 @@ test('a brand-new room opens with @jah\'s welcome, on the Chat tab, not repeated
   await pageA.getByTestId('display-name-input').fill('Alice')
   await pageA.getByTestId('submit-name-button').click()
 
-  // Chat is the default landing tab (add-jah-chat) — no tab click needed.
+  // Chat is the default landing tab — no tab click needed.
   await expect(pageA.getByTestId('chat-panel')).toBeVisible({ timeout: 60_000 })
   await expect(jahRow(pageA)).toHaveCount(1)
 

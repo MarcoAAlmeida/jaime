@@ -35,7 +35,7 @@ a mini-notation string. Build it once.
 
 **Approach.** The parser is already installed: `@strudel/transpiler` uses
 acorn, and `@strudel/mini` contains the mini-notation parser. Reuse them;
-do not write a new parser. Decide in `design.md` whether it lives in
+do not write a new parser. Decide whether it lives in
 `shared/` (usable by server and client) or `scripts/`.
 
 **Tests.** Fixture code covering method chains, nested patterns, mini

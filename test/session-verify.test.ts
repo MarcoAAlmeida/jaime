@@ -4,7 +4,7 @@ import { timingSafeEqualStrings } from '../server/auth/crypto'
 import { createSession } from '../server/auth/sessions'
 import { findOrCreateUser } from '../server/auth/users'
 
-// add-session-verify-api — a sibling Worker resolves a `jaime_session`
+// a sibling Worker resolves a `jaime_session`
 // value to an identity over a shared-secret-guarded endpoint, read-only.
 
 const db = env.PATTERNS_DB

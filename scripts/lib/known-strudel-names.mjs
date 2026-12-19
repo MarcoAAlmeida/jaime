@@ -1,7 +1,7 @@
 // The set of names the Strudel docs index knows — every function chunk's
 // title plus its documented synonyms — built from the committed corpus
 // (content/knowledge/strudel.json). Feeds `unknownNames` from
-// shared/strudel (add-strudel-code-analysis design.md Decision 7); the
+// shared/strudel; the
 // shared module never loads the corpus itself.
 
 import { readFileSync } from 'node:fs'

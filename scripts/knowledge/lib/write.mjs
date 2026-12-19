@@ -1,5 +1,5 @@
-// Serializes and writes the committed corpus deterministically
-// (add-strudel-knowledge-corpus task 7.2; design.md decision 8): the same
+// Serializes and writes the committed corpus deterministically:
+// the same
 // input always produces the same bytes, so re-running `knowledge:refresh`
 // against an unchanged submodule is a no-op diff, and a real diff always
 // means something really changed — the same guarantee

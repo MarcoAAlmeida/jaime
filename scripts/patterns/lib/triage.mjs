@@ -5,7 +5,6 @@
 // patterns that produce no events here are "inconclusive", and a Node-only
 // error may be a helper the browser REPL provides. The real-engine check
 // (e2e/pattern-playback.spec.ts, via check.mjs) stays the gate.
-// See openspec/changes/add-pattern-ingestion-skill/design.md, decision 7.
 
 import { createRequire } from 'node:module'
 import { pathToFileURL } from 'node:url'
@@ -114,7 +113,7 @@ export async function createTriage(options = {}) {
 
   return {
     // Reuses this same evaluate()/transpiler rather than a second,
-    // independent engine setup — add-strudel-knowledge-corpus's exact
+    // independent engine setup — the knowledge refresh's exact
     // comparison against Strudel's own recorded example output
     // (refers_to/strudel/test/__snapshots__/examples.test.mjs.snap) needs
     // to reproduce refers_to/strudel/test/runtime.mjs's `queryCode`

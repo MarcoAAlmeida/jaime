@@ -1,6 +1,5 @@
 #!/usr/bin/env node
-// Basic concurrency check for the shared-Durable-Object design (see
-// openspec/changes/add-multi-room-presence/design.md's Risks section):
+// Basic concurrency check for the shared-Durable-Object design:
 // every room shares one DO instance's single-threaded event loop, so
 // this opens N concurrent connections to one room and times how long
 // each takes to receive its room_state — a rough, manual sanity check,
@@ -8,7 +7,7 @@
 // docs/04-roadmap.md frames this ("basic load test... to see how
 // presence broadcast scales before building UI around it").
 //
-// The JAM UI moved under /app/jam/ in add-tools-hub-visual-identity, but
+// The JAM UI moved under /app/jam/, but
 // the realtime endpoint is the server route /room?id=<id> — a WebSocket
 // route, not a page — so it's unchanged and this script needs no new
 // path.

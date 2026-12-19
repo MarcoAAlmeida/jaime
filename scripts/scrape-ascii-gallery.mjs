@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Manual, one-off crawl of asciiart.eu into PATTERNS_DB's `ascii_art`
-// table (add-ascii-overlay, slice 2). NOT run by `npm run deploy` or
+// table. NOT run by `npm run deploy` or
 // `db:migrate:*` — it hits a third-party site ~400 times and should
 // only ever run when an operator explicitly asks for it:
 //
@@ -10,8 +10,6 @@
 // (gitignored) after every subcategory page, so an interrupted run
 // picks back up without re-fetching what it already has. Re-running to
 // completion after a full prior run just re-upserts the same rows.
-//
-// See openspec/changes/add-ascii-overlay/design.md.
 
 import { spawnSync } from 'node:child_process'
 import { existsSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs'

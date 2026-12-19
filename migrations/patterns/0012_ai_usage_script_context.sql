@@ -1,4 +1,4 @@
--- Script-context visibility on `ai_usage` (add-jah-script-context).
+-- Script-context visibility on `ai_usage`.
 --
 -- `script_chars_sent` is the character count actually included in a
 -- reply's context (the room's script, possibly trimmed around the

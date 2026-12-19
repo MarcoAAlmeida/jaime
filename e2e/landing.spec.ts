@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 
-// rebrand-homepage — the landing page pitches a hangout for developers:
+// the landing page pitches a hangout for developers:
 // the tagline, `@jah` as the headline, one primary action into a fresh
 // Composition Room, starter patterns that open in a room, JAM demoted to
 // low-key links, a non-link games notice, and per-icon game-icons credit.

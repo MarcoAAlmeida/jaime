@@ -1,10 +1,10 @@
 import type { User } from '#shared/user'
 
-// `@jah` access resolution (add-admin-console). Effective access is the
+// `@jah` access resolution. Effective access is the
 // per-user `ai_access` grant OR the account's GitHub login being in the
 // `AI_ACCESS_LOGINS` env list — combined here and nowhere else. Features
-// that gate on `@jah` (Phase 1's add-jah-chat) call `hasAiAccess`, never
-// `user.aiAccess` directly. See design.md decisions 1–2.
+// that gate on `@jah` call `hasAiAccess`, never
+// `user.aiAccess` directly.
 
 /** Parse the comma-separated `AI_ACCESS_LOGINS` var into a lowercased set. */
 export function parseAllowlist(raw: string | null | undefined): Set<string> {

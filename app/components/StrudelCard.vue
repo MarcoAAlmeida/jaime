@@ -2,8 +2,7 @@
 import { toStrudelUrl } from '~/lib/strudelShareLink'
 
 // One Strudel snippet as a card: the code (as text, never HTML) with
-// Preview, Copy code and Open in strudel.cc (add-jah-code-cards, design
-// decision 3). Shared by the Pattern library's expanded rows and the
+// Preview, Copy code and Open in strudel.cc. Shared by the Pattern library's expanded rows and the
 // chat's @jah replies — two copies of this markup would drift.
 //
 // The card owns Copy and Open (they depend only on `code`). Preview is

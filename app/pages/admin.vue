@@ -3,7 +3,7 @@ import type { AdminUser, AiUsageRecord } from '#shared/admin'
 
 // `operator` alone, not `auth` — a non-operator (signed in or not) must
 // get the not-found page, never a redirect to sign-in that reveals the
-// route exists (spec: "treated as a missing page").
+// route exists.
 definePageMeta({ layout: 'landing', middleware: 'operator' })
 useSeoMeta({ title: 'Admin — jaime' })
 

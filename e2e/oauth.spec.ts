@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 
-// add-oauth-signin — the OAUTH_E2E flag (.dev.vars) short-circuits the
+// the OAUTH_E2E flag (.dev.vars) short-circuits the
 // GitHub callback with a canned, query-parameterisable profile, so the
 // flow is exercised without real GitHub credentials.
 
@@ -58,7 +58,7 @@ test('a signed-in GitHub user joins rooms with no name prompt, avatar shown', as
   await page.waitForURL(/\/account/)
 
   // Composition Room — straight in, no "what should we call you".
-  // Chat is the default landing tab (add-jah-chat).
+  // Chat is the default landing tab.
   const roomId = `oauth-${Date.now()}`
   await page.goto(`/app/composition/${roomId}`)
   await expect(page.getByTestId('display-name-input')).toHaveCount(0)

@@ -1,5 +1,5 @@
-// Bounds the room's script and the asker's own selection sent to @jah
-// (add-jah-script-context, design.md decisions 3-4): small, deliberate
+// Bounds the room's script and the asker's own selection sent to @jah:
+// small, deliberate
 // caps, tunable via these two constants. Pure function, no I/O — like
 // server/jah/retrieval.ts's own chunk-formatting helpers.
 

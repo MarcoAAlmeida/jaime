@@ -1,5 +1,4 @@
-// Validates every example two ways (add-strudel-knowledge-corpus tasks
-// 6.1-6.4; see design.md decision 6): does it evaluate at all (the same
+// Validates every example two ways: does it evaluate at all (the same
 // headless check `pattern:check --fast` uses), and — for documented
 // function examples — does it produce exactly what Strudel's own test
 // suite recorded for it. Both are reported, never silently dropped.
@@ -115,10 +114,10 @@ export async function checkAgainstStrudelSnapshot(chunk, exampleIndex, snapshotM
 /**
  * Runs both checks over the whole corpus and returns one flat
  * `validation[]` list — every entry names the chunk, the example, and the
- * specific issue (spec: "reported by the example's name and location").
+ * specific issue, by the example's name and location.
  * `queryFn` is optional; when omitted, only playability (not the exact
  * Strudel-snapshot comparison) is checked — a chunk is still fully valid
- * without it, since playability is the primary signal (design.md decision 6).
+ * without it, since playability is the primary signal.
  *
  * @param {object[]} chunks
  * @param {{ triage: object, snapshotText?: string, queryFn?: (code: string) => Promise<string[]> }} options

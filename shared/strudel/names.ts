@@ -34,7 +34,7 @@ function collectPattern(node: EsNode | null | undefined, out: Set<string>): void
 
 /**
  * Every name the script declares, anywhere — collected script-wide rather
- * than per scope (design Decision 5): a parameter that shadows a Strudel
+ * than per scope: a parameter that shadows a Strudel
  * name hides that name everywhere in the script.
  */
 export function collectDeclaredNames(program: EsNode): Set<string> {

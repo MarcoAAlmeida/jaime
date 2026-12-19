@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Playback check — the gate of the add-patterns skill ("nothing is added
-// unless it plays", add-pattern-ingestion-skill, design decision 7).
+// unless it plays").
 //
 //   node scripts/patterns/check.mjs <id> [<id>…]           patterns already in the library
 //   node scripts/patterns/check.mjs --candidates <file|->  candidates (JSON: [{ code, label? }])

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { analyzeStrudel, locateAt, unknownNames } from '../shared/strudel'
 import type { MiniNode, StrudelAnalysis } from '../shared/strudel'
 
-// add-strudel-code-analysis — static analysis of Strudel source. Runs in
+// static analysis of Strudel source. Runs in
 // the Workers pool, which also proves the analysis loads in a Worker.
 
 const slice = (a: StrudelAnalysis, p: { from: number, to: number }) => a.source.slice(p.from, p.to)

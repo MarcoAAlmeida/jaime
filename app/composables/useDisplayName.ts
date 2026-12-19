@@ -3,8 +3,7 @@ const STORAGE_KEY = 'jaime-display-name'
 // A signed-in user's display name comes from their account and persists
 // across sessions and devices. Anonymous users get a sessionStorage
 // name that carries between rooms in this tab but not across a browser
-// restart (identity spec) — see add-identity-and-transport-ui and
-// add-user-auth.
+// restart.
 export function useDisplayName() {
   const { user, updateDisplayName: updateAccountName } = useAuth()
 

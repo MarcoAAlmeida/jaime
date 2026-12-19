@@ -6,7 +6,7 @@ import { fromBase64, toBase64 } from '../shared/compositionProtocol'
 import { findOrCreateUser, setAiAccess } from '../server/auth/users'
 import { issueToken } from '../server/auth/tokens'
 
-// add-jah-chat — the full @jah gating pipeline over a real WebSocket
+// the full @jah gating pipeline over a real WebSocket
 // connection: access, caps, the busy lock, and a
 // real (JAH_E2E-stubbed) discussion reply with its usage record.
 //
@@ -158,13 +158,13 @@ describe('@jah', () => {
     expect(await usageCount(userId)).toBe(1)
   })
 
-  it('never builds script context for the JAH_E2E canned path (add-jah-script-context)', async () => {
-    // Mirrors retrieval's own skip (add-jah-knowledge-retrieval): JAH_E2E
+  it('never builds script context for the JAH_E2E canned path', async () => {
+    // Mirrors retrieval's own skip: JAH_E2E
     // never reaches the model, so there's nothing for a script to ground
     // either — proving the skip is deliberate and observable, the same
     // way retrieval_chunks_used already is. The script/selection actually
     // reaching a *real* reply is proven by a real ad-hoc check instead
-    // (task 7.3) — this environment's JAH_E2E=1 (see this file's own
+    // — this environment's JAH_E2E=1 (see this file's own
     // header comment) makes that path structurally unreachable here.
     const roomId = freshRoomId()
     const { cookie, userId } = await signIn('script-context@example.com')
@@ -228,7 +228,7 @@ describe('@jah', () => {
   })
 })
 
-describe('welcome.jah (uplift-chat-interface)', () => {
+describe('welcome.jah', () => {
   async function joinForWelcome(roomId: string, name: string, cookie?: string) {
     const { ws, next } = await connect(roomId, name, cookie)
     ws.send(JSON.stringify({ t: 'join', role: 'editor', name, color: '#f00', sv: toBase64(Y.encodeStateVector(new Y.Doc())) }))

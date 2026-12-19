@@ -1,16 +1,16 @@
-// Composition Room realtime protocol (add-composition-room).
+// Composition Room realtime protocol.
 //
 // One shared Yjs document per room. Yjs payloads are binary; crossws
 // carries JSON, so every binary field is base64 (Uint8Array <-> base64).
 // Yjs updates for a page of Strudel are tiny, so the ~33% overhead is
 // irrelevant and this sidesteps any binary-passthrough / hibernation
-// question — see design.md decision 2.
+// question.
 
 export type Role = 'editor' | 'viewer'
 
 /**
- * Whether `@jah` can reply to this participant, told once at join
- * (uplift-chat-interface). Informational only — the server's `chat`
+ * Whether `@jah` can reply to this participant, told once at join.
+ * Informational only — the server's `chat`
  * handler stays the authority on gating; this lets the client explain
  * a disabled "to @jah" switch instead of guessing.
  */
@@ -31,7 +31,7 @@ export interface ChatMessage {
   at: number
   /** Profile picture of the sender, server-resolved. Absent for anonymous. */
   avatarUrl?: string
-  /** Knowledge chunks an `@jah` reply was grounded in (add-jah-knowledge-retrieval). Absent for a human message or an ungrounded reply. */
+  /** Knowledge chunks an `@jah` reply was grounded in. Absent for a human message or an ungrounded reply. */
   sources?: Array<{ id: string, title: string, sourceUrl: string | null }>
 }
 
@@ -49,8 +49,7 @@ export type CompositionClientMessage =
   // Evaluate the shared document across the room, aligned to `atCycle`.
   | { t: 'eval', atCycle: number }
   | { t: 'stop' }
-  // `selection` is the sender's own current editor selection, if any
-  // (add-jah-script-context) — text only, no position. Only used when
+  // `selection` is the sender's own current editor selection, if any — text only, no position. Only used when
   // the message is addressed to `@jah` from a sender who can reach it;
   // ignored (never relayed to anyone) otherwise. Omit or leave undefined
   // for no selection — never an empty string.
@@ -59,8 +58,7 @@ export type CompositionClientMessage =
 
 // --- server -> client ---
 export type CompositionServerMessage =
-  // Full initial state. `update` is Y.encodeStateAsUpdate(doc, clientSV)
-  // — the diff to bring the joiner's doc current.
+  // Full initial state. `update` is Y.encodeStateAsUpdate(doc, clientSV) — the diff to bring the joiner's doc current.
   | {
     t: 'welcome'
     clientId: string
@@ -84,7 +82,7 @@ export type CompositionServerMessage =
   | { t: 'chat', message: ChatMessage }
   | { t: 'tempo', bpm: number, cycleStartTimestamp: number }
   | { t: 'clock_pong', clientSendTime: number, serverTime: number }
-  // `@jah` is preparing a reply (add-jah-chat) — sent `true` once a
+  // `@jah` is preparing a reply — sent `true` once a
   // request passes every gate and the model call starts, `false` once
   // the reply lands or is declined. Not sent for a decline that never
   // reaches the model (those are synchronous enough not to need it).

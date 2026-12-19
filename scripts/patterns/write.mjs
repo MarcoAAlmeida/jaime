@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Write curated patterns into content/patterns/*.md — the only thing the
-// add-patterns skill ever changes (add-pattern-ingestion-skill, design 1, 4, 8).
+// add-patterns skill ever changes.
 //
 //   node scripts/patterns/write.mjs <spec.json | -> [--update] [--dry-run]
 //                                   [--no-sync] [--dir <manifest dir>]

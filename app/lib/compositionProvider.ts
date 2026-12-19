@@ -1,7 +1,7 @@
-// Client-side realtime for a Composition Room (add-composition-room).
+// Client-side realtime for a Composition Room.
 // A thin Yjs provider over the /composition WebSocket: relays document
 // updates + awareness, tracks presence / playback / tempo, and keeps a
-// clock offset for phase-locked playback. See design.md decisions 3, 5.
+// clock offset for phase-locked playback.
 
 import type {
   ChatMessage,
@@ -45,7 +45,7 @@ interface Events {
   chat: (message: ChatMessage) => void
   tempo: (clock: CompositionClock) => void
   status: (connected: boolean) => void
-  /** `@jah` is preparing a reply (add-jah-chat) — see `jah_typing`. */
+  /** `@jah` is preparing a reply — see `jah_typing`. */
   jahTyping: (typing: boolean) => void
   /** `@jah`'s availability to this participant, from every `welcome`. */
   jah: (availability: JahAvailability) => void

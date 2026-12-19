@@ -106,7 +106,7 @@ describe('createTriage', () => {
     assert.equal((await triage.check('s("bd*4"')).status, 'error')
   })
 
-  // add-strudel-knowledge-corpus: reproduces
+  // reproduces
   // refers_to/strudel/test/runtime.mjs's queryCode exactly, so a doc
   // example's output here can be diffed against Strudel's own recorded
   // snapshot for it.

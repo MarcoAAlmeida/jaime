@@ -4,8 +4,7 @@ import { afterEach, describe, expect, it } from 'vitest'
 import { DEFAULT_CODE } from '../shared/tracks'
 
 // The Nitro cloudflare-durable preset always addresses one hardcoded
-// instance name ("server") for the whole Worker — see design.md in
-// add-multi-room-presence. Tests that need to reach the Durable
+// instance name ("server") for the whole Worker. Tests that need to reach the Durable
 // Object's storage directly (bypassing the app's own in-memory cache)
 // use this same stub.
 function getDurableObjectStub() {
@@ -494,7 +493,7 @@ describe('persistence', () => {
       cycleStartTimestamp: expect.any(Number),
     })
     // The persisted shape has no `presence` key at all — not an empty
-    // array, absent entirely (see design.md's "never persisted" decision).
+    // array, absent entirely.
     expect(stored).not.toHaveProperty('presence')
   })
 

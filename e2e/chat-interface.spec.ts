@@ -1,7 +1,7 @@
 import type { Browser, BrowserContext, Page } from '@playwright/test'
 import { expect, test } from '@playwright/test'
 
-// uplift-chat-interface — the Composition Room's Chat tab on Nuxt UI's
+// the Composition Room's Chat tab on Nuxt UI's
 // chat components: multi-line input, own/other/@jah styling, Markdown that
 // is safe for anonymous senders, the "to @jah" switch and the model
 // selector placeholder. Server-side @jah gating and the `welcome.jah`

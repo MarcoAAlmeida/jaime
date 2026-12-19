@@ -1,12 +1,10 @@
-// The model call (add-jah-eval-harness task 4.1). `createModelCaller` is the
+// The model call. `createModelCaller` is the
 // only part of this module that touches the network — it wraps the same
 // remote Workers AI binding scripts/jah-prompt-eval.mjs uses, with the same
 // model server/jah/reply.ts uses for real @jah replies (kept honest by the
-// drift-guard test, model-drift.test.mjs), and its ungrounded system prompt
-// — `buildSystemPrompt()` with no context blocks, byte-identical to
+// drift-guard test, model-drift.test.mjs), and its ungrounded system prompt — `buildSystemPrompt()` with no context blocks, byte-identical to
 // `JAH_SYSTEM_PROMPT` — matching the committed baseline (baseline.json).
-// Comparing against a *grounded* prompt (add-jah-knowledge-retrieval task
-// 6.2) is a deliberate, separate re-run, not this module's job.
+// Comparing against a *grounded* prompt is a deliberate, separate re-run, not this module's job.
 // `runSamples` is pure orchestration: it takes `call` as an argument, so it
 // is tested with an injected fake and needs neither a model nor a network.
 
@@ -26,7 +24,7 @@ export const MODEL = '@cf/meta/llama-3.3-70b-instruct-fp8-fast'
  * a `(message) => Promise<string>` caller — one user message, no AI
  * Gateway (a measurement should not pollute production logs).
  *
- * `grounded` (add-jah-knowledge-retrieval task 6.2): when true, each call
+ * `grounded`: when true, each call
  * first runs the real `retrieveContext` (needs `env.PATTERNS_DB`/
  * `env.VECTORIZE` too — see jah-prompt-eval.wrangler.jsonc) the same way
  * `handleJahMention` does, and grounds the system prompt in what it
@@ -35,7 +33,7 @@ export const MODEL = '@cf/meta/llama-3.3-70b-instruct-fp8-fast'
  * `JAH_SYSTEM_PROMPT` is used as-is, matching `buildSystemPrompt()` with
  * no context blocks byte-for-byte.
  *
- * A case with a `script` (add-jah-script-context task 7.4) also gets the
+ * A case with a `script` also gets the
  * room's script — and its `selection`, when present — through the real
  * `buildScriptContext`, the same bounding a live mention applies. A case
  * without one gets no script section at all, so the pre-existing cases'

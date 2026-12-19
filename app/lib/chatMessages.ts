@@ -1,7 +1,7 @@
 import type { ChatMessage } from '#shared/compositionProtocol'
 
 // Maps the room's chat log (the wire `ChatMessage`s) onto the shape Nuxt
-// UI's <UChatMessages> renders (uplift-chat-interface). Purely client-side:
+// UI's <UChatMessages> renders. Purely client-side:
 // the wire format is unchanged, so nothing here couples the protocol to a
 // UI library.
 
@@ -41,8 +41,7 @@ function initial(name: string): string {
 
 /**
  * A message's text, with a trailing markdown "Sources: ..." line when
- * `sources` is non-empty (add-jah-knowledge-retrieval design decision 5)
- * — a deliberate v1 placeholder, rendered by the chat's existing markdown
+ * `sources` is non-empty — a deliberate v1 placeholder, rendered by the chat's existing markdown
  * support with no new component or protocol awareness in the template.
  */
 function withSources(text: string, sources: ChatMessage['sources']): string {
@@ -54,7 +53,7 @@ function withSources(text: string, sources: ChatMessage['sources']): string {
 /**
  * `own` is decided by clientId — a reconnect gets a new one, so this
  * connection's earlier messages replayed in `welcome` show as others'
- * (design decision 2; accepted for v1).
+ * (accepted for v1).
  */
 export function toChatMessages(
   chat: readonly ChatMessage[],

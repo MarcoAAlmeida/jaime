@@ -1,5 +1,5 @@
 // The "Preview" state machine shared by the Pattern library and the
-// chat's @jah code cards (add-jah-code-cards, design decision 3),
+// chat's @jah code cards,
 // extracted unchanged from the library page. It sits over the
 // `audioEngine` module singleton, so "one preview at a time" holds across
 // every user of it on a page.

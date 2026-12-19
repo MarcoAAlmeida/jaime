@@ -1,5 +1,5 @@
-// A tiny stand-in for a Strudel package source file (add-strudel-knowledge-corpus
-// task 1.1). Documents what scripts/knowledge/__fixtures__/doc.json below is
+// A tiny stand-in for a Strudel package source file.
+// Documents what scripts/knowledge/__fixtures__/doc.json below is
 // the result of running Strudel's own `jsdoc`/`jsdoc-json` against — the
 // fixture tests never actually run jsdoc, they inject doc.json directly, but
 // this file is what a human reads to see why it looks the way it does.
@@ -20,7 +20,7 @@ export function rev(pat) {
 }
 
 // No JSDoc comment at all — jsdoc-json produces no doclet for this, and it
-// is exactly the kind of export undocumented.json (task 7.1's fixture)
+// is exactly the kind of export undocumented.json (its fixture)
 // would list.
 export function mystery(pat) {
   return pat

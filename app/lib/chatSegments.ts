@@ -1,7 +1,7 @@
 import { parseChatMarkdown } from './chatMarkdown'
 
-// Splits an @jah reply into text and code segments (add-jah-code-cards,
-// design decision 2). The chat shows text through `ChatMarkdown` as today
+// Splits an @jah reply into text and code segments.
+// The chat shows text through `ChatMarkdown` as today
 // and each Strudel fence as a card. Pure and tolerant: the model's
 // formatting is not guaranteed, so slips are absorbed here rather than
 // asked of the prompt.

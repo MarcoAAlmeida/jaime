@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test'
 
 // Real audio check: playing a JAM track actually schedules Web Audio
 // nodes, not just flips a "Playing" badge. Guards the engine swap
-// (add-strudel-parity) against "looks like it plays but is silent".
+// against "looks like it plays but is silent".
 test.use({ launchOptions: { args: ['--autoplay-policy=no-user-gesture-required'] } })
 test.describe.configure({ retries: 2 })
 

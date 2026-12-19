@@ -1,16 +1,14 @@
 #!/usr/bin/env node
 // Turns Strudel's own documentation (refers_to/strudel, at its pinned
 // commit) into content/knowledge/strudel.json — the deliberate, manual
-// refresh add-strudel-knowledge-corpus adds. NEVER run by `npm test`,
-// `npm run deploy`, or CI (spec: "Refreshing Is A Deliberate, Offline-Safe,
-// Developer-Run Act"). See design.md decision 9 for the pipeline order and
+// refresh. NEVER run by `npm test`, `npm run deploy`, or CI: refreshing
+// is a deliberate, offline-safe, developer-run act. See
 // docs/99-archive/jah-intelligence/phase-1-knows-strudel.md for context.
 //
 //   node scripts/knowledge/refresh.mjs [--skip-submodule-update] [--out <file>]
 //
 // The first real run does a one-time `git submodule update --init` and a
-// one-time `npm install` scoped to refers_to/strudel's own node_modules
-// (design.md decision 3) — both no-cost, no-CI-impact, one-time steps.
+// one-time `npm install` scoped to refers_to/strudel's own node_modules — both no-cost, no-CI-impact, one-time steps.
 
 import { execFile } from 'node:child_process'
 import { readFileSync } from 'node:fs'

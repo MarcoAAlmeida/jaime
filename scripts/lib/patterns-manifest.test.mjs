@@ -108,7 +108,7 @@ describe('readManifest', () => {
   })
 })
 
-describe('code fidelity (add-pattern-ingestion-skill)', () => {
+describe('code fidelity', () => {
   const wrap = (fence, code, info = 'strudel') => `---
 title: T
 source_url: https://example.com/x
@@ -235,7 +235,7 @@ describe('toReconcileSql', () => {
     // vitest test-DB seed (test/apply-migrations.ts) and D1's exec()
     // binding split their input on '\n' to find statement boundaries,
     // so a raw embedded newline would corrupt one INSERT into
-    // unparseable fragments (caught while implementing add-jah-chat,
+    // unparseable fragments (caught
     // via "Birds of a Feather"'s /* ... */-commented multi-line code).
     const multiline = [{ ...entries[0], code: '/*\n@title X\n*/\nsetcps(1)\nstack(\n  s("bd")\n)' }]
     const sql = toReconcileSql(multiline)

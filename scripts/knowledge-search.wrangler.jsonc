@@ -1,6 +1,6 @@
 {
-  // Minimal config for scripts/sync-knowledge.mjs's embedding phase
-  // (add-knowledge-search): only the bindings it needs to call Workers AI
+  // Minimal config for scripts/sync-knowledge.mjs's embedding phase:
+  // only the bindings it needs to call Workers AI
   // and Vectorize from Node via wrangler's getPlatformProxy. Loading the
   // app's own wrangler.jsonc would drag in its Durable Object, D1 and
   // assets bindings — mirrors scripts/jah-prompt-eval.wrangler.jsonc.
@@ -9,7 +9,7 @@
   // Both have no local simulation at all; `getPlatformProxy` needs `remote:
   // true` on each binding itself (not just its own `remoteBindings` option)
   // or every call throws "Binding ... needs to be run remotely" — this bit
-  // add-knowledge-search's first real deploy (CI build 00c6e910, 2026-09-24).
+  // the first real deploy of knowledge search (CI build 00c6e910, 2026-09-24).
   "ai": { "binding": "AI", "remote": true },
   "vectorize": [
     { "binding": "VECTORIZE", "index_name": "jaime-knowledge", "remote": true }

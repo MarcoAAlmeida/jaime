@@ -1,8 +1,8 @@
 // Ensures refers_to/strudel is checked out at its pinned commit, and that
-// the submodule's own jsdoc/jsdoc-json tooling is installed inside it
-// (add-strudel-knowledge-corpus tasks 2.1-2.2). Every real git/npm call
+// the submodule's own jsdoc/jsdoc-json tooling is installed inside it.
+// Every real git/npm call
 // goes through an injectable `exec`, so tests never touch the network or
-// the real submodule — see design.md decisions 2-3.
+// the real submodule.
 
 import { execFile } from 'node:child_process'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
@@ -29,8 +29,7 @@ async function defaultExec(cmd, args, opts) {
 }
 
 /**
- * Checks out `refers_to/strudel` at its pinned commit if it isn't already
- * — `git submodule status` prefixes a line with `-` when uninitialized or
+ * Checks out `refers_to/strudel` at its pinned commit if it isn't already — `git submodule status` prefixes a line with `-` when uninitialized or
  * `+` when checked out at a different commit than the index; only a
  * leading space means "already at the pin". Throws a clear error if git
  * itself is unavailable or the submodule isn't registered.

@@ -2,7 +2,7 @@ import type { Page } from '@playwright/test'
 import { expect, test } from '@playwright/test'
 import { toStrudelUrl } from '../app/lib/strudelShareLink'
 
-// add-jah-code-cards (JAH_E2E) — @jah's fenced Strudel code appears as a
+// @jah code cards (JAH_E2E) — @jah's fenced Strudel code appears as a
 // card with Preview / Copy code / Open in strudel.cc; previewing pauses the
 // room for everyone for at most 5 seconds. The model is stubbed: the canned
 // reply carries the fenced block below, so nothing here depends on (or

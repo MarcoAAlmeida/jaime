@@ -2,8 +2,7 @@
 // into the SQL that reconciles PATTERNS_DB to it. Plain ESM, imported by
 // both scripts/sync-patterns.mjs and vitest.config.ts.
 //
-// See openspec/changes/add-content-authoring/design.md (decisions 1, 3, 5)
-// and content/patterns/README.md.
+// See content/patterns/README.md.
 
 import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'

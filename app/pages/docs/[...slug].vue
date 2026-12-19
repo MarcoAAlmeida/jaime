@@ -8,7 +8,7 @@ const { data: page } = await useAsyncData(`docs-${route.path}`, async () => {
   const doc = await queryCollection('docs').path(route.path).first()
   if (doc?.authRequired && !user.value) {
     // Serve metadata only — the prose must not reach an anonymous
-    // request (docs-shell spec).
+    // request.
     return { ...doc, body: { type: 'minimal', value: [] }, locked: true }
   }
   return doc ? { ...doc, locked: false } : doc

@@ -20,7 +20,7 @@ describe('generateJahReply', () => {
     expect(calls).toHaveLength(0)
   })
 
-  it('with JAH_E2E set, contextBlocks are accepted but the canned reply is unaffected (add-jah-knowledge-retrieval)', async () => {
+  it('with JAH_E2E set, contextBlocks are accepted but the canned reply is unaffected', async () => {
     const reply = await generateJahReply({ ...env, JAH_E2E: '1' }, [{ role: 'user', content: 'hi' }], ['some retrieved context'])
     expect(reply.text).toMatch(/canned/i)
   })
@@ -44,7 +44,7 @@ describe('JAH_SYSTEM_PROMPT', () => {
 })
 
 describe('buildSystemPrompt', () => {
-  it('with no context blocks, is byte-identical to JAH_SYSTEM_PROMPT (add-jah-knowledge-retrieval)', () => {
+  it('with no context blocks, is byte-identical to JAH_SYSTEM_PROMPT', () => {
     expect(buildSystemPrompt()).toBe(JAH_SYSTEM_PROMPT)
     expect(buildSystemPrompt([])).toBe(JAH_SYSTEM_PROMPT)
   })
@@ -63,7 +63,7 @@ describe('buildSystemPrompt', () => {
     expect(prompt).toMatch(/playing example is always welcome/i)
   })
 
-  it('with no scriptContext, is still byte-identical to JAH_SYSTEM_PROMPT (add-jah-script-context)', () => {
+  it('with no scriptContext, is still byte-identical to JAH_SYSTEM_PROMPT', () => {
     expect(buildSystemPrompt([])).toBe(JAH_SYSTEM_PROMPT)
     expect(buildSystemPrompt([], undefined)).toBe(JAH_SYSTEM_PROMPT)
   })

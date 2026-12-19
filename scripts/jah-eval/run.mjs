@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Measures @jah against the committed case set, for real, against the real
-// model (add-jah-eval-harness). NOT part of `npm test` or CI — it spends
+// model. NOT part of `npm test` or CI — it spends
 // real (tiny) money. See ./README.md for the full command reference.
 //
 //   npx wrangler login                     # once; Workers AI is a remote binding
@@ -8,14 +8,14 @@
 //                                  [--out <file>] [--save-baseline] [--compare] [--grounded]
 //   node scripts/jah-eval/run.mjs --validate   # no model call; checks the case set itself
 //
-// --grounded (add-jah-knowledge-retrieval task 6.2) runs each case through
+// --grounded runs each case through
 // the real retrieveContext first, the same call shape a live @jah mention
 // makes — compare its report against baseline.json (recorded ungrounded)
 // to see what grounding changed. Never saved as the baseline itself
 // (--save-baseline is for the ungrounded, Phase 0 measurement).
 //
-// See docs/99-archive/jah-intelligence/phase-0-foundations.md and
-// openspec/changes/add-jah-eval-harness/design.md for what this measures and why.
+// See docs/99-archive/jah-intelligence/phase-0-foundations.md for what
+// this measures and why.
 
 import { fileURLToPath } from 'node:url'
 import { dirname, join } from 'node:path'

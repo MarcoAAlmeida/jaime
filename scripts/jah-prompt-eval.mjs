@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// Measures `@jah`'s system prompt against the REAL model (add-jah-code-cards
-// design decision 1). Not part of `npm test` — it spends real (tiny) money:
+// Measures `@jah`'s system prompt against the REAL model.
+// Not part of `npm test` — it spends real (tiny) money:
 // about $0.06 for the defaults (14 questions x 2 samples x 3 variants).
 //
 //   npx wrangler login          # once; Workers AI is a remote binding
@@ -64,7 +64,7 @@ const VARIANTS = {
 }
 
 // fences/balanced/REAL_PACKS/UNLOADED_SOUNDS/score moved to
-// jah-eval/lib/replies.mjs (add-jah-eval-harness task 1.1/1.2) so the eval
+// jah-eval/lib/replies.mjs so the eval
 // harness scores replies the same way this script always has.
 
 const arg = (name, fallback) => {

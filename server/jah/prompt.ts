@@ -1,6 +1,5 @@
 // `@jah`'s system prompt — identity, house style, and a hand-written
-// Strudel cheatsheet, always in context (add-jah-chat design decision
-// 5). Kept here as a single constant so tuning it never touches
+// Strudel cheatsheet, always in context. Kept here as a single constant so tuning it never touches
 // routing, gating, or the model-call plumbing.
 
 const IDENTITY = `You are @jah, a Strudel live-coding assistant embedded in jaime's
@@ -63,7 +62,7 @@ Transport:
 - setcps(n) — cycles per second (tempo)
 - $: — start a named, independently-evaluated pattern in the doc`
 
-// add-jah-code-cards design decision 1: the chat turns a fenced,
+// The chat turns a fenced,
 // `strudel`-labelled block in a reply into a playable card. The wording
 // was measured against the real model (scripts/jah-prompt-eval.mjs) —
 // keep it short and specific: a general "load whatever pack is needed"
@@ -81,7 +80,7 @@ export const JAH_BASE_PROMPT = `${IDENTITY}\n\n${STYLE}\n\n${CHEATSHEET}`
 
 /**
  * The room's script (and, when the asker has one, their selection)
- * given to a reply (add-jah-script-context). `script`/`selection` are
+ * given to a reply. `script`/`selection` are
  * already-bounded plain text (see `server/jah/scriptContext.ts`) —
  * this module only formats them into prompt text.
  */
@@ -104,8 +103,8 @@ function scriptSection(ctx?: ScriptContext): string {
 
 /**
  * Builds the full system prompt, optionally with the room's script
- * (add-jah-script-context) and a reference section built from retrieved
- * knowledge (add-jah-knowledge-retrieval). With neither, the output is
+ * and a reference section built from retrieved
+ * knowledge. With neither, the output is
  * byte-identical to what `JAH_SYSTEM_PROMPT` has always been — Phase 0's
  * original guarantee for this seam, so every existing test asserting on
  * `JAH_SYSTEM_PROMPT` keeps passing unmodified.

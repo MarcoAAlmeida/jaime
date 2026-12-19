@@ -2,10 +2,7 @@
 
 Measures how good `@jah`'s answers are, against the real model, so every
 later change to `@jah` (see `docs/99-archive/jah-intelligence/`) can be
-judged against a number instead of an opinion. Full behaviour contract:
-`openspec/specs/jah-eval/spec.md` (once synced) or
-`openspec/changes/add-jah-eval-harness/specs/jah-eval/spec.md` until then.
-Design decisions: `openspec/changes/add-jah-eval-harness/design.md`.
+judged against a number instead of an opinion.
 
 **It costs real (tiny) amounts of money and is never run by `npm test` or
 CI.** Run it yourself, when you want a number.

@@ -1,8 +1,7 @@
 let storage: DurableObjectStorage | undefined
 
 // Set once, synchronously, by server/plugins/durable-storage.ts's
-// cloudflare:durable:init hook — see design.md in
-// openspec/changes/add-room-persistence for why that timing is safe.
+// cloudflare:durable:init hook, before any request can read it.
 export function setDurableStorage(value: DurableObjectStorage) {
   storage = value
 }

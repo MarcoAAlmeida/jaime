@@ -1,7 +1,7 @@
 import type { Page } from '@playwright/test'
 import { expect, test } from '@playwright/test'
 
-// add-strudel-parity — JAM tracks run the full StrudelMirror engine:
+// JAM tracks run the full StrudelMirror engine:
 // mini-notation event highlight, $: documents, pattern-driven visuals.
 test.use({ launchOptions: { args: ['--autoplay-policy=no-user-gesture-required'] } })
 test.describe.configure({ retries: 2 })

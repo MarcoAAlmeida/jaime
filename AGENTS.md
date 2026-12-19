@@ -52,14 +52,13 @@ does today, and this section is orientation. What exists:
 
 ## Source of truth
 
-- `openspec/specs/` — current behavior contracts, by capability
-- `openspec/changes/` — in-flight work, one OpenSpec change per unit of
-  work (finished ones move to `openspec/changes/archive/`)
-- `docs/04-roadmap/index.md` — the roadmap for all three repos; planned
-  work, not current behavior
+- The code and its tests (`test/`, `e2e/`) — current behavior
+- `docs/04-roadmap/index.md` — the roadmap for all three repos: goals and
+  decisions, not current behavior
+- The Trello board — tasks (see "jaime universe" below)
 - `docs/index.md` maps the docs; `docs/01-overview/` and
-  `docs/02-architecture/` are background; treat them as informative, not
-  authoritative — if they conflict with `openspec/specs/`, the spec wins.
+  `docs/02-architecture/` are background; if they conflict with the code,
+  the code wins.
 
 Archive folders are ignored (see "jaime universe" below).
 
@@ -81,9 +80,12 @@ AGENTS.md files; change it in all three at once.
 - **Same docs layout** in every repo: `docs/index.md`, `01-overview/`,
   `02-architecture/`, `03-knowledge/` (lessons, research, references),
   `04-roadmap/` (the roadmap in jaime; a pointer elsewhere), `99-archive/`.
-- **Ignore every archive folder** (`docs/99-archive/`,
-  `openspec/changes/archive/`): frozen history, not current scope. Do not
-  read, search, cite or act on it, and do not edit it, unless asked.
+- **Tasks** live on the Trello board "jaime.stream" (private), one card
+  per workstream or task, labelled by repo. The roadmap keeps goals and
+  decisions.
+- **Ignore every archive folder** (`docs/99-archive/`): frozen history,
+  not current scope. Do not read, search, cite or act on it, and do not
+  edit it, unless asked.
 - **`refers_to/`** holds the other two repos, plus any outside code this
   repo reads (jaime: Strudel, Hydra, airton), as git submodules with
   `update = none`, so a plain clone, `git submodule update`, CI and deploys
@@ -95,7 +97,6 @@ AGENTS.md files; change it in all three at once.
   `git submodule update --init --checkout --remote --depth 1 refers_to/<repo>`,
   and `git submodule deinit -f refers_to/<repo>` when done. Build and test
   tools exclude `refers_to/`.
-
 
 ## App
 
@@ -117,7 +118,7 @@ leaving it as pre-existing.
 
 ## Branching and deploys
 
-Single branch, `main`; OpenSpec commands run on `main`. Cloudflare
+Single branch, `main`. Cloudflare
 Workers Builds is connected to `MarcoAAlmeida/jaime`: **every push to
 `main` runs `npm test` and then `npm run deploy`** (a failing test
 stops the deploy). So a push is a deploy, and the policy follows from
@@ -125,14 +126,13 @@ that:
 
 - Commit locally as often as needed; local commits are free. Do not
   push per fix.
-- Push when a change is archived (the `spec: Sync …; archive …`
-  commit), which carries everything committed since the last push.
+- Push when a task (a Trello card) is done, which carries everything
+  committed since the last push.
 - To try something in the real environment before then, run
   `npm run deploy` locally (it does not run the tests, and ships the
   working tree, committed or not).
-- Before the archive push, run `npm test` locally — the push is the
-  first time CI runs the suite, and a failure there leaves the archive
-  commit un-deployed.
+- Before that push, run `npm test` locally — the push is the first time
+  CI runs the suite, and a failure there leaves the work un-deployed.
 - Non-production branch builds are enabled (they run the tests and a
   no-op deploy), but no branches are used today.
 
@@ -156,14 +156,8 @@ for now (the new design system replaces both; see the roadmap).
 
 ## Commits
 
-Past tense, typed by SDD lifecycle stage, not by code shape:
+Past tense, one of three types:
 
-- `spec:` — planning artifacts landed (proposal/design/specs/tasks), no
-  code changed yet
-- `impl:` — implementation done and tested locally
-- `fix:` — correction only testable after deployment
-- `chore:` — anything outside the spec→impl→fix arc
-
-One `spec:` commit per change before touching code, one `impl:` commit
-once it works locally, `fix:` commits after if deploy-only behavior needs
-correcting.
+- `feat:` — new or changed behavior, tested locally
+- `fix:` — a correction to behavior
+- `chore:` — anything else: docs, content, config, tooling

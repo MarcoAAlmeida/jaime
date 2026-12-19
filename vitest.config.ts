@@ -6,12 +6,12 @@ import { buildReconcileSql } from './scripts/lib/patterns-manifest.mjs'
 export default defineConfig(async () => {
   // The pool provisions empty local D1 databases per test run; hand the
   // PATTERNS_DB migrations (schema) to a setup file that applies them
-  // before any test. See openspec/changes/add-pattern-library.
+  // before any test.
   const patternsMigrations = await readD1Migrations('migrations/patterns')
   // The curated catalog lives in content/patterns/*.md, not a migration —
   // reconcile the test DB to it the same way `npm run deploy` does.
   const patternsSeedSql = buildReconcileSql()
-  // Same idea for the knowledge corpus (add-knowledge-store): reconcile
+  // Same idea for the knowledge corpus: reconcile
   // the real committed content/knowledge/strudel.json, so
   // test/knowledge-catalog.test.ts (and anything later) queries the real
   // corpus rather than a hand-built fixture, and the real reconcile SQL
@@ -26,7 +26,7 @@ export default defineConfig(async () => {
     test: {
       // e2e/ is @playwright/test; scripts/ holds `node --test` files that
       // use node: builtins — neither runs under the workers pool.
-      // refers_to/ holds vendored git submodules (add-strudel-knowledge-corpus
+      // refers_to/ holds vendored git submodules (the knowledge refresh
       // initializes refers_to/strudel for real) — their own test suites are
       // not ours to run; without this, once a submodule is checked out,
       // vitest's default glob silently starts sweeping up and failing on

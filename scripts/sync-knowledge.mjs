@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 // Reconcile the knowledge corpus in PATTERNS_DB to content/knowledge/
 // strudel.json, then (on --remote only) embed and upsert into the
-// Vectorize semantic index (add-knowledge-search). Run automatically by
+// Vectorize semantic index. Run automatically by
 // `npm run deploy` (--remote) and `npm run db:migrate:local` (--local);
 // re-run by hand with `node scripts/sync-knowledge.mjs [--remote]`.
 //
-// The D1 phase is structurally identical to scripts/sync-patterns.mjs —
-// see openspec/changes/add-knowledge-store/design.md — except it does
+// The D1 phase is structurally identical to scripts/sync-patterns.mjs,
+// except it does
 // not echo the full SQL to the console first: at ~1,400 chunks it would
 // be several hundred KB of CI log noise every deploy, unlike the small
 // pattern manifest.
@@ -59,7 +59,7 @@ console.log('\n✔ knowledge corpus reconciled')
 if (!remote) {
   // No local Vectorize exists to embed into (it has no local-dev mode at
   // all), and a local sync or the test suite must never need Workers AI
-  // network access or `wrangler login` — see design.md decision 3.6.
+  // network access or `wrangler login`.
   process.exit(0)
 }
 

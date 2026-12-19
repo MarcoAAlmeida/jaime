@@ -4,9 +4,9 @@ import { isOperator } from '#shared/operator'
 import { getCurrentUser } from './auth'
 
 /**
- * The operator, or a 404 for anyone else (add-admin-console). 404 not
- * 403 — `/admin` must not acknowledge it exists to non-operators
- * (design.md decision 4). Every `/api/admin/*` handler calls this
+ * The operator, or a 404 for anyone else. 404 not
+ * 403 — `/admin` must not acknowledge it exists to non-operators.
+ * Every `/api/admin/*` handler calls this
  * first; the page middleware is UX, not the security boundary.
  */
 export async function requireOperator(event: H3Event): Promise<User> {

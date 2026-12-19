@@ -1,5 +1,4 @@
--- Catalog context — user accounts + passwordless auth. See
--- openspec/changes/add-user-auth/design.md (decision 3).
+-- Catalog context — user accounts + passwordless auth.
 
 CREATE TABLE users (
   id                   TEXT PRIMARY KEY,       -- nanoid

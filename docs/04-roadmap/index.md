@@ -48,8 +48,8 @@ more games on top of it. Two parts:
 | 1 | Repo setup: common docs layout, archived plans, one roadmap, shared AGENTS.md section, `refers_to/` mesh | all three | done 2026-12-18 |
 | 2 | Pick jah's canon character sheet from the attempts | boterie | done 2026-12-18 (`boterie/studio/characters/jah/canon.md`) |
 | 3 | Design system: palette (dark first, light too), type, mascot use, tokens | Design System artifact, then `jaime/design/tokens` | in progress |
-| 4 | Showcase home page | jaime (OpenSpec change) | not started |
-| 5 | Restyle the existing pages (Composition Room, Pattern Library, articles, docs, account) | jaime (OpenSpec changes) | not started |
+| 4 | Showcase home page | jaime | not started |
+| 5 | Restyle the existing pages (Composition Room, Pattern Library, articles, docs, account) | jaime | not started |
 | 6 | Bring the new look to games.jaime.stream | jaime-games | not started, if in scope |
 
 ## Part 2: games (remaining days)
@@ -59,9 +59,8 @@ one overarching game that strings some of them into a storyline.
 
 ## Tracking
 
-Implementation is tracked where each repo already tracks it: OpenSpec
-changes in jaime and jaime-games, session files in `boterie/studio/sessions/`.
-Each one names the workstream it serves. This page keeps only status,
+Implementation is tracked on the Trello board (below), plus session files
+in `boterie/studio/sessions/` for GPU work. This page keeps only status,
 decisions and open questions.
 
 The state of the work across the three repos is on the Trello board

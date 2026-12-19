@@ -1,11 +1,11 @@
--- Strudel documentation knowledge chunks (add-knowledge-store), reconciled
+-- Strudel documentation knowledge chunks, reconciled
 -- from content/knowledge/strudel.json on every deploy
 -- (scripts/sync-knowledge.mjs) — the same pattern patterns/pattern_tags
--- already use for the curated pattern catalog. See design.md decision 1.
+-- already use for the curated pattern catalog.
 --
 -- Nothing else writes these tables, so a chunk id absent from the
 -- corpus file is simply pruned; there is no `origin` column to guard
--- the prune the way `patterns` needs one (see design.md, Risks).
+-- the prune the way `patterns` needs one.
 
 CREATE TABLE knowledge_chunks (
   id         TEXT PRIMARY KEY,
@@ -26,7 +26,7 @@ CREATE TABLE knowledge_chunk_tags (
 
 CREATE INDEX idx_knowledge_chunk_tags_tag ON knowledge_chunk_tags(tag);
 
--- A function chunk's alternate names (add-strudel-knowledge-corpus's
+-- A function chunk's alternate names (JSDoc
 -- @synonyms) — looking one up resolves to the same chunk as its id.
 CREATE TABLE knowledge_chunk_synonyms (
   chunk_id TEXT NOT NULL REFERENCES knowledge_chunks(id),
@@ -36,8 +36,7 @@ CREATE TABLE knowledge_chunk_synonyms (
 
 CREATE INDEX idx_knowledge_chunk_synonyms_synonym ON knowledge_chunk_synonyms(synonym);
 
--- `types` is a JSON array of type-name strings (e.g. ["number","Pattern"])
--- — D1/SQLite has no array column. Unread until add-jah-knowledge-retrieval.
+-- `types` is a JSON array of type-name strings (e.g. ["number","Pattern"]) — D1/SQLite has no array column.
 CREATE TABLE knowledge_chunk_params (
   chunk_id    TEXT NOT NULL REFERENCES knowledge_chunks(id),
   position    INTEGER NOT NULL,

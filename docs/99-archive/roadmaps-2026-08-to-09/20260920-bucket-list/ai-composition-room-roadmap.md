@@ -2,7 +2,7 @@
 
 One roadmap, no phase number. Held until Composition Room's
 implementation is done, not just spec'd — this is what comes right
-after. Three OpenSpec changes, ordered by dependency; your recent pace
+after. Three changes, ordered by dependency; your recent pace
 (4 changes landed in a single day, `08-30`) suggests this whole list is
 close to a few days.
 
@@ -12,7 +12,7 @@ close to a few days.
 
 **Context**: the room's `chat` message type already exists
 (`shared/compositionProtocol.ts`) as ephemeral human-to-human text.
-Per `proposal.md`, the AI's job here is to become another participant
+The AI's job here is to become another participant
 in that same channel — not a new UI surface. No LLM binding exists yet;
 `wrangler.jsonc` has no `AI` or AI Gateway entry.
 
@@ -26,7 +26,7 @@ in that same channel — not a new UI surface. No LLM binding exists yet;
   quality, plus AI Gateway gives caching/rate-limiting/analytics for
   free. Trade-off: external API cost, a stored secret to manage, one
   more moving part outside Cloudflare's own stack.
-- Pick one and record it as a decision, the same way `design.md` did
+- Pick one and record it as a decision, the same way the design did
   for Yjs vs. `@codemirror/collab` — don't let it become an implicit
   default because Workers AI happened to be the easy path.
 

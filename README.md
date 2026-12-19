@@ -33,4 +33,4 @@ rooms, D1 for content and data, Workers AI for `@jah`.
 ## Project docs
 
 - [`AGENTS.md`](./AGENTS.md) — orientation, conventions, deploy policy
-- [`openspec/specs/`](./openspec/specs/) — what the app does, by capability
+- [`docs/index.md`](./docs/index.md) — background docs and the roadmap

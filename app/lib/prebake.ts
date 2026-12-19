@@ -1,4 +1,4 @@
-// Engine setup shared by every editor instance (add-strudel-parity).
+// Engine setup shared by every editor instance.
 // Mirrors strudel.cc's own prebake (packages/repl/prebake.mjs): eval
 // scopes, the synth voices, the GM soundfont voices, the default sample
 // map, and the drum-machine bank aliases. Memoised — the returned
@@ -45,11 +45,10 @@ async function loadBank(url: string): Promise<void> {
 // hosts for its own visual gutter (Composition Room, JAM). The Pattern
 // Library's standalone preview (audioEngine.ts) never mounts a
 // CodeMirror instance, so those methods were simply missing there: any
-// curated pattern chaining one (e.g. Birds of a Feather's
-// ._pitchwheel(...)) threw "is not a function" on Preview despite
-// evaluating fine as a Composition Room starter (add-favorite-patterns
-// migrated it into the shared catalog, which is what first exercised
-// this path). Registered here — shared by every prebake() consumer —
+// curated pattern chaining one (e.g. Birds of a Feather's.
+// _pitchwheel(...)) threw "is not a function" on Preview despite
+// evaluating fine as a Composition Room starter (moving it into the
+// shared catalog is what first exercised this path). Registered here — shared by every prebake() consumer —
 // against a detached canvas: the draw happens, just nowhere visible,
 // which is fine, since nothing outside the real editor surfaces
 // per-widget UI anyway. Mirrors @strudel/codemirror/widget.mjs's own

@@ -6,4 +6,3 @@ cite it or act on it unless asked. The current roadmap is
 
 - `jah-intelligence/`: the `@jah` intelligence roadmap (archived 2026-12-18)
 - `roadmaps-2026-08-to-09/`: roadmaps and plans from August–September 2026
-- `openspec-adoption/`: how the project moved to OpenSpec

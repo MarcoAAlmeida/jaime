@@ -1,6 +1,5 @@
 // Whether a chat message addresses `@jah` — a pure function, called
-// before any account, cap, or model work (add-jah-chat design decision
-// 6), so an unaddressed message costs nothing beyond this check.
+// before any account, cap, or model work, so an unaddressed message costs nothing beyond this check.
 
 import type { JahAvailability } from '../../shared/compositionProtocol'
 
@@ -21,7 +20,7 @@ export function classifyMention(text: string): MentionClassification {
 }
 
 /**
- * The kill switch (design decision 3): `JAH_ENABLED` must be exactly
+ * The kill switch: `JAH_ENABLED` must be exactly
  * `'1'`, OR `JAH_E2E` is set (so a single flag fully unlocks `@jah`
  * for local dev/e2e, matching the `AUTH_E2E`/`OAUTH_E2E` precedent).
  * A pure function over the two flags so this one-line decision is
@@ -35,8 +34,8 @@ export function isJahEnabled(env: { JAH_ENABLED?: string, JAH_E2E?: string }): b
 }
 
 /**
- * What to tell a joining participant about `@jah` (uplift-chat-interface
- * design decision 6). Precedence matters and is the point of extracting
+ * What to tell a joining participant about `@jah`.
+ * Precedence matters and is the point of extracting
  * it: the kill switch beats everything (a signed-in, allowlisted user
  * still sees `disabled` while it is off), then whether they are signed
  * in at all, then whether their account has effective access. Pure so

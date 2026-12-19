@@ -22,8 +22,8 @@ explains its own technique. What the model writes must be **functional and
 grounded in the docs**, never a claim about how the music feels — vibe
 stays in the human tags (README decision 9).
 
-**Prerequisite.** `add-pattern-ingestion-skill` is archived and its
-capability is in `openspec/specs/pattern-ingestion/` (done 2026-09-21).
+**Prerequisite.** Pattern ingestion is done
+(2026-09-21).
 
 **Specs**
 - **MODIFIES `pattern-library`**: a pattern may have a description

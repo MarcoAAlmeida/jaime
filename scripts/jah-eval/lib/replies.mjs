@@ -1,6 +1,6 @@
 // Reply-parsing helpers shared by the eval harness (run.mjs) and the older
 // prompt-variant comparison (../jah-prompt-eval.mjs). Moved here unchanged
-// from that script (add-jah-eval-harness task 1.1) so both tools score
+// from that script so both tools score
 // formatting the same way; jah-prompt-eval.mjs now imports from here instead
 // of carrying its own copies.
 

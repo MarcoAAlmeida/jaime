@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test'
 
-// docs-shell — Reference-only content now (add-articles moved
-// Explanation-type pages out to /articles); the ASCII Art page is the
+// Docs shell — Reference-only content now (Explanation-type pages
+// live in /articles); the ASCII Art page is the
 // nav's real content page.
 
 test('the ASCII Art doc is listed and renders', async ({ page }) => {

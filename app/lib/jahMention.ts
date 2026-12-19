@@ -1,6 +1,5 @@
 /**
- * The "to @jah" switch's outgoing rule (uplift-chat-interface design
- * decision 5): prepend `@jah ` unless the text already addresses `@jah`.
+ * The "to @jah" switch's outgoing rule: prepend `@jah ` unless the text already addresses `@jah`.
  *
  * "Already addresses" MUST match the server's `classifyMention`
  * (server/jah/route.ts): the first whitespace-delimited token is exactly

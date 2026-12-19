@@ -1,8 +1,7 @@
 #!/usr/bin/env node
 // The library's tag vocabulary, from the manifest: every tag in use with
 // how many patterns carry it, most-used first. The add-patterns skill
-// reuses these rather than inventing near-duplicates (add-pattern-ingestion-
-// skill, design decision 1).
+// reuses these rather than inventing near-duplicates.
 //
 //   node scripts/patterns/tags.mjs          → JSON on stdout
 //   node scripts/patterns/tags.mjs --text   → "count  tag" lines

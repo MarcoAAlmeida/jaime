@@ -1,5 +1,5 @@
-// Daily spend caps for `@jah` (add-jah-chat design decision 2). No new
-// counter table: `ai_usage` (add-admin-console) is both the audit
+// Daily spend caps for `@jah`. No new
+// counter table: `ai_usage` is both the audit
 // trail and the cap source of truth, counted since UTC day start.
 
 export interface CapLimits {

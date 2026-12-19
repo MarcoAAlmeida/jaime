@@ -4,8 +4,7 @@ import { findChunkByName, searchChunks } from '../server/catalog/knowledge'
 
 const db = env.PATTERNS_DB
 
-// searchChunks never touches a real Ai/Vectorize binding in tests (spec:
-// "Search Never Runs Against A Real Index In Automated Tests") — these
+// searchChunks never touches a real Ai/Vectorize binding in tests — these
 // fakes stand in, while findChunkByName resolves against the real
 // seeded local D1 the same way the tests above do.
 function fakeAi(): Ai {
@@ -38,8 +37,8 @@ describe('findChunkByName', () => {
     // "cutoff" is lpf's synonym, but the corpus also documents a
     // distinct, real function literally named "cutoff" (packages/
     // supradough/dough.mjs — the same low-level module that duplicates
-    // several pattern-level control names, per design.md's "Verified
-    // against the real submodule" notes). Its own true identity wins
+    // several pattern-level control names, verified
+    // against the real submodule). Its own true identity wins
     // over being referenced as someone else's alias.
     const chunk = await findChunkByName(db, 'cutoff')
     expect(chunk).not.toBeNull()

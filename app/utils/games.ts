@@ -1,4 +1,4 @@
-// add-games-gallery — every game jaime.stream serves, newest first (the order the page shows).
+// every game jaime.stream serves, newest first (the order the page shows).
 // Each game is a static build in its own folder under public/ (built in the boterie studio).
 // A game is updated in place; when a newer game replaces it, mark it 'retired' and keep it here.
 

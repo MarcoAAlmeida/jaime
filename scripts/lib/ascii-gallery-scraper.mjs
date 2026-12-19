@@ -3,8 +3,7 @@
 // into rows for the `ascii_art` table. Plain ESM; imported by
 // scripts/scrape-ascii-gallery.mjs (the CLI) and its test file.
 //
-// Site structure (verified by direct crawling — see
-// openspec/changes/add-ascii-overlay/design.md): 26 category pages are
+// Site structure (verified by direct crawling): 26 category pages are
 // pure indexes (no art), each linking to several leaf subcategory
 // pages. Every subcategory page renders all of its pieces inline, no
 // pagination, as `<div class="card art-card" data-id data-title
@@ -130,7 +129,7 @@ export function extractArtPieces(html, category, subcategory) {
 
 /** Throws when a subcategory page clearly has art cards in its raw
  *  HTML but the parser extracted none — a markup-change regression,
- *  never silently swallowed (design.md risk: fail loudly). */
+ *  never silently swallowed. */
 export function assertParsedSubcategory({ html, pieces, category, subcategory }) {
   // The literal card markup class, not the bare word — every page's
   // inline JS references `.art-card` (a CSS selector) regardless of

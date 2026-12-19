@@ -1,4 +1,4 @@
-// Report, baseline and comparison (add-jah-eval-harness tasks 5.1-5.2).
+// Report, baseline and comparison.
 // Pure functions over a `results` array (see run.mjs for the shape each
 // result takes) plus small, injectable wrappers around git and the
 // filesystem, so summarizing and comparing are testable with fabricated

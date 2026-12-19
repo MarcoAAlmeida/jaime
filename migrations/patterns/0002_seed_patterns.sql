@@ -1,7 +1,7 @@
 -- Curated starter set (~20). IDs are readable slugs (seed rows);
 -- user-created patterns later get nanoids.
 --
--- As of add-content-authoring (Phase 5) the curated catalog is defined
+-- The curated catalog is defined
 -- by content/patterns/*.md and reconciled into this table on every
 -- deploy — these rows are kept here only so a fresh database has a
 -- catalog before the first sync runs. Do not add patterns here; add a

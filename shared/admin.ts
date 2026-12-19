@@ -1,5 +1,5 @@
-// Shapes returned by the operator-only /api/admin/* routes
-// (add-admin-console), shared with app/pages/admin.vue.
+// Shapes returned by the operator-only /api/admin/* routes,
+// shared with app/pages/admin.vue.
 
 export interface AdminUser {
   id: string
@@ -23,11 +23,11 @@ export interface AiUsageRecord {
   promptTokens: number
   completionTokens: number
   costEstimateUsd: number
-  /** Knowledge chunks the reply was grounded in (add-jah-knowledge-retrieval). */
+  /** Knowledge chunks the reply was grounded in. */
   retrievalChunksUsed: number
   /** Reserved: always 0 today — see migration 0011's comment. */
   embeddingTokens: number
-  /** Characters of script actually included (add-jah-script-context); 0 for an ungrounded/JAH_E2E reply. */
+  /** Characters of script actually included; 0 for an ungrounded/JAH_E2E reply. */
   scriptCharsSent: number
   createdAt: string
 }

@@ -2,7 +2,7 @@
 
 Status: **Phases 0–2 done; Phase 3 in progress (2026-11-08).** Written 2026-09-21 after
 a design discussion with the developer. Read this file first, then the
-phase brief you are working on. Each phase brief lists its OpenSpec
+phase brief you are working on. Each phase brief lists its
 changes; propose and build **one change at a time** (see *Ground rules*).
 
 **Progress:**
@@ -13,10 +13,8 @@ changes; propose and build **one change at a time** (see *Ground rules*).
   `add-knowledge-search`, `add-jah-knowledge-retrieval`) — `@jah` now
   answers from the real Strudel documentation (submodule-derived corpus,
   ~1,400 chunks) with exact-name and semantic (Vectorize) retrieval, and
-  shows its sources in chat. Grounded eval: 86% → 91% overall (see
-  `add-jah-knowledge-retrieval`'s archived `tasks.md` for the full
-  breakdown, including two known model-level limitations unrelated to
-  retrieval). Archived `2026-09-27`.
+  shows its sources in chat. Grounded eval: 86% → 91% overall (with
+  two known model-level limitations unrelated to retrieval). Archived `2026-09-27`.
 - **Phase 2** (`add-jah-script-context`) — every `@jah` mention is
   answered with the room's current script (read server-side from the
   shared document, size-capped — an oversized script falls back to the
@@ -91,7 +89,7 @@ composes new pieces. **It only ever proposes code; a human applies it.**
     Trees embed poorly; features derived from them embed well.
 11. **The eval harness comes first** and runs at every phase.
 
-## Open decisions — resolve inside the named change's `design.md`
+## Open decisions — resolve inside the named change
 
 | # | Decision | Where | Notes |
 |---|---|---|---|
@@ -119,31 +117,26 @@ composes new pieces. **It only ever proposes code; a human applies it.**
 | Headless Strudel evaluator | `scripts/patterns/lib/triage.mjs` (`createTriage`) — used by `npm run pattern:check --fast` |
 | Existing (real-model, manual) prompt eval | `scripts/jah-prompt-eval.mjs` + `scripts/jah-prompt-eval.wrangler.jsonc` — about $0.06 a run, not in `npm test` |
 | Pattern library | `content/patterns/*.md` reconciled to D1 by `scripts/sync-patterns.mjs` on deploy; API under `server/api`; migrations in `migrations/patterns/` (latest is `0008_pattern_favorite.sql`, so the next is `0009`) |
-| Pattern ingestion skill | `.claude/skills/add-patterns/`, spec `openspec/specs/pattern-ingestion/` |
+| Pattern ingestion skill | `.claude/skills/add-patterns/` |
 | Tests | `npm run test:scripts` (Node, `scripts/**/*.test.mjs`), `vitest` with pool-workers (`test/*.test.ts`, e.g. `jah-chat`, `jah-reply`, `jah-route`, `jah-caps`, `composition`), Playwright (`e2e/`, not run by CI) |
-| Existing specs to modify | `openspec/specs/jah-chat/` (notably "Each `@jah` Reply Is Stateless", "Every `@jah` Reply Is Recorded"), `composition-room`, `frontend-editor`, `pattern-library`, `pattern-ingestion` |
 
 ## Ground rules for the assistant
 
-- **OpenSpec, one change at a time.** Use the `openspec-propose` skill to
-  create the change, `openspec validate <name> --strict` before asking for
-  review, the developer reviews **before** apply, and archive only after
-  their review (`openspec-archive-change`). Sync is a manual merge into
-  `openspec/specs/`. Propose each change just in time — do not pre-write
-  later phases' specs.
+- **One change at a time.** The developer reviews the plan **before**
+  building. Plan each change just in time — do not pre-plan later phases.
 - **Ask before improvising.** Do what the change's tasks say. If an extra
   check or a different approach would help, propose it and wait.
 - **Deploy = commit + push via CI**, never a manual `npm run deploy`. Per
   `AGENTS.md`: commit locally as often as needed, **push only when a
-  change is archived**, and run `npm test` locally before that push.
+  change is done**, and run `npm test` locally before that push.
 - **No real model in tests.** Follow the `JAH_E2E` precedent
   (`server/jah/reply.ts`): a stub flag returns canned output so tests and
   e2e never spend money or need Workers AI access. Each new remote
   dependency (embeddings, index) needs its own stub.
 - **Typecheck must be clean** (`npm run typecheck`, not part of
   `npm test`) — fix every error, never call one "pre-existing".
-- **Ignore archive folders** (`docs/04-roadmap/01-archive/`,
-  `openspec/changes/archive/`) when searching.
+- **Ignore archive folders** (`docs/04-roadmap/01-archive/`)
+  when searching.
 - **Windows / Git Bash:** backslash sequences in inline scripts get
   mangled — write script files; don't run two builds against `.output` at
   once; kill leftover `wrangler`/`workerd` processes after test runs.

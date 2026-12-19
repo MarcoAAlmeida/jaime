@@ -1,5 +1,4 @@
--- Catalog context — Pattern aggregate. See
--- openspec/changes/add-pattern-library/design.md (decision 3).
+-- Catalog context — Pattern aggregate.
 
 CREATE TABLE patterns (
   id            TEXT PRIMARY KEY,      -- nanoid
@@ -19,5 +18,5 @@ CREATE TABLE pattern_tags (
 -- Tag filtering and the distinct-tag list both key off `tag`.
 CREATE INDEX idx_pattern_tags_tag ON pattern_tags(tag);
 
--- Listing order (design decision 5): created_at DESC, id.
+-- Listing order: created_at DESC, id.
 CREATE INDEX idx_patterns_created_at ON patterns(created_at DESC, id);

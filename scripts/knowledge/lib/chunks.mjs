@@ -1,8 +1,5 @@
-// Assembles the shared-schema chunks (add-strudel-knowledge-corpus tasks
-// 5.1-5.3) from the JSDoc doclets (lib/jsdoc.mjs), the category map and
-// concept/example candidates (lib/pages.mjs). See design.md decisions 5
-// (category from pages, tags from `@tags`) and 8 (the schema and id
-// scheme). This module does no I/O and no network — it's a pure
+// Assembles the shared-schema chunks from the JSDoc doclets (lib/jsdoc.mjs), the category map and
+// concept/example candidates (lib/pages.mjs): category from pages, tags from `@tags`. This module does no I/O and no network — it's a pure
 // transform, so it's fully unit-testable.
 
 import { createHash } from 'node:crypto'
@@ -10,7 +7,7 @@ import { slugify } from '../../patterns/write.mjs'
 
 const LICENSE = 'AGPL-3.0'
 const REPO_BLOB_BASE = 'https://codeberg.org/uzu/strudel/src/commit'
-// Vectorize's own vector-id limit (add-knowledge-search embeds every
+// Vectorize's own vector-id limit (knowledge search embeds every
 // chunk under its own id) — `slugify` alone caps each individual piece
 // at 60, but a concept/example id joins a page slug with a heading slug
 // (and, for an example, an "-example-N" suffix too), so the combination
@@ -44,8 +41,7 @@ export function buildFunctionChunks(doclets, categoryByFunction, { commit }) {
   for (const d of doclets) {
     const id = d.name
     // jsdoc occasionally emits an anonymous doclet with no @name at all
-    // (a stray/malformed comment block, not a real documented function)
-    // — found in the real corpus (2026-09-22): it has no id to give it,
+    // (a stray/malformed comment block, not a real documented function) — found in the real corpus (2026-09-22): it has no id to give it,
     // so it can't become a chunk at all. Reported, not silently dropped.
     if (!id) {
       gaps.push(`(anonymous doclet, ${d.sourcePath ?? 'unknown source'}): no @name — not turned into a chunk`)

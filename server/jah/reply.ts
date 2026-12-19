@@ -4,13 +4,13 @@ import { createWorkersAI } from 'workers-ai-provider'
 import type { ScriptContext } from './prompt'
 import { buildSystemPrompt } from './prompt'
 
-// The model call seam (add-jah-chat design decision 5) — the only
+// The model call seam — the only
 // place that touches `env.AI`. `JAH_E2E` short-circuits it so local
 // dev and e2e never spend real money or need Workers AI access.
 
 const MODEL = '@cf/meta/llama-3.3-70b-instruct-fp8-fast'
 // Prose plus a fenced `strudel` block, so e2e can drive the chat's code
-// cards (add-jah-code-cards) without a real model. The synth pattern
+// cards without a real model. The synth pattern
 // evaluates with no sample downloads.
 const CANNED_E2E_REPLY = [
   'This is a canned @jah reply for testing (JAH_E2E). Here is a pattern that plays:',
@@ -41,11 +41,9 @@ export interface JahReply {
 }
 
 /**
- * @param contextBlocks retrieved knowledge to ground the reply in
- *   (add-jah-knowledge-retrieval) — see `server/jah/retrieval.ts`. With
+ * @param contextBlocks retrieved knowledge to ground the reply in — see `server/jah/retrieval.ts`. With
  *   none, the system prompt is exactly what it has always been.
- * @param scriptContext the room's script and the asker's own selection
- *   (add-jah-script-context) — see `server/jah/scriptContext.ts`.
+ * @param scriptContext the room's script and the asker's own selection — see `server/jah/scriptContext.ts`.
  */
 export async function generateJahReply(env: Env, messages: ModelMessage[], contextBlocks: string[] = [], scriptContext?: ScriptContext): Promise<JahReply> {
   if (env.JAH_E2E) {

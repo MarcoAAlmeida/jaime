@@ -5,8 +5,8 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { expect, test } from '@playwright/test'
 
-// add-ascii-overlay — the Composition Room's decorative ASCII-art
-// content, reached via the ASCII Art tab (add-composition-tabs):
+// the Composition Room's decorative ASCII-art
+// content, reached via the ASCII Art tab:
 // swaps on a per-viewer beat interval while the room plays, never
 // while stopped.
 test.use({ launchOptions: { args: ['--autoplay-policy=no-user-gesture-required'] } })
@@ -43,7 +43,7 @@ async function joinRoom(context: BrowserContext, roomId: string, name: string): 
   await page.goto(`/app/composition/${roomId}`)
   await page.locator('[data-testid="display-name-input"]').fill(name)
   await page.locator('[data-testid="submit-name-button"]').click()
-  // Chat is the default landing tab (add-jah-chat); both tests below
+  // Chat is the default landing tab; both tests below
   // interact with Composition first, so switch there once, centrally.
   await page.locator('[data-testid="tab-composition"]').click()
   await expect(page.locator(CONTENT)).toBeVisible({ timeout: 60_000 })

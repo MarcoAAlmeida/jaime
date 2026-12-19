@@ -1,12 +1,11 @@
 // Resolves a `@jah` mention to relevant knowledge before the model is
-// called (add-jah-knowledge-retrieval; capability `jah-grounding`): exact
+// called: exact
 // lookup for any function explicitly referenced, always also a semantic
-// search over the mention's own text, merged and bounded. See design.md
-// decisions 2-3.
+// search over the mention's own text, merged and bounded.
 
 // Explicit `.ts` extension (allowImportingTsExtensions): this module is
-// also imported straight by Node from scripts/jah-eval/lib/model.mjs
-// (add-jah-knowledge-retrieval task 6.2's --grounded mode), which has no
+// also imported straight by Node from scripts/jah-eval/lib/model.mjs,
+// which has no
 // bundler to resolve an extensionless specifier.
 import type { KnowledgeChunk } from '../catalog/knowledge.ts'
 import { findChunkByName, searchChunks } from '../catalog/knowledge.ts'
@@ -24,8 +23,7 @@ export interface RetrievalResult {
 
 // Small, deliberately: the corpus is ~1,400 chunks today and the
 // developer intends to grow it considerably, so prompt size must stay
-// bounded independent of corpus size (jah-grounding spec: "The number of
-// context items is bounded"). Named constants, not inlined, so a later
+// bounded independent of corpus size. Named constants, not inlined, so a later
 // eval run can be re-tried against different values without touching
 // the logic.
 const SEMANTIC_TOP_K = 3

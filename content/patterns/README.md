@@ -38,8 +38,7 @@ Frontmatter, then exactly one fenced code block with the pattern code:
   they already have — the sync never rewrites it.
 - **favorite** — optional boolean, defaults to `false`. A pattern with
   `favorite: true` is eligible to appear in the Composition Room's
-  starter picker (still gated to patterns, not a separate system —
-  see `add-favorite-patterns`). Long-form patterns meant as starters
+  starter picker (still gated to patterns, not a separate system). Long-form patterns meant as starters
   typically also carry a `starter` tag so they're identifiable in the
   general catalog grid too.
 - **body** — exactly one fenced code block (```` ```strudel ```` or a

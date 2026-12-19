@@ -3,8 +3,6 @@
 // under content/patterns/. Run automatically by `npm run deploy`
 // (--remote) and `npm run db:migrate:local` (--local); re-run by hand
 // with `npm run patterns:sync [-- --remote]`.
-//
-// See openspec/changes/add-content-authoring/design.md (decisions 3–4).
 
 import { spawnSync } from 'node:child_process'
 import { mkdtempSync, writeFileSync } from 'node:fs'

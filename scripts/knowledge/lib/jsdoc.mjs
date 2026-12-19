@@ -1,9 +1,9 @@
 // Runs the submodule's OWN jsdoc/jsdoc-json against its OWN packages/ with
-// its OWN config, and reads back the doc.json it produces
-// (add-strudel-knowledge-corpus task 3.1). Every doclet is normalized to
-// the fields the rest of the pipeline needs — see design.md decisions 3
-// (why we shell out to the submodule's own tooling rather than
-// re-implementing JSDoc parsing) and the discovered `@tags` field.
+// its OWN config, and reads back the doc.json it produces.
+// Every doclet is normalized to
+// the fields the rest of the pipeline needs, including the discovered `@tags`
+// field. It shells out to the submodule's own tooling rather than
+// re-implementing JSDoc parsing.
 
 import { execFile } from 'node:child_process'
 import { mkdtempSync, readFileSync } from 'node:fs'

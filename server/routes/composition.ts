@@ -28,19 +28,17 @@ const CHAT_KEEP = 200
 // The Y.Text field name the client editor binds to.
 export const DOC_TEXT = 'strudel'
 
-// `@jah` (add-jah-chat) — sender identity for its chat messages, daily
-// spend caps (proposal.md), and the fixed decline replies for every
-// gate a request can fail. Kill-switch-off and anonymous-sender are
-// NOT here: both mean total silence, no reply at all (see jah-chat
-// spec's "A Kill Switch Can Disable @jah Entirely" and "@jah Requires
-// A Signed-In, Access-Granted Account").
+// `@jah` — sender identity for its chat messages, daily
+// spend caps, and the fixed decline replies for every gate a request
+// can fail. Kill-switch-off and anonymous-sender are NOT here: both
+// mean total silence, no reply at all.
 const JAH_NAME = '@jah'
 const JAH_AVATAR_URL = '/jah-avatar.svg'
 const JAH_CAP_LIMITS = { perUser: 25, global: 150 }
 const JAH_REPLY_NO_ACCESS = 'Sorry, I\'m invite-only right now — ask the room operator for access.'
 const JAH_REPLY_OVER_CAP = 'I\'ve hit my daily reply limit — try again after it resets (UTC midnight).'
 const JAH_REPLY_BUSY = 'Still working on the last one in this room, one sec.'
-// Posted once as a room's chat starts (design decision 10) — free,
+// Posted once as a room's chat starts — free,
 // static text, shown regardless of sign-in/access/kill-switch state,
 // so it never calls the model or touches ai_usage.
 const JAH_WELCOME_TEXT = 'Hi, I\'m @jah! Mention me — "@jah " followed by a question — '
@@ -56,8 +54,7 @@ interface CompositionRoom {
   // peers). awarenessId is the peer's Yjs awareness id, used to tell
   // the others to drop its cursor on disconnect; avatarUrl is
   // server-resolved from the connection's session. userId/aiAccess/
-  // githubLogin are resolved once at join (add-jah-chat design
-  // decision 1) — the chat handler reads them to decide whether the
+  // githubLogin are resolved once at join — the chat handler reads them to decide whether the
   // sender could even get an `@jah` reply, without re-querying D1 per
   // message.
   presence: Map<string, {
@@ -73,7 +70,7 @@ interface CompositionRoom {
   snapshotTimer: ReturnType<typeof setTimeout> | null
   evictTimer: ReturnType<typeof setTimeout> | null
   // Whether a real `@jah` model call is currently in flight for this
-  // room (add-jah-chat design decision 4) — in-memory only, reset on
+  // room — in-memory only, reset on
   // room reload. A second addressed message while true is declined,
   // never queued.
   jahBusy: boolean
@@ -211,7 +208,7 @@ function toOthers(peer: Peer, roomId: string, message: CompositionServerMessage)
 }
 
 // Appends to the room's (bounded, in-memory) chat log and broadcasts —
-// shared by human messages and `@jah`'s own (add-jah-chat).
+// shared by human messages and `@jah`'s own.
 function postChatMessage(peer: Peer, roomId: string, room: CompositionRoom, msg: ChatMessage) {
   room.chat.push(msg)
   if (room.chat.length > CHAT_KEEP) room.chat.splice(0, room.chat.length - CHAT_KEEP)
@@ -235,8 +232,7 @@ function nameOf(peer: Peer): string | null {
 // `@jah` access are taken from here (server-resolved, not trusted from
 // the client); the display name still comes from the client's
 // editable screen name. `aiAccess` is *effective* access (the
-// per-user flag OR the AI_ACCESS_LOGINS allowlist, add-jah-chat design
-// decision 1) — callers never need to re-check the allowlist.
+// per-user flag OR the AI_ACCESS_LOGINS allowlist) — callers never need to re-check the allowlist.
 async function accountFor(peer: Peer): Promise<
   { userId: string, avatarUrl?: string, aiAccess: boolean, githubLogin?: string } | null
 > {
@@ -265,9 +261,7 @@ async function accountFor(peer: Peer): Promise<
 // message has already been broadcast as usual. Every gate that
 // declines does so with a fixed chat message from `@jah`, except the
 // two that mean total silence — the kill switch being off, and an
-// anonymous sender (add-jah-chat jah-chat spec: "A Kill Switch Can
-// Disable @jah Entirely", "@jah Requires A Signed-In, Access-Granted
-// Account"). Only a real discussion request touches `jahBusy`,
+// anonymous sender. Only a real discussion request touches `jahBusy`,
 // `env.AI`, and `ai_usage`.
 async function handleJahMention(
   peer: Peer,
@@ -377,8 +371,7 @@ export default defineWebSocketHandler({
       // A brand-new room (or one whose chat reset after emptying) gets
       // @jah's one-time welcome as its first entry, in place before
       // the `welcome` payload below is built — the joiner sees it
-      // immediately, with no extra round trip (add-jah-chat design
-      // decision 10).
+      // immediately, with no extra round trip.
       if (room.chat.length === 0) {
         room.chat.push(jahChatMessage(JAH_WELCOME_TEXT))
       }
@@ -447,8 +440,7 @@ export default defineWebSocketHandler({
 
       const mention = classifyMention(text)
       // Only ever read for a message addressed to @jah (below) — never
-      // copied into `msg` above, so it's never relayed to anyone else
-      // (add-jah-script-context design.md decision 5).
+      // copied into `msg` above, so it's never relayed to anyone else.
       const selectionText = typeof data.selection?.text === 'string' ? data.selection.text : undefined
       if (mention.addressed) void handleJahMention(peer, roomId, room, me, mention, selectionText)
       return

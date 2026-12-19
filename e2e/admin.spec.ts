@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 
-// add-admin-console — the OAUTH_E2E stub signs in with a canned,
+// the OAUTH_E2E stub signs in with a canned,
 // query-parameterisable profile. `isOperator` matches the GitHub login
 // `MarcoAAlmeida` (case-insensitive) or the operator email. The local
 // D1 is stateful across runs, so the toggle target is a fresh identity

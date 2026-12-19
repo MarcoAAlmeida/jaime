@@ -1,4 +1,4 @@
--- GitHub OAuth sign-in + a minimal profile (add-oauth-signin).
+-- GitHub OAuth sign-in + a minimal profile.
 --
 -- All additive and nullable: existing magic-link accounts stay valid
 -- with these columns NULL. `github_id` is the stable linkage key

@@ -1,7 +1,7 @@
 import type { BrowserContext, Page } from '@playwright/test'
 import { expect, test } from '@playwright/test'
 
-// add-composition-room — one shared Strudel document per room, merged
+// one shared Strudel document per room, merged
 // with Yjs + y-codemirror.next: concurrent-edit convergence, editor /
 // viewer roles, live cursors, room-synced playback, ephemeral chat.
 test.use({ launchOptions: { args: ['--autoplay-policy=no-user-gesture-required'] } })
@@ -45,7 +45,7 @@ async function joinRoom(
   await page.locator('[data-testid="display-name-input"]').fill(name)
   await page.locator('[data-testid="submit-name-button"]').click()
   await expect(page.locator('[data-testid="display-name-input"]')).toHaveCount(0)
-  // Chat is the default landing tab (add-jah-chat); most of this suite
+  // Chat is the default landing tab; most of this suite
   // exercises the editor, so switch there once, centrally, rather than
   // repeating it in every test. The default-tab behavior itself has
   // its own dedicated coverage below.
@@ -64,7 +64,7 @@ async function clearDoc(page: Page): Promise<void> {
   await page.keyboard.press('Delete')
 }
 
-/** Switches tabs — one switcher, every viewport (add-composition-tabs). */
+/** Switches tabs — one switcher, every viewport. */
 async function openTab(page: Page, tab: 'composition' | 'chat' | 'ascii'): Promise<void> {
   await page.locator(`[data-testid="tab-${tab}"]`).click()
 }
@@ -104,7 +104,7 @@ test('the sidebar links to the real room; create + join-by-link land in the same
   const roomUrl = pageA.url()
   await pageA.getByTestId('display-name-input').fill('Alice')
   await pageA.getByTestId('submit-name-button').click()
-  await openTab(pageA, 'composition') // Chat is the default landing tab (add-jah-chat)
+  await openTab(pageA, 'composition') // Chat is the default landing tab
   await expect(pageA.locator(CONTENT)).toBeVisible({ timeout: 60_000 })
 
   // B joins by pasting the link into the join box.
@@ -393,7 +393,7 @@ test('a chat message reaches everyone; chat is gone once the room empties', asyn
     ).toHaveCount(1, { timeout: 15_000 })
   }
   // Bob sees who said it (the name is in the header for others' messages);
-  // Alice's own message carries no name (uplift-chat-interface).
+  // Alice's own message carries no name.
   await expect(
     pageB.locator('[data-testid="chat-message-row"]').filter({ hasText: 'hey room' }),
   ).toContainText('Alice')
@@ -406,7 +406,7 @@ test('a chat message reaches everyone; chat is gone once the room empties', asyn
 
   // A fresh visitor (new context = no stored name) opens the same link:
   // the persisted document is back, the ephemeral chat is not — Alice's
-  // message is gone, leaving only @jah's welcome (add-jah-chat), reset
+  // message is gone, leaving only @jah's welcome, reset
   // and re-posted since the room's chat is empty again.
   const context2 = await browser.newContext()
   const pageC = await joinRoom(context2, roomId, 'Cara', 'viewer')

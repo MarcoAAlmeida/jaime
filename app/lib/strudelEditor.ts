@@ -1,4 +1,4 @@
-// One editor + repl at strudel.cc parity (add-strudel-parity). Wraps
+// One editor + repl at strudel.cc parity. Wraps
 // @strudel/codemirror's StrudelMirror — which bundles the CodeMirror
 // editor, the webaudio repl, mini-notation highlighting, the @strudel/
 // draw painters (punchcard / pianoroll / scope / spectrum), and
@@ -44,7 +44,7 @@ export interface StrudelEditorOptions {
   onVisualsChange?: (hasVisuals: boolean) => void
   /**
    * Fired whenever the editor's selection becomes non-empty or becomes
-   * empty (add-jah-script-context) — read the actual text via `view`
+   * empty — read the actual text via `view`
    * (`view.state.selection.main`, `view.state.sliceDoc(from, to)`) when
    * it's needed; this is only the "is there one right now" signal for a
    * reactive UI indicator.

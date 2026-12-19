@@ -1,7 +1,7 @@
 import MarkdownIt from 'markdown-it'
 
 // Chat renders every message — from anonymous visitors and from @jah — as
-// Markdown (uplift-chat-interface). The HTML produced here is injected
+// Markdown. The HTML produced here is injected
 // with `v-html`, so the safety properties in the composition-room spec
 // ("Chat Messages Render Markdown Safely") live in THIS configuration and
 // are asserted by test/chat-markdown.test.ts; nothing else stands between
@@ -47,7 +47,7 @@ export function renderChatMarkdown(text: string): string {
 /**
  * Tokenise (parse only — no rendering) with the same configured
  * `markdown-it` instance the chat renders with, so anything that needs to
- * know where a message's blocks are (add-jah-code-cards: `splitReply`)
+ * know where a message's blocks are (`splitReply`)
  * agrees with what `renderChatMarkdown` will show. The rendering path and
  * its safety properties are unchanged.
  */

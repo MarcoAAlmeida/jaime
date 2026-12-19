@@ -1,7 +1,7 @@
-// Public types for the Strudel code analysis (strudel-code-analysis spec).
+// Public types for the Strudel code analysis.
 // Kept to erasable TypeScript only — no enums, namespaces or parameter
 // properties — so plain `node` scripts can import this module directly
-// through Node's type stripping (see add-strudel-code-analysis design.md).
+// through Node's type stripping.
 
 /** A range in the analysed source: UTF-16 offsets (`to` exclusive), plus a 1-based line/column of `from` for display. */
 export interface Position {

@@ -1,13 +1,13 @@
--- @jah access control + usage visibility (add-admin-console).
+-- @jah access control + usage visibility.
 --
 -- `users.ai_access` is a per-user manual grant the operator flips from
 -- /admin. Effective access is that flag OR the account's GitHub login
 -- being in the AI_ACCESS_LOGINS env list (resolved at read time, never
--- written here) — see design.md decision 1.
+-- written here).
 --
--- `ai_usage` is written by add-jah-chat (Phase 1), one row per model
+-- `ai_usage` is written by @jah chat, one row per model
 -- call. `github_login` is denormalized so the record survives account
--- deletion for billing attribution (design.md decision 6).
+-- deletion for billing attribution.
 
 ALTER TABLE users ADD COLUMN ai_access INTEGER NOT NULL DEFAULT 0;
 

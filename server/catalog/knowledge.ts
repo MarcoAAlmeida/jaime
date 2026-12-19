@@ -1,10 +1,9 @@
-// Catalog bounded context — Knowledge chunk read model
-// (add-knowledge-store, add-knowledge-search). All D1/AI/Vectorize access
+// Catalog bounded context — Knowledge chunk read model. All D1/AI/Vectorize access
 // for the Strudel documentation corpus lives here, mirroring patterns.ts's
 // own split (reconcile logic in scripts/lib/knowledge-store.mjs /
 // knowledge-search.mjs, reads here). Nothing calls findChunkByName or
-// searchChunks yet — these exist as the seam add-jah-knowledge-retrieval
-// will use.
+// searchChunks yet — these are the seam retrieval
+// uses.
 
 // Must match scripts/lib/knowledge-search.mjs's EMBEDDING_MODEL — a
 // query embedded with a different model than the corpus lives in

@@ -9,7 +9,7 @@ Past roadmaps and plans are in [`01-archive/`](./01-archive/).
 **Start here:** [`jah-intelligence/README.md`](./jah-intelligence/README.md)
 — decisions already made, open decisions, a codebase map and the ground
 rules for whoever builds it. Each phase has its own brief with the
-OpenSpec changes to propose, in order.
+changes to make, in order.
 
 | Phase | Capability | Changes | Brief |
 |---|---|---|---|

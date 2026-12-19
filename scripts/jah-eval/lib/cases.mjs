@@ -1,4 +1,4 @@
-// Loads and validates the committed case set (add-jah-eval-harness task 2.1).
+// Loads and validates the committed case set.
 // Cases live in ../cases/{docs,fix,compose}.mjs, each exporting a default
 // array. Nothing here calls a model or evaluates code — see score.mjs and
 // the evaluation adapter for that.
@@ -27,7 +27,7 @@ export function validateCaseSet(set) {
     // renderMessage() supplies a default — everything else must have one.
     if (c.message !== undefined && (typeof c.message !== 'string' || !c.message.trim())) problems.push(`${where}: "message" must be a non-empty string when present`)
     if (c.kind !== 'fix' && (typeof c.message !== 'string' || !c.message.trim())) problems.push(`${where}: missing "message"`)
-    // `script`/`selection` (add-jah-script-context): the room's script and
+    // `script`/`selection`: the room's script and
     // the asker's selection in it. A selection only exists inside a script.
     if (c.script !== undefined && (typeof c.script !== 'string' || !c.script.trim())) problems.push(`${where}: "script" must be a non-empty string when present`)
     if (c.selection !== undefined) {
@@ -91,7 +91,7 @@ export function loadCaseSet() {
 const DEFAULT_FIX_MESSAGE = 'This won\'t run — can you fix it?'
 
 /**
- * The text a user would actually send `@jah` for `c` (task 2.2). Docs and
+ * The text a user would actually send `@jah` for `c`. Docs and
  * compose cases send their `message` as-is; a fix case sends its `message`
  * (or the default) followed by the error and the broken code, the way a
  * user pastes a failure today.

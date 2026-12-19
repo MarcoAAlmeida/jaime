@@ -39,7 +39,7 @@ logs
 # Playwright MCP browser snapshots
 .playwright-mcp/
 
-# scripts/scrape-ascii-gallery.mjs resume checkpoint (add-ascii-overlay)
+# scripts/scrape-ascii-gallery.mjs resume checkpoint
 .ascii-scrape-checkpoint.json
 
 # temporary files and folders   
