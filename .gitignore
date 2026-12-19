@@ -45,3 +45,7 @@ logs
 # temporary files and folders   
 tmp
 temp
+
+# Research audio: commercial music, never commit (public repo)
+/research/*/audio/
+/research/*/clips/

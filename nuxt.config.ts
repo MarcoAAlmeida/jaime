@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { fileURLToPath } from 'node:url'
 import { getIcons } from '@iconify/utils'
+import { noteAssets, toNote } from './scripts/lib/research-notes'
 
 const require = createRequire(import.meta.url)
 
@@ -56,7 +57,7 @@ export default defineNuxtConfig({
     }
   },
   // @nuxt/content MUST come after @nuxt/ui or the prose components the
-  // docs shell renders won't be registered. nuxt-auth-utils is used
+  // notes render with won't be registered. nuxt-auth-utils is used
   // only for its `defineOAuth*EventHandler` helpers (the GitHub OAuth
   // handshake); its own session/`useUserSession` is not used — jaime's
   // D1 `sessions` table + `jaime_session` cookie stay authoritative.
@@ -110,10 +111,14 @@ export default defineNuxtConfig({
     // The dashboard root lands on the pattern library; JAM moved under
     // the dashboard shell, so older /room links follow it.
     '/app': { redirect: '/app/patterns' },
+    // The games have their own site (the jaime-games repo).
+    '/games': { redirect: 'https://games.jaime.stream' },
     '/room/**': { redirect: '/app/jam/room/**' }
   },
   nitro: {
     preset: 'cloudflare-durable',
+    // Images and audio of the published notes (research/).
+    publicAssets: [noteAssets()],
     experimental: {
       websocket: true
     },
@@ -125,6 +130,9 @@ export default defineNuxtConfig({
         include: ['../worker-configuration.d.ts']
       }
     }
+  },
+  hooks: {
+    'content:file:afterParse': ({ content }) => toNote(content)
   },
   alias: {
     // @kabelsalat/web (a @strudel/core dependency) has no "exports" map,

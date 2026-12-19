@@ -1,84 +1,114 @@
-// every game jaime.stream serves, newest first (the order the page shows).
-// Each game is a static build in its own folder under public/ (built in the boterie studio).
-// A game is updated in place; when a newer game replaces it, mark it 'retired' and keep it here.
-
-export type GameStatus = 'playable' | 'in-progress' | 'retired' | 'coming-soon'
+// The games on the homepage: the same list, in the same order, as
+// games.jaime.stream. That one lives in jaime-games (app/utils/games.ts);
+// when a game changes there, change it here too.
 
 export interface Game {
-  id: string
   title: string
-  /** where the game is served; absent while it is coming soon */
-  url?: string
-  /** the day work on it started (YYYY-MM-DD) */
-  started: string
-  /** one or two lines: what this game tried */
-  description: string
-  status: GameStatus
-  /** image under public/game-thumbs/ (not public/games/: a folder there would shadow the /games page) */
+  /** a path for the older games, which jaime.stream still serves */
+  url: string
+  about: string
+  /** how it is played: players, devices, language */
+  how: string
+  status?: 'In progress' | 'Preview'
+  /** image under public/game-thumbs/ (not public/games/: a folder there would shadow the /games redirect) */
   thumbnail: string
-  /** how it is played */
-  controls: string
 }
 
 export const GAMES: Game[] = [
   {
-    id: 'last-fare',
+    title: 'Dotrioska',
+    url: 'https://games.jaime.stream/dotrioska',
+    about: 'Fly, shoot and blast through a mine inside a spinning doll. Find the keys, then the big shaft.',
+    how: '1 player · phone held sideways, or keyboard',
+    status: 'Preview',
+    thumbnail: '/game-thumbs/dotrioska.webp'
+  },
+  {
+    title: 'Two Dots Drop',
+    url: 'https://games.jaime.stream/two-dots-drop',
+    about: 'Race a friend down the shaft. Bump them into the spikes and blow up their ledge with TNT.',
+    how: '2 players online · phones held upright, or keyboard',
+    thumbnail: '/game-thumbs/two-dots-drop.webp'
+  },
+  {
+    title: 'One Dot Drop',
+    url: 'https://games.jaime.stream/dots-drop',
+    about: 'Fall down the shaft as deep as you can. Your rocket slows you down, but the fuel runs out fast.',
+    how: '1 player · phone held upright, or keyboard',
+    thumbnail: '/game-thumbs/dots-drop.webp'
+  },
+  {
+    title: 'Swipes',
+    url: 'https://games.jaime.stream/swipes',
+    about: 'Two thumbs, no buttons. Swipe to run, tap to hop, and rocket up to the high ledges after the circle.',
+    how: '1 player · phone or keyboard',
+    status: 'In progress',
+    thumbnail: '/game-thumbs/swipes.webp'
+  },
+  {
+    title: 'Dots Chase',
+    url: 'https://games.jaime.stream/dots-chase',
+    about: 'The square has 45 seconds to touch the circle. Then you swap. Share the QR code and play from two screens.',
+    how: '2 players online · phone or desktop',
+    thumbnail: '/game-thumbs/dots-chase.webp'
+  },
+  {
+    title: 'Naval Battle',
+    url: 'https://games.jaime.stream/naval-battle',
+    about: 'Hide your fleet, then hunt for theirs. Share the QR code and play from two screens.',
+    how: '2 players online · phone or desktop',
+    thumbnail: '/game-thumbs/naval-battle.webp'
+  },
+  {
+    title: 'Tic-Tac-Toe',
+    url: 'https://games.jaime.stream/tic-tac-toe',
+    about: 'Start a match, share the QR code and play from two screens.',
+    how: '2 players online · phone or desktop',
+    thumbnail: '/game-thumbs/tic-tac-toe.webp'
+  },
+  {
     title: 'A Última Corrida (The Last Fare)',
     url: '/last-fare/',
-    started: '2026-12-06',
-    description: 'A pulp noir playable novel, episode 1: Dalva, a reporter out of work driving a night cab, takes a passenger with a humming suitcase. Placeholder pictures for now; the music and sound are in.',
-    status: 'in-progress',
-    thumbnail: '/game-thumbs/last-fare.png',
-    controls: 'Tap or click; Portuguese only for now',
+    about: 'A pulp noir story. Dalva drives a night cab, and tonight\'s passenger has a humming suitcase.',
+    how: '1 player · tap or click · in Portuguese',
+    status: 'In progress',
+    thumbnail: '/game-thumbs/last-fare.png'
   },
   {
-    id: 'pet-chase',
     title: 'pet-chase',
     url: '/pet-chase/',
-    started: '2026-12-05',
-    description: 'A homage to the classic store chase: you are the hippo shopkeeper, and the computer plays the hamster racing for the door. The rules run as a pure step function, ready for online play later.',
-    status: 'in-progress',
-    thumbnail: '/game-thumbs/pet-chase.png',
-    controls: 'Phone or keyboard',
+    about: 'The hamster is racing for the door. Catch him with the net before he gets out.',
+    how: '1 player · phone or keyboard',
+    status: 'In progress',
+    thumbnail: '/game-thumbs/pet-chase.png'
   },
   {
-    id: 'atelier-room',
-    title: "Tia's Atelier Room",
+    title: 'Tia\'s Atelier Room',
     url: '/atelier-room/',
-    started: '2026-12-04',
-    description: 'Free movement: walk, run, jump and wall-slide both ways through a long room from a Tiled map, with touch controls in a drawer band under the room.',
-    status: 'playable',
-    thumbnail: '/game-thumbs/atelier-room.png',
-    controls: 'Phone or keyboard',
+    about: 'Thimble-sized Tia explores her sewing room. Walk, jump and slide down walls to find the buttons.',
+    how: '1 player · phone or keyboard',
+    thumbnail: '/game-thumbs/atelier-room.png'
   },
   {
-    id: 'atelier',
-    title: "Tia's Atelier (runner)",
+    title: 'Tia\'s Atelier (runner)',
     url: '/atelier/',
-    started: '2026-12-04',
-    description: 'The first game with sprites from our own pipeline (generated poses, animated clips, pixelized): Tia runs on her own, you tap to jump and collect buttons.',
-    status: 'playable',
-    thumbnail: '/game-thumbs/atelier.png',
-    controls: 'Phone or keyboard',
+    about: 'Tia runs on her own. Tap to jump and collect the buttons.',
+    how: '1 player · phone or keyboard',
+    thumbnail: '/game-thumbs/atelier.png'
   },
   {
-    id: 'hub',
     title: 'The hub',
     url: '/hub/',
-    started: '2026-11-23',
-    description: 'A top-down neighbourhood where the gang lives: walk between places and talk to their hosts. The planned front door to everything else.',
-    status: 'in-progress',
-    thumbnail: '/game-thumbs/hub.png',
-    controls: 'Phone or keyboard',
+    about: 'Walk around the neighbourhood and talk to the gang who lives there.',
+    how: '1 player · phone or keyboard',
+    status: 'In progress',
+    thumbnail: '/game-thumbs/hub.png'
   },
   {
-    id: 'jah-platformer',
-    title: "jah's platformer",
+    title: 'jah\'s platformer',
     url: '/jah-platformer/',
-    started: '2026-11-22',
-    description: 'The first experiment: jah runs, jumps and dashes through a side-scrolling level, with Strudel music and a live tuning panel.',
-    status: 'playable',
-    thumbnail: '/game-thumbs/jah-platformer.png',
-    controls: 'Desktop keyboard',
-  },
+    about: 'Run, jump and dash with jah, with live Strudel music.',
+    how: '1 player · desktop keyboard',
+    thumbnail: '/game-thumbs/jah-platformer.png'
+  }
 ]

@@ -1,0 +1,84 @@
+import { cpSync, existsSync, globSync, mkdirSync, readFileSync, rmSync } from 'node:fs'
+import { dirname, join } from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+// Notes are written where the research happens: one folder per topic,
+// research/<topic>/<note>/README.md, next to its scripts, data and images.
+// Only a README with `published: true` in its front matter reaches the
+// site, at /notes/<topic>/<note>, and only the images and audio it uses.
+
+const ROOT = fileURLToPath(new URL('../../', import.meta.url))
+const RESEARCH = join(ROOT, 'research')
+const ASSETS = join(ROOT, 'node_modules/.cache/research-notes')
+const ASSET_URL = '/research'
+const ASSET = /(?:\.\/)?([\w-]+\.(?:png|jpe?g|webp|svg|mp3|ogg|wav))/
+
+/** Published notes, as '<topic>/<note>'. Read when the config loads. */
+export function publishedNotes(): string[] {
+  return globSync('*/*/README.md', { cwd: RESEARCH })
+    .map(file => file.replaceAll('\\', '/'))
+    .filter((file) => {
+      const frontMatter = /^---\r?\n([\s\S]*?)\r?\n---/.exec(readFileSync(join(RESEARCH, file), 'utf8'))?.[1]
+      return /^published: true\s*$/m.test(frontMatter ?? '')
+    })
+    .map(file => dirname(file))
+    .sort()
+}
+
+/** Content sources: one per published note, so drafts are never bundled. */
+export function noteSources() {
+  return publishedNotes().map(note => ({ cwd: RESEARCH, include: `${note}/README.md`, prefix: '/notes' }))
+}
+
+/** Copies the files the published notes use, and only those, for serving. */
+export function noteAssets() {
+  rmSync(ASSETS, { recursive: true, force: true })
+  mkdirSync(ASSETS, { recursive: true })
+  for (const note of publishedNotes()) {
+    const text = readFileSync(join(RESEARCH, note, 'README.md'), 'utf8')
+    for (const [, file] of text.matchAll(new RegExp(`(?:\\]\\(|src="|^coverImage: )${ASSET.source}`, 'gm'))) {
+      const from = join(RESEARCH, note, file!)
+      if (!existsSync(from)) throw new Error(`research/${note}/README.md uses ${file}, which does not exist`)
+      cpSync(from, join(ASSETS, note, file!))
+    }
+  }
+  return { dir: ASSETS, baseURL: ASSET_URL, maxAge: 60 * 60 }
+}
+
+interface NoteContent {
+  id: string
+  path?: string
+  coverImage?: string
+  body?: { value?: unknown[] }
+}
+
+/** Gives a parsed README its address, and points its files at their copies. */
+export function toNote(content: NoteContent) {
+  const note = /([^/]+\/[^/]+)\/README\.md$/.exec(content.id)?.[1]
+  if (!note) return
+  const served = (file: string) => {
+    const name = new RegExp(`^${ASSET.source}$`).exec(file)?.[1]
+    return name ? `${ASSET_URL}/${note}/${name}` : file
+  }
+
+  content.path = `/notes/${note}`
+  if (content.coverImage) content.coverImage = served(content.coverImage)
+
+  // Body nodes are [tag, props, ...children].
+  const visit = (node: unknown) => {
+    if (!Array.isArray(node)) return
+    const props = node[1] as Record<string, unknown> | undefined
+    if (props && typeof props.src === 'string') props.src = served(props.src)
+    for (let i = 2; i < node.length; i++) {
+      const child = node[i]
+      // Markdown's [1] is a citation here; the parser reads it as a span.
+      if (Array.isArray(child) && child[0] === 'span' && child.length === 3 && /^\d+$/.test(String(child[2])))
+        node[i] = `[${child[2]}]`
+      else visit(child)
+    }
+  }
+  const nodes = content.body?.value
+  nodes?.forEach(visit)
+  // The page header already shows the title.
+  if (Array.isArray(nodes?.[0]) && nodes[0][0] === 'h1') nodes.shift()
+}

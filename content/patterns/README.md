@@ -67,13 +67,13 @@ The pieces are ordinary scripts you can run yourself:
 
 **By hand.** Add `content/patterns/<id>.md` as above, keep the code exactly as
 found (comments and formatting included), record the source URL, then run
-`npm run patterns:sync` to see it locally. Whichever way, run the playback
-spec before pushing — CI (`npm test`) does not run Playwright, so a pattern
+`npm run patterns:sync` to see it locally. Whichever way, check the new
+pattern before pushing — CI (`npm test`) does not run Playwright, so a pattern
 that asks for a sound that isn't loaded would ship silent:
 
-    npm run test:e2e -- e2e/pattern-playback.spec.ts
+    npm run pattern:check -- <id> [<id>…]
 
-(Set `PATTERN_IDS=id1,id2` to check only some.) A pattern that uses a pack
+A pattern that uses a pack
 outside the default sample map must load it in its own code, e.g.
 `samples('github:yaxu/clean-breaks/main')` for `amen`, so it also plays on
 strudel.cc.

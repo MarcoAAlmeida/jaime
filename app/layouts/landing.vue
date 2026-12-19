@@ -1,13 +1,13 @@
 <script setup lang="ts">
 import type { NavigationMenuItem } from '@nuxt/ui'
 
-// Public shell (site root, articles, games, signup): the jah logo with
+// Public shell (site root, notes, copyright, signup): the jah logo with
 // the wordmark, the site's sections, and a quiet footer.
 const items: NavigationMenuItem[] = [
-  { label: 'Articles', to: '/articles' },
-  { label: 'Games', to: '/games' },
+  { label: 'Notes', to: '/notes' },
+  { label: 'Games', to: 'https://games.jaime.stream' },
   { label: 'Patterns', to: '/app/patterns' },
-  { label: 'Docs', to: '/docs' }
+  { label: 'Copyright', to: '/copyright' }
 ]
 </script>
 

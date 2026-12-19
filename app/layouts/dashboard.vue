@@ -15,8 +15,9 @@ const items = computed<NavigationMenuItem[][]>(() => [
       to: '/app/patterns',
       active: route.path === '/app/patterns'
     },
-    { label: 'Articles', icon: 'i-lucide-newspaper', to: '/articles' },
-    { label: 'Docs', icon: 'i-lucide-book-open', to: '/docs' }
+    { label: 'Notes', icon: 'i-lucide-notebook-pen', to: '/notes' },
+    { label: 'Games', icon: 'i-lucide-gamepad-2', to: 'https://games.jaime.stream' },
+    { label: 'Copyright', icon: 'i-lucide-copyright', to: '/copyright' }
   ],
   [
     {

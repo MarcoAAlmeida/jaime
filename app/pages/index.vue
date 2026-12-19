@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import type { GameStatus } from '~/utils/games'
-
 definePageMeta({ layout: 'landing' })
 
 useSeoMeta({
@@ -8,29 +6,10 @@ useSeoMeta({
   description: 'Side projects built with AI: small games, music experiments, and notes on how they came together.'
 })
 
-const { data: articles } = await useAsyncData('home-articles', () =>
-  queryCollection('articles').order('publishedAt', 'DESC').all(),
+const { data: notes } = await useAsyncData('home-notes', () =>
+  queryCollection('notes').order('publishedAt', 'DESC').all(),
 )
-const latestCover = computed(() => articles.value?.[0]?.coverImage)
-
-// The work wall: every game that can be opened, newest first, as GAMES
-// lists them. The first tile is the big one.
-const work = computed(() => GAMES.filter(game => game.url && game.status !== 'retired').slice(0, 6))
-const STATUS_LABEL: Record<GameStatus, string> = {
-  'playable': 'Game',
-  'in-progress': 'Game · in progress',
-  'retired': 'Game · retired',
-  'coming-soon': 'Game · coming soon'
-}
-// Grid spans for the six tiles: one large, two medium, three small.
-const TILE_CLASS = [
-  'md:col-span-7 md:row-span-2 min-h-80 md:min-h-[38rem]',
-  'md:col-span-5 min-h-72',
-  'md:col-span-5 min-h-72',
-  'md:col-span-4 min-h-64',
-  'md:col-span-4 min-h-64',
-  'md:col-span-4 min-h-64'
-]
+const latestCover = computed(() => notes.value?.[0]?.coverImage)
 </script>
 
 <template>
@@ -48,15 +27,15 @@ const TILE_CLASS = [
         </p>
         <div class="flex flex-wrap gap-4">
           <UButton
-            label="Start with the essays"
-            to="/articles"
+            label="Start with the notes"
+            to="/notes"
             size="xl"
             class="sticker rounded-full px-6"
-            data-testid="hero-articles"
+            data-testid="hero-notes"
           />
           <UButton
             label="Play a game"
-            to="/games"
+            to="https://games.jaime.stream"
             size="xl"
             color="neutral"
             variant="outline"
@@ -79,25 +58,30 @@ const TILE_CLASS = [
 
     <section class="bg-muted border-default border-y">
       <div class="mx-auto grid max-w-6xl gap-7 px-4 py-20 sm:px-6 md:grid-cols-3 lg:px-8">
-        <NuxtLink to="/articles" class="bg-elevated sticker-lg group flex flex-col overflow-hidden rounded-2xl" data-testid="door-read">
+        <NuxtLink to="/notes" class="bg-elevated sticker-lg group flex flex-col overflow-hidden rounded-2xl" data-testid="door-read">
           <img
             v-if="latestCover"
             :src="latestCover"
             alt=""
             class="aspect-[16/10] w-full border-b-2 border-(--color-outline) object-cover"
           >
+          <span v-else class="flex aspect-[16/10] w-full items-center justify-center border-b-2 border-(--color-outline) bg-(--color-mane-500)">
+            <span class="bg-cream flex size-24 items-center justify-center rounded-full border-2 border-(--color-outline)">
+              <UIcon name="i-lucide-notebook-pen" class="size-9 text-(--color-mane-950)" />
+            </span>
+          </span>
           <span class="flex flex-col gap-2.5 p-6">
-            <span class="text-(--mint-text) font-mono text-xs tracking-widest uppercase">Read · {{ articles?.length ?? 0 }} essays</span>
+            <span class="text-(--mint-text) font-mono text-xs tracking-widest uppercase">{{ notes?.length ? `Read · ${notes.length} ${notes.length === 1 ? 'note' : 'notes'}` : 'Read · coming soon' }}</span>
             <span class="font-display text-highlighted text-2xl font-bold group-hover:underline">Notes</span>
-            <span class="text-muted leading-relaxed">Strudel's mental model, documentation done right, and why jaime uses no animation library.</span>
+            <span class="text-muted leading-relaxed">What I tried, what worked and what didn't.</span>
           </span>
         </NuxtLink>
-        <NuxtLink to="/games" class="bg-elevated sticker-lg group flex flex-col overflow-hidden rounded-2xl" data-testid="door-play">
-          <img src="/game-thumbs/hub.png" alt="" class="aspect-[16/10] w-full border-b-2 border-(--color-outline) object-cover">
+        <NuxtLink to="https://games.jaime.stream" class="bg-elevated sticker-lg group flex flex-col overflow-hidden rounded-2xl" data-testid="door-play">
+          <img src="/game-thumbs/dotrioska.webp" alt="" class="aspect-[16/10] w-full border-b-2 border-(--color-outline) object-cover">
           <span class="flex flex-col gap-2.5 p-6">
             <span class="text-(--accent-text) font-mono text-xs tracking-widest uppercase">Play · in the browser</span>
             <span class="font-display text-highlighted text-2xl font-bold group-hover:underline">Small games</span>
-            <span class="text-muted leading-relaxed">A pixel town, platformers, a story — and two-player classics on games.jaime.stream.</span>
+            <span class="text-muted leading-relaxed">Alone or with a friend on another phone, at games.jaime.stream.</span>
           </span>
         </NuxtLink>
         <NuxtLink to="/app/patterns" class="bg-elevated sticker-lg group flex flex-col overflow-hidden rounded-2xl" data-testid="door-listen">
@@ -115,33 +99,33 @@ const TILE_CLASS = [
       </div>
     </section>
 
-    <section v-if="articles?.length" class="mx-auto max-w-6xl px-4 pt-20 sm:px-6 lg:px-8" data-testid="latest-essays">
+    <section v-if="notes?.length" class="mx-auto max-w-6xl px-4 pt-20 sm:px-6 lg:px-8" data-testid="latest-notes">
       <div class="mb-8 flex flex-wrap items-baseline justify-between gap-4">
         <h2 class="text-highlighted text-4xl font-extrabold tracking-[-0.03em]">
-          Latest essays
+          Latest notes
         </h2>
-        <NuxtLink to="/articles" class="text-(--accent-text) font-bold hover:underline">
-          All essays →
+        <NuxtLink to="/notes" class="text-(--accent-text) font-bold hover:underline">
+          All notes →
         </NuxtLink>
       </div>
       <div class="grid gap-6 md:grid-cols-3">
         <UPageCard
-          v-for="article in articles.slice(0, 3)"
-          :key="article.path"
-          :title="article.title"
-          :description="article.description"
-          :to="article.path"
+          v-for="note in notes.slice(0, 3)"
+          :key="note.path"
+          :title="note.title"
+          :description="note.description"
+          :to="note.path"
           class="sticker rounded-2xl"
-          data-testid="essay-card"
+          data-testid="note-card"
         >
           <template #header>
             <img
-              :src="article.coverImage"
-              :alt="article.title"
+              :src="note.coverImage"
+              :alt="note.title"
               class="aspect-video w-full rounded-md object-cover"
             >
           </template>
-          <template v-if="article.authRequired" #footer>
+          <template v-if="note.authRequired" #footer>
             <UBadge color="neutral" variant="subtle" icon="i-lucide-lock">
               Sign in to read
             </UBadge>
@@ -150,35 +134,40 @@ const TILE_CLASS = [
       </div>
     </section>
 
-    <section class="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:px-8" data-testid="recent-work">
+    <section class="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:px-8" data-testid="games">
       <div class="mb-8 flex flex-wrap items-baseline justify-between gap-4">
         <h2 class="text-highlighted text-4xl font-extrabold tracking-[-0.03em]">
-          Recent work
+          Games
         </h2>
-        <NuxtLink to="/games" class="text-(--accent-text) font-bold hover:underline">
-          See everything →
+        <NuxtLink to="https://games.jaime.stream" class="text-(--accent-text) font-bold hover:underline">
+          games.jaime.stream →
         </NuxtLink>
       </div>
-      <div class="grid gap-5 md:grid-cols-12">
-        <a
-          v-for="(game, i) in work"
-          :key="game.id"
-          :href="game.url"
-          class="group relative block overflow-hidden rounded-2xl border-2 border-(--color-outline)"
-          :class="TILE_CLASS[i]"
-          data-testid="work-tile"
-        >
-          <img
-            :src="game.thumbnail"
-            :alt="game.title"
-            class="absolute inset-0 size-full object-cover transition-transform duration-300 group-hover:scale-[1.03] motion-reduce:transition-none"
+      <ul class="grid gap-6 sm:grid-cols-2 md:grid-cols-3">
+        <li v-for="game in GAMES" :key="game.url">
+          <!-- A plain link: the older games are static folders, not routes. -->
+          <a
+            :href="game.url"
+            class="bg-elevated sticker group flex h-full flex-col overflow-hidden rounded-2xl"
+            data-testid="game-card"
           >
-          <span class="absolute bottom-4 left-4 flex max-w-[85%] flex-col gap-0.5 rounded-lg bg-(--color-bark-950) px-3.5 py-2.5 text-(--color-bark-50)">
-            <strong>{{ game.title }}</strong>
-            <span class="font-mono text-xs text-(--color-bark-300)">{{ STATUS_LABEL[game.status] }}</span>
-          </span>
-        </a>
-      </div>
+            <img
+              :src="game.thumbnail"
+              alt=""
+              loading="lazy"
+              class="aspect-video w-full border-b-2 border-(--color-outline) object-cover"
+            >
+            <span class="flex grow flex-col gap-1.5 p-5">
+              <span class="flex items-start justify-between gap-2">
+                <span class="font-display text-highlighted text-lg font-bold group-hover:underline">{{ game.title }}</span>
+                <UBadge v-if="game.status" :label="game.status" color="neutral" variant="outline" class="mt-0.5 shrink-0" />
+              </span>
+              <span class="text-muted text-sm leading-relaxed">{{ game.about }}</span>
+              <span class="text-muted mt-auto pt-2 font-mono text-xs">{{ game.how }}</span>
+            </span>
+          </a>
+        </li>
+      </ul>
     </section>
   </div>
 </template>

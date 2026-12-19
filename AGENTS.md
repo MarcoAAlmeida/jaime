@@ -13,9 +13,9 @@ data, Workers AI for `@jah`). The roadmap is `docs/04-roadmap/index.md`
 (jaime.stream as a creative AI showcase); the code and its tests describe
 what the app does today, and this section is orientation. What exists:
 
-- **Homepage** (`/`) — a studio front door: headline, essays as the
-  primary action, three doors (Articles, Games, Pattern library) and a
-  grid of recent work from `app/utils/games.ts`.
+- **Homepage** (`/`) — a studio front door: headline, notes as the
+  primary action, three doors (Notes, Games, Pattern library) and
+  the games from `app/utils/games.ts`, a copy of the list in `jaime-games`.
 - **Chat rooms switched off** — the Composition Room, JAM and @jah
   answer 404 until they are refactored (Trello Backlog). The switch is
   `NUXT_PUBLIC_ROOMS_ENABLED` (off unless `true`, read at build time;
@@ -48,7 +48,16 @@ what the app does today, and this section is orientation. What exists:
 - **Accounts** — passwordless email link and GitHub OAuth
   (`jaime_session` cookie; tables in `PATTERNS_DB`), an account page,
   and an operator-only `/admin` (`@jah` access, usage).
-- **Content** — `/docs` (docs shell), `/articles` (long-form pieces),
+- **Notes** (`/notes`) — the write-ups in `research/<topic>/<note>/README.md`,
+  next to their scripts and data. Only those with `published: true` in their
+  front matter are built, with the images they use
+  (`scripts/lib/research-notes.ts`); restart the dev server after publishing
+  one. `/copyright` explains the short music clips they may include. Read
+  `research/README.md` before adding research or audio: folder structure,
+  publishing, and the copyright rules.
+- **Games** — `/games` redirects to games.jaime.stream, the landing page of
+  `jaime-games`.
+- **Content** — the curated patterns (`content/patterns/`)
   and the game-icons set bundled locally, with attribution in
   `content/credits/game-icons.md`.
 - **CI/CD** — Cloudflare Workers Builds; see Branching and deploys.

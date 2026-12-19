@@ -2,7 +2,7 @@
 import type { Pattern, PatternListResult } from '#shared/catalog'
 import { nanoid } from 'nanoid'
 
-definePageMeta({ layout: 'dashboard' })
+definePageMeta({ layout: 'landing' })
 useSeoMeta({ title: 'Pattern library — jaime' })
 
 const PAGE_SIZE = 24
@@ -90,37 +90,33 @@ function loadIntoCompositionRoom(pattern: Pattern) {
 </script>
 
 <template>
-  <UDashboardPanel>
-    <template #header>
-      <UDashboardNavbar>
-        <template #leading>
-          <UDashboardSidebarCollapse />
-        </template>
-      </UDashboardNavbar>
-      <UDashboardToolbar>
-        <template #left>
-          <UInput
-            v-model="searchInput"
-            icon="i-lucide-search"
-            placeholder="Search patterns…"
-            class="w-64"
-          />
-        </template>
-        <template #right>
-          <UButton
-            v-if="activeTags.length || q"
-            label="Clear"
-            icon="i-lucide-x"
-            size="xs"
-            color="neutral"
-            variant="ghost"
-            @click="clearFilters"
-          />
-        </template>
-      </UDashboardToolbar>
-      <UDashboardToolbar v-if="allTags.length">
-        <template #default>
-          <div class="flex flex-wrap gap-1 py-1">
+  <UContainer>
+    <UPage>
+      <UPageHeader
+        title="Patterns"
+        description="Strudel patterns that play right in the page, each one linked to where it came from."
+      />
+
+      <UPageBody>
+        <div class="flex flex-col gap-4">
+          <div class="flex items-center gap-2">
+            <UInput
+              v-model="searchInput"
+              icon="i-lucide-search"
+              placeholder="Search patterns…"
+              class="w-full sm:w-72"
+            />
+            <UButton
+              v-if="activeTags.length || q"
+              label="Clear"
+              icon="i-lucide-x"
+              size="xs"
+              color="neutral"
+              variant="ghost"
+              @click="clearFilters"
+            />
+          </div>
+          <div v-if="allTags.length" class="flex flex-wrap gap-1">
             <UButton
               v-for="tag in allTags"
               :key="tag"
@@ -131,110 +127,108 @@ function loadIntoCompositionRoom(pattern: Pattern) {
               @click="toggleTag(tag)"
             />
           </div>
-        </template>
-      </UDashboardToolbar>
-    </template>
+        </div>
 
-    <template #body>
-      <div v-if="status === 'pending' && !patterns.length" class="text-muted py-12 text-center text-sm">
-        Loading patterns…
-      </div>
+        <div v-if="status === 'pending' && !patterns.length" class="text-muted py-12 text-center text-sm">
+          Loading patterns…
+        </div>
 
-      <UAlert
-        v-else-if="error"
-        color="error"
-        variant="subtle"
-        icon="i-lucide-alert-triangle"
-        title="Couldn't load the pattern library"
-        :description="error.statusMessage ?? 'Please try again.'"
-      />
+        <UAlert
+          v-else-if="error"
+          color="error"
+          variant="subtle"
+          icon="i-lucide-alert-triangle"
+          title="Couldn't load the pattern library"
+          :description="error.statusMessage ?? 'Please try again.'"
+        />
 
-      <p v-else-if="!patterns.length" class="text-muted py-12 text-center text-sm">
-        No patterns match that filter.
-      </p>
-
-      <template v-else>
-        <p class="text-muted mb-4 text-xs">
-          {{ total }} pattern{{ total === 1 ? '' : 's' }}
+        <p v-else-if="!patterns.length" class="text-muted py-12 text-center text-sm">
+          No patterns match that filter.
         </p>
 
-        <div class="flex flex-col gap-2">
-          <UCard
-            v-for="pattern in patterns"
-            :key="pattern.id"
-            :ui="{ body: 'p-0 sm:p-0' }"
-          >
-            <button
-              type="button"
-              class="hover:bg-elevated/50 flex w-full items-center gap-3 p-4 text-left transition-colors"
-              @click="toggleExpanded(pattern.id)"
+        <template v-else>
+          <p class="text-muted mb-4 text-xs">
+            {{ total }} pattern{{ total === 1 ? '' : 's' }}
+          </p>
+
+          <div class="flex flex-col gap-2">
+            <UCard
+              v-for="pattern in patterns"
+              :key="pattern.id"
+              :ui="{ body: 'p-0 sm:p-0' }"
             >
-              <UIcon
-                name="i-lucide-chevron-right"
-                class="text-dimmed size-4 shrink-0 transition-transform"
-                :class="expanded === pattern.id ? 'rotate-90' : ''"
-              />
-              <span class="font-medium">{{ pattern.title }}</span>
-              <div class="ml-auto flex flex-wrap justify-end gap-1">
-                <UBadge
-                  v-for="tag in pattern.tags"
-                  :key="tag"
-                  :label="tag"
-                  color="neutral"
-                  variant="subtle"
-                  size="xs"
-                />
-              </div>
-            </button>
-
-            <div v-if="expanded === pattern.id" class="border-default border-t p-4">
-              <StrudelCard
-                :code="pattern.code"
-                :previewing="preview.previewingId.value === pattern.id"
-                :preview-loading="preview.loading.value"
-                :error="preview.error.value?.id === pattern.id ? preview.error.value.message : null"
-                @preview="preview.toggle(pattern.id, pattern.code)"
+              <button
+                type="button"
+                class="hover:bg-elevated/50 flex w-full items-center gap-3 p-4 text-left transition-colors"
+                @click="toggleExpanded(pattern.id)"
               >
-                <template v-if="roomsEnabled" #actions>
-                  <UButton
-                    label="Load into JAM"
-                    icon="i-lucide-radio"
+                <UIcon
+                  name="i-lucide-chevron-right"
+                  class="text-dimmed size-4 shrink-0 transition-transform"
+                  :class="expanded === pattern.id ? 'rotate-90' : ''"
+                />
+                <span class="font-medium">{{ pattern.title }}</span>
+                <div class="ml-auto flex flex-wrap justify-end gap-1">
+                  <UBadge
+                    v-for="tag in pattern.tags"
+                    :key="tag"
+                    :label="tag"
+                    color="neutral"
+                    variant="subtle"
                     size="xs"
-                    color="primary"
-                    data-testid="load-into-jam"
-                    @click="loadIntoJam(pattern)"
                   />
-                  <UButton
-                    label="Load into Composition Room"
-                    icon="i-lucide-users"
-                    size="xs"
-                    color="primary"
-                    variant="outline"
-                    data-testid="load-into-composition"
-                    @click="loadIntoCompositionRoom(pattern)"
-                  />
-                </template>
-                <template #aside>
-                  <span class="text-dimmed ml-auto text-xs">
-                    Source:
-                    <ULink :to="pattern.source.url" target="_blank" class="text-muted hover:text-default">
-                      {{ sourceLabel(pattern) }}
-                    </ULink>
-                  </span>
-                </template>
-              </StrudelCard>
-            </div>
-          </UCard>
-        </div>
+                </div>
+              </button>
 
-        <div v-if="total > PAGE_SIZE" class="mt-6 flex justify-center">
-          <UPagination
-            v-model:page="page"
-            :total="total"
-            :items-per-page="PAGE_SIZE"
-          />
-        </div>
-      </template>
-    </template>
-  </UDashboardPanel>
+              <div v-if="expanded === pattern.id" class="border-default border-t p-4">
+                <StrudelCard
+                  :code="pattern.code"
+                  :previewing="preview.previewingId.value === pattern.id"
+                  :preview-loading="preview.loading.value"
+                  :error="preview.error.value?.id === pattern.id ? preview.error.value.message : null"
+                  @preview="preview.toggle(pattern.id, pattern.code)"
+                >
+                  <template v-if="roomsEnabled" #actions>
+                    <UButton
+                      label="Load into JAM"
+                      icon="i-lucide-radio"
+                      size="xs"
+                      color="primary"
+                      data-testid="load-into-jam"
+                      @click="loadIntoJam(pattern)"
+                    />
+                    <UButton
+                      label="Load into Composition Room"
+                      icon="i-lucide-users"
+                      size="xs"
+                      color="primary"
+                      variant="outline"
+                      data-testid="load-into-composition"
+                      @click="loadIntoCompositionRoom(pattern)"
+                    />
+                  </template>
+                  <template #aside>
+                    <span class="text-dimmed ml-auto text-xs">
+                      Source:
+                      <ULink :to="pattern.source.url" target="_blank" class="text-muted hover:text-default">
+                        {{ sourceLabel(pattern) }}
+                      </ULink>
+                    </span>
+                  </template>
+                </StrudelCard>
+              </div>
+            </UCard>
+          </div>
+
+          <div v-if="total > PAGE_SIZE" class="mt-6 flex justify-center">
+            <UPagination
+              v-model:page="page"
+              :total="total"
+              :items-per-page="PAGE_SIZE"
+            />
+          </div>
+        </template>
+      </UPageBody>
+    </UPage>
+  </UContainer>
 </template>

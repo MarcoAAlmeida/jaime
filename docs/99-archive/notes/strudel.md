@@ -1,7 +1,7 @@
 ---
 title: Why Strudel feels different to write in
 description: Not the syntax — the mental model. Cycles, composition by chaining, and what changes when code is the instrument.
-coverImage: /articles/covers/strudel-cc.png
+coverImage: ./covers/strudel-cc.png
 publishedAt: "2026-09-14"
 tags:
   - strudel

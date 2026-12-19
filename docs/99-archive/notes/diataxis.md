@@ -1,7 +1,7 @@
 ---
 title: Why Docs and Articles are two different things here
 description: The Diátaxis framework's four documentation types, and the audit of jaime's own content that motivated splitting Reference from Explanation.
-coverImage: /articles/covers/diataxis.png
+coverImage: ./covers/diataxis.png
 publishedAt: "2026-09-16"
 tags:
   - meta

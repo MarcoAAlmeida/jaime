@@ -1,7 +1,7 @@
 ---
 title: The 10 most popular animation libraries (and why jaime uses none of them)
 description: A researched popularity ranking, screenshots of each — and a concrete case where the popular answer wasn't the right one.
-coverImage: /articles/animation-libraries/gsap.png
+coverImage: ./animation-libraries/gsap.png
 publishedAt: "2026-09-15"
 tags:
   - animation
@@ -22,7 +22,7 @@ needed.
 
 ### 1. Animate.css
 
-![Animate.css](/articles/animation-libraries/animate-css.png)
+![Animate.css](./animation-libraries/animate-css.png)
 
 The oldest name on this list and still the simplest: a stylesheet of
 ready-made CSS animation classes (`animate__bounce`,
@@ -33,7 +33,7 @@ animation system*.
 
 ### 2. Anime.js
 
-![Anime.js](/articles/animation-libraries/anime-js.png)
+![Anime.js](./animation-libraries/anime-js.png)
 
 A small, dependency-free JavaScript engine that animates CSS
 properties, SVG attributes, DOM transforms, and plain JS objects
@@ -43,7 +43,7 @@ framework" middle ground between CSS classes and a heavyweight engine.
 
 ### 3. Motion (formerly Framer Motion)
 
-![Motion](/articles/animation-libraries/motion.png)
+![Motion](./animation-libraries/motion.png)
 
 Framer's animation library, rebranded to Motion as it expanded past
 React into a framework-agnostic core with a dedicated React layer on
@@ -54,7 +54,7 @@ feature everyone ends up relying on).
 
 ### 4. Lottie
 
-![Lottie](/articles/animation-libraries/lottie.png)
+![Lottie](./animation-libraries/lottie.png)
 
 A different category from the rest: Lottie doesn't animate your DOM,
 it *renders* an animation a designer built in Adobe After Effects,
@@ -65,7 +65,7 @@ reimplementing it by hand — not from a JS animation API at all.
 
 ### 5. React Spring
 
-![React Spring](/articles/animation-libraries/react-spring.png)
+![React Spring](./animation-libraries/react-spring.png)
 
 A physics-based alternative to duration-and-easing animation: instead
 of "animate this over 300ms with an ease-out curve," you describe a
@@ -76,7 +76,7 @@ parameters instead.
 
 ### 6. AOS (Animate On Scroll)
 
-![AOS](/articles/animation-libraries/aos.png)
+![AOS](./animation-libraries/aos.png)
 
 A small, focused library that does exactly one thing: reveal elements
 with a CSS animation as they scroll into view. Its entire popularity
@@ -85,7 +85,7 @@ complex interactive animation, and that narrowness is the appeal.
 
 ### 7. Aceternity UI
 
-![Aceternity UI](/articles/animation-libraries/aceternity-ui.png)
+![Aceternity UI](./animation-libraries/aceternity-ui.png)
 
 Not a library in the traditional sense — a collection of copy-paste
 React + Tailwind + Motion components (spotlight effects, text reveals,
@@ -96,7 +96,7 @@ Its rise tracks the broader "own your components" trend replacing
 
 ### 8. GSAP
 
-![GSAP](/articles/animation-libraries/gsap.png)
+![GSAP](./animation-libraries/gsap.png)
 
 The veteran. GreenSock's animation platform predates most of this
 list, handles anything you can express as a timeline (DOM, SVG, canvas,
@@ -107,7 +107,7 @@ factor in its continued relevance against newer, friendlier APIs.
 
 ### 9. Three.js
 
-![Three.js](/articles/animation-libraries/threejs.png)
+![Three.js](./animation-libraries/threejs.png)
 
 Strictly a WebGL 3D library, not an "animation library" in the DOM
 sense — but it earns its place here because a huge share of the most
@@ -118,7 +118,7 @@ often where the real work happens.
 
 ### 10. Remotion
 
-![Remotion](/articles/animation-libraries/remotion.png)
+![Remotion](./animation-libraries/remotion.png)
 
 The odd one out: Remotion uses React to define animations, then
 renders them frame-by-frame to an actual video file (MP4) rather than

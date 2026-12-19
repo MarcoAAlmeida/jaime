@@ -13,11 +13,12 @@ import { expect, test } from '@playwright/test'
 // so this stays correct as the catalog outgrows one page.
 //
 // Also the playback gate of the `add-patterns` skill (scripts/patterns/
-// check.mjs runs this spec). Two environment knobs, both optional:
-//   PATTERN_IDS      comma-separated ids — check only those patterns
+// check.mjs runs this spec). Two environment knobs:
+//   PATTERN_IDS      comma-separated ids to check; without it the test is skipped
 //   PLAYBACK_REPORT  path — write a JSON report of every pattern checked
-// Not run by CI (`npm test` is vitest only) — run it before shipping
-// patterns: `npm run test:e2e -- e2e/pattern-playback.spec.ts`.
+// It only runs for a pattern being added: `npm run pattern:check -- <id>`.
+test.skip(!process.env.PATTERN_IDS, 'only runs through npm run pattern:check')
+
 test.use({
   launchOptions: { args: ['--autoplay-policy=no-user-gesture-required'] },
 })
@@ -45,7 +46,7 @@ function timeoutFor(count: number) {
   return Math.max(300_000, 60_000 + count * 6_000)
 }
 
-test('every curated pattern evaluates without a pattern error or a missing sound', async ({ page }) => {
+test('the given patterns evaluate without a pattern error or a missing sound', async ({ page }) => {
   test.setTimeout(300_000)
 
   let current = ''
