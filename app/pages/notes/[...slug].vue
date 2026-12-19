@@ -23,6 +23,20 @@ useSeoMeta({
   description: () => page.value?.description,
 })
 
+const topic = TOPICS.find(t => route.path.startsWith(`/notes/${t.slug}/`))
+
+// The notes before and after this one in the topic's reading order.
+const { data: surround } = await useAsyncData(`surround-${route.path}`, async () => {
+  if (!topic) return []
+  const notes = await queryCollection('notes')
+    .where('path', 'LIKE', `/notes/${topic.slug}/%`)
+    .order('chapter', 'ASC')
+    .select('path', 'title', 'description', 'chapter')
+    .all()
+  const at = notes.findIndex(n => n.path === route.path)
+  return [notes[at - 1], notes[at + 1]].map(n => n && { ...n, title: `${chapterLabel(n.chapter)}: ${n.title}` })
+})
+
 const tocLinks = computed(() => {
   if (page.value?.locked) return []
   return (page.value?.body as { toc?: { links?: unknown[] } } | undefined)?.toc?.links ?? []
@@ -32,7 +46,13 @@ const tocLinks = computed(() => {
 <template>
   <UContainer>
     <UPage v-if="page">
-      <UPageHeader :title="page.title" :description="page.description" />
+      <UPageHeader :title="page.title" :description="page.description">
+        <template v-if="topic" #headline>
+          <NuxtLink :to="`/notes/${topic.slug}`" class="hover:underline" data-testid="note-topic">
+            ← {{ topic.title }}
+          </NuxtLink>
+        </template>
+      </UPageHeader>
 
       <UPageBody>
         <div
@@ -58,6 +78,8 @@ const tocLinks = computed(() => {
         </div>
 
         <ContentRenderer v-else :value="page" />
+
+        <UContentSurround v-if="surround?.some(Boolean)" :surround="(surround as any)" data-testid="note-surround" />
       </UPageBody>
 
       <template #right>

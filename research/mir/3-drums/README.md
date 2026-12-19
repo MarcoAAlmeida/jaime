@@ -1,14 +1,13 @@
 ---
 title: Kick, snare or hi-hat?
-description: Labelling drum hits with one simple rule, and what a bass line does to it. Chapter 3 of the series on music information retrieval.
+description: Labelling drum hits with one simple rule, and what a bass line does to it.
 published: true
 publishedAt: "2026-12-19"
+chapter: 3
 coverImage: bars.png
 ---
 
 # Kick, snare or hi-hat?
-
-*Chapter 3 of the MIR series.*
 
 In Strudel, kick, snare and hi-hat are three
 names, `bd`, `sd` and `hh`. In a recording they are three shapes of energy.
@@ -52,13 +51,14 @@ we fixed it there. The drop when bass is added is the more honest number.
 
 ## On real music
 
-| Name here | Recording | Part used |
+| Clip | Recording | Part used |
 | --- | --- | --- |
-| audio1-a | Lady Gaga, “Fashion” | 0:00 to 0:15 |
-| audio2-a | Chico Science & Nação Zumbi, “Praieira” | 1:20 to 1:35 |
-| audio3-a, audio3-b | George Gershwin, *Rhapsody in Blue* | 3:00 to 3:15, 7:40 to 7:55 |
-| audio4-a | Gal Costa, “Azul” | 0:00 to 0:15 |
-| audio5-a | Synth-generated, no copyright | 0:55 to 1:10 |
+| audio1-a | Lady Gaga, “Fashion”, from the *Confessions of a Shopaholic* soundtrack | [0:00 to 0:15](https://www.youtube.com/watch?v=9fU60gxNScI&t=0s) |
+| audio2-a | Chico Science & Nação Zumbi, “A Praieira”, from *Da Lama ao Caos* (1994) | [1:20 to 1:35](https://www.youtube.com/watch?v=jE6p22nz7CU&t=80s) |
+| audio3-a | George Gershwin, *Rhapsody in Blue*, Slovak National Philharmonic Orchestra, conducted by Libor Pešek | [3:00 to 3:15](https://www.youtube.com/watch?v=ynEOo28lsbc&t=180s) |
+| audio3-b | The same recording | [7:40 to 7:55](https://www.youtube.com/watch?v=ynEOo28lsbc&t=460s) |
+| audio4-a | Gal Costa, “Azul”, from *Minha Voz* (1982) | [0:00 to 0:15](https://www.youtube.com/watch?v=kbPV3sR9FMI&t=0s) |
+| audio5-a | Synth-generated, no copyright | 0:55 to 1:10, [in the introduction](/notes/mir/introduction) |
 
 The excerpts you can play are here for study and commentary, and the rights stay with their owners:
 see [music samples and copyright](/copyright).
@@ -96,7 +96,7 @@ This is the rule's output from Essentia's data, unedited. The recording, then th
 
 <audio controls src="clip.mp3"></audio>
 
-*Chico Science & Nação Zumbi, “Praieira”. Excerpt, 1:20 to 1:30.*
+*Chico Science & Nação Zumbi, “A Praieira”, from* Da Lama ao Caos *(1994). Excerpt, [1:20 to 1:30](https://www.youtube.com/watch?v=jE6p22nz7CU&t=80s).*
 
 <audio controls src="strudel.mp3"></audio>
 

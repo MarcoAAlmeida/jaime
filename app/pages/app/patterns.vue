@@ -9,7 +9,8 @@ const PAGE_SIZE = 24
 
 const searchInput = ref('')
 const q = ref('')
-const activeTags = ref<string[]>([])
+// A first visit opens on the starters; Clear shows the whole library.
+const activeTags = ref<string[]>(['starter'])
 const page = ref(1)
 
 // Debounce the text box → the query param the fetch keys off.
@@ -51,16 +52,11 @@ function clearFilters() {
   page.value = 1
 }
 
-// --- expand + preview ------------------------------------------------------
-// Preview state is the shared composable (also used by the chat's @jah
-// code cards). No options here: a library preview plays until stopped.
-const preview = usePatternPreview()
-
+// One pattern is open at a time; closing it unmounts its editor, which
+// stops the sound.
 const expanded = ref<string | null>(null)
 function toggleExpanded(id: string) {
-  const opening = expanded.value !== id
-  expanded.value = opening ? id : null
-  if (opening) preview.preload()
+  expanded.value = expanded.value === id ? null : id
 }
 
 function sourceLabel(pattern: Pattern): string {
@@ -181,13 +177,7 @@ function loadIntoCompositionRoom(pattern: Pattern) {
               </button>
 
               <div v-if="expanded === pattern.id" class="border-default border-t p-4">
-                <StrudelCard
-                  :code="pattern.code"
-                  :previewing="preview.previewingId.value === pattern.id"
-                  :preview-loading="preview.loading.value"
-                  :error="preview.error.value?.id === pattern.id ? preview.error.value.message : null"
-                  @preview="preview.toggle(pattern.id, pattern.code)"
-                >
+                <PatternEditor :code="pattern.code">
                   <template v-if="roomsEnabled" #actions>
                     <UButton
                       label="Load into JAM"
@@ -215,7 +205,7 @@ function loadIntoCompositionRoom(pattern: Pattern) {
                       </ULink>
                     </span>
                   </template>
-                </StrudelCard>
+                </PatternEditor>
               </div>
             </UCard>
           </div>

@@ -2,13 +2,12 @@
 import { toStrudelUrl } from '~/lib/strudelShareLink'
 
 // One Strudel snippet as a card: the code (as text, never HTML) with
-// Preview, Copy code and Open in strudel.cc. Shared by the Pattern library's expanded rows and the
-// chat's @jah replies — two copies of this markup would drift.
+// Preview, Copy code and Open in strudel.cc, for the chat's @jah replies.
+// The Pattern library has a full editor instead (PatternEditor).
 //
 // The card owns Copy and Open (they depend only on `code`). Preview is
-// driven by the parent (`usePatternPreview`), which is what differs between
-// the library and a room; the `actions` slot (before Preview) and `aside`
-// slot (after Open) let the library add its Load buttons and source link.
+// driven by the parent (`usePatternPreview`); the `actions` slot sits
+// before Preview and the `aside` slot after Open.
 
 const props = withDefaults(defineProps<{
   code: string

@@ -1,24 +1,48 @@
 import { expect, test } from '@playwright/test'
 
-// Notes are flat (no nav tree), reachable from the home page and /notes.
-// Not tied to any one note, so writing or archiving one breaks nothing.
+// Notes are grouped by topic: /notes lists the topics, a topic's page its
+// notes in reading order. The home page shows the newest three.
 test.describe.configure({ retries: 2 })
 
 const hrefs = (page: import('@playwright/test').Page) =>
   page.getByTestId('note-card').evaluateAll(els => els.map(e => e.getAttribute('href')))
 
-test('the home page shows the newest notes from the index', async ({ page }) => {
+test('notes are grouped by topic and listed in reading order', async ({ page }) => {
   await page.goto('/notes')
   await expect(page.getByRole('heading', { level: 1, name: 'Notes' })).toBeVisible()
-  const all = await hrefs(page)
-  if (all.length === 0)
-    await expect(page.getByTestId('notes-empty')).toBeVisible()
+  await page.getByText('Music information retrieval', { exact: true }).click({ force: true })
 
-  await page.goto('/')
-  expect(await hrefs(page)).toEqual(all.slice(0, 3))
+  await expect(page).toHaveURL(/\/notes\/mir$/)
+  await expect(page.getByTestId('note-card').first()).toHaveAttribute('href', '/notes/mir/introduction')
+  expect((await hrefs(page)).slice(0, 3)).toEqual(['/notes/mir/introduction', '/notes/mir/1-hits', '/notes/mir/2-tempo'])
+
+  await page.getByTestId('note-card').first().click()
+  await expect(page.getByTestId('note-topic')).toHaveAttribute('href', '/notes/mir')
+
+  // The introduction has only a next chapter; the one after it, both.
+  const around = page.getByTestId('note-surround').getByRole('link')
+  await expect(around).toHaveCount(1)
+  await around.click()
+  await expect(page).toHaveURL(/\/notes\/mir\/1-hits$/)
+  await expect(around).toHaveCount(2)
 })
 
-test('a published note renders, with its files; a topic\'s plan does not', async ({ page }) => {
+test('planned notes are shown but lead nowhere; an unknown topic is not found', async ({ page }) => {
+  await page.goto('/notes/loras')
+  await expect(page.getByTestId('planned-note').first()).toBeVisible()
+  await expect(page.getByTestId('planned-note').getByRole('link')).toHaveCount(0)
+
+  expect((await page.goto('/notes/nothing-here'))?.status()).toBe(404)
+})
+
+test('the home page shows up to three notes', async ({ page }) => {
+  await page.goto('/')
+  const shown = await hrefs(page)
+  expect(shown.length).toBeGreaterThan(0)
+  expect(shown.length).toBeLessThanOrEqual(3)
+})
+
+test('a published note renders, with its images and audio', async ({ page }) => {
   await page.goto('/notes/mir/introduction')
   await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1)
   const images = page.locator('main img[src^="/research/mir/introduction/"]')
@@ -30,7 +54,4 @@ test('a published note renders, with its files; a topic\'s plan does not', async
 
   const clip = await page.locator('main audio').first().getAttribute('src')
   expect((await page.request.get(clip!)).headers()['content-type']).toBe('audio/mpeg')
-
-  // research/mir/README.md is the plan, not a note.
-  expect((await page.goto('/notes/mir'))?.status()).toBe(404)
 })

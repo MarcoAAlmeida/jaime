@@ -7,7 +7,7 @@ useSeoMeta({
 })
 
 const { data: notes } = await useAsyncData('home-notes', () =>
-  queryCollection('notes').order('publishedAt', 'DESC').all(),
+  queryCollection('notes').order('publishedAt', 'DESC').order('chapter', 'ASC').all(),
 )
 const latestCover = computed(() => notes.value?.[0]?.coverImage)
 </script>

@@ -1,10 +1,8 @@
-// The "Preview" state machine shared by the Pattern library and the
-// chat's @jah code cards,
-// extracted unchanged from the library page. It sits over the
+// The "Preview" state machine of the chat's @jah code cards. It sits over the
 // `audioEngine` module singleton, so "one preview at a time" holds across
 // every user of it on a page.
 //
-// Options (both absent in the library, which keeps its old behaviour):
+// Options:
 //  - `beforeStart` awaited after the audio engine is ready and before the
 //    snippet is evaluated. The room uses it to stop the room's playback for
 //    everyone first, so nobody drifts out of sync with the room.

@@ -1,14 +1,13 @@
 ---
 title: What is the bass playing?
-description: Turning a bass line into notes with four pitch trackers, and why repeated notes disappear. Chapter 4 of the series on music information retrieval.
+description: Turning a bass line into notes with four pitch trackers, and why repeated notes disappear.
 published: true
 publishedAt: "2026-12-19"
+chapter: 4
 coverImage: notes.png
 ---
 
 # What is the bass playing?
-
-*Chapter 4 of the MIR series.*
 
 In Strudel a bass part is a line such as
 `note("g#1 g1 c#2 d2")`, so we need pitches, starts and lengths.
@@ -49,13 +48,14 @@ named any pitch, and "right" the share of those that were the correct semitone.
 
 ## On real music
 
-| Name here | Recording | Part used |
+| Clip | Recording | Part used |
 | --- | --- | --- |
-| audio1-a | Lady Gaga, “Fashion” | 0:00 to 0:15 |
-| audio2-a | Chico Science & Nação Zumbi, “Praieira” | 1:20 to 1:35 |
-| audio3-a, audio3-b | George Gershwin, *Rhapsody in Blue* | 3:00 to 3:15, 7:40 to 7:55 |
-| audio4-a | Gal Costa, “Azul” | 0:00 to 0:15 |
-| audio5-a | Synth-generated, no copyright | 0:55 to 1:10 |
+| audio1-a | Lady Gaga, “Fashion”, from the *Confessions of a Shopaholic* soundtrack | [0:00 to 0:15](https://www.youtube.com/watch?v=9fU60gxNScI&t=0s) |
+| audio2-a | Chico Science & Nação Zumbi, “A Praieira”, from *Da Lama ao Caos* (1994) | [1:20 to 1:35](https://www.youtube.com/watch?v=jE6p22nz7CU&t=80s) |
+| audio3-a | George Gershwin, *Rhapsody in Blue*, Slovak National Philharmonic Orchestra, conducted by Libor Pešek | [3:00 to 3:15](https://www.youtube.com/watch?v=ynEOo28lsbc&t=180s) |
+| audio3-b | The same recording | [7:40 to 7:55](https://www.youtube.com/watch?v=ynEOo28lsbc&t=460s) |
+| audio4-a | Gal Costa, “Azul”, from *Minha Voz* (1982) | [0:00 to 0:15](https://www.youtube.com/watch?v=kbPV3sR9FMI&t=0s) |
+| audio5-a | Synth-generated, no copyright | 0:55 to 1:10, [in the introduction](/notes/mir/introduction) |
 
 The excerpts you can play are here for study and commentary, and the rights stay with their owners:
 see [music samples and copyright](/copyright).
@@ -79,7 +79,7 @@ The recording, and then the notes librosa found, played as a plain tone:
 
 <audio controls src="clip.mp3"></audio>
 
-*Gal Costa, “Azul”. Excerpt, 0:00 to 0:08.*
+*Gal Costa, “Azul”, from* Minha Voz *(1982). Excerpt, [0:00 to 0:08](https://www.youtube.com/watch?v=kbPV3sR9FMI&t=0s).*
 
 <audio controls src="notes.mp3"></audio>
 

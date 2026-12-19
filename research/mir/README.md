@@ -7,12 +7,12 @@ on jaime.stream, and the base of an audio-to-Strudel pipeline.
 ## Goal
 
 Find out which library, **librosa** or **Essentia** (Python), serves the
-pipeline better, by running both on the same real music. No AI models at
-this stage; they come later.
+pipeline better, by running both on the same real music. Chapters 1 to 5 use
+signal processing only. From chapter 6 on, AI models are considered too.
 
 ## Chapters
 
-Each chapter takes one question and implements it in both libraries.
+Each chapter takes one question. Chapters 1 to 4 answer it with both libraries.
 
 | # | Chapter | Question | Did better | Status |
 | --- | --- | --- | --- | --- |
@@ -22,6 +22,11 @@ Each chapter takes one question and implements it in both libraries.
 | 3 | [Drums](3-drums/README.md) | Which hits are kick, snare or hi-hat? | tie, neither good enough | published |
 | 4 | [Notes](4-notes/README.md) | What is the bass playing? | open | published |
 | 5 | [Sounding alike](5-sounding-alike/README.md) | Does the Strudel sound like the recording? | | published |
+| 6 | Pulling the mix apart | Does separating the instruments with Demucs fix the drums and the bass? | | planned |
+| 7 | From sound to notes | Does Basic Pitch find the notes better than pYIN and YinFFT? | | planned |
+
+Before chapter 6: version 3 of the Strudel for `audio1-a`. After chapter 7: rebuild it
+from the separated parts, and judge by ear again.
 
 **Then pick the library.** Chords, sound character and repetition come
 after, with the winner.
@@ -41,7 +46,7 @@ The case for Essentia:
 - It found all 20 notes of the one real bass line we could check. librosa found 16.
 
 Neither library can pull a mix apart well enough for drums. That calls for
-separating the instruments first, whichever we pick.
+separating the instruments first, whichever we pick: that is chapter 6.
 
 ## How the chapters are made
 
@@ -62,17 +67,18 @@ actually read. Report failures. No filler.
 Real songs, because that is what the pipeline will be given. Nobody has the
 Strudel for them.
 
-| Name here | Recording | Part used |
+| Clip | Recording | Part used |
 | --- | --- | --- |
-| audio1-a | Lady Gaga, “Fashion” | 0:00 to 0:15 |
-| audio2-a | Chico Science & Nação Zumbi, “Praieira” | 1:20 to 1:35 |
-| audio3-a, audio3-b | George Gershwin, *Rhapsody in Blue* | 3:00 to 3:15, 7:40 to 7:55 |
-| audio4-a | Gal Costa, “Azul” | 0:00 to 0:15 |
-| audio5-a | Synth-generated, no copyright | 0:55 to 1:10 |
+| audio1-a | Lady Gaga, “Fashion”, from the *Confessions of a Shopaholic* soundtrack | [0:00 to 0:15](https://www.youtube.com/watch?v=9fU60gxNScI&t=0s) |
+| audio2-a | Chico Science & Nação Zumbi, “A Praieira”, from *Da Lama ao Caos* (1994) | [1:20 to 1:35](https://www.youtube.com/watch?v=jE6p22nz7CU&t=80s) |
+| audio3-a | George Gershwin, *Rhapsody in Blue*, Slovak National Philharmonic Orchestra, conducted by Libor Pešek | [3:00 to 3:15](https://www.youtube.com/watch?v=ynEOo28lsbc&t=180s) |
+| audio3-b | The same recording | [7:40 to 7:55](https://www.youtube.com/watch?v=ynEOo28lsbc&t=460s) |
+| audio4-a | Gal Costa, “Azul”, from *Minha Voz* (1982) | [0:00 to 0:15](https://www.youtube.com/watch?v=kbPV3sR9FMI&t=0s) |
+| audio5-a | Synth-generated, no copyright | 0:55 to 1:10, [in the introduction](/notes/mir/introduction) |
 
 - `audio/`: the source MP3s. **Not in git**: commercial music, public repo.
 - `clips/`: the cuts. Not in git; recreate with `uv run research/mir/cut_clips.py`.
-- `clips.csv`: which parts are cut, and why.
+- `clips.csv`: which parts are cut.
 - `note_audio.py`: copies the short excerpts a note discusses into its folder. Those are public.
 - `sources.sha256`: checksums of the exact MP3s used.
 
@@ -115,4 +121,4 @@ uv run research/mir/note_audio.py
 ## Open questions
 
 - How can the pipeline do by itself what was done by hand in chapter 5?
-- Can the instruments be separated first, so that drums and bass stop hiding each other?
+- Can the instruments be separated first, so that drums and bass stop hiding each other? (chapter 6)

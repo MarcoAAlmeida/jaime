@@ -69,6 +69,8 @@ export function toNote(content: NoteContent) {
     if (!Array.isArray(node)) return
     const props = node[1] as Record<string, unknown> | undefined
     if (props && typeof props.src === 'string') props.src = served(props.src)
+    // Links to other sites open in a new tab, so the reader keeps their place.
+    if (props && node[0] === 'a' && /^https?:/.test(String(props.href))) props.target = '_blank'
     for (let i = 2; i < node.length; i++) {
       const child = node[i]
       // Markdown's [1] is a citation here; the parser reads it as a span.

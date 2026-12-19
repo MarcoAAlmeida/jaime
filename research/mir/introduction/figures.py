@@ -46,26 +46,55 @@ for path in sorted(CLIPS.glob("*.wav")):
 
 x, rate = load("audio5-a")
 
-# 1. The same sound at three zoom levels
-fig, axes = plt.subplots(3, 1, figsize=(7.5, 5))
-for ax, (start, length, note) in zip(axes, [(0, 15, "15 seconds"), (9, 1, "1 second"), (9, 0.01, "10 milliseconds: the samples themselves")]):
-    part = x[round(start * rate):round((start + length) * rate)]
-    ax.plot(start + np.arange(len(part)) / rate, part, lw=0.5 if length > 0.1 else 1, marker="." if length < 0.1 else None, ms=3, color="#1f5fbf")
-    ax.set_title(note, loc="left", fontsize=9)
-    ax.set_xlim(start, start + length)
-axes[-1].set_xlabel("seconds")
+# 1. The whole clip, and 10 milliseconds of it enlarged until the samples show
+zoom, length, red = 9, 0.01, "#c8321f"
+part = x[round(zoom * rate):round((zoom + length) * rate)]
+fig, (a, b) = plt.subplots(2, 1, figsize=(7.5, 5.4))
+a.plot(np.arange(len(x)) / rate, x, lw=0.5, color="#1f5fbf")
+a.axvline(zoom, color=red, lw=1.5, label="the 10 milliseconds enlarged below")
+a.set_title(f"The whole clip: {len(x):,} samples", loc="left", fontsize=10, fontweight="bold")
+a.set_xlabel("Time in the clip (seconds)"); a.set_xlim(0, 15); a.set_ylim(-0.6, 0.75)
+b.plot(np.arange(len(part)) / rate * 1000, part, lw=0.8, color=red, alpha=0.5, label="line joining them, to guide the eye")
+b.plot(np.arange(len(part)) / rate * 1000, part, ".", ms=4, color=red, label="one sample")
+b.axhline(0, color="gray", lw=0.6)
+b.set_title(f"10 milliseconds of it: {len(part)} samples", loc="left", fontsize=10, fontweight="bold")
+b.set_xlabel(f"Time after second {zoom} (milliseconds)"); b.set_xlim(0, 10); b.set_ylim(-0.2, 0.32)
+for ax in (a, b):
+    ax.set_ylabel("Sample value\n(0 = at rest)"); ax.legend(loc="upper right", fontsize=8, frameon=False, ncols=2)
 fig.tight_layout(); fig.savefig(HERE / "waveform.png"); plt.close(fig)
 
-# 2. Spectrogram, with the bass share under it
-size, hop = 2048, 512
+# The table of three windows
+for s in (0, 5, 10):
+    print(f"{s} to {s + 5} s: {summary(x[s * rate:(s + 5) * rate], rate)[1]:.0f}% below 150 Hz")
+
+# 2. How much bass there is, moment by moment, against the three windows
+size, hop, blue = 2048, 512, "#1f5fbf"
 t, f, db = spectrogram(x, rate, size, hop)
-fig, (a, b) = plt.subplots(2, 1, figsize=(7.5, 5), sharex=True, height_ratios=[2.4, 1])
-a.pcolormesh(t, f, db.T, vmin=-80, vmax=0, cmap="magma", shading="nearest", rasterized=True)
-a.set_yscale("symlog", linthresh=150); a.set_ylim(30, 16000); a.set_yticks([50, 150, 500, 1500, 5000, 15000], ["50", "150", "500", "1.5k", "5k", "15k"]); a.set_ylabel("Hz")
-a.axhline(150, color="white", lw=0.7, ls="--")
-power = 10 ** (db / 10)
-low = 10 * np.log10(power[:, f < 150].sum(axis=1) + 1e-9)
-b.plot(t, low - low.max(), lw=0.8, color="#1f5fbf"); b.set_ylabel("energy below\n150 Hz, dB"); b.set_xlabel("seconds"); b.set_ylim(-50, 2); b.set_xlim(0, 15)
+low = 10 * np.log10((10 ** (db / 10))[:, f < 150].sum(axis=1) + 1e-9)
+fig, ax = plt.subplots(figsize=(7.5, 3.2))
+ax.plot(t, low - low.max(), lw=0.9, color=blue)
+for edge in (5, 10):
+    ax.axvline(edge, color="gray", lw=0.8, ls="--")
+for s, share in ((0, 54), (5, 17), (10, 49)):
+    ax.text(s + 2.5, 6, f"whole window: {share}%", ha="center", fontsize=8.5, color="gray")
+for at, text in ((6.8, "returns"), (11.5, "returns for good")):
+    ax.annotate(text, (at, -14), (at - 0.25, -8), ha="right", fontsize=9, color="#c8321f", bbox={"fc": "white", "ec": "none", "pad": 1}, arrowprops={"arrowstyle": "->", "color": "#c8321f"})
+ax.set_xlim(0, 15); ax.set_ylim(-50, 12); ax.set_yticks([-40, -20, 0])
+ax.set_xlabel("Time in the clip (seconds)"); ax.set_ylabel("Energy below 150 Hz\n(dB, 0 = the loudest moment)")
+fig.tight_layout(); fig.savefig(HERE / "bass.png"); plt.close(fig)
+
+# 2b. The spectrogram, with the things the text points at
+fig, ax = plt.subplots(figsize=(7.5, 4.4))
+mesh = ax.pcolormesh(t, f, db.T, vmin=-80, vmax=0, cmap="magma", shading="nearest", rasterized=True)
+ax.set_yscale("symlog", linthresh=150); ax.set_ylim(30, 16000); ax.set_xlim(0, 15)
+ax.set_yticks([50, 150, 500, 1500, 5000, 15000], ["50", "150", "500", "1,500", "5,000", "15,000"])
+ax.set_xlabel("Time in the clip (seconds)"); ax.set_ylabel("Frequency (Hz)")
+ax.add_patch(plt.Rectangle((2.15, 220), 4.5, 780, fill=False, ec="white", lw=1.5))
+label = {"color": "white", "fontsize": 11, "fontweight": "bold", "ha": "center", "va": "center", "bbox": {"boxstyle": "circle,pad=0.25", "fc": "#c8321f", "ec": "white"}}
+ax.text(2.15, 1000, "A", **label); ax.text(11.5, 9000, "C", **label)
+ax.axvline(11.5, color="white", lw=1, ls="--")
+ax.text(5.9, 70, "B", **label)
+fig.colorbar(mesh, ax=ax, pad=0.02).set_label("Energy (dB, 0 = the strongest)")
 fig.tight_layout(); fig.savefig(HERE / "spectrogram.png"); plt.close(fig)
 
 # 3. The trade-off: short and long slices of the same second and a half
@@ -79,7 +108,7 @@ for ax, size in zip(axes, [512, 2048, 16384]):
 axes[0].set_ylabel("Hz")
 fig.tight_layout(); fig.savefig(HERE / "tradeoff.png"); plt.close(fig)
 
-# 4. Ten-second windows against short slices: change in energy from one slice to the next
+# 4. Change in energy from one slice to the next
 size, hop = 2048, 512
 t, f, db = spectrogram(x, rate, size, hop)
 logmag = np.log1p(1000 * np.sqrt(10 ** (db / 10)))

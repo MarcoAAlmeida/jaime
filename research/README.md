@@ -33,12 +33,15 @@ title: From sound to numbers
 description: One or two sentences, shown on the card.
 published: true
 publishedAt: "2026-12-19"
+chapter: 1                    # place in the topic's reading order, 0 for the introduction
 coverImage: spectrogram.png   # optional
 ---
 ```
 
 - The site gets only published notes, and only the images and audio they use.
   Those files must be in the note's own folder.
+- `/notes` lists the topics, and each topic's page lists its notes by `chapter`.
+  Add a new topic, or a placeholder for a planned note, in `app/utils/topics.ts`.
 - Restart the dev server after publishing or unpublishing a note.
 - The repo is public: a draft in git can be read on GitHub, even though the
   site doesn't show it.

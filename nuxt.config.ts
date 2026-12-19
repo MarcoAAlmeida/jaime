@@ -131,6 +131,24 @@ export default defineNuxtConfig({
       }
     }
   },
+  vite: {
+    optimizeDeps: {
+      // Dev only. These load when a Strudel editor first opens; found that
+      // late, Vite rebuilds them mid-load and the editor fails to appear.
+      include: [
+        '@codemirror/state',
+        '@codemirror/view',
+        '@strudel/codemirror',
+        '@strudel/core',
+        '@strudel/draw',
+        '@strudel/mini',
+        '@strudel/soundfonts',
+        '@strudel/tonal',
+        '@strudel/transpiler',
+        '@strudel/webaudio'
+      ]
+    }
+  },
   hooks: {
     'content:file:afterParse': ({ content }) => toNote(content)
   },

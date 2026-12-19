@@ -48,7 +48,8 @@ what the app does today, and this section is orientation. What exists:
 - **Accounts** — passwordless email link and GitHub OAuth
   (`jaime_session` cookie; tables in `PATTERNS_DB`), an account page,
   and an operator-only `/admin` (`@jah` access, usage).
-- **Notes** (`/notes`) — the write-ups in `research/<topic>/<note>/README.md`,
+- **Notes** (`/notes`) — topics (`app/utils/topics.ts`), each listing its
+  notes in reading order: the write-ups in `research/<topic>/<note>/README.md`,
   next to their scripts and data. Only those with `published: true` in their
   front matter are built, with the images they use
   (`scripts/lib/research-notes.ts`); restart the dev server after publishing

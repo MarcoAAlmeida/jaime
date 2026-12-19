@@ -5,6 +5,8 @@ import { createStrudelEditor } from '~/lib/strudelEditor'
 const props = defineProps<{
   code: string
   editable: boolean
+  /** Awaited before playback starts; the default lines up with a JAM room. */
+  beforeStart?: () => Promise<void>
 }>()
 
 const emit = defineEmits<{
@@ -73,6 +75,7 @@ onMounted(() => {
     drawContext: canvasEl.value?.getContext('2d', { willReadFrequently: true }) ?? null,
     initialCode: props.code,
     editable: props.editable,
+    beforeStart: props.beforeStart,
     onCodeChange: (code) => {
       if (!applyingExternal) emit('update:code', code)
     },
@@ -140,7 +143,9 @@ defineExpose({
 </script>
 
 <template>
-  <div ref="rootEl" class="bg-elevated relative flex min-h-0 flex-col overflow-hidden rounded-md">
+  <!-- Dark in light mode too: Strudel's theme is made for a dark page, and
+       its white outline around the playing notes vanishes on a light one. -->
+  <div ref="rootEl" class="dark bg-elevated relative flex min-h-0 flex-col overflow-hidden rounded-md">
     <canvas
       ref="canvasEl"
       class="pointer-events-none absolute inset-0 z-0 size-full"

@@ -1,7 +1,7 @@
-clip,source,start,seconds,why
-audio1-a,audio1.mp3,0:00,15,opening: nearly all bass
-audio2-a,audio2.mp3,1:20,15,"steady, bass-heavy"
-audio3-a,audio3.mp3,3:00,15,"loud passage, almost no bass"
-audio3-b,audio3.mp3,7:40,15,quiet passage
-audio4-a,audio4.mp3,0:00,15,sparser opening
-audio5-a,audio5.mp3,0:55,15,the bass fades out and returns twice
+clip,source,start,seconds
+audio1-a,audio1.mp3,0:00,15
+audio2-a,audio2.mp3,1:20,15
+audio3-a,audio3.mp3,3:00,15
+audio3-b,audio3.mp3,7:40,15
+audio4-a,audio4.mp3,0:00,15
+audio5-a,audio5.mp3,0:55,15

@@ -16,7 +16,9 @@ export default defineContentConfig({
         // not optional, so a card is never blank.
         coverImage: z.string(),
         // Drives sort order, newest first.
-        publishedAt: z.string()
+        publishedAt: z.string(),
+        // Place in its topic's reading order; 0 is the introduction.
+        chapter: z.number().optional()
       })
     })
   }

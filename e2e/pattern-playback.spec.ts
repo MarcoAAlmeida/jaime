@@ -8,7 +8,7 @@ import { expect, test } from '@playwright/test'
 // event and plays silence — which is how three `s("amen")` patterns sat in
 // the library making no sound. (Dirt-Samples has `amencutup`, not `amen`;
 // `amen` lives in yaxu/clean-breaks, which those patterns must load.)
-// Driven through the library's real preview path (same engine + sample
+// Driven through the library's real editor (same engine + sample
 // bank a JAM track uses). Each pattern is summoned with the search box
 // so this stays correct as the catalog outgrows one page.
 //
@@ -58,7 +58,12 @@ test('the given patterns evaluate without a pattern error or a missing sound', a
     missingByTitle.get(current)!.add(m[1]!)
   })
 
-  await page.goto('/app/patterns')
+  // The page opens on the starters only; show every pattern.
+  async function openLibrary() {
+    await page.goto('/app/patterns', { waitUntil: 'networkidle' })
+    await page.getByRole('button', { name: 'Clear' }).click()
+  }
+  await openLibrary()
 
   // The API caps a page at 60, so walk every page — a single request
   // would silently stop checking anything past the first 60 patterns.
@@ -89,11 +94,11 @@ test('the given patterns evaluate without a pattern error or a missing sound', a
   // it there and pass — a silent pattern slipping through. After any
   // pattern that calls samples() the next check starts on a fresh page.
   let dirty = false
-  // A page is "cold" until its first Preview has run prebake() and the sample
+  // A page is "cold" until its first editor has run prebake() and the sample
   // banks have arrived (see the warm-up in checkOne).
   let cold = true
   async function freshPage() {
-    await page.goto('/app/patterns')
+    await openLibrary()
     dirty = false
     cold = true
   }
@@ -112,18 +117,18 @@ test('the given patterns evaluate without a pattern error or a missing sound', a
     const row = page
       .getByRole('button', { name: new RegExp(`^${escapeRegExp(title)}(?:\\s|$)`) })
       .first()
+    // The banks start downloading when the first editor opens, so listen first.
+    const banks = cold ? BANK_FILES.map(f => page.waitForResponse(r => r.url().endsWith(f), { timeout: 30_000 }).catch(() => null)) : []
     await row.click() // expand — the first one lazy-loads the engine
     if (cold) {
-      // The banks download when the first Preview runs prebake() — and the
-      // background ones (drum machines…) are not awaited, so that first
-      // Preview can fire before they land. Warm up with a throwaway Preview
+      // The background banks (drum machines…) are not awaited, so the first
+      // Play can fire before they land. Warm up with a throwaway Play
       // (`current` is empty, so what it logs is ignored), wait for the banks
       // themselves, then check for real.
-      const banks = BANK_FILES.map(f => page.waitForResponse(r => r.url().endsWith(f), { timeout: 30_000 }).catch(() => null))
-      await page.getByRole('button', { name: /^Preview/ }).click()
+      await page.getByTestId('pattern-play').click()
       await Promise.all(banks)
       await page.waitForTimeout(1500) // …and the banks finish registering
-      const warmStop = page.getByRole('button', { name: /^Stop/ })
+      const warmStop = page.getByTestId('pattern-stop')
       if (await warmStop.isVisible().catch(() => false)) await warmStop.click()
       cold = false
     }
@@ -132,7 +137,7 @@ test('the given patterns evaluate without a pattern error or a missing sound', a
     }
 
     current = title
-    await page.getByRole('button', { name: /^Preview/ }).click()
+    await page.getByTestId('pattern-play').click()
     // The eval error, if any, renders within ~1s of the engine being ready.
     await page.waitForTimeout(1500)
 
@@ -146,7 +151,7 @@ test('the given patterns evaluate without a pattern error or a missing sound', a
       error = msg.replace(/\s+/g, ' ').trim()
     }
 
-    const stop = page.getByRole('button', { name: /^Stop/ })
+    const stop = page.getByTestId('pattern-stop')
     if (await stop.isVisible().catch(() => false)) await stop.click()
 
     const missing = [...(missingByTitle.get(title) ?? [])]

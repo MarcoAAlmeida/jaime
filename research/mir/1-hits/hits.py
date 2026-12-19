@@ -4,7 +4,7 @@
 # ///
 """Chapter 1: find the hits in every clip, with two detectors from each library.
 
-    bash research/mir/run.sh research/mir/1-hits/hits.py
+    uv run research/mir/1-hits/hits.py
 
 Writes hits.json, and listen/1-hits/*.wav with a click on every hit.
 """

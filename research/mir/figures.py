@@ -32,15 +32,20 @@ def save(fig, path):
     fig.tight_layout(); fig.savefig(HERE / path); plt.close(fig)
 
 
-# 1. Where each detector puts its hits
+# 1. Where each library's default puts its hits, in the five seconds the note plays
 x, rate = load("audio5-a")
-fig, (top, ax) = plt.subplots(2, 1, figsize=(7.5, 3.4), sharex=True, height_ratios=[1, 1.4])
-part = slice(int(9 * rate), int(14 * rate))
-top.plot(np.arange(len(x))[part] / rate, x[part], lw=0.3, color=GREY); top.set_yticks([]); top.spines["left"].set_visible(False)
-rows = [("essentia_superflux", "Essentia SuperFlux", ORANGE), ("essentia_default", "Essentia default", ORANGE), ("librosa_superflux", "librosa SuperFlux", BLUE), ("librosa_default", "librosa default", BLUE)]
+START = 9
+fig, (top, ax) = plt.subplots(2, 1, figsize=(7.5, 3.6), sharex=True, height_ratios=[1.3, 1])
+part = x[START * rate:(START + 5) * rate]
+top.plot(np.arange(len(part)) / rate, part, lw=0.3, color=GREY)
+top.set_yticks([]); top.spines["left"].set_visible(False); top.set_ylabel("The sound\n(waveform)", rotation=0, ha="right", va="center")
+rows = [("essentia_default", "Essentia's hits", ORANGE), ("librosa_default", "librosa's hits", BLUE)]
 for y, (key, _, colour) in enumerate(rows):
-    ax.vlines(hits["clips"]["audio5-a"][key], y - 0.35, y + 0.35, color=colour, lw=1.3)
-ax.set_yticks(range(4), [r[1] for r in rows]); ax.set_xlim(9, 14); ax.set_xlabel("seconds"); ax.spines["left"].set_visible(False); ax.tick_params(left=False)
+    ax.vlines(np.array(hits["clips"]["audio5-a"][key]) - START, y - 0.35, y + 0.35, color=colour, lw=1.5)
+for each in (top, ax):
+    each.axvspan(1.33, 2.0, color="#f2c14e", alpha=0.3, lw=0)
+top.text(1.665, part.max() * 1.2, "the fast run", ha="center", fontsize=9, color="#8a6100")
+ax.set_yticks(range(2), [r[1] for r in rows]); ax.set_xlim(0, 5); ax.set_xlabel("Time in the excerpt (seconds)"); ax.spines["left"].set_visible(False); ax.tick_params(left=False)
 save(fig, "1-hits/hits.png")
 
 # 2. Tempo from 15 seconds against tempo from the song

@@ -1,14 +1,13 @@
 ---
 title: From sound to numbers
-description: What a recording contains, and how the Fourier transform turns it into something a program can study. The introduction to a series on music information retrieval.
+description: What a recording contains, and how the Fourier transform turns it into something a program can study.
 published: true
 publishedAt: "2026-12-19"
+chapter: 0
 coverImage: spectrogram.png
 ---
 
 # From sound to numbers
-
-*Introduction to the MIR series.*
 
 **Music information retrieval** (MIR) is the work of getting musical facts
 out of a recording: where the beat is, which notes are played, what repeats.
@@ -22,7 +21,7 @@ anything about music.
 
 ## The recording
 
-Every figure and number below comes from one recording, and mostly from these 15 seconds of it:
+Every figure below, and every measurement, comes from these 15 seconds:
 
 <audio controls src="clip.mp3"></audio>
 
@@ -33,12 +32,21 @@ The music is synth-generated, so it is free of copyright.
 
 ## A recording is a list of numbers
 
-![The same sound at three zoom levels](waveform.png)
+A microphone turns air pressure into a voltage, and a converter measures that
+voltage at regular intervals. Each measurement is a **sample**: a number between
+-1 and 1, where 0 is the air at rest. A synthesizer, like the one in this clip, can
+produce the numbers directly. Either way, the clip has 48,000 of them per second.
 
-This is the clip at three zoom levels. At the bottom are the
-samples themselves: 48,000 per second, so 480 of them in those 10
-milliseconds. The top view shows roughly how loud the clip is over time.
-None of the three shows which instruments are playing, or which notes.
+The graph below, a **waveform**, plots those numbers in order. Time runs left to right,
+and height is the sample's value. The top graph is the whole clip. The bottom one
+enlarges 10 milliseconds of it, at the red line, until each sample shows as a dot:
+
+![Waveform of the whole clip, and 10 milliseconds of it enlarged to show single samples](waveform.png)
+
+From far away we see only how loud the clip is: the taller the shape, the louder
+the sound. It shrinks when the bass fades out, and jumps at 6.8 and 11.5 seconds
+when the bass returns. Up close we see the wave itself, and nothing else is stored.
+Neither view says which instruments are playing, or which notes.
 
 Loudness is easy to compute: square the samples, average them, take the
 square root (the *root mean square*, or RMS). For anything else we need to
@@ -66,23 +74,29 @@ bass = power[freqs < 150].sum() / power.sum()
 
 ## A first attempt, and what it missed
 
-We ran those lines over the whole song in 10-second windows, to choose which
-parts to study:
+We cut the 15-second clip into three windows of 5 seconds, and ran those lines
+on each:
 
-| Window | Energy below 150 Hz |
+| Part of the clip | Energy below 150 Hz |
 | --- | --- |
-| 0:50 | 62% |
-| 1:00 | 38% |
-| 1:10 | 61% |
+| 0 to 5 seconds | 54% |
+| 5 to 10 seconds | 17% |
+| 10 to 15 seconds | 49% |
 
-The reading seemed clear: the bass drops out around 1:00, then returns. We
-cut a clip from 0:55 to 1:10 to catch it. This is what the clip contains:
+The reading seems clear: the bass drops out in the middle, then returns. Listen
+again, and count how many times it comes back:
 
-![Spectrogram of the clip, and its energy below 150 Hz](spectrogram.png)
+<audio controls src="clip.mp3"></audio>
+
+Here is the bass again, measured about 94 times per second instead of three
+times in all:
+
+![Energy below 150 Hz over the clip: it fades, returns at 6.8 seconds, fades again and returns at 11.5](bass.png)
 
 The bass fades out **twice**. It returns abruptly at 6.8 seconds, fades
-again, and returns for good at 11.5. The 10-second windows had averaged two
-events into one. The number was correct, and our reading of it was wrong.
+again, and returns for good at 11.5. The middle window contains the end of one
+fade, a return and the start of a second fade, squeezed into a single 17%. The
+numbers were correct, and our reading of them was wrong.
 
 This is the limit of a single Fourier transform: it says which frequencies
 are present, averaged over the whole stretch, and hides *when* they occur [2].
@@ -91,14 +105,23 @@ are present, averaged over the whole stretch, and hides *when* they occur [2].
 
 The solution, introduced by Dennis Gabor in 1946, is to transform many short
 sections instead of one long one [2]. This is the **short-time Fourier
-transform** (STFT), and its squared magnitude is the **spectrogram** above:
-time runs left to right, frequency bottom to top, and brighter means more
-energy. Each column covers 43 milliseconds and starts 11 milliseconds after
-the one before.
+transform** (STFT), and it is how we drew the graph above. That graph kept only
+the bass. Keeping every frequency gives a picture called a **spectrogram**, the
+STFT's squared magnitude:
 
-Much more is now visible: the stepped line between 200 and 900 Hz looks like
-a melody moving from note to note, and the vertical edge at 11.5 seconds is
-everything returning at once.
+![Spectrogram of the clip, with three places marked A, B and C](spectrogram.png)
+
+Time runs left to right, frequency runs bottom to top, and brighter means more
+energy. Each column covers 43 milliseconds and starts 11 milliseconds after the
+one before. Three things to find in it, and then to listen for:
+
+- **A, a melody.** The bright dashes inside the box step down, then climb back up.
+  Each dash is probably one note.
+- **B, the bass fading.** The bottom of the picture goes dark just before 6.8 seconds.
+- **C, everything returning at once.** At 11.5 seconds a vertical edge runs through
+  the low and middle frequencies.
+
+<audio controls src="clip.mp3"></audio>
 
 ## The trade-off
 
@@ -138,8 +161,7 @@ subject of [chapter 1](/notes/mir/1-hits), where librosa and Essentia each answe
 
 ## Limitations
 
-- The figures come from one clip, chosen because it shows the problem well.
-- Only the 15-second clip is shared here. The table of 10-second windows needs the full recording.
+- The figures come from one clip.
 - "Melody" and "bass" are our reading of the pictures. The analysis finds
   energy at frequencies; it does not know what produced it.
 

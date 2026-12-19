@@ -3,12 +3,11 @@ title: Why doesn't it sound alike?
 description: A similarity score said our Strudel matched the recording. Listening said otherwise. What the score missed, and what it took to get closer.
 published: true
 publishedAt: "2026-12-19"
+chapter: 5
 coverImage: versions.png
 ---
 
 # Why doesn't it sound alike?
-
-*Chapter 5 of the MIR series.*
 
 The last four chapters gave us hits, a tempo, drum labels and notes. That is enough to write Strudel patterns,
 play them, and ask the question that matters: do they sound like the recording?
@@ -17,7 +16,7 @@ play them, and ask the question that matters: do they sound like the recording?
 
 <audio controls src="clip.mp3"></audio>
 
-*Lady Gaga, “Fashion”. Excerpt, 0:02.5 to 0:15.*
+*Lady Gaga, “Fashion”, from the* Confessions of a Shopaholic *soundtrack. Excerpt, [0:02.5 to 0:15](https://www.youtube.com/watch?v=9fU60gxNScI&t=2s).*
 
 The excerpt is here for study and commentary, and the rights stay with their owners:
 see [music samples and copyright](/copyright).
@@ -39,7 +38,7 @@ correlation, where 1 is identical:
 | audio2-a | 0.61 | 0.05 | 0.39 | 0.07 | 0.90 | 0.79 |
 | audio4-a | 0.63 | 0.05 | 0.36 | 0.08 | 0.90 | 0.85 |
 
-Rhythm and notes beat the baseline easily. (`audio2-a` and `audio4-a` are Chico Science & Nação Zumbi, “Praieira”, and Gal Costa, “Azul”.)
+Rhythm and notes beat the baseline easily. (`audio2-a` is [“A Praieira”](https://www.youtube.com/watch?v=jE6p22nz7CU&t=80s) by Chico Science & Nação Zumbi, and `audio4-a` is [“Azul”](https://www.youtube.com/watch?v=kbPV3sR9FMI&t=0s) by Gal Costa.)
 
 ## Listening said no
 
