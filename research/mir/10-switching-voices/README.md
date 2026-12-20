@@ -1,6 +1,6 @@
 ---
 title: Can we switch one voice for another?
-description: "The plan: compare Fairuz and Gal Costa, then use AI to sing one's song with the other's voice."
+description: "The plan: use AI to sing Fairuz's song with Gal Costa's voice, one layer at a time."
 published: true
 publishedAt: "2026-12-20"
 chapter: 10
@@ -16,28 +16,16 @@ Gal Costa were singing.
 
 ![Spectrograms of eight seconds of Fairuz and eight seconds of Gal Costa](voices.png)
 
-## First, compare the two
+## What we start from
 
-A **voice profile** is the same set of measurements for each singer, side by side:
+[Chapter 9](/notes/mir/9-voices) measures both voices: their range, vibrato, slides, ornaments, breaths and brightness. Those profiles tell us what
+has to change.
 
-| What you hear | What it's called | How we will show it |
-| --- | --- | --- |
-| High or low | **Range**, and **tessitura**, where the voice mostly sits | A chart of the notes sung |
-| Bright or dark | **Spectral balance** | The average loudness at each frequency |
-| Trembling on long notes | **Vibrato** | How fast, and how wide |
-| Breathy or clear | **Harmonics-to-noise ratio** | Decibels |
-| Sliding or stepping between notes | **Portamento** and **ornaments** | The pitch, drawn over time |
+We will also need to hear whether a switch worked, beyond our own ears. A neural network can compare voices: it turns a recording into a list of numbers, a
+**voice embedding**, and similar voices get similar lists. One tool for this is [Resemblyzer](https://github.com/resemble-ai/Resemblyzer). It was made
+for speech, and works best in English, so we will test it first: two passages by the same singer have to score closer than the two singers do.
 
-We will start with the three that are easiest to hear: the notes, the vibrato and the brightness. The colour that remains when two people sing the same
-note is called **timbre**.
-
-A neural network can compare voices too. It turns a recording into a list of numbers, a **voice embedding**, and similar voices get similar lists.
-One tool for this is [Resemblyzer](https://github.com/resemble-ai/Resemblyzer). It was made for speech, and works best in English, so we will test it first: two passages by the same singer
-have to score closer than the two singers do.
-
-The profile says *how* two voices differ. The embedding says *how much*.
-
-## Then, switch them
+## Switching them
 
 A singer is more than a timbre:
 

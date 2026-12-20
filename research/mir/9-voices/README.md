@@ -1,6 +1,6 @@
 ---
 title: How does a voice work?
-description: "The plan, and a first lesson: vocal folds that buzz, a mouth that shapes the buzz, and a singer who never stands still."
+description: "The plan: what a voice is made of, taught with recordings of trained singers, then measured on Fairuz and Gal Costa."
 published: true
 publishedAt: "2026-12-20"
 chapter: 9
@@ -9,11 +9,11 @@ coverImage: voice.png
 
 # How does a voice work?
 
-**This chapter is a plan.** It has the basics, and a list of what we want to measure and hear.
+**This chapter is a plan.** It has the basics, and the lessons we will build.
 
-At the end of [chapter 6](/notes/mir/6-separation) we switched the music off and were left with Fairuz, alone. In
-[chapter 7](/notes/mir/7-from-sound-to-notes) we gave a singer's notes to Strudel, and it didn't sound like a singer. So what is in a voice, besides the
-notes?
+At the end of [chapter 6](/notes/mir/6-separation) we switched the music off and were left with Fairuz, alone. You can hear her whole song that way in
+[Voxscope's a cappella](/voxscope/a-cappella). In [chapter 7](/notes/mir/7-from-sound-to-notes) we gave a singer's notes to Strudel, and it didn't sound
+like a singer. So what is in a voice, besides the notes?
 
 ![Spectrogram of eight seconds of Fairuz's voice](voice.png)
 
@@ -32,42 +32,69 @@ A common simplification splits a voice in two [1]:
 Consonants such as "f" and "s" are noise made in the mouth, with no note in them. And a singer never stands still: they slide, waver,
 swell, fade and breathe. We will call that the **performance**.
 
-## How instruments imitate it
+## Why not teach with Fairuz?
 
-| Approach | What it keeps | Example |
+Her song is the reason for this chapter, but it is a hard place to learn. We don't know which vowel she sings at each moment, and the
+tools that line up lyrics with audio are unreliable on singing, more so in Arabic. Her voice is also high, separated from a mix, and has echo on it.
+
+So the lessons use two collections of English and vowel recordings, where every answer is written down:
+
+| Collection | What it has | Licence |
 | --- | --- | --- |
-| Play only the tune | the notes | a piano playing a song |
-| Imitate the movement | slides, vibrato, swells | violin, saxophone, slide guitar |
-| Imitate the mouth | vowels | a wah pedal, a vowel filter |
-| Borrow a real mouth | words | a vocoder or a talk box |
-| Use recordings of singers | the colour of a voice | the choir sounds on a keyboard |
-| Generate the singing | nearly everything | Vocaloid, AI singing voices |
+| [VocalSet](https://zenodo.org/records/1442513) | 20 trained singers, 11 men and 9 women, singing the five vowels in 17 techniques, such as vibrato, straight and breathy. Every file says who sings, which vowel and which technique | CC BY 4.0 |
+| [Children's Song Dataset](https://zenodo.org/records/4916302) | 50 English children's songs by one singer, each in two keys, with the written notes and the timing of every syllable | CC BY-NC-SA 4.0 |
 
-Our first attempt in chapter 7 played only the tune. The second began to imitate the movement.
+## The lessons
 
-## What we will do
+| # | Lesson | Taught with | What you will see and hear |
+| --- | --- | --- | --- |
+| 1 | **The source** | VocalSet, one held note | Its harmonics, and why a note is a stack |
+| 2 | **The filter** | VocalSet, one singer on five vowels, same note | The note stays, the formants move |
+| 3 | **Same vowel, different singers** | VocalSet, a woman and a man on "a" | Why a high voice is harder to read: its harmonics are far apart, and a formant can fall between them |
+| 4 | **Consonants** | A children's song, one phrase | The noise inside each syllable, where there are no harmonics |
+| 5 | **The performance** | A children's song, and VocalSet | The written note against the sung pitch: slides, vibrato, timing. Then the same note sung straight, with vibrato and breathy |
+| 6 | **How instruments imitate it** | | Which parts of a voice a piano, a saxophone or a vocoder keeps |
+| 7 | **Two real singers** | Fairuz and Gal Costa | Each lesson's measurement, run on both |
 
-With two voices we have already separated, Fairuz and Gal Costa:
+### Lesson 7: two voice profiles
 
-| Part | Question | What we will show |
+Every measurement from lessons 1 to 5 is first tested where we know the answer. VocalSet tells us which notes have vibrato, so a vibrato measurement has
+to tell those apart from the straight ones. Only then is it run on Fairuz and Gal Costa, with a moment from each song where you can hear it.
+
+VocalSet's 20 singers also give each number a scale: *faster vibrato than most of them*, for example, instead of a typical value quoted from memory.
+
+| Feature | What it says | Can we trust it on these recordings? |
 | --- | --- | --- |
-| Source | What does a note look like inside? | One long note, and its harmonics |
-| Filter | What makes an "aah" an "aah"? | Two vowels on nearly the same note, and their formants |
-| Filter | Where do consonants live? | One word, slowed down, with its noises marked |
-| Performance | How does a singer move between notes? | The slides, drawn over the spectrogram |
-| Performance | How fast, and how wide, is vibrato? | One long note, measured |
-| Performance | What do loudness and breath do? | One phrase, with its loudness and its breaths |
+| Range | How high or low they sing, and where they mostly stay | Yes, after checking for octave mistakes |
+| Vibrato | How fast and how wide long notes tremble | Yes, if they hold enough long notes |
+| Slides | How they get from note to note | Mostly: it depends on how we define a slide |
+| Ornaments | How many turns they add | Mostly |
+| Phrases and breaths | How long they sing before breathing | Mostly: echo blurs where a phrase ends |
+| Brightness | Bright or dark | Weakly: the studio and the separation change it too |
+| Breathiness | Clear or airy | Weakly: echo and leftover music sound like air |
+| Formants | The shape of the vowels | No, on voices this high. We will show why |
 
-Then we will build a voice from the bottom up: a buzz, then a filter, then movement. After each step we listen, and ask when it starts to sound like a
-person.
+Gal Costa's voice sounds much clearer than Fairuz's, which has more echo. Comparing them tells us something about the singers, and something about what a
+recording hides.
 
-**What could mislead us.** These voices come from finished songs, so some of the music may still be in them. There is also echo on Fairuz's voice. A high voice is harder to read, too: its harmonics are far apart, and a formant can
-fall between two of them.
+### The end: building a voice
+
+One phrase from a children's song, rebuilt in five steps you can switch between: a plain buzz on the written notes, then a mouth, then the singer's own
+pitch, then her loudness, then breath. Then the real singer. When does it start to sound like a person?
+
+## How we will work
+
+Every claim in the chapter comes from one of three places, and the text says which:
+
+- **Measured:** by a script we keep, after testing the method on recordings whose answer we know.
+- **Read:** from a source we have read, and cite.
+- **Heard:** by ear, and said so.
+
+What fails is reported as a failure.
 
 ## What comes next
 
-If every voice works the same way, why do we know at once who is singing? [Chapter 10](/notes/mir/10-switching-voices) compares two
-voices, and then tries to switch them.
+[Chapter 10](/notes/mir/10-switching-voices) takes the two profiles, and tries to switch one voice for the other.
 
 ## References
 
