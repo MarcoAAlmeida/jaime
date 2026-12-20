@@ -8,14 +8,14 @@
     uv run research/mir/9-voices/held.py FILE ...    any recording of one voice
 
 A held note is a stretch of at least MIN_SECONDS where the pitch, once its vibrato is smoothed
-away, stays within TOLERANCE semitones of one note.
+away, stays within TOLERANCE semitones of one note, and the sound doesn't change as it does at a consonant.
 """
 import sys
 
 import librosa
 import numpy as np
 import soundfile as sf
-from scipy.signal import butter, sosfiltfilt
+from scipy.signal import butter, find_peaks, sosfiltfilt
 
 RATE, HOP = 22050, 128           # 172 pitch values a second: enough to follow a vibrato
 STEP = HOP / RATE
@@ -23,6 +23,9 @@ MIN_SECONDS, TOLERANCE = 0.8, 0.5    # vibrato_test.py: cut to 0.8 s, 82% of vib
 SMOOTH_HZ = 3                    # a vibrato is faster than this; a change of note is slower
 FRAME = 1024                     # 46 ms. Longer windows average part of a vibrato away: 2048 measured 75% of its depth
 NO_VIBRATO = 0.45                # semitones. From VocalSet (vibrato_test.py): straight singing wobbles too, a median 0.25
+SPLIT = 12                       # split where the sound changes this much. Chosen on children's songs and VocalSet (csd_test.py):
+DRUM_WINDOW = 0.025               # seconds. While Gal Costa sings, 51% of the changes fall this close to a drum hit; 20% by chance
+WIDTH = 9                        # mel bands each band is compared with, so that vibrato doesn't count as a change
 
 
 def pitch(x, rate, fmin=65, fmax=1050):
@@ -34,9 +37,53 @@ def pitch(x, rate, fmin=65, fmax=1050):
     return np.where(keep, librosa.hz_to_midi(np.where(keep, f0, 1)), np.nan)
 
 
-def held(midi):
+def changes(x, rate):
+    """How much the spectrum changes at every step, in median absolute deviations above its median.
+    A consonant changes it, even where the loudness barely moves."""
+    y = librosa.resample(x, orig_sr=rate, target_sr=RATE) if rate != RATE else x
+    mel = librosa.power_to_db(librosa.feature.melspectrogram(y=y, sr=RATE, hop_length=HOP, n_fft=1024))
+    flux = librosa.onset.onset_strength(S=mel, lag=2, max_size=WIDTH)
+    middle = np.median(flux)
+    return (flux - middle) / (np.median(np.abs(flux - middle)) + 1e-9)
+
+
+def drum_hits(x, rate):
+    """Times of the hits in a separated drums part. Some drums stay in a separated voice, and change its sound."""
+    return librosa.onset.onset_detect(y=x, sr=rate, units="time", hop_length=256)
+
+
+def split_at_changes(midi, change, height, drums=()):
+    """Cuts the pitch where the sound changes by `height` or more, as at a consonant between syllables,
+    unless a drum hits within DRUM_WINDOW seconds."""
+    midi = midi.copy()
+    n = min(len(midi), len(change))
+    peaks, _ = find_peaks(change[:n], height=height, distance=round(0.1 / STEP))
+    drums = np.asarray(drums)
+    peaks = [p for p in peaks if not len(drums) or np.abs(drums - p * STEP).min() > DRUM_WINDOW]
+    midi[peaks] = np.nan
+    return midi
+
+
+def loudness(x, rate):
+    """Decibels for every step. Used only by csd_test.py, which found splitting at changes of sound better."""
+    y = librosa.resample(x, orig_sr=rate, target_sr=RATE) if rate != RATE else x
+    return 20 * np.log10(librosa.feature.rms(y=y, frame_length=FRAME // 2, hop_length=HOP)[0] + 1e-9)
+
+
+def split_at_dips(midi, loud, dip):
+    """Cuts the pitch where the loudness dips by `dip` dB or more."""
+    midi = midi.copy()
+    n = min(len(midi), len(loud))
+    dips, _ = find_peaks(-loud[:n], prominence=dip, wlen=round(0.3 / STEP))
+    midi[dips] = np.nan
+    return midi
+
+
+def held(midi, change=None, drums=()):
     """[(start, end, note, vibrato)], times in seconds, for every held note."""
     found = []
+    if change is not None and SPLIT is not None:
+        midi = split_at_changes(midi, change, SPLIT, drums)
     voiced = np.r_[False, ~np.isnan(midi), False]
     for a, b in np.flatnonzero(np.diff(voiced.astype(int))).reshape(-1, 2):
         run = midi[a:b]
@@ -94,9 +141,9 @@ if __name__ == "__main__":
     if sys.argv[1:] == ["test"]:
         x, truth = made_up()
         print("made up:", *[f"{a:5.2f}-{b:5.2f} s  note {n}  vibrato {r} Hz, {d} st" for a, b, n, r, d in truth], sep="\n  ")
-        print("found:", *[f"{a:5.2f}-{b:5.2f} s  note {n:.2f}  vibrato {v[0]} Hz, {v[1]} st" for a, b, n, v in held(pitch(x, RATE))], sep="\n  ")
+        print("found:", *[f"{a:5.2f}-{b:5.2f} s  note {n:.2f}  vibrato {v[0]} Hz, {v[1]} st" for a, b, n, v in held(pitch(x, RATE), changes(x, RATE))], sep="\n  ")
     for path in sys.argv[1:] if sys.argv[1:] != ["test"] else []:
         x, rate = sf.read(path, always_2d=True, dtype="float32")
         print(path)
-        for a, b, n, v in held(pitch(x.mean(axis=1), rate)):
+        for a, b, n, v in held(pitch(x.mean(axis=1), rate), changes(x.mean(axis=1), rate)):
             print(f"  {int(a // 60)}:{a % 60:05.2f} to {b - a:.2f} s long  {librosa.midi_to_note(n, unicode=False):4} ({n:.2f})  vibrato {v[0]} Hz, {v[1]} st")
