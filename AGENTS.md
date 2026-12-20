@@ -56,8 +56,9 @@ what the app does today, and this section is orientation. What exists:
   one. `/copyright` explains the short music clips they may include. Read
   `research/README.md` before adding research or audio: folder structure,
   publishing, and the copyright rules.
-- **Voxscope** (`/voxscope`) — a song with the voice and the music apart, on
-  two waveforms (`app/components/voxscope/Player.vue`). Landscape only. Its
+- **Voxscope** (`/voxscope`) — a series of demos about voices, one page each
+  in `app/pages/voxscope/`. The first, **A cappella**, has a song with the
+  voice and the music apart, on two waveforms (`app/components/voxscope/Player.vue`). Landscape only. Its
   files in `public/songs/` come from `research/mir/playground/prepare.py`,
   next to the local version that plays whole songs (`serve.mjs`).
 - **Games** — `/games` redirects to games.jaime.stream, the landing page of

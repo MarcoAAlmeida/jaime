@@ -1,11 +1,13 @@
 import { expect, test } from '@playwright/test'
 
-// A song with the voice and the music apart, on two waveforms. The page
-// is for landscape only.
+// Voxscope is a series; its first demo, A cappella, has a song with the
+// voice and the music apart. For landscape only.
 test.describe.configure({ retries: 1 })
 
 test('a song loads with its sung passages, and the menu changes the song', async ({ page }) => {
   await page.goto('/voxscope')
+  await expect(page).toHaveURL(/\/voxscope\/a-cappella$/)
+  await expect(page.getByRole('heading', { level: 1, name: 'A cappella' })).toBeVisible()
   await expect(page.getByTestId('voxscope-play')).toBeEnabled({ timeout: 30_000 })
   await expect(page.getByTestId('voxscope-credit')).toContainText('Fairuz')
   await expect(page.getByTestId('voxscope-passage')).toHaveCount(3)
@@ -25,4 +27,31 @@ test('a phone held upright shows only the note to turn it', async ({ page }) => 
   await page.setViewportSize({ width: 844, height: 390 })
   await expect(page.getByTestId('voxscope-turn')).toBeHidden()
   await expect(page.getByTestId('voxscope-play')).toBeEnabled({ timeout: 30_000 })
+})
+
+test('the fullscreen button fills the screen with the player, and gives it back', async ({ page }) => {
+  await page.goto('/voxscope/a-cappella?song=azul')
+  await expect(page.getByTestId('voxscope-play')).toBeEnabled({ timeout: 30_000 })
+  const music = page.getByTestId('voxscope-music')
+  const before = (await music.boundingBox())!.height
+
+  const button = page.getByTestId('voxscope-full')
+  await button.click()
+  await expect(button).toHaveText('Exit fullscreen')
+  await expect.poll(() => page.evaluate(() => !!document.fullscreenElement)).toBe(true)
+  await button.click()
+  await expect(button).toHaveText('Fullscreen')
+  await expect.poll(() => page.evaluate(() => !!document.fullscreenElement)).toBe(false)
+  await expect.poll(async () => (await music.boundingBox())!.height).toBe(before)
+})
+
+test('the spectrogram follows the song to a later passage', async ({ page }) => {
+  await page.goto('/voxscope/a-cappella')
+  await expect(page.getByTestId('voxscope-play')).toBeEnabled({ timeout: 30_000 })
+  await page.getByRole('button', { name: 'Spectrogram' }).click()
+  await page.getByRole('button', { name: /^Sung 2/ }).click()
+  // Drawn in pieces, each placed at its time: 60 pixels a second, from 2:05.
+  await expect.poll(() => page.getByTestId('voxscope-voice').locator('canvas').evaluateAll(
+    pieces => Math.max(...pieces.filter(c => (c as HTMLCanvasElement).height > 120).map(c => parseFloat((c as HTMLElement).style.left) || 0)),
+  ), { timeout: 10_000 }).toBeGreaterThan(6000)
 })

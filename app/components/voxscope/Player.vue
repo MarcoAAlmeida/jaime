@@ -8,7 +8,8 @@ import type { Region } from 'wavesurfer.js/plugins/regions'
 // media element plays both, so they can't drift apart, and a slower speed
 // keeps the pitch. `src` plus .json has the sung passages and the pitch of
 // the voice, measured beforehand.
-const props = defineProps<{ src: string, credit: string }>()
+const props = defineProps<{ src: string, credit: string, full?: boolean }>()
+const emit = defineEmits<{ toggleFull: [] }>()
 
 interface Measured { passages: [number, number][], step: number, midi: (number | null)[] }
 interface Passage { id: string, label: string, start: number, end: number }
@@ -19,6 +20,7 @@ const CSS = ['--brand-text', '--accent-text'] as const
 const NOTES = 'C C# D Eb E F F# G Ab A Bb B'.split(' ')
 const MIXES = [{ label: 'Music only', to: [1, 0] }, { label: 'Voice only', to: [0, 1] }, { label: 'Both', to: [1, 1] }]
 
+const root = ref<HTMLElement>()
 const musicEl = ref<HTMLElement>()
 const voiceEl = ref<HTMLElement>()
 const ready = ref(false)
@@ -55,7 +57,9 @@ let gone = false
 
 const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`
 // Phones held sideways have little height.
-const height = window.matchMedia('(max-height: 500px)').matches ? 64 : 110
+const SMALL = window.matchMedia('(max-height: 500px)').matches
+const usual = SMALL ? 64 : 110
+const height = ref(usual)
 
 async function load() {
   error.value = false
@@ -91,7 +95,7 @@ async function load() {
       media,
       peaks: [mono(raw, part * 2)],
       duration: raw.duration,
-      height,
+      height: height.value,
       normalize: true,
       cursorWidth: 2,
       ...style(part),
@@ -114,7 +118,7 @@ async function load() {
       wave.on('interaction', () => { active.value = undefined })
     })
     music.registerPlugin(Timeline.create({ formatTimeCallback: clock, secondaryLabelOpacity: 0.7, style: { fontSize: '11px' } }))
-    if (height > 64) music.registerPlugin(Minimap.create({ height: 20, waveColor: '#8c7a6c', progressColor: '#c2b3a3' }))
+    if (!SMALL) music.registerPlugin(Minimap.create({ height: 20, waveColor: '#8c7a6c', progressColor: '#c2b3a3' }))
 
     regions = music.registerPlugin(Regions.create())
     regions.on('region-created', (region) => {
@@ -131,6 +135,7 @@ async function load() {
     regions.enableDragSelection({ color: '#4ed8af33' })
 
     ready.value = true
+    refit()
     tick()
   }
   catch (e) {
@@ -155,7 +160,7 @@ function style(part: number) {
   if (look.value === 'line') return { barWidth: 0, barGap: 0, barRadius: 0, waveColor: rest, progressColor: full, cursorColor }
   if (look.value === 'bars') return { barWidth: 2, barGap: 1, barRadius: 2, waveColor: rest, progressColor: full, cursorColor }
   const gradient = (edge: string, middle: string) => {
-    const shade = document.createElement('canvas').getContext('2d')!.createLinearGradient(0, 0, 0, height * devicePixelRatio)
+    const shade = document.createElement('canvas').getContext('2d')!.createLinearGradient(0, 0, 0, height.value * devicePixelRatio)
     shade.addColorStop(0, edge)
     shade.addColorStop(0.5, middle)
     shade.addColorStop(1, edge)
@@ -166,6 +171,24 @@ function style(part: number) {
 const mode = useColorMode()
 const restyle = () => nextTick(() => waves.forEach((wave, i) => wave.setOptions(style(i))))
 watch([look, () => mode.value], restyle)
+
+// On the full screen, the two waveforms share the height left over.
+async function fit() {
+  await nextTick()
+  const stage = root.value?.parentElement
+  if (!stage) return
+  if (!props.full) height.value = usual
+  else {
+    const others = [...stage.children].reduce((sum, el) => sum + (el as HTMLElement).offsetHeight, 0) - 2 * height.value
+    height.value = Math.max(64, Math.min(400, Math.floor((window.innerHeight - others - 48) / 2)))
+  }
+}
+watch(height, (value) => {
+  waves.forEach((wave, i) => wave.setOptions({ height: value, ...style(i) }))
+  if (pitchLine) pitchLine.style.height = `${value}px`
+})
+// After the browser has changed size, and with the spectrogram in place.
+const refit = () => setTimeout(fit, 100)
 
 // Sound
 function wire() {
@@ -243,7 +266,7 @@ watch(pitchOn, (on) => {
   pitchLine = document.createElementNS(name, 'svg')
   pitchLine.setAttribute('viewBox', `0 0 ${duration.value / measured.step} 100`)
   pitchLine.setAttribute('preserveAspectRatio', 'none')
-  pitchLine.style.cssText = `position:absolute;left:0;top:0;width:100%;height:${height}px;z-index:5;pointer-events:none`
+  pitchLine.style.cssText = `position:absolute;left:0;top:0;width:100%;height:${height.value}px;z-index:5;pointer-events:none`
   const stroke = document.createElementNS(name, 'path')
   stroke.setAttribute('d', path)
   stroke.setAttribute('vector-effect', 'non-scaling-stroke')
@@ -257,22 +280,40 @@ watch(spectrogramOn, async (on) => {
   if (!on) {
     spectrogram?.destroy()
     spectrogram = undefined
+    refit()
     return
   }
   const { default: Spectrogram } = await import('wavesurfer.js/plugins/spectrogram')
   if (gone || !spectrogramOn.value || spectrogram) return
   closer()
-  spectrogram = waves[1]!.registerPlugin(Spectrogram.create({
+  // The plugin draws 16 ms after the last movement. A playing song moves
+  // more often than that, so it would wait forever: tell it less often.
+  const voice = waves[1]!
+  const listen = voice.on
+  let waiting = false
+  const rarely = (listener: () => void) => () => {
+    if (waiting) return
+    waiting = true
+    setTimeout(() => {
+      waiting = false
+      if (spectrogram) listener()
+    }, 100)
+  }
+  voice.on = ((event: string, listener: () => void) =>
+    listen.call(voice, event as 'scroll', /^(timeupdate|scroll)$/.test(event) ? rarely(listener) : listener)) as typeof voice.on
+  spectrogram = voice.registerPlugin(Spectrogram.create({
     rendering: 'windowed',
     labels: true,
     labelsBackground: '#000a',
-    height: height > 64 ? 220 : 130,
+    height: SMALL ? 130 : 220,
     frequencyMin: 0,
     frequencyMax: 6000,
     scale: 'mel',
     fftSamples: 1024,
     colorMap: 'roseus',
   }))
+  voice.on = listen
+  refit()
 })
 
 watch(drawOn, async (on) => {
@@ -326,8 +367,11 @@ const onTurn = () => {
   else if (!waves.length && !error.value) void load()
 }
 
+watch(() => props.full, refit)
+
 onMounted(() => {
   window.addEventListener('keydown', onKey)
+  window.addEventListener('resize', refit)
   upright.addEventListener('change', onTurn)
   if (!upright.matches) void load()
 })
@@ -335,6 +379,7 @@ onBeforeUnmount(() => {
   gone = true
   cancelAnimationFrame(frame)
   window.removeEventListener('keydown', onKey)
+  window.removeEventListener('resize', refit)
   upright.removeEventListener('change', onTurn)
   media?.pause()
   waves.forEach(wave => wave.destroy())
@@ -344,7 +389,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section class="sticker bg-elevated overflow-hidden rounded-2xl" data-testid="voxscope-player">
+  <section ref="root" class="sticker bg-elevated overflow-hidden rounded-2xl" data-testid="voxscope-player">
     <header class="flex flex-wrap items-center gap-x-5 gap-y-2 p-3 sm:px-5">
       <UButton
         :icon="playing ? 'i-lucide-pause' : 'i-lucide-play'"
@@ -368,9 +413,18 @@ onBeforeUnmount(() => {
           @click="volumes = [...m.to]"
         />
       </div>
-      <p class="text-muted min-w-60 flex-1 text-sm" data-testid="voxscope-credit">
+      <p class="text-muted min-w-40 flex-1 text-sm" data-testid="voxscope-credit">
         {{ credit }}
       </p>
+      <UButton
+        :icon="full ? 'i-lucide-minimize' : 'i-lucide-maximize'"
+        :label="full ? 'Exit fullscreen' : 'Fullscreen'"
+        :ui="{ label: 'max-lg:sr-only' }"
+        color="neutral"
+        variant="outline"
+        data-testid="voxscope-full"
+        @click="emit('toggleFull')"
+      />
     </header>
 
     <UAlert v-if="error" class="mx-4 mb-4 w-auto" color="error" variant="subtle" title="The song could not be loaded." :actions="[{ label: 'Try again', onClick: () => { load() } }]" />
