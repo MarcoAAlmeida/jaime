@@ -147,7 +147,8 @@ export default defineNuxtConfig({
         '@strudel/transpiler',
         '@strudel/webaudio',
         'audiomotion-analyzer', 'mermaid',
-        'wavesurfer.js'
+        'wavesurfer.js',
+        ...['regions', 'timeline', 'minimap', 'hover', 'zoom', 'spectrogram', 'envelope'].map(p => `wavesurfer.js/plugins/${p}`)
       ]
     }
   },

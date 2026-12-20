@@ -1,0 +1,106 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Waveform playground</title>
+<style>
+:root{--bg:#16110f;--card:#221a17;--line:#4a3b34;--ink:#f7ecdc;--dim:#c2b3a3;--music:#ff8a8a;--voice:#feb168;--pitch:#4ed8af}
+*{box-sizing:border-box}body{margin:0 auto;max-width:1200px;padding:2rem 1rem 4rem;font:16px/1.5 system-ui;background:var(--bg);color:var(--ink)}
+h1{margin:0}p{margin:.3rem 0;color:var(--dim)}section{background:var(--card);border:1px solid var(--line);border-radius:1rem;padding:1rem;margin:1rem 0}
+h2{font-size:1rem;margin:0 0 .5rem}.row{display:flex;flex-wrap:wrap;gap:.5rem 1.2rem;align-items:center}
+button,select{font:inherit;color:inherit;background:none;border:1px solid var(--dim);border-radius:.6rem;padding:.35rem .8rem;cursor:pointer}select option{color:#000}
+button:hover{border-color:var(--ink)}button.on,#play{background:var(--voice);border-color:var(--voice);color:var(--bg);font-weight:700}button:disabled{opacity:.4}
+:focus-visible{outline:3px solid var(--pitch);outline-offset:2px}label{display:flex;gap:.5rem;align-items:center}input{accent-color:var(--voice)}
+#time,#note{font-family:ui-monospace,monospace}#note{color:var(--pitch);min-width:13rem}.m{color:var(--music)}.v{color:var(--voice)}
+.chip{display:inline-flex}.chip button:first-child{border-radius:.6rem 0 0 .6rem}.chip button:last-child{border-radius:0 .6rem .6rem 0;border-left:0}
+#voice{margin-top:.5rem}
+</style>
+<h1>Waveform playground</h1><p>A whole song, with the voice and the music apart.</p>
+<div class="row" style="margin-top:1rem"><label>Song<select id="song" style="font-size:1.15rem;font-weight:700"></select></label><span id="credit"></span></div>
+<section>
+<div class="row"><button id="play" disabled>Loading…</button><span id="time">0:00</span>
+<label><span class="m">Music</span><input id="gm" type="range" min="0" max="1" step=".01" value="1"></label>
+<label><span class="v">Voice</span><input id="gv" type="range" min="0" max="1" step=".01" value="1"></label>
+<button data-mix="1,0">Music only</button><button data-mix="0,1">Voice only</button><button data-mix="1,1">Both</button></div>
+<div class="row" style="margin-top:.7rem">
+<label>Speed<select id="speed"><option value=".5">half</option><option value=".75">three quarters</option><option value="1" selected>normal</option><option value="1.25">a bit faster</option></select></label>
+<label>Zoom<input id="zoom" type="range" min="0" max="300" value="0"></label>
+<label>Look<select id="look"><option value="bars">bars</option><option value="line">line</option><option value="gradient">gradient</option></select></label>
+<button id="tPitch" aria-pressed="false" disabled>Pitch of the voice</button><button id="tSpec" aria-pressed="false" disabled>Spectrogram</button><button id="tEnv" aria-pressed="false" disabled>Draw the voice's volume</button></div>
+</section>
+<section><h2 class="m">Music, no voice</h2><div id="music"></div><h2 class="v" style="margin-top:1rem">Voice <span id="note"></span></h2><div id="voice"></div><p id="hint">Click to jump. Drag on the music to mark a passage. Scroll the mouse wheel over a waveform to zoom.</p></section>
+<section><h2>Passages</h2><div class="row"><span id="chips" class="row"></span><button id="loop" aria-pressed="false">Repeat the passage</button></div></section>
+<script src="wavesurfer/wavesurfer.min.js"></script><script src="wavesurfer/plugins/regions.min.js"></script><script src="wavesurfer/plugins/timeline.min.js"></script><script src="wavesurfer/plugins/minimap.min.js"></script><script src="wavesurfer/plugins/hover.min.js"></script><script src="wavesurfer/plugins/envelope.min.js"></script><script src="wavesurfer/plugins/zoom.min.js"></script><script src="wavesurfer/plugins/spectrogram.min.js"></script>
+<script type="module">
+const $=s=>document.querySelector(s),clock=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n)
+// The song is in the address (?song=azul), so each one can be bookmarked.
+const songs=await (await fetch('songs/songs.json')).json(),id=songs.find(s=>s.id===new URLSearchParams(location.search).get('song'))?.id??songs[0].id
+for(const s of songs)$('#song').add(new Option(s.title,s.id,false,s.id===id))
+$('#song').onchange=e=>location.search='?song='+e.target.value
+const [pitch,blob]=await Promise.all([fetch(`songs/${id}.json`).then(r=>r.json()),fetch(`songs/${id}.flac`).then(r=>r.blob())])
+$('#credit').textContent=pitch.credit;document.title=pitch.title+' · Waveform playground'
+// One media element holds both parts, so they stay together at any speed.
+const media=new Audio(URL.createObjectURL(blob));media.preservesPitch=true
+const raw=await new OfflineAudioContext(4,1,16000).decodeAudioData(await blob.arrayBuffer()),duration=raw.duration
+const mono=(a,b)=>{const x=raw.getChannelData(a),y=raw.getChannelData(b),o=new Float32Array(x.length);for(let i=0;i<o.length;i++)o[i]=(x[i]+y[i])/2;return o}
+const samples={music:mono(0,1),voice:mono(2,3)}
+
+// Sound: the four channels split into two volumes.
+let ctx,gains,env=1;const mix=()=>{if(!ctx)return;[+$('#gm').value,+$('#gv').value*env].forEach((v,i)=>gains[i].gain.setTargetAtTime(v,ctx.currentTime,.02))}
+const wire=()=>{if(ctx)return;ctx=new AudioContext();const src=ctx.createMediaElementSource(media),split=ctx.createChannelSplitter(4),join=ctx.createChannelMerger(2)
+src.channelCount=4;src.connect(split);gains=[0,1].map(()=>ctx.createGain());window.gains=gains
+gains.forEach((g,p)=>{const two=ctx.createChannelMerger(2);split.connect(two,p*2,0);split.connect(two,p*2+1,1);two.connect(g);g.connect(ctx.destination)});mix()}
+
+const looks=c=>{const g=(a,b)=>{const x=document.createElement('canvas').getContext('2d').createLinearGradient(0,0,0,110*devicePixelRatio);x.addColorStop(0,a);x.addColorStop(.5,b);x.addColorStop(1,a);return x}
+return{bars:{barWidth:2,barGap:1,barRadius:2,waveColor:c+'66',progressColor:c},line:{barWidth:0,barGap:0,barRadius:0,waveColor:c+'66',progressColor:c},gradient:{barWidth:3,barGap:2,barRadius:3,waveColor:g(c+'88','#7a6a60'),progressColor:g('#4ed8af',c)}}}
+const color={music:css('--music').trim(),voice:css('--voice').trim()}
+const make=name=>WaveSurfer.create({container:'#'+name,media,peaks:[samples[name]],duration,height:110,normalize:true,cursorColor:css('--ink'),cursorWidth:2,...looks(color[name]).bars})
+const music=make('music'),voice=make('voice'),both=[music,voice]
+const regions=music.registerPlugin(WaveSurfer.Regions.create())
+music.registerPlugin(WaveSurfer.Timeline.create({style:{color:css('--dim'),fontSize:'11px'},formatTimeCallback:clock}))
+music.registerPlugin(WaveSurfer.Minimap.create({height:28,waveColor:'#7a6a60',progressColor:color.music,insertPosition:'beforebegin',overlayColor:'#ffffff22',normalize:true}))
+for(const w of both){w.registerPlugin(WaveSurfer.Hover.create({lineColor:css('--pitch'),lineWidth:2,labelBackground:'#000',labelColor:'#fff',labelSize:12}));w.registerPlugin(WaveSurfer.Zoom.create({scale:.3,maxZoom:300}))
+const other=w===music?voice:music;let z
+w.on('zoom',v=>{if(Math.abs(v-(other.options.minPxPerSec||0))>.5)other.zoom(v);$('#zoom').value=v})
+w.on('scroll',(a,b,left)=>{if(Math.abs(other.getScroll()-left)>1)other.setScroll(left)})}
+$('#zoom').oninput=e=>music.zoom(+e.target.value)
+
+// Playing
+const toggle=async()=>{wire();await ctx.resume();media.paused?media.play():media.pause()}
+$('#play').onclick=toggle;media.onplay=media.onpause=()=>$('#play').textContent=media.paused?'Play':'Pause'
+addEventListener('keydown',e=>{if(e.code==='Space'&&!/BUTTON|SELECT|INPUT/.test(e.target.tagName)){e.preventDefault();toggle()}})
+$('#gm').oninput=$('#gv').oninput=mix
+document.querySelectorAll('[data-mix]').forEach(b=>b.onclick=()=>{[$('#gm').value,$('#gv').value]=b.dataset.mix.split(',');mix()})
+$('#speed').onchange=e=>media.playbackRate=+e.target.value
+$('#look').onchange=e=>both.forEach((w,i)=>w.setOptions(looks(i?color.voice:color.music)[e.target.value]))
+
+// Passages
+let active=null,loop=false,count=0;const chips=new Map()
+const names='C C# D Eb E F F# G Ab A Bb B'.split(' ')
+const label=r=>`${r.title} ${clock(r.start)}–${clock(r.end)}`
+regions.on('region-created',r=>{if(r.end-r.start<.3)return r.remove();r.title=r.title||`${r.id.startsWith('sung')?'Sung':'Mine'} ${r.id.startsWith('sung')?r.id.slice(4):++count}`
+const c=document.createElement('span');c.className='chip';c.innerHTML='<button></button><button>×</button>';const[go,x]=c.children;go.textContent=label(r);x.setAttribute('aria-label','Remove '+r.title)
+go.onclick=async()=>{active=r;paint();media.currentTime=r.start;if(media.paused)await toggle()};x.onclick=()=>r.remove();chips.set(r,c);$('#chips').append(c)})
+regions.on('region-updated',r=>{const c=chips.get(r);if(c)c.children[0].textContent=label(r)})
+regions.on('region-removed',r=>{chips.get(r)?.remove();chips.delete(r);if(active===r)active=null})
+const paint=()=>chips.forEach((c,r)=>c.children[0].classList.toggle('on',r===active))
+;pitch.passages.forEach(([start,end],i)=>regions.addRegion({id:'sung'+(i+1),start,end,color:'#feb16826',drag:false,resize:false}).element.style.pointerEvents='none')
+regions.enableDragSelection({color:'#4ed8af33'})
+both.forEach(w=>w.on('interaction',()=>{active=null;paint()}))
+$('#loop').onclick=e=>{loop=!loop;e.target.classList.toggle('on',loop);e.target.setAttribute('aria-pressed',loop);if(loop&&!active){const t=media.currentTime;active=regions.getRegions().find(r=>t>=r.start&&t<r.end)??null;paint()}}
+
+// The pitch, measured beforehand by prepare.py (librosa's pYIN).
+const known=pitch.midi.filter(m=>m!==null).sort((a,b)=>a-b),lo=known[Math.floor(known.length*.005)]-2,hi=known[Math.floor(known.length*.995)]+2
+let svg;const drawPitch=()=>{let d='',pen=false;pitch.midi.forEach((m,i)=>{if(m===null||m<lo||m>hi){pen=false;return}d+=`${pen?'L':'M'}${i} ${((hi-m)/(hi-lo)*100).toFixed(1)}`;pen=true})
+svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox',`0 0 ${duration/pitch.step} 100`);svg.setAttribute('preserveAspectRatio','none');svg.style.cssText='position:absolute;left:0;top:0;width:100%;height:110px;z-index:5;pointer-events:none'
+svg.innerHTML=`<path d="${d}" fill="none" stroke="${css('--pitch')}" stroke-width="2" vector-effect="non-scaling-stroke"/>`;voice.getWrapper().append(svg)}
+const press=(b,on)=>{b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)}
+const ensureZoom=v=>{if(+$('#zoom').value<v)music.zoom(v)}
+$('#tPitch').onclick=e=>{if(svg){svg.remove();svg=null}else{drawPitch();ensureZoom(60)}press(e.target,!!svg)}
+let spec;$('#tSpec').onclick=e=>{if(spec){spec.destroy();spec=null}else{ensureZoom(60);spec=voice.registerPlugin(WaveSurfer.Spectrogram.create({rendering:'windowed',labels:true,labelsBackground:'#000a',height:220,frequencyMin:0,frequencyMax:6000,scale:'mel',fftSamples:1024,colorMap:'roseus',useWebWorker:true}))}press(e.target,!!spec)}
+let line;voice.setVolume=v=>{env=v;mix()};voice.getVolume=()=>1 // the envelope must only move the voice
+$('#tEnv').onclick=e=>{if(line){line.destroy();line=null;env=1;mix()}else{line=voice.registerPlugin(WaveSurfer.Envelope.create({lineColor:'#ffffff',lineWidth:'3',dragPointSize:14,dragPointFill:'#16110f',dragPointStroke:'#ffffff',points:[{time:0,volume:.99},{time:duration,volume:.99}]}));window.line=line}
+press(e.target,!!line);$('#hint').textContent=line?'Double-click on the voice to add a point, then drag it. Low means quiet. Drag a point off the waveform to remove it.':'Click to jump. Drag on the music to mark a passage. Scroll the mouse wheel over a waveform to zoom.'}
+
+const tick=()=>{const t=media.currentTime;$('#time').textContent=`${clock(t)} / ${clock(duration)}`
+if(loop&&active&&!media.paused&&(t>=active.end||t<active.start-.5))media.currentTime=active.start
+const m=pitch.midi[Math.round(t/pitch.step)];if(m==null)$('#note').textContent='';else{const n=Math.round(m),c=Math.round((m-n)*100);$('#note').textContent=`${names[n%12]}${Math.floor(n/12)-1} ${c>0?'+':''}${c} cents`}requestAnimationFrame(tick)};tick()
+for(const b of document.querySelectorAll('button'))b.disabled=false;$('#play').textContent='Play';window.pg={media,music,voice,regions}
+</script></html>

@@ -23,10 +23,15 @@ useSeoMeta({
             </h2>
             <ul class="list-disc space-y-1.5 pl-5">
               <li>For research and commentary only. This is a personal site, and nothing on it is for sale.</li>
-              <li>Usually 15 seconds at most, never more than 30, and only what the note needs. Never the full song.</li>
+              <li>Usually 15 seconds at most, never more than 30, and only what the note needs. Never the full song, except for Fairuz's “Ya Sahir Al Aynayn” in <ULink to="/voxscope" class="text-(--accent-text) underline">Voxscope</ULink>.</li>
               <li>Each clip names the artist and the recording it comes from.</li>
+              <li>Some notes also write out part of a melody as a Strudel pattern, to study it. They name who wrote it.</li>
               <li>The rights stay with their owners.</li>
             </ul>
+            <p>
+              Music with an open licence is different: it may be here in full. The credit next to it names the
+              author and the licence, and says what we changed.
+            </p>
           </section>
 
           <section class="flex flex-col gap-3">

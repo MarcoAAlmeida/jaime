@@ -191,6 +191,46 @@ A disaster.
 This one is not a surprise. Demucs has a place for drums, bass and vocals, and an orchestra is none of them, so 98% of the
 sound's energy goes to "everything else".
 
+## Addendum: a song without its singer
+
+**The request.** *“I want the singing voice removed from the audio.”* The song is “Ya Sahir Al Aynayn” (يا ساحر العينين), sung by
+Fairuz. Play it with both parts on, then switch the voice off:
+
+::stem-player
+---
+title: Ya Sahir Al Aynayn
+credit: Fairuz. Excerpt, 0:40 to 1:10. The singing starts at 0:46.
+parts:
+  - { name: "Music, no voice", file: fairuz-music.mp3 }
+  - { name: Voice, file: fairuz-voice.mp3 }
+---
+::
+
+The whole song is in [Voxscope](https://jaime.stream/voxscope), with more to play with: slower speeds, and the melody she sings drawn over her voice.
+
+**What we did.** We asked Demucs for two parts instead of four. It still separates drums, bass, vocals and everything else, then
+adds up the three that are not vocals. That sum is the song without its singer.
+
+**The result.** Two MP3s from one recording:
+
+- The whole song lasts 5:57, and took 3 minutes 13 seconds on our laptop, without using the graphics card.
+- By the same 18 decibel rule we used for “Azul”, she sings from 0:46 to 1:47, 2:05 to 3:16 and 3:39 to 5:48.
+- Between those passages, the voice part is practically silent: 52 decibels quieter than when she sings.
+
+These numbers say that Demucs finds *when* she sings. They don't say how clean the music is under her voice, and we have no
+recording without her to compare with. That takes ears. Three things to listen for:
+
+1. **Ghosts:** can you still hear her faintly, mostly at the ends of long notes?
+2. **Holes:** does the music get dull or wobble while she sings?
+3. **Lost instruments:** is there anything in the voice part that is not a voice?
+
+**Do it yourself.** Save your own copy of the song as `research/mir/audio/audio-6.wav`. Then one command writes both files,
+`no_vocals.mp3` and `vocals.mp3`:
+
+```bash
+uvx --python 3.12 --with numpy demucs@4.1.0 -n htdemucs -d cpu --two-stems vocals --mp3 -o research/mir/listen/6-separation/two research/mir/audio/audio-6.wav
+```
+
 ## References
 
 1. S. Rouard, F. Massa, A. Défossez, [Hybrid Transformers for Music Source Separation](https://arxiv.org/abs/2211.08553), 2022.

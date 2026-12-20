@@ -48,12 +48,22 @@ coverImage: spectrogram.png   # optional
 
 ## Music and copyright
 
+### Music with an open licence
+
+Songs whose licence allows sharing and changing them, such as Kevin MacLeod's
+on incompetech.com (CC BY 4.0), can be committed and published in full, with
+the credit the licence asks for. `AGENTS.md`, "Music sources", lists the
+sources we use and the credit text. The rules below don't apply to them.
+
+### Commercial recordings
+
 Some research uses commercial recordings. We rely on the exceptions for study
 and commentary: Art. 46 (III and VIII) of Lei nº 9.610/98 in Brazil, and fair
 use (17 U.S.C. § 107) in the United States. They depend on how a clip is used,
 and no length is automatically safe, so we keep to these rules:
 
-1. **Full recordings are never committed or published.** They stay in
+1. **Full commercial recordings are never committed or published**, except
+   Fairuz's "Ya Sahir Al Aynayn", in full at `/voxscope`. The others stay in
    `audio/`, which git ignores. So do working cuts, in `clips/`.
 2. **A clip is published only when the note discusses what you hear in it.**
    Copy that one clip into the note's folder. This puts it in the public repo too.

@@ -56,6 +56,10 @@ what the app does today, and this section is orientation. What exists:
   one. `/copyright` explains the short music clips they may include. Read
   `research/README.md` before adding research or audio: folder structure,
   publishing, and the copyright rules.
+- **Voxscope** (`/voxscope`) — a song with the voice and the music apart, on
+  two waveforms (`app/components/voxscope/Player.vue`). Landscape only. Its
+  files in `public/songs/` come from `research/mir/playground/prepare.py`,
+  next to the local version that plays whole songs (`serve.mjs`).
 - **Games** — `/games` redirects to games.jaime.stream, the landing page of
   `jaime-games`.
 - **Content** — the curated patterns (`content/patterns/`)
@@ -128,6 +132,40 @@ Typecheck with `npm run typecheck`: `nuxt typecheck` covers `app/`,
 `e2e/`, which it does not (`tsconfig.tests.json`, `tsconfig.e2e.json`).
 `npm test` does not run it. Fix every error it reports rather than
 leaving it as pre-existing.
+
+## Music sources
+
+- **Generating Strudel patterns from recordings:** use instrumental songs
+  from [incompetech.com](https://incompetech.com/music/royalty-free/music.html)
+  (Kevin MacLeod).
+- **Its songs may be published in full**, separated into parts, changed, and
+  turned into patterns. They are free under
+  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), not public
+  domain, so the credit is required, where visitors can see it. Say what we
+  changed:
+
+  > "Title" Kevin MacLeod (incompetech.com)
+  > Licensed under Creative Commons: By Attribution 4.0
+  > https://creativecommons.org/licenses/by/4.0/
+  > Changes: …
+
+- **Old recordings:** [publicdomain4u.com](https://publicdomain4u.com/) links
+  to early blues, jazz, gospel and country, with files on archive.org. In the
+  US, recordings published before 1926 are public domain, and one more year
+  joins each January. The site also has later ones, so check the year. Those
+  before the limit may be published in full; credit the artist and the year.
+- **Single sounds and samples:** [freesound.org](https://freesound.org/). The
+  licence is set per sound. Prefer CC0 (no credit needed), then CC BY (credit
+  the author, with a link). Avoid CC BY-NC. Downloads need an account.
+- **Effects for games and videos:** [freesfx.co.uk](https://www.freesfx.co.uk/),
+  with credit and a link. Only mixed into a project: the files can't be
+  offered by themselves, so keep them out of the public repos.
+- **Music for videos only:**
+  [freesoundtrackmusic.com](https://www.freesoundtrackmusic.com/terms_of_use.html).
+  Its terms forbid posting the files or making new music from them, so never
+  use it for patterns or notes. An account gets 6 free tracks.
+- **Commercial recordings** stay as short clips; see `research/README.md`.
+- A file served by the site can be at most 25 MB (a Cloudflare limit).
 
 ## Branching and deploys
 

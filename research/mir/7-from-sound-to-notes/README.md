@@ -181,15 +181,89 @@ does about as well as the first. So the score fell mostly because of timing, not
 The measurement has limits. It counts only pitch and timing, so it knows nothing about the words, the loudness or the colour of the voice.
 It also trusts the tracker, which can be wrong about the singer too.
 
-## What we will try next
+## A voice is not a triangle
 
-A third attempt, with three changes:
+Both attempts have the singer's notes, and neither sounds like a singer. Part of the reason is the sound we chose, a plain
+triangle wave. To see what is missing, we need to know how a voice works.
 
-1. **Start the slides earlier**, so that each note arrives when the singer's does.
-2. **Hold notes across the bar line.** Strudel now strikes them twice.
-3. **Follow the singer's loudness**, note by note.
+### How a voice works
 
-We will record and measure it the same way. It has to beat 75% without being moved, and it has to sound closer to the song.
+A common simplification splits it in two [2]:
+
+1. **The source.** The vocal folds, often called vocal cords, vibrate and buzz. How fast they vibrate sets the note. This is the pitch we tracked.
+2. **The filter.** The throat, tongue and lips make some frequencies of that buzz louder and others quieter. Sing "aah" and then "eee"
+   on one note: the note stays, the sound changes. The louder regions are called **formants**, and they are how we tell vowels apart.
+
+Consonants such as "f" and "s" are noise made in the mouth, with no note in them. And a singer never stands still: they slide, waver,
+swell, fade and breathe.
+
+### How instruments deal with it
+
+| Approach | What it keeps | Example |
+| --- | --- | --- |
+| Play only the tune | the notes | a piano playing a song |
+| Imitate the movement | slides, vibrato, swells | violin, saxophone, slide guitar |
+| Imitate the mouth | vowels | a wah pedal, a vowel filter |
+| Borrow a real mouth | words | a vocoder or a talk box |
+| Use recordings of singers | the colour of a voice | the choir sounds on a keyboard |
+| Generate the singing | nearly everything | Vocaloid, AI singing voices |
+
+Our first attempt played only the tune. The second began to imitate the movement.
+
+### The sounds Strudel gives us
+
+Strudel can make four basic waves by itself. Here is the singer's first phrase on each. Use **Solo** to compare them:
+
+::stem-player
+---
+title: Four waves, one phrase
+credit: Recorded from Strudel.
+parts:
+  - { name: Sine, file: wave-sine.mp3 }
+  - { name: Triangle, file: wave-triangle.mp3, on: false }
+  - { name: Square, file: wave-square.mp3, on: false }
+  - { name: Sawtooth, file: wave-sawtooth.mp3, on: false }
+---
+::
+
+They play the same notes, so what differs? Each note is a stack of frequencies: the note itself, and multiples of it, called **harmonics**. This is the
+same A on each sound, at 220 Hz:
+
+![The shape of each wave, and the harmonics it is made of](waves.png)
+
+- **Sine:** the note and nothing else. The purest and dullest.
+- **Triangle:** adds a little of the odd harmonics. Soft, a bit like a flute.
+- **Square:** the same odd harmonics, much stronger. Hollow, like an old video game.
+- **Sawtooth:** every harmonic. Bright and buzzy.
+
+The sawtooth is the closest to the buzz of the vocal folds, because a filter can only shape what is there. Give it a mouth with Strudel's vowel filter, `.vowel("a")`, and you get
+the last row. That mouth is very narrow: on this note it keeps almost only the third harmonic, at 660 Hz. A real mouth lets
+much more through. That is why the melody below comes out uneven with this filter: notes whose harmonics miss the opening almost disappear.
+
+Strudel also plays recorded instruments, including voices singing "ooh". Here is the whole melody of the second attempt on five sounds, next to the
+singer:
+
+::stem-player
+---
+title: One melody, five sounds
+credit: Voice by Gal Costa, from Minha Voz (1982). Written by Djavan. The rest is recorded from Strudel.
+link: https://www.youtube.com/watch?v=kbPV3sR9FMI&t=15s
+linkLabel: Excerpt, 0:15 to 0:45
+parts:
+  - { name: Original voice, file: voice.mp3 }
+  - { name: Triangle, file: tune-triangle.mp3, on: false }
+  - { name: Sawtooth, file: tune-sawtooth.mp3, on: false }
+  - { name: Sawtooth + vowel, file: tune-vowel.mp3, on: false }
+  - { name: Recorded oohs, file: tune-oohs.mp3, on: false }
+  - { name: Tenor saxophone, file: tune-sax.mp3, on: false }
+---
+::
+
+To try one in the patterns above, replace `.s("triangle")` with `.s("sawtooth")`, `.s("sawtooth").vowel("a")`, `.s("gm_voice_oohs")` or
+`.s("gm_tenor_sax")`.
+
+None of them sings words: Strudel has no way to do that from notes. So our goal is not a copy of the singer. It is an instrument that
+plays the melody with expression, as a saxophone player would.
 
 ## Do it yourself
 
@@ -201,11 +275,13 @@ uv run research/mir/7-from-sound-to-notes/melody.py         # first attempt
 uv run research/mir/7-from-sound-to-notes/melody2.py        # second attempt
 uv run research/mir/7-from-sound-to-notes/record_melody.py  # record Strudel, with this site running on your computer
 uv run research/mir/7-from-sound-to-notes/evaluate.py       # the table and the figure
+uv run research/mir/7-from-sound-to-notes/sounds.py         # the waves and the five sounds
 ```
 
 ## References
 
 1. M. Mauch, S. Dixon, [pYIN: A Fundamental Frequency Estimator Using Probabilistic Threshold Distributions](https://www.eecs.qmul.ac.uk/~simond/pub/2014/MauchDixon-PYIN-ICASSP2014.pdf), ICASSP 2014.
+2. University of New South Wales, [Voice Acoustics: an introduction](https://newt.phys.unsw.edu.au/jw/voice.html).
 
 ### Audio libraries
 

@@ -5,6 +5,7 @@ import type { NavigationMenuItem } from '@nuxt/ui'
 // the wordmark, the site's sections, and a quiet footer.
 const items: NavigationMenuItem[] = [
   { label: 'Notes', to: '/notes' },
+  { label: 'Voxscope', to: '/voxscope' },
   { label: 'Games', to: 'https://games.jaime.stream' },
   { label: 'Patterns', to: '/app/patterns' },
   { label: 'Copyright', to: '/copyright' }

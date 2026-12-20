@@ -29,10 +29,10 @@ Each chapter takes one question. Chapters 1 to 4 answer it with both libraries.
 Before chapter 6: version 3 of the Strudel for `audio1-a`. After chapter 7: rebuild it
 from the separated parts, and judge by ear again.
 
-**Then pick the library.** Chords, sound character and repetition come
-after, with the winner.
+**Both libraries stay** until it is clear which one fits the pipeline best.
+Chords, sound character and repetition come later.
 
-## Which library? Still open
+## Which library? Both, for now
 
 The case for librosa:
 
