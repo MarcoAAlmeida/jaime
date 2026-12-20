@@ -62,7 +62,18 @@ export default defineNuxtConfig({
   // handshake); its own session/`useUserSession` is not used — jaime's
   // D1 `sessions` table + `jaime_session` cookie stay authoritative.
   modules: ['@nuxt/ui', '@nuxt/content', 'nuxt-auth-utils'],
-  css: ['~/assets/css/main.css'],
+  // KaTeX's stylesheet draws the math the notes are built with (below).
+  css: ['~/assets/css/main.css', 'katex/dist/katex.min.css'],
+  // Notes write math as $…$ inline and $$…$$ on its own lines, as GitHub
+  // does. It becomes HTML when the site is built: no math script ships.
+  content: {
+    build: {
+      markdown: {
+        remarkPlugins: { 'remark-math': {} },
+        rehypePlugins: { 'rehype-katex': { output: 'htmlAndMathml' } }
+      }
+    }
+  },
   // Dark first: a visitor's system setting is not followed until they
   // pick a theme with the color mode button.
   runtimeConfig: {

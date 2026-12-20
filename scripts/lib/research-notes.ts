@@ -80,7 +80,10 @@ export function toNote(content: NoteContent) {
     for (let i = 2; i < node.length; i++) {
       const child = node[i]
       // Markdown's [1] is a citation here; the parser reads it as a span.
-      if (Array.isArray(child) && child[0] === 'span' && child.length === 3 && /^\d+$/.test(String(child[2])))
+      // A span with attributes is not one: KaTeX writes digits as
+      // <span class="mord">3072</span>.
+      if (Array.isArray(child) && child[0] === 'span' && child.length === 3 && /^\d+$/.test(String(child[2]))
+        && Object.keys(child[1] ?? {}).length === 0)
         node[i] = `[${child[2]}]`
       else visit(child)
     }
