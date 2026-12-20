@@ -86,9 +86,18 @@ def publish(name, both, sr, live, sung, midi, step):
         cut[-len(fade) :] *= fade[::-1]
     wav = OUT / "live.wav"
     sf.write(wav, cut, sr, subtype="PCM_16")
-    subprocess.run([imageio_ffmpeg.get_ffmpeg_exe(), "-v", "error", "-y", "-i", wav, "-af", "aformat=channel_layouts=quad",
+    ffmpeg = imageio_ffmpeg.get_ffmpeg_exe()
+    # channelmap keeps the four channels in order. Asking only for "quad" remixes them, and the voice leaks into the music.
+    subprocess.run([ffmpeg, "-v", "error", "-y", "-i", wav, "-af", "channelmap=0-0|1-1|2-2|3-3:quad",
                     "-c:a", "libopus", "-mapping_family", "1", "-b:a", "256k", LIVE / f"{name}.webm"], check=True)
     wav.unlink()
+    raw = subprocess.run([ffmpeg, "-v", "error", "-i", LIVE / f"{name}.webm", "-f", "f32le", "-ar", str(sr), "-"], capture_output=True, check=True).stdout
+    web = np.frombuffer(raw, np.float32).reshape(-1, 4)
+    n = min(len(web), len(cut))
+    mixed = np.linalg.lstsq(cut[:n], web[:n], rcond=None)[0]  # how much of each channel ended up in each
+    leak = max(np.abs(mixed[:2, 2:]).max(), np.abs(mixed[2:, :2]).max())
+    assert leak < 0.03, f"{name}: voice and music are mixed in the web file\n{mixed.round(2)}"
+    print(f"{name}: voice and music mixed by {leak:.1%} in the web file")
     inside = [[max(a, start) - start, min(b, end) - start] for a, b in sung if a < end and b > start]
     data = {"passages": inside, "step": step, "midi": midi[round(start / step) : round(end / step)]}
     (LIVE / f"{name}.json").write_text(json.dumps(data), encoding="utf-8")
