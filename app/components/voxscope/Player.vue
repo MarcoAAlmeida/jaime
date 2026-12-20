@@ -9,7 +9,6 @@ import type { Region } from 'wavesurfer.js/plugins/regions'
 // keeps the pitch. `src` plus .json has the sung passages and the pitch of
 // the voice, measured beforehand.
 const props = defineProps<{ src: string, credit: string, full?: boolean }>()
-const emit = defineEmits<{ toggleFull: [] }>()
 
 interface Measured { passages: [number, number][], step: number, midi: (number | null)[] }
 interface Passage { id: string, label: string, start: number, end: number }
@@ -59,7 +58,10 @@ const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60))
 // Phones held sideways have little height.
 const SMALL = window.matchMedia('(max-height: 500px)').matches
 const usual = SMALL ? 64 : 110
-const height = ref(usual)
+// A thin strip that still shows where the song is; phones start with it.
+const THIN = 24
+const waveformsOn = ref(!SMALL)
+const height = ref(waveformsOn.value ? usual : THIN)
 
 async function load() {
   error.value = false
@@ -177,7 +179,8 @@ async function fit() {
   await nextTick()
   const stage = root.value?.parentElement
   if (!stage) return
-  if (!props.full) height.value = usual
+  if (!waveformsOn.value) height.value = THIN
+  else if (!props.full) height.value = usual
   else {
     const others = [...stage.children].reduce((sum, el) => sum + (el as HTMLElement).offsetHeight, 0) - 2 * height.value
     height.value = Math.max(64, Math.min(400, Math.floor((window.innerHeight - others - 48) / 2)))
@@ -368,6 +371,7 @@ const onTurn = () => {
 }
 
 watch(() => props.full, refit)
+watch(waveformsOn, fit)
 
 onMounted(() => {
   window.addEventListener('keydown', onKey)
@@ -416,18 +420,17 @@ onBeforeUnmount(() => {
       <p class="text-muted min-w-40 flex-1 text-sm" data-testid="voxscope-credit">
         {{ credit }}
       </p>
-      <UButton
-        :icon="full ? 'i-lucide-minimize' : 'i-lucide-maximize'"
-        :label="full ? 'Exit fullscreen' : 'Fullscreen'"
-        :ui="{ label: 'max-lg:sr-only' }"
-        color="neutral"
-        variant="outline"
-        data-testid="voxscope-full"
-        @click="emit('toggleFull')"
-      />
     </header>
 
     <UAlert v-if="error" class="mx-4 mb-4 w-auto" color="error" variant="subtle" title="The song could not be loaded." :actions="[{ label: 'Try again', onClick: () => { load() } }]" />
+
+    <div class="border-default flex flex-wrap items-center gap-2 border-t p-3 sm:px-5">
+      <span v-for="p in passages" :key="p.id" class="inline-flex" data-testid="voxscope-passage">
+        <UButton :label="p.label" size="sm" color="neutral" :variant="active === p.id ? 'solid' : 'outline'" class="rounded-r-none" @click="go(p)" />
+        <UButton icon="i-lucide-x" size="sm" color="neutral" variant="outline" class="rounded-l-none" :aria-label="`Remove ${p.label}`" @click="remove(p.id)" />
+      </span>
+      <UButton label="Repeat the passage" icon="i-lucide-repeat" size="sm" color="neutral" :variant="repeat ? 'solid' : 'ghost'" :aria-pressed="repeat" @click="repeat = !repeat" />
+    </div>
 
     <div class="border-default border-t px-3 py-2 sm:px-5">
       <div v-for="(part, i) in PARTS" :key="part" class="py-1">
@@ -445,16 +448,9 @@ onBeforeUnmount(() => {
       </p>
     </div>
 
-    <div class="border-default flex flex-wrap items-center gap-2 border-t p-3 sm:px-5">
-      <span v-for="p in passages" :key="p.id" class="inline-flex" data-testid="voxscope-passage">
-        <UButton :label="p.label" size="sm" color="neutral" :variant="active === p.id ? 'solid' : 'outline'" class="rounded-r-none" @click="go(p)" />
-        <UButton icon="i-lucide-x" size="sm" color="neutral" variant="outline" class="rounded-l-none" :aria-label="`Remove ${p.label}`" @click="remove(p.id)" />
-      </span>
-      <UButton label="Repeat the passage" icon="i-lucide-repeat" size="sm" color="neutral" :variant="repeat ? 'solid' : 'ghost'" :aria-pressed="repeat" @click="repeat = !repeat" />
-    </div>
-
     <div class="border-default flex flex-wrap items-center gap-x-5 gap-y-2 border-t p-3 text-sm sm:px-5">
       <div class="flex flex-wrap gap-2">
+        <UButton label="Waveforms" size="sm" color="neutral" :variant="waveformsOn ? 'solid' : 'outline'" :aria-pressed="waveformsOn" data-testid="voxscope-waveforms" @click="waveformsOn = !waveformsOn" />
         <UButton label="Pitch of the voice" size="sm" color="neutral" :variant="pitchOn ? 'solid' : 'outline'" :aria-pressed="pitchOn" :disabled="!ready" @click="pitchOn = !pitchOn" />
         <UButton label="Spectrogram" size="sm" color="neutral" :variant="spectrogramOn ? 'solid' : 'outline'" :aria-pressed="spectrogramOn" :disabled="!ready" @click="spectrogramOn = !spectrogramOn" />
         <UButton label="Draw the voice's volume" size="sm" color="neutral" :variant="drawOn ? 'solid' : 'outline'" :aria-pressed="drawOn" :disabled="!ready" @click="drawOn = !drawOn" />

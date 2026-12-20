@@ -55,3 +55,19 @@ test('the spectrogram follows the song to a later passage', async ({ page }) => 
     pieces => Math.max(...pieces.filter(c => (c as HTMLCanvasElement).height > 120).map(c => parseFloat((c as HTMLElement).style.left) || 0)),
   ), { timeout: 10_000 }).toBeGreaterThan(6000)
 })
+
+test('on a phone the waveforms start thin, and a switch makes them big', async ({ page }) => {
+  await page.setViewportSize({ width: 844, height: 390 })
+  await page.goto('/voxscope/a-cappella?song=azul')
+  await expect(page.getByTestId('voxscope-play')).toBeEnabled({ timeout: 30_000 })
+  const music = page.getByTestId('voxscope-music')
+  const toggle = page.getByTestId('voxscope-waveforms')
+  await expect(toggle).toHaveAttribute('aria-pressed', 'false')
+  const thin = (await music.boundingBox())!.height
+
+  await toggle.click()
+  await expect(toggle).toHaveAttribute('aria-pressed', 'true')
+  await expect.poll(async () => (await music.boundingBox())!.height).toBeGreaterThan(thin + 20)
+  await toggle.click()
+  await expect.poll(async () => (await music.boundingBox())!.height).toBeLessThan(thin + 5)
+})

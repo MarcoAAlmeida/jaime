@@ -87,16 +87,28 @@ useSeoMeta({
               A song with the voice and the music apart.
             </p>
           </div>
-          <label class="flex items-center gap-2 font-bold">
-            Song
-            <select v-model="id" class="bg-elevated border-accented h-10 max-w-sm rounded-lg border px-3" data-testid="voxscope-song">
-              <option v-for="s in SONGS" :key="s.id" :value="s.id">{{ s.title }}</option>
-            </select>
-          </label>
+          <div class="flex items-center gap-2">
+            <label class="flex items-center gap-2 font-bold">
+              Song
+              <select v-model="id" class="bg-elevated border-accented h-10 max-w-sm rounded-lg border px-3" data-testid="voxscope-song">
+                <option v-for="s in SONGS" :key="s.id" :value="s.id">{{ s.title }}</option>
+              </select>
+            </label>
+            <UButton
+              :icon="full ? 'i-lucide-minimize' : 'i-lucide-maximize'"
+              :label="full ? 'Exit fullscreen' : 'Fullscreen'"
+              :ui="{ label: 'max-lg:sr-only' }"
+              size="lg"
+              color="neutral"
+              variant="outline"
+              data-testid="voxscope-full"
+              @click="toggleFull"
+            />
+          </div>
         </header>
 
         <ClientOnly>
-          <VoxscopePlayer :key="song.id" :src="`/songs/${song.id}`" :credit="song.credit" :full="full" @toggle-full="toggleFull" />
+          <VoxscopePlayer :key="song.id" :src="`/songs/${song.id}`" :credit="song.credit" :full="full" />
         </ClientOnly>
       </div>
 
