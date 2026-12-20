@@ -68,6 +68,9 @@ export function toNote(content: NoteContent) {
   const visit = (node: unknown) => {
     if (!Array.isArray(node)) return
     const props = node[1] as Record<string, unknown> | undefined
+    // GitHub draws ```mermaid blocks itself; here our component does.
+    if (props && node[0] === 'pre' && props.language === 'mermaid')
+      node.splice(0, node.length, 'mermaid-diagram', { code: props.code })
     if (props && typeof props.src === 'string') props.src = served(props.src)
     // The files listed for a component, such as the stem player's parts.
     if (props && typeof props[':parts'] === 'string')

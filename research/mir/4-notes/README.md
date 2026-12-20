@@ -176,3 +176,9 @@ notes as a plain tone in the right. `midi_check.py` makes the comparison with th
 
 1. M. Mauch, S. Dixon, [pYIN: A Fundamental Frequency Estimator Using Probabilistic Threshold Distributions](https://www.eecs.qmul.ac.uk/~simond/pub/2014/MauchDixon-PYIN-ICASSP2014.pdf), ICASSP 2014.
 2. J. Salamon, E. Gómez, [Melody Extraction from Polyphonic Music Signals using Pitch Contour Characteristics](https://www.justinsalamon.com/uploads/4/3/9/4/4394963/salamongomezmelodytaslp2012.pdf), IEEE TASLP, 2012.
+
+### Audio libraries
+
+- **librosa** 1.1.0, B. McFee and others, [doi.org/10.5281/zenodo.25199889](https://doi.org/10.5281/zenodo.25199889). Music analysis in Python. ISC licence.
+- **Essentia** 2.1-beta6, Music Technology Group, Universitat Pompeu Fabra, [essentia.upf.edu](https://essentia.upf.edu/). Audio and music analysis. AGPL licence.
+- **SoundFile**, [python-soundfile.readthedocs.io](https://python-soundfile.readthedocs.io/). Reads and writes audio files in Python.

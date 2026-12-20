@@ -162,3 +162,10 @@ a different sound for each label.
 ## References
 
 1. D. FitzGerald, [Harmonic/Percussive Separation Using Median Filtering](http://dafx10.iem.at/papers/DerryFitzGerald_DAFx10_P15.pdf), DAFx 2010.
+
+### Audio libraries
+
+- **librosa** 1.1.0, B. McFee and others, [doi.org/10.5281/zenodo.25199889](https://doi.org/10.5281/zenodo.25199889). Music analysis in Python. ISC licence.
+- **Essentia** 2.1-beta6, Music Technology Group, Universitat Pompeu Fabra, [essentia.upf.edu](https://essentia.upf.edu/). Audio and music analysis. AGPL licence.
+- **SoundFile**, [python-soundfile.readthedocs.io](https://python-soundfile.readthedocs.io/). Reads and writes audio files in Python.
+- **Strudel**, [strudel.cc](https://strudel.cc/) and [source code](https://codeberg.org/uzu/strudel). Plays the patterns. AGPL licence.

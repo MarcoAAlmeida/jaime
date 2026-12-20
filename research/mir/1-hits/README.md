@@ -207,3 +207,9 @@ The first also writes `listen/1-hits/`: every clip, with a click on each hit.
 4. Essentia, [home page](https://essentia.upf.edu/) and [licensing](https://essentia.upf.edu/licensing_information.html).
 5. Essentia 2.1-beta6 reference, [OnsetRate](https://essentia.upf.edu/reference/std_OnsetRate.html) and [OnsetDetection](https://essentia.upf.edu/reference/std_OnsetDetection.html).
 6. S. Böck, G. Widmer, [Maximum Filter Vibrato Suppression for Onset Detection](https://dafx.de/paper-archive/details/0oee-99Z88WL7pSo749gcA), DAFx 2013. We read the abstract, not the full paper.
+
+### Audio libraries
+
+- **librosa** 1.1.0, B. McFee and others, [doi.org/10.5281/zenodo.25199889](https://doi.org/10.5281/zenodo.25199889). Music analysis in Python. ISC licence.
+- **Essentia** 2.1-beta6, Music Technology Group, Universitat Pompeu Fabra, [essentia.upf.edu](https://essentia.upf.edu/). Audio and music analysis. AGPL licence.
+- **SoundFile**, [python-soundfile.readthedocs.io](https://python-soundfile.readthedocs.io/). Reads and writes audio files in Python.

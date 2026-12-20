@@ -10,7 +10,7 @@ coverImage: melody.png
 # Can Strudel sing it?
 
 In [chapter 6](/notes/mir/6-separation) we took the singer out of a song. A voice alone is one note at a time,
-which is what the pitch trackers of [chapter 4](/notes/mir/4-notes) need. So we asked one to follow the melody.
+which is what the pitch trackers of [chapter 4](/notes/mir/4-notes) need. So we asked one, pYIN [1], to follow the melody.
 
 Play the song, then switch the voice off and one of the other two on:
 
@@ -202,3 +202,16 @@ uv run research/mir/7-from-sound-to-notes/melody2.py        # second attempt
 uv run research/mir/7-from-sound-to-notes/record_melody.py  # record Strudel, with this site running on your computer
 uv run research/mir/7-from-sound-to-notes/evaluate.py       # the table and the figure
 ```
+
+## References
+
+1. M. Mauch, S. Dixon, [pYIN: A Fundamental Frequency Estimator Using Probabilistic Threshold Distributions](https://www.eecs.qmul.ac.uk/~simond/pub/2014/MauchDixon-PYIN-ICASSP2014.pdf), ICASSP 2014.
+
+### Audio libraries
+
+- **Demucs** 4.1.0, [github.com/adefossez/demucs](https://github.com/adefossez/demucs). Separated the voice and the bass.
+- **librosa** 1.1.0, B. McFee and others, [doi.org/10.5281/zenodo.25199889](https://doi.org/10.5281/zenodo.25199889). Music analysis in Python. ISC licence.
+- **SoundFile**, [python-soundfile.readthedocs.io](https://python-soundfile.readthedocs.io/). Reads and writes audio files in Python.
+- **Strudel**, [strudel.cc](https://strudel.cc/) and [source code](https://codeberg.org/uzu/strudel). Plays the patterns. AGPL licence.
+- **wavesurfer.js**, [wavesurfer.xyz](https://wavesurfer.xyz/). Draws the waveforms in the players. BSD licence.
+- **audioMotion-analyzer**, [audiomotion.dev](https://audiomotion.dev/). Draws the moving frequency bars. AGPL licence.

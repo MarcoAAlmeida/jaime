@@ -146,7 +146,7 @@ export default defineNuxtConfig({
         '@strudel/tonal',
         '@strudel/transpiler',
         '@strudel/webaudio',
-        'audiomotion-analyzer',
+        'audiomotion-analyzer', 'mermaid',
         'wavesurfer.js'
       ]
     }

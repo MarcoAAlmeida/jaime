@@ -146,3 +146,11 @@ rates the pattern for `audio2-a` at 8.1, further from its own song than one of t
 From the repository root, after the earlier chapters: `uv run research/mir/preview.py` serves a page with each clip next to its pattern. With it running,
 `record.py` records the patterns and `compare.py` gives the bar-by-bar score. In this note's folder, `measure.py` has the measurements and
 `first_score.py` the score that misled us.
+
+## References
+
+### Audio libraries
+
+- **librosa** 1.1.0, B. McFee and others, [doi.org/10.5281/zenodo.25199889](https://doi.org/10.5281/zenodo.25199889). Music analysis in Python. ISC licence.
+- **SoundFile**, [python-soundfile.readthedocs.io](https://python-soundfile.readthedocs.io/). Reads and writes audio files in Python.
+- **Strudel**, [strudel.cc](https://strudel.cc/) and [source code](https://codeberg.org/uzu/strudel). Plays the patterns. AGPL licence.

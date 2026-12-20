@@ -19,6 +19,67 @@ Everything here was computed with two general-purpose Python libraries:
 `soundfile` to decode the audio and NumPy for the arithmetic. Neither knows
 anything about music.
 
+## Where this is going
+
+We want a pipeline: a recording goes in, and a Strudel pattern for each instrument comes out. In this series we build and test its
+pieces one by one. This is the whole picture, as we see it today:
+
+```mermaid
+flowchart TD
+    clip([Audio clip]) --> split[Separate the parts with Demucs]
+    split --> part[Take one part: voice, drums, bass or everything else]
+    part --> write[Write a Strudel pattern]
+    write --> play[Play it in Strudel and record it]
+    play --> compare[Compare the recording with the original part]
+    compare --> stop{Time to stop?}
+    stop -->|no| adapt[Adapt the pattern]
+    adapt --> play
+    stop -->|yes| ears[Keep the best attempt and listen to it]
+    ears --> out([A pattern for that part])
+    classDef todo stroke-dasharray:6 4
+    class stop,adapt todo
+```
+
+We have done every step with a solid outline, though partly by hand and only on short clips. The dashed ones are still
+to be built: today, we are the ones who decide what to change and when to stop.
+
+| Step | Where we work on it |
+| --- | --- |
+| Separate the parts | [Chapter 6](/notes/mir/6-separation) |
+| Write a pattern | Chapters [1](/notes/mir/1-hits) to [4](/notes/mir/4-notes) find the hits, the beat, the drums and the notes |
+| Record Strudel and compare | [Chapter 5](/notes/mir/5-sounding-alike) and [chapter 7](/notes/mir/7-from-sound-to-notes) |
+| Adapt, and stop | Not built yet |
+
+### When it stops
+
+The loop cannot go on forever. It stops at whichever comes first, and always keeps the best attempt so far:
+
+1. **Good enough.** The score reaches a target, set separately for each part.
+2. **Stuck.** Several attempts in a row bring no real improvement.
+3. **Out of budget.** A fixed number of attempts. Recording 30 seconds of Strudel takes us about 45 seconds, so 20 attempts are about
+   15 minutes for each part.
+
+### Who compares, and who adapts
+
+**Measurements compare.** They give the same answer every time, and they say what is wrong, such as "64 milliseconds late". What we
+measure depends on the part:
+
+- **Voice and bass:** the pitch, and when it changes.
+- **Drums:** which drum, and when.
+- **Everything else:** several notes at once. We have no good measurement for this yet.
+
+**Two things could adapt the pattern.** A simple search can adjust numbers, such as timing, loudness and filters. When that stops
+helping, a language model could rewrite the pattern itself.
+
+### What can go wrong
+
+- **The score can be wrong.** In [chapter 5](/notes/mir/5-sounding-alike) and [chapter 7](/notes/mir/7-from-sound-to-notes), our measurement and our ears
+  disagreed. A loop would chase that mistake, so a person listens at the end.
+- **It can cheat.** Hundreds of tiny notes might score well, and nobody could read or play with that pattern. Longer code
+  has to cost points.
+
+The first step is the one this introduction covers: turning sound into numbers.
+
 ## The recording
 
 Every figure below, and every measurement, comes from these 15 seconds:
@@ -175,3 +236,12 @@ recording, cut with `research/mir/cut_clips.py`. The clip's times in the figures
 1. NumPy, [Discrete Fourier Transform](https://numpy.org/doc/stable/reference/routines.fft.html), background information.
 2. M. Müller, FMP Notebooks, [Discrete Short-Time Fourier Transform](https://www.audiolabs-erlangen.de/resources/MIR/FMP/C2/C2_STFT-Basic.html), following *Fundamentals of Music Processing*, Springer, 2015.
 3. M. Müller, FMP Notebooks, [Spectral-Based Novelty](https://www.audiolabs-erlangen.de/resources/MIR/FMP/C6/C6S1_NoveltySpectral.html).
+
+### Audio libraries
+
+- **NumPy**, [numpy.org](https://numpy.org/). The arithmetic, including the Fourier transform.
+- **SoundFile**, [python-soundfile.readthedocs.io](https://python-soundfile.readthedocs.io/). Reads and writes audio files in Python.
+- **librosa** 1.1.0, B. McFee and others, [doi.org/10.5281/zenodo.25199889](https://doi.org/10.5281/zenodo.25199889). Music analysis in Python. ISC licence.
+- **Essentia** 2.1-beta6, Music Technology Group, Universitat Pompeu Fabra, [essentia.upf.edu](https://essentia.upf.edu/). Audio and music analysis. AGPL licence.
+
+Used from chapter 1 on: librosa and Essentia.

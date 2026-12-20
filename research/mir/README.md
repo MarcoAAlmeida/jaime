@@ -2,7 +2,8 @@
 
 Getting from a recording to the information a Strudel pattern needs. This
 page is the plan; the results become a series of articles for a MIR section
-on jaime.stream, and the base of an audio-to-Strudel pipeline.
+on jaime.stream, and the base of an audio-to-Strudel pipeline, outlined in
+the [introduction](introduction/README.md#where-this-is-going).
 
 ## Goal
 
