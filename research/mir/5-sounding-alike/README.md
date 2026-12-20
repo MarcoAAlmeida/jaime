@@ -9,27 +9,35 @@ coverImage: versions.png
 
 # Why doesn't it sound alike?
 
-The last four chapters gave us hits, a tempo, drum labels and notes. That is enough to write Strudel patterns,
-play them, and ask the question that matters: do they sound like the recording?
+The last four chapters gave us hits, a tempo, drum labels and notes. That is enough to write a Strudel pattern,
+play it, and ask the question that matters: does it sound like the recording? It took us three versions to get closer.
 
-## The recording
+**The recording**
 
 <audio controls src="clip.mp3"></audio>
 
 *Lady Gaga, “Fashion”, from the* Confessions of a Shopaholic *soundtrack. Excerpt, [0:02.5 to 0:15](https://www.youtube.com/watch?v=9fU60gxNScI&t=2s).*
 
-The excerpt is here for study and commentary, and the rights stay with their owners:
-see [music samples and copyright](/copyright).
-Times below count from the start of the song.
-
-This is the pattern built from [chapter 4](/notes/mir/4-notes)'s notes, with nothing corrected by hand. We had no
-idea of the bass's sound, so we used a sawtooth through a low-pass filter:
+**First version:** the notes from [chapter 4](/notes/mir/4-notes), with nothing corrected by hand.
 
 <audio controls src="first.mp3"></audio>
 
-## The score said yes
+**Second version:** the riff corrected, the bass's own sound, and the drums.
 
-We compared recordings of three patterns with their clips, and with the five wrong clips as a baseline. Each number is a
+<audio controls src="second.mp3"></audio>
+
+**Third version:** one more instrument, which joins about 4 seconds in.
+
+<audio controls src="third.mp3"></audio>
+
+The rest of this chapter is how we got from one to the next. Times below count from the start of the song, and the
+players start 2.5 seconds into it. The excerpt is here for study and commentary, and the rights stay with
+their owners: see [music samples and copyright](/copyright).
+
+## The first version: the score said yes
+
+We had no idea of the bass's sound, so the first version used a sawtooth through a low-pass filter. We made
+patterns for two other songs the same way, and compared recordings of all three with their clips, and with the five wrong clips as a baseline. Each number is a
 correlation, where 1 is identical:
 
 | Clip | Rhythm | Wrong clips | Notes | Wrong clips | Sound | Wrong clips |
@@ -42,7 +50,7 @@ Rhythm and notes beat the baseline easily. (`audio2-a` is [“A Praieira”](htt
 
 ## Listening said no
 
-**They did not sound alike at all.** On the best of the three, the one above, three faults stood out by ear:
+**They did not sound alike at all.** On the best of the three, the one at the top, three faults stood out by ear:
 
 1. The melody sounds rushed at the end.
 2. New instruments come in, and the pattern never changes.
@@ -78,18 +86,37 @@ Odd overtones are stronger than even ones, and the balance is the same on every 
 frequencies jump at each step gave a kick on every beat, a clap on the fourth, hi-hats in between, the falling drum, and a
 wash of noise that swells before the change.
 
-## The second version
+## The second version: fixing what we measured
+
+The corrected riff, with the measured tone:
 
 ```js
 const bass = note("<[c2@2 ~ ~ c2@2 ~ g#1@2 ~ g#1@2 g#1@2 ~ ~] [a#1@2 ~ ~ a#1@2 ~ c2@2 ~ c2@2 c2@2 ~ ~]>")
   .s("user").partials(tone).attack(.004).release(.02).clip(.95).gain(.6)
 ```
 
-With the drums and the noise added (the full pattern is in `preview.py`):
+The drums and the noise are added to it; the full pattern is in `preview.py`.
 
-<audio controls src="second.mp3"></audio>
+By ear, it is much better. One thing is still missing: something joins at about 7 seconds, when the riff
+starts its second time round.
 
-By ear, it is much better.
+## The third version: the missing instrument
+
+The missing instrument was hard to find, because it plays along with the bass. Stereo shows it clearly. Until it joins,
+the left and right channels are almost the same. Subtract one from the other and the bass
+nearly disappears, leaving mostly the newcomer.
+
+It plays the bass's own riff, a twelfth higher (an octave and a fifth), on all 10 notes, and in nearly the same
+tone. So one more line of Strudel is enough, with the notes moved up:
+
+```js
+const lead = note("<[g3@2 ~ ~ g3@2 ~ d#3@2 ~ d#3@2 d#3@2 ~ ~] [f3@2 ~ ~ f3@2 ~ g3@2 ~ g3@2 g3@2 ~ ~]>")
+  .s("user").partials(tone).attack(.004).release(.02).clip(.95).gain(.2)
+```
+
+Everything else is the same as in the second version. The new line plays from 6.8 seconds until the drums enter.
+
+We set its volume by hand, and it sits in the middle, while in the recording it is spread between left and right.
 
 ## A better score
 
@@ -100,15 +127,17 @@ every 12 milliseconds, and reports it bar by bar. Zero is identical, and anythin
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | First version | 4.8 | 2.6 | 2.2 | 2.3 | 3.4 | **10.1** | 7.7 |
 | Second version | 2.5 | 1.1 | 1.1 | 1.4 | 2.4 | 5.1 | 3.7 |
+| Third version | 2.4 | 1.1 | 1.1 | 1.2 | 2.2 | 5.1 | 3.7 |
 | Wrong clips | 5.7 to 11.2 | | | | | | |
 
-It puts the worst of the first version where the drums enter, which is where the ear did. It also
+The instrument added in the third version hardly moves the score, only bars 3 and 4, where it plays.
+
+The score puts the worst of the first version where the drums enter, which is where the ear did. It also
 rates the pattern for `audio2-a` at 8.1, further from its own song than one of the wrong clips is.
 
 ## Limitations
 
-- **The second version was put together by hand.** Each part comes from a measurement, but no program made the decisions. Automating that is the next step.
-- **An instrument is still missing.** By ear, something joins at about 7 seconds, when the riff starts its second time round. Our score hardly reacts there.
+- **The second and third versions were put together by hand.** Each part comes from a measurement, but no program made the decisions. Automating that is the next step.
 - One listener, one song. And the second score was designed after hearing what the first one missed.
 - A low difference is not the same as sounding right. The score helps find faults; listening decides.
 

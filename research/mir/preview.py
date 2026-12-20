@@ -112,8 +112,21 @@ arrange(
   [2, stack(bass, drums)]
 ).postgain(.7)"""
 
+# Third version: the second one plus the instrument that joins at 6.8 s, first noticed by ear. It plays the
+# bass's phrase a twelfth higher in nearly the same tone (measure.py, part 4). In the recording it is spread
+# between left and right; here it sits in the middle. Its level was set by hand.
+RIFF_V3 = RIFF_V2.replace("const rise =", """// joins for the second time round, a twelfth above the bass
+const lead = note("<[g3@2 ~ ~ g3@2 ~ d#3@2 ~ d#3@2 d#3@2 ~ ~] [f3@2 ~ ~ f3@2 ~ g3@2 ~ g3@2 g3@2 ~ ~]>")
+  .s("user").partials(tone).attack(.004).release(.02).clip(.95).gain(.2)
+
+const rise =""").replace("""  [3, bass],
+  [1, stack(bass.late(1), rise)],""", """  [2, bass],
+  [1, stack(bass, lead)],
+  [1, stack(bass.late(1), lead.late(1), rise)],""")
+
 # key (also the recording's file name), clip, title, note, code, seconds into the clip where it starts
 CARDS = [
+    ("audio1-a-v3", "audio1-a", "third version", "The second version plus the instrument that joins at 6.8 s, doubling the bass higher up. Nothing else changed.", RIFF_V3, lead("audio1-a", "librosa_pyin")),
     ("audio1-a-v2", "audio1-a", "second version", "Corrected riff, measured bass sound, and the instruments that join at 10.8 s. Assembled by hand from measurements.", RIFF_V2, lead("audio1-a", "librosa_pyin")),
     ("audio1-a", "audio1-a", "first version", "Straight from chapter 4. Wrong: one note per bar missing, a broken ending, no switch, the wrong sound.", song("audio1-a", bass_line("audio1-a")), lead("audio1-a", "librosa_pyin")),
     ("audio2-a", "audio2-a", "drums", "Hi-hats are the weakest label. The snare on beat 3 is doubtful.", song("audio2-a", *drum_lines("audio2-a")), lead("audio2-a")),

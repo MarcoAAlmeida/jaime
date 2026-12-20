@@ -63,6 +63,22 @@ ax.legend(loc="lower center", bbox_to_anchor=(0.45, 1), ncol=4, frameon=False, f
 save(fig, "2-tempo/tempo.png")
 
 
+# 2b. The three ways to get the beats wrong
+a5, a4 = tempo["clips"]["audio5-a"], tempo["clips"]["audio4-a"]
+fig, axes = plt.subplots(3, 1, figsize=(7.5, 4.6))
+for ax, title, right, wrong, seconds in (
+    (axes[0], "1. Counting in threes instead of fours: 136 instead of 102", a5["steady"]["grid"], a5["librosa"]["beats"], 9),
+    (axes[1], "2. Half the tempo: 60 instead of 120", a4["essentia"]["beats"], a4["librosa"]["beats"], 8),
+    (axes[2], "3. Slightly off: 99.9 instead of 102", a5["steady"]["grid"], a5["steady"]["line"], 15),
+):
+    ax.vlines(right, 0.1, 0.9, color="#b4b9c1", lw=5, label="the beat")
+    ax.vlines(wrong, 0.1, 0.9, color="#c8321f", lw=1.5, label="where the clicks land")
+    ax.set_xlim(0, seconds); ax.set_ylim(0, 1); ax.set_yticks([]); ax.spines["left"].set_visible(False); ax.set_title(title, loc="left", fontsize=9, fontweight="bold")
+axes[2].set_xlabel("Time in the excerpt (seconds)")
+fig.legend(*axes[0].get_legend_handles_labels(), loc="lower center", ncols=2, frameon=False)
+fig.tight_layout(rect=(0, 0.06, 1, 1)); fig.savefig(HERE / "2-tempo/problems.png"); plt.close(fig)
+
+
 # 3. Hits folded into one bar
 def fold(clip, lib):
     grid, bar = tempo["clips"][clip]["grid"], tempo["clips"][clip]["essentia"]["bar"]
@@ -91,6 +107,20 @@ for clip in ("audio2-a", "audio4-a"):
         for kind, sound, row in zip(("kick", "snare", "hat"), ("bd", "sd", "hh"), table):
             print(clip, f"{lib:17}", f'{kind:5} s("' + " ".join(sound if v >= 0.6 else "~" for v in row) + '")')
 
+# 3b. The same drums without and with a bass line
+fig, axes = plt.subplots(1, 2, figsize=(7.5, 2.7), sharey=True)
+for ax, (title, loop) in zip(axes, drums["loop"].items()):
+    for y, kind in enumerate(("hat", "snare", "kick")):
+        real = loop["real"][kind]
+        if kind == "hat":  # a hat under a snare cannot be heard apart from it
+            real = [t for t in real if min(abs(t - s) for s in loop["real"]["snare"]) > 0.05]
+        ax.vlines(real, y - 0.35, y + 0.35, color="#b4b9c1", lw=6, label="drums played")
+        ax.vlines(loop["found"][kind], y - 0.35, y + 0.35, color=ORANGE, lw=1.8, label="labels found")
+    ax.set_xlim(0, 4.6); ax.set_yticks(range(3), ["hi-hat", "snare", "kick"]); ax.spines["left"].set_visible(False); ax.tick_params(left=False)
+    ax.set_title({"drums only": "Drums alone", "drums and bass": "The same drums, with a bass"}[title], loc="left", fontsize=10, fontweight="bold"); ax.set_xlabel("Time (seconds)")
+fig.legend(*[v[:2] for v in axes[0].get_legend_handles_labels()], loc="lower center", ncols=2, frameon=False)
+fig.tight_layout(rect=(0, 0.1, 1, 1)); fig.savefig(HERE / "3-drums/problems.png"); plt.close(fig)
+
 # 4. Pitch tracks over the spectrogram
 x, rate = load("audio4-a")
 size, hop = 8192, 512
@@ -106,6 +136,26 @@ for ax, (key, title) in zip(axes, (("librosa_pyin", "librosa pYIN"), ("essentia_
     ax.set_ylim(30, 270); ax.set_xlim(0, 8); ax.set_ylabel("Hz"); ax.set_title(title, loc="left", fontsize=9)
 axes[-1].set_xlabel("seconds")
 save(fig, "4-notes/notes.png")
+
+# 4b. The two problems, on audio1-a: the notes played, and what the trackers wrote down
+fig, axes = plt.subplots(1, 2, figsize=(7.5, 3.4))
+found = notes["clips"]["audio1-a"]
+for ax, start, seconds, title, shown in (
+    (axes[0], 2.6, 4.1, "A note struck twice", (("librosa_pyin", "librosa pYIN", BLUE, 0.17), ("essentia_yinfft", "Essentia YinFFT", ORANGE, -0.17))),
+    (axes[1], 10.7, 4.3, "Drums over the bass", (("essentia_yinfft", "Essentia YinFFT", ORANGE, 0),)),
+):
+    for i, (a, b, pitch) in enumerate(n for n in notes["riff"] if start <= n[0] < start + seconds):
+        ax.barh(pitch, b - a, left=a - start, height=1, color="#d5d8dd", label="what the bass plays" if i == 0 else None)
+    for key, label, colour, shift in shown:
+        for i, (a, b, pitch) in enumerate(n for n in found[key]["notes"] if start <= n[0] < start + seconds):
+            ax.plot([a - start, b - start], [pitch + shift] * 2, color=colour, lw=3, solid_capstyle="butt", label=label if i == 0 else None)
+    ax.set_xlim(0, seconds); ax.set_title(title, loc="left", fontsize=10, fontweight="bold"); ax.set_xlabel("Time in the excerpt (seconds)")
+names = {29: "F1", 32: "G♯1", 34: "A♯1", 36: "C2", 41: "F2", 48: "C3", 53: "F3"}
+for ax, low, high in ((axes[0], 27.5, 37.5), (axes[1], 27.5, 55)):
+    ax.set_ylim(low, high); ax.set_yticks([n for n in names if n < high], [names[n] for n in names if n < high])
+axes[0].set_ylabel("Note")
+fig.legend(*axes[0].get_legend_handles_labels(), loc="lower center", ncols=3, frameon=False)
+fig.tight_layout(rect=(0, 0.08, 1, 1)); fig.savefig(HERE / "4-notes/problems.png"); plt.close(fig)
 
 # 5. The clip, and the two attempts
 fig, axes = plt.subplots(3, 1, figsize=(7.5, 6.4), sharex=True)

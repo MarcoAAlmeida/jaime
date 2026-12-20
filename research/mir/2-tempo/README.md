@@ -9,9 +9,61 @@ coverImage: tempo.png
 
 # How fast is it, and where does the bar start?
 
-Strudel places
-events in cycles, not in seconds. Without the tempo, the hits from
-[chapter 1](/notes/mir/1-hits) cannot be written as a pattern.
+This is what we want. From a recording:
+
+<audio controls src="clip.mp3"></audio>
+
+*Synth-generated, no copyright. Excerpt, 0:55 to 1:04.*
+
+To a click on every beat, found here by Essentia:
+
+<audio controls src="essentia.mp3"></audio>
+
+The higher click is its best guess at where each bar starts. Strudel places events in cycles, not in seconds, so without
+the beat, the hits from [chapter 1](/notes/mir/1-hits) cannot be written as a pattern.
+
+There are three ways to get this wrong, and all three happened to us.
+
+## Problem 1: counting in threes
+
+The same recording, with the beats librosa found:
+
+<audio controls src="librosa.mp3"></audio>
+
+The music runs at 102 beats per minute, and librosa says 136. The clip is full of quick, even notes. Four of them make a beat, but
+librosa counts a beat every three.
+
+## Problem 2: half the tempo
+
+In this song librosa clicks on every second beat, at 60 per minute:
+
+<audio controls src="half.mp3"></audio>
+
+*Gal Costa, “Azul”, from* Minha Voz *(1982). Excerpt, [0:00 to 0:08](https://www.youtube.com/watch?v=kbPV3sR9FMI&t=0s), with clicks added.*
+
+Essentia clicks on every beat, close to 120. Given the whole song, both libraries say 120:
+
+<audio controls src="full.mp3"></audio>
+
+## Problem 3: almost right
+
+A small error is harder to notice, because it starts well. Here is a steady click at 102:
+
+<audio controls src="steady.mp3"></audio>
+
+*Synth-generated, no copyright. Excerpt, 0:55 to 1:10, with clicks added.*
+
+And at 99.9, only 2% slower:
+
+<audio controls src="drifting.mp3"></audio>
+
+Listen to the end: the clicks now fall between the beats.
+
+![The beat in grey and the clicks in red, for the three problems](problems.png)
+
+The rest of the chapter explains how the libraries look for the beat, how often each one gets it right, and how we fixed
+the third problem. The song excerpt is here for study and commentary, and the rights stay with its owners: see
+[music samples and copyright](/copyright).
 
 ## How it works
 
@@ -36,7 +88,7 @@ tempo, beats = librosa.beat.beat_track(y=x, sr=44100, units="time")
 bpm, beats, confidence, _, _ = es.RhythmExtractor2013()(x)
 ```
 
-## Results
+## Six clips, and their whole songs
 
 We ran both on each 15-second clip, then on the first four minutes of the song it came from:
 
@@ -48,8 +100,6 @@ We ran both on each 15-second clip, then on the first four minutes of the song i
 | audio3-b | The same recording | [7:40 to 7:55](https://www.youtube.com/watch?v=ynEOo28lsbc&t=460s) |
 | audio4-a | Gal Costa, “Azul”, from *Minha Voz* (1982) | [0:00 to 0:15](https://www.youtube.com/watch?v=kbPV3sR9FMI&t=0s) |
 | audio5-a | Synth-generated, no copyright | 0:55 to 1:10, [in the introduction](/notes/mir/introduction) |
-
-The excerpts you can play come from `audio5-a`, which is synth-generated and free of copyright.
 
 ![Tempo from each clip and from its song](tempo.png)
 
@@ -63,26 +113,15 @@ The excerpts you can play come from `audio5-a`, which is synth-generated and fre
 | audio5-a | **136.0**, 101.3 | 101.9, 102.1 |
 
 Given the whole song, the libraries agree to within 1% on four of the five. Given 15
-seconds, librosa changes its mind on four of six clips. Twice it reports half the tempo. On
-`audio5-a` it reports four thirds of it: that clip is full of quick, even notes, and
-counting them in threes instead of fours gives 136.
-
-You can hear the difference on that clip. First librosa's beats as clicks, then Essentia's; the higher
-click is the guessed start of the bar:
-
-<audio controls src="librosa.mp3"></audio>
-
-<audio controls src="essentia.mp3"></audio>
-
-*Synth-generated, no copyright. Excerpt, 0:55 to 1:04, with clicks added.*
+seconds, librosa changes its mind on four of six clips. Twice it reports half the tempo, which is problem 2, and on
+`audio5-a` four thirds of it, which is problem 1.
 
 Essentia gives the song's tempo from 15 seconds alone on four of six clips. The other two are both from `audio3`.
 
 ## From beats to a grid
 
-A tempo that is nearly right is not enough. At 102 beats per minute, an error of 2% moves the
-grid by two 16th notes over 15 seconds. And individual beat times wobble: a straight line
-through Essentia's beats on `audio5-a` gave 99.9, where the song is at 102.
+Problem 3 comes from here. Individual beat times wobble, and a straight line through Essentia's beats on `audio5-a`
+gave the 99.9 you heard. After 15 seconds, that error moves the grid by two 16th notes.
 
 So we wrote a small step of our own. Within 3% of the detected tempo, it searches for
 the spacing at which the hits line up best with 16th notes. The fit is 1 when every hit is

@@ -98,6 +98,16 @@ for name in CLIPS:
     row["grid"] = {"first": grid[0], "beat": grid[1], "fit": grid[2], "chance": chance, "alone": {k: [len(v), on(v)] for k, v in alone.items()}}
     print(f"{name}  {60 / grid[1]:6.1f} BPM  fit {grid[2]:.2f} (chance {chance:.2f})  " + "  ".join(f"{k}: {len(v)}, on a step {on(v) if v else float('nan'):.2f}" for k, v in alone.items()) + "  (by luck 0.40)")
 
+# A steady click at the grid's tempo, and at the one a straight line through Essentia's beats gives
+x, row = load("audio5-a"), out["clips"]["audio5-a"]
+first, beat, beats = row["grid"]["first"], row["grid"]["beat"], row["essentia"]["beats"]
+start = first - np.floor(first / beat) * beat
+row["steady"] = {"grid": [float(t) for t in np.arange(start, 14.95, beat)],
+                 "line": [float(t) for t in np.arange(start, 14.95, np.polyfit(np.arange(len(beats)), beats, 1)[0])]}
+for name, times in row["steady"].items():
+    listen(f"2-tempo/audio5-a steady {name}.wav", x, times)
+    print(f"audio5-a steady {name}: {60 / (times[1] - times[0]):.1f} BPM, last click {times[-1]:.2f}")
+
 print("first four minutes of each song")
 for path in sorted((HERE / "audio").glob("*.mp3")):
     x = song(path)

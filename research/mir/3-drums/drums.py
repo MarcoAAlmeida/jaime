@@ -105,6 +105,16 @@ def drum_clicks(path, x, labels):
     sf.write(path, np.clip(y, -1, 1), RATE, subtype="PCM_16")
 
 
+def play(path, labels, seconds):
+    """Only the labels, each as a drum sound."""
+    y, rng = np.zeros(int(seconds * RATE)), np.random.default_rng(1)
+    for kind, times in labels.items():
+        for time in times:
+            sound, at = synthetic.hit(kind, rng), int(time * RATE)
+            y[at:at + len(sound)] += sound[:max(0, len(y) - at)]
+    sf.write(HERE / "listen" / path, 0.7 * y / np.abs(y).max(), RATE, subtype="PCM_16")
+
+
 if __name__ == "__main__":
     tempo = json.loads((HERE / "2-tempo" / "tempo.json").read_text())["clips"]
     out = {"synthetic": {}, "clips": {}}
@@ -115,6 +125,10 @@ if __name__ == "__main__":
             # a hat under a snare cannot be heard apart from it, so only the others count
             real = truth | {"hat": [t for t in truth["hat"] if min(abs(t - s) for s in truth["snare"]) > 0.05]}
             row = {k: f_measure(found[k], real[k]) for k in KINDS}
+            if name == "essentia":
+                out.setdefault("loop", {})[title] = {"found": found, "real": truth}
+                sf.write(HERE / "listen" / "3-drums" / f"loop {title}.wav", x, RATE, subtype="PCM_16")
+                play(f"3-drums/loop {title} labels.wav", found, len(x) / RATE)
             out["synthetic"].setdefault(title, {})[name] = row
             print(f"{title:15} {name:17}", "  ".join(f"{k} P {row[k][0]:.2f} R {row[k][1]:.2f}" for k in KINDS))
     for clip in CLIPS:
@@ -134,4 +148,5 @@ if __name__ == "__main__":
             print(f"{clip:15} {name:17}", "  ".join(f"{k} {len(row[k]['times']):3} repeats {row[k]['repeats']:.2f} (chance {row[k]['chance']:.2f})" for k in KINDS))
             if name != "librosa no split":
                 drum_clicks(f"3-drums/{clip} {name}.wav", x, found)
+                play(f"3-drums/{clip} {name} labels.wav", found, 15)
     Path(__file__).with_name("drums.json").write_text(json.dumps(out, indent=1), encoding="utf-8")

@@ -9,8 +9,55 @@ coverImage: bars.png
 
 # Kick, snare or hi-hat?
 
-In Strudel, kick, snare and hi-hat are three
-names, `bd`, `sd` and `hh`. In a recording they are three shapes of energy.
+We want to go from a recording:
+
+<audio controls src="clip.mp3"></audio>
+
+*Chico Science & Nação Zumbi, “A Praieira”, from* Da Lama ao Caos *(1994). Excerpt, [1:20 to 1:30](https://www.youtube.com/watch?v=jE6p22nz7CU&t=80s).*
+
+To its drum part in Strudel, where kick, snare and hi-hat are called `bd`, `sd` and `hh`. This is what our program wrote:
+
+<audio controls src="strudel.mp3"></audio>
+
+**They do not sound alike.** The kick on every beat is right, but a snare turns up where we doubt there is one, and most
+of the hi-hats are missing. We think the main reason is the bass.
+
+## The problem: the bass looks like drums
+
+To hear why, start with something easier: a drum loop we made ourselves, so we know every hit in it.
+
+<audio controls src="loop.mp3"></audio>
+
+Our program labels each hit. Here are its labels, played back as drums:
+
+<audio controls src="loop-labels.mp3"></audio>
+
+Nearly perfect. Now the same drums, with a bass line added:
+
+<audio controls src="loop-bass.mp3"></audio>
+
+And the labels it finds:
+
+<audio controls src="loop-bass-labels.mp3"></audio>
+
+The drums did not change, but it now hears a snare almost everywhere, and has lost most of the hi-hats.
+
+![Drums played, in grey, and labels found, in orange, without and with a bass line](problems.png)
+
+*Loops made by our own script, no copyright.*
+
+It happens in real music too. This is a bass on its own, with no drums at all:
+
+<audio controls src="bass.mp3"></audio>
+
+*Lady Gaga, “Fashion”, from the* Confessions of a Shopaholic *soundtrack. Excerpt, [0:02.6 to 0:06.7](https://www.youtube.com/watch?v=9fU60gxNScI&t=2s).*
+
+The program finds ten kicks, one for each bass note:
+
+<audio controls src="bass-labels.mp3"></audio>
+
+The rest of the chapter explains how the labels are made, and how often they are right. The song excerpts are here for study and
+commentary, and the rights stay with their owners: see [music samples and copyright](/copyright).
 
 ## How it works
 
@@ -28,9 +75,9 @@ are horizontal lines in a spectrogram and drum hits are vertical ones. A median 
 direction keeps one and suppresses the other [1]. We ran librosa with and without it. We found no
 equivalent in Essentia.
 
-## First, a known answer
+## A test with a known answer
 
-On the synthetic loop, precision is the share of labels that are right, and recall the
+On the loop you heard, precision is the share of labels that are right, and recall the
 share of real hits that were labelled.
 
 | Loop | Version | Kick P / R | Snare P / R | Hi-hat P / R |
@@ -49,7 +96,7 @@ note underneath.
 The drums-only scores flatter us: an earlier version of the snare rule failed on this same loop, and
 we fixed it there. The drop when bass is added is the more honest number.
 
-## On real music
+## Six clips of real music
 
 | Clip | Recording | Part used |
 | --- | --- | --- |
@@ -59,9 +106,6 @@ we fixed it there. The drop when bass is added is the more honest number.
 | audio3-b | The same recording | [7:40 to 7:55](https://www.youtube.com/watch?v=ynEOo28lsbc&t=460s) |
 | audio4-a | Gal Costa, “Azul”, from *Minha Voz* (1982) | [0:00 to 0:15](https://www.youtube.com/watch?v=kbPV3sR9FMI&t=0s) |
 | audio5-a | Synth-generated, no copyright | 0:55 to 1:10, [in the introduction](/notes/mir/introduction) |
-
-The excerpts you can play are here for study and commentary, and the rights stay with their owners:
-see [music samples and copyright](/copyright).
 
 With no answer key, we asked whether the labels **repeat**. Drum patterns usually do, so if the
 rule finds something real, neighbouring bars should look alike. Here each hit is placed on the grid
@@ -92,21 +136,13 @@ stack(
 )
 ```
 
-This is the rule's output from Essentia's data, unedited. The recording, then the pattern playing in Strudel:
-
-<audio controls src="clip.mp3"></audio>
-
-*Chico Science & Nação Zumbi, “A Praieira”, from* Da Lama ao Caos *(1994). Excerpt, [1:20 to 1:30](https://www.youtube.com/watch?v=jE6p22nz7CU&t=80s).*
-
-<audio controls src="strudel.mp3"></audio>
-
-**They do not sound alike.** The kick and the backbeat are in the right places, but a few labels that repeat
-are a long way from a drum part. The snare on beat 3 is suspect, and most of the hi-hats are missing.
+This is the rule's output from Essentia's data, unedited, and the pattern you heard at the top. The kick and the
+backbeat are in the right places, but a few labels that repeat are a long way from a drum part. The snare on beat 3 is suspect.
 
 ## What failed
 
-- **Repeating is not the same as correct.** `audio1-a` repeats best of all, but that clip is almost all bass,
-  so its "kicks" are probably bass notes. The rule cannot tell them apart.
+- **Repeating is not the same as correct.** The kicks in `audio1-a` repeat best of all, but for most of that clip
+  no drums play. They are the bass notes you heard.
 - **`audio5-a` found no pattern**, with a good grid. Its labels do no better than misaligned bars.
 - **`audio3`** has no reliable grid, so we left it out of the table.
 - **Separation made the kick worse**, from 0.95 to 0.60 precision on drums alone. A likely reason is that a kick's low tone lasts
@@ -116,7 +152,7 @@ are a long way from a drum part. The snare on beat 3 is suspect, and most of the
 
 **A tie, and neither is good enough.** The two libraries give nearly the same labels, because the difficulty
 is not in the library. Drums and bass share the same frequencies, and a rule looking at bands cannot pull them apart.
-This is the point where separating the instruments first, with a trained model such as Demucs, should help most. That is for later in the project.
+This is the point where separating the instruments first, with a trained model such as Demucs, should help most. That is the plan for chapter 6.
 
 ## Reproduce
 

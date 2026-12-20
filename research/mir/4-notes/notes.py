@@ -106,6 +106,13 @@ def tone(notes, length):
     return y
 
 
+def riff():
+    """What the bass of audio1-a plays, three times round: measured in chapter 5 (measure.py)."""
+    first, step = 2.708, 60 / 118 / 4
+    steps = [(0, 36), (4, 36), (7, 32), (10, 32), (12, 32), (16, 34), (20, 34), (23, 36), (26, 36), (28, 36)]
+    return [(first + (r * 32 + s) * step, first + (r * 32 + s + 1.9) * step, pitch) for r in range(3) for s, pitch in steps]
+
+
 if __name__ == "__main__":
     out = {"synthetic": {}, "clips": {}}
     for title, drums in (("bass only", False), ("bass and drums", True)):
@@ -133,4 +140,7 @@ if __name__ == "__main__":
         print(clip, {n: (round(row[n]["voiced"], 2), len(row[n]["notes"]), row[n]["seconds"]) for n in names})
         for pair, (both, same, octave) in row["agree"].items():
             print(f"    {pair:35} both {both:.2f}  same {same:.2f}  any octave {octave:.2f}")
+    played = [n for n in riff() if n[1] < 15]
+    out["riff"] = played
+    sf.write(HERE / "listen" / "4-notes" / "audio1-a played.wav", tone(played, 15 * RATE), RATE, subtype="PCM_16")
     Path(__file__).with_name("notes.json").write_text(json.dumps(out), encoding="utf-8")

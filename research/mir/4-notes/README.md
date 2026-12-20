@@ -9,8 +9,61 @@ coverImage: notes.png
 
 # What is the bass playing?
 
-In Strudel a bass part is a line such as
-`note("g#1 g1 c#2 d2")`, so we need pitches, starts and lengths.
+This is what we want. From a recording:
+
+<audio controls src="clip.mp3"></audio>
+
+*Gal Costa, “Azul”, from* Minha Voz *(1982). Excerpt, [0:00 to 0:08](https://www.youtube.com/watch?v=kbPV3sR9FMI&t=0s).*
+
+To its bass notes, found by a program and played here as a plain tone:
+
+<audio controls src="notes.mp3"></audio>
+
+The main ones are G♯, G, C♯ and D. In Strudel that is a line such as `note("g#1 g1 c#2 d2")`, so for every note we
+need its pitch, its start and its length.
+
+Here it goes well. Two things often go wrong, and you can hear both in another song.
+
+## Problem 1: a note struck twice
+
+In this riff, each bar ends with the same note struck twice, quickly:
+
+<audio controls src="twice.mp3"></audio>
+
+*Lady Gaga, “Fashion”, from the* Confessions of a Shopaholic *soundtrack. Excerpt, [0:02.6 to 0:06.7](https://www.youtube.com/watch?v=9fU60gxNScI&t=2s).*
+
+One tracker, librosa's pYIN, hears one long note instead of two:
+
+<audio controls src="twice-pyin.mp3"></audio>
+
+Another, Essentia's YinFFT, keeps them apart:
+
+<audio controls src="twice-yinfft.mp3"></audio>
+
+pYIN has the right pitches, apart from one short low note that nobody played. What it loses is the rhythm.
+
+## Problem 2: drums over the bass
+
+A few seconds later in the same song the drums come in, and the bass carries on underneath:
+
+<audio controls src="drums.mp3"></audio>
+
+*Lady Gaga, “Fashion”, from the* Confessions of a Shopaholic *soundtrack. Excerpt, [0:10.7 to 0:15](https://www.youtube.com/watch?v=9fU60gxNScI&t=10s).*
+
+This is what the bass plays there, according to our measurements in [chapter 5](/notes/mir/5-sounding-alike):
+
+<audio controls src="drums-played.mp3"></audio>
+
+And this is what YinFFT finds, the tracker that did well a moment ago:
+
+<audio controls src="drums-yinfft.mp3"></audio>
+
+Most of the riff is gone, and some of the notes it reports were never played.
+
+![The notes the bass plays, in grey, and the notes the trackers found, for both problems](problems.png)
+
+The rest of the chapter looks at how these trackers work, and how often each one gets it right. The excerpts are
+here for study and commentary, and the rights stay with their owners: see [music samples and copyright](/copyright).
 
 ## How it works
 
@@ -34,7 +87,7 @@ supported, joins them into contours, and chooses the ones that behave like a mel
 
 Bass notes are slow waves: the low E repeats every 24 ms. We used slices of 93 ms, to hold almost four periods.
 
-## First, a known answer
+## A test with a known answer
 
 The synthetic loop has 28 bass notes between G1 and E2. "Covered" is the share of their duration where the tracker
 named any pitch, and "right" the share of those that were the correct semitone.
@@ -46,7 +99,7 @@ named any pitch, and "right" the share of those that were the correct semitone.
 | Essentia Melodia | 63%, 100% | 73%, 85% |
 | Essentia pYIN | 71%, **19%** | 54%, **15%** |
 
-## On real music
+## Six clips of real music
 
 | Clip | Recording | Part used |
 | --- | --- | --- |
@@ -56,9 +109,6 @@ named any pitch, and "right" the share of those that were the correct semitone.
 | audio3-b | The same recording | [7:40 to 7:55](https://www.youtube.com/watch?v=ynEOo28lsbc&t=460s) |
 | audio4-a | Gal Costa, “Azul”, from *Minha Voz* (1982) | [0:00 to 0:15](https://www.youtube.com/watch?v=kbPV3sR9FMI&t=0s) |
 | audio5-a | Synth-generated, no copyright | 0:55 to 1:10, [in the introduction](/notes/mir/introduction) |
-
-The excerpts you can play are here for study and commentary, and the rights stay with their owners:
-see [music samples and copyright](/copyright).
 
 How often two trackers name the same semitone, when both name something:
 
@@ -74,14 +124,6 @@ How often two trackers name the same semitone, when both name something:
 `audio4-a` is the clear success. Darker means more energy, and the lines are the detected notes:
 
 ![Detected bass notes over the spectrogram of audio4-a](notes.png)
-
-The recording, and then the notes librosa found, played as a plain tone:
-
-<audio controls src="clip.mp3"></audio>
-
-*Gal Costa, “Azul”, from* Minha Voz *(1982). Excerpt, [0:00 to 0:08](https://www.youtube.com/watch?v=kbPV3sR9FMI&t=0s).*
-
-<audio controls src="notes.mp3"></audio>
 
 All three trackers read the main notes as **G♯, G, C♯, D**, each struck twice or so. The
 four-note figure takes two bars, plays three times, then changes.
@@ -100,11 +142,10 @@ bass line fits the clip note for note. Before the drums enter, at 10.8 seconds, 
 | librosa pYIN | 16 of 20 | 1 |
 | Essentia Melodia | 14 of 20 | 0 |
 
-librosa's four missing notes are all the same mistake. When a note is struck twice, pYIN sees one long
-pitch and we wrote one long note. The second strike is in the hits of [chapter 1](/notes/mir/1-hits), so
+librosa's four missing notes are all problem 1: two strikes written as one long note. The second strike is in the hits of [chapter 1](/notes/mir/1-hits), so
 the two results need to be combined.
 
-After the drums enter, no tracker gets more than 3 of the 10 notes right.
+After the drums enter, which is problem 2, no tracker gets more than 3 of the 10 notes right.
 
 ## What failed
 
