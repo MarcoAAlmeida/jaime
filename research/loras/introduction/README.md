@@ -1,8 +1,8 @@
 ---
 title: What is a LoRA?
 description: How a small add-on file teaches an image model a new character, and why prompts alone could not draw jah twice the same way.
-published: false
-publishedAt: ""
+published: true
+publishedAt: "2026-12-20"
 chapter: 0
 coverImage: lora-v1.webp
 ---

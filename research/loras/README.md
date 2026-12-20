@@ -19,15 +19,12 @@ notes say so.
 
 | # | Chapter | Question | GPU | Status |
 | --- | --- | --- | --- | --- |
-|  | [What is a LoRA?](introduction/README.md) | How does a small add-on teach a model a character? | done earlier | draft |
-| 1 | [Choosing one jah](1-one-jah/README.md) | How did one crop of old art become a consistent character? | done (USD 0.57) | draft |
+|  | [What is a LoRA?](introduction/README.md) | How does a small add-on teach a model a character? | done earlier | published |
+| 1 | [Choosing one jah](1-one-jah/README.md) | How did one crop of old art become a consistent character? | done (USD 0.57) | published |
 | 2 | The dataset | What does the LoRA learn from, and how do captions decide what it remembers? | maybe, about USD 0.50 for scenes | planned |
 | 3 | Training on a rented GPU | The settings, how long it takes and what it costs | about USD 3–4 | planned |
 | 4 | Does it still look like jah? | Is the LoRA better than the plain editor? Same prompts and seeds, with and without it | small | planned |
 | 5 | From LoRA to sprites | Can it make a platformer's frames: side view, the same scale, cut out, 128 px? | small | planned |
-
-Chapters 2 and 5 are not yet placeholders on `/notes`: add them to
-`app/utils/topics.ts` with the next site change.
 
 ## How the chapters are made
 

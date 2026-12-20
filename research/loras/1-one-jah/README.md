@@ -1,8 +1,8 @@
 ---
 title: Choosing one jah
 description: From a single crop of old art to a master picture, 35 consistent pictures and a palette, with an image editor and one small change at a time.
-published: false
-publishedAt: ""
+published: true
+publishedAt: "2026-12-20"
 chapter: 1
 coverImage: sheet-poses.webp
 ---
