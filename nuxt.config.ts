@@ -133,8 +133,8 @@ export default defineNuxtConfig({
   },
   vite: {
     optimizeDeps: {
-      // Dev only. These load when a Strudel editor first opens; found that
-      // late, Vite rebuilds them mid-load and the editor fails to appear.
+      // Dev only. These load when a Strudel editor or a stem player first
+      // opens; found that late, Vite rebuilds them mid-load and it fails.
       include: [
         '@codemirror/state',
         '@codemirror/view',
@@ -145,7 +145,9 @@ export default defineNuxtConfig({
         '@strudel/soundfonts',
         '@strudel/tonal',
         '@strudel/transpiler',
-        '@strudel/webaudio'
+        '@strudel/webaudio',
+        'audiomotion-analyzer',
+        'wavesurfer.js'
       ]
     }
   },

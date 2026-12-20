@@ -22,8 +22,8 @@ Each chapter takes one question. Chapters 1 to 4 answer it with both libraries.
 | 3 | [Drums](3-drums/README.md) | Which hits are kick, snare or hi-hat? | tie, neither good enough | published |
 | 4 | [Notes](4-notes/README.md) | What is the bass playing? | open | published |
 | 5 | [Sounding alike](5-sounding-alike/README.md) | Does the Strudel sound like the recording? | | published |
-| 6 | Pulling the mix apart | Does separating the instruments with Demucs fix the drums and the bass? | | planned |
-| 7 | From sound to notes | Does Basic Pitch find the notes better than pYIN and YinFFT? | | planned |
+| 6 | [Pulling the mix apart](6-separation/README.md) | Does separating the instruments with Demucs fix the drums and the bass? | | draft |
+| 7 | [From sound to notes](7-from-sound-to-notes/README.md) | Can Strudel play a singer's melody? Later: does Basic Pitch find the notes better than pYIN and YinFFT? | | draft |
 
 Before chapter 6: version 3 of the Strudel for `audio1-a`. After chapter 7: rebuild it
 from the separated parts, and judge by ear again.

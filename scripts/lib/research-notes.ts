@@ -36,7 +36,7 @@ export function noteAssets() {
   mkdirSync(ASSETS, { recursive: true })
   for (const note of publishedNotes()) {
     const text = readFileSync(join(RESEARCH, note, 'README.md'), 'utf8')
-    for (const [, file] of text.matchAll(new RegExp(`(?:\\]\\(|src="|^coverImage: )${ASSET.source}`, 'gm'))) {
+    for (const [, file] of text.matchAll(new RegExp(`(?:\\]\\(|src="|^coverImage: |\\bfile: )${ASSET.source}`, 'gm'))) {
       const from = join(RESEARCH, note, file!)
       if (!existsSync(from)) throw new Error(`research/${note}/README.md uses ${file}, which does not exist`)
       cpSync(from, join(ASSETS, note, file!))
@@ -69,6 +69,9 @@ export function toNote(content: NoteContent) {
     if (!Array.isArray(node)) return
     const props = node[1] as Record<string, unknown> | undefined
     if (props && typeof props.src === 'string') props.src = served(props.src)
+    // The files listed for a component, such as the stem player's parts.
+    if (props && typeof props[':parts'] === 'string')
+      props[':parts'] = JSON.stringify((JSON.parse(props[':parts']) as { file: string }[]).map(part => ({ ...part, file: served(part.file) })))
     // Links to other sites open in a new tab, so the reader keeps their place.
     if (props && node[0] === 'a' && /^https?:/.test(String(props.href))) props.target = '_blank'
     for (let i = 2; i < node.length; i++) {

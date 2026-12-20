@@ -7,7 +7,7 @@
     uv run research/mir/note_audio.py      (after the chapters' scripts and record.py)
 
 These files are public once committed. Keep to the rules in research/README.md: only what the
-note discusses, 15 seconds at most, credited next to the player.
+note discusses, 15 seconds at most (30 where the note needs it), credited next to the player.
 """
 from pathlib import Path
 
@@ -60,3 +60,18 @@ for note, name, source, start, seconds, channel in EXCERPTS:
     x *= 0.7 / np.abs(x).max()  # leaves headroom for the MP3 encoder
     sf.write(HERE / note / name, x, rate, format="MP3", subtype="MPEG_LAYER_III")
     print(f"{note}/{name}  {len(x) / rate:.1f} s  {(HERE / note / name).stat().st_size // 1024} KB")
+
+# The parts Demucs separated (chapter 6), at one volume scale so that they add up to the song.
+STEMS = [("praieira", "audio2-a", 0, 15), ("fashion", "audio1-a", 0, 15), ("azul", "audio4-a", 0, 15), ("synth", "audio5-a", 0, 15),
+         ("rhapsody", "audio3-a", 0, 15), ("azul-voice", "../full/htdemucs/audio4", 15, 30)]
+for prefix, folder, start, seconds in STEMS:
+    assert seconds <= 30
+    parts = {}
+    for part in ("vocals", "drums", "bass", "other"):
+        x, rate = sf.read(HERE / "listen/6-separation/htdemucs" / folder / f"{part}.wav", always_2d=True)
+        parts[part] = x[start * rate:(start + seconds) * rate]
+    gain = 0.7 / np.abs(sum(parts.values())).max()
+    for part, x in parts.items():
+        path = HERE / "6-separation" / f"{prefix}-{part}.mp3"
+        sf.write(path, np.clip(x * gain, -1, 1), rate, format="MP3", subtype="MPEG_LAYER_III")
+        print(f"6-separation/{path.name}  {len(x) / rate:.1f} s  {path.stat().st_size // 1024} KB")

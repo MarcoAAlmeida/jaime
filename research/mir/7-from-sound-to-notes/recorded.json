@@ -1,0 +1,29 @@
+{
+ "first": {
+  "right": 75,
+  "silent": 2,
+  "wrong": 23,
+  "best": 77,
+  "move_ms": -41,
+  "by_chance": 12,
+  "luckiest": 37
+ },
+ "second": {
+  "right": 68,
+  "silent": 2,
+  "wrong": 30,
+  "best": 76,
+  "move_ms": -64,
+  "by_chance": 12,
+  "luckiest": 35
+ },
+ "bass": {
+  "right": 91,
+  "silent": 3,
+  "wrong": 6,
+  "best": 92,
+  "move_ms": -12,
+  "by_chance": 8,
+  "luckiest": 54
+ }
+}

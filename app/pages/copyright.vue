@@ -23,7 +23,7 @@ useSeoMeta({
             </h2>
             <ul class="list-disc space-y-1.5 pl-5">
               <li>For research and commentary only. This is a personal site, and nothing on it is for sale.</li>
-              <li>15 seconds at most, and only what the note needs. Never the full song.</li>
+              <li>Usually 15 seconds at most, never more than 30, and only what the note needs. Never the full song.</li>
               <li>Each clip names the artist and the recording it comes from.</li>
               <li>The rights stay with their owners.</li>
             </ul>

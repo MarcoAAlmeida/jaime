@@ -57,7 +57,8 @@ and no length is automatically safe, so we keep to these rules:
    `audio/`, which git ignores. So do working cuts, in `clips/`.
 2. **A clip is published only when the note discusses what you hear in it.**
    Copy that one clip into the note's folder. This puts it in the public repo too.
-3. **15 seconds at most**, and less if that is enough.
+3. **15 seconds at most**, and less if that is enough. Up to 30 when the note
+   needs to follow something for longer, such as a singer coming in.
 4. **Credit it next to the clip:** artist, title and recording.
 5. **Nothing is sold**, and clips are never background music or decoration.
 6. **If a rights holder asks, we take the clip down.**

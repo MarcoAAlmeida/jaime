@@ -17,10 +17,6 @@ export const TOPICS: Topic[] = [
     title: 'Music information retrieval',
     description: 'Getting from a recording to the beat, the drums and the notes, and from there to a Strudel pattern.',
     image: '/research/mir/introduction/spectrogram.png',
-    planned: [
-      { chapter: 6, title: 'Can we pull the mix apart?', description: 'Separating drums, bass and voice with Demucs, then repeating the drum and bass tests.' },
-      { chapter: 7, title: 'From sound to notes', description: "Spotify's Basic Pitch on the separated bass, against the pitch trackers from chapter 4." },
-    ],
   },
   {
     slug: 'loras',
