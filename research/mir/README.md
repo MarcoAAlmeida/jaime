@@ -23,11 +23,14 @@ Each chapter takes one question. Chapters 1 to 4 answer it with both libraries.
 | 3 | [Drums](3-drums/README.md) | Which hits are kick, snare or hi-hat? | tie, neither good enough | published |
 | 4 | [Notes](4-notes/README.md) | What is the bass playing? | open | published |
 | 5 | [Sounding alike](5-sounding-alike/README.md) | Does the Strudel sound like the recording? | | published |
-| 6 | [Pulling the mix apart](6-separation/README.md) | Does separating the instruments with Demucs fix the drums and the bass? | | draft |
-| 7 | [From sound to notes](7-from-sound-to-notes/README.md) | Can Strudel play a singer's melody? Later: does Basic Pitch find the notes better than pYIN and YinFFT? | | draft |
+| 6 | [Unmixing a song](6-separation/README.md) | What is stem separation, and how does Demucs work backwards from the mix? | | published |
+| 7 | [From sound to notes](7-from-sound-to-notes/README.md) | Can Strudel play a singer's melody? | | published |
+| 8 | [Comparing models](8-comparing-models/README.md) | Which model separates instrumental songs best? | | plan published |
+| 9 | [Voices](9-voices/README.md) | How does a voice work? | | plan published |
+| 10 | [Switching voices](10-switching-voices/README.md) | What makes two voices different, and can one replace the other? | | plan published |
 
-Before chapter 6: version 3 of the Strudel for `audio1-a`. After chapter 7: rebuild it
-from the separated parts, and judge by ear again.
+Strudel plays only the instruments. After chapter 8, the best stems become patterns, one instrument at a time: drums, bass, then guitar or piano. Chapters 9 and 10 are
+about voices for their own sake. The order may still change.
 
 **Both libraries stay** until it is clear which one fits the pipeline best.
 Chords, sound character and repetition come later.
@@ -117,9 +120,11 @@ uv run research/mir/record.py
 uv run research/mir/compare.py
 uv run research/mir/figures.py
 uv run research/mir/note_audio.py
+uv run research/mir/covers.py
 ```
 
 ## Open questions
 
 - How can the pipeline do by itself what was done by hand in chapter 5?
-- Can the instruments be separated first, so that drums and bass stop hiding each other? (chapter 6)
+- Which separation model gives the cleanest instruments? (chapter 8)
+- Can the echo on Fairuz's voice be removed? (chapter 10)

@@ -9,8 +9,8 @@ coverImage: melody.png
 
 # Can Strudel sing it?
 
-In [chapter 6](/notes/mir/6-separation) we took the singer out of a song. A voice alone is one note at a time,
-which is what the pitch trackers of [chapter 4](/notes/mir/4-notes) need. So we asked one, pYIN [1], to follow the melody.
+In [chapter 6](/notes/mir/6-separation) we took a singer out of her song. Here we did the same with another one: Gal Costa, singing “Azul”. A voice alone is
+one note at a time, which is what the pitch trackers of [chapter 4](/notes/mir/4-notes) need. So we asked one, pYIN [1], to follow the melody.
 
 Play the song, then switch the voice off and one of the other two on:
 
@@ -184,31 +184,8 @@ It also trusts the tracker, which can be wrong about the singer too.
 ## A voice is not a triangle
 
 Both attempts have the singer's notes, and neither sounds like a singer. Part of the reason is the sound we chose, a plain
-triangle wave. To see what is missing, we need to know how a voice works.
-
-### How a voice works
-
-A common simplification splits it in two [2]:
-
-1. **The source.** The vocal folds, often called vocal cords, vibrate and buzz. How fast they vibrate sets the note. This is the pitch we tracked.
-2. **The filter.** The throat, tongue and lips make some frequencies of that buzz louder and others quieter. Sing "aah" and then "eee"
-   on one note: the note stays, the sound changes. The louder regions are called **formants**, and they are how we tell vowels apart.
-
-Consonants such as "f" and "s" are noise made in the mouth, with no note in them. And a singer never stands still: they slide, waver,
-swell, fade and breathe.
-
-### How instruments deal with it
-
-| Approach | What it keeps | Example |
-| --- | --- | --- |
-| Play only the tune | the notes | a piano playing a song |
-| Imitate the movement | slides, vibrato, swells | violin, saxophone, slide guitar |
-| Imitate the mouth | vowels | a wah pedal, a vowel filter |
-| Borrow a real mouth | words | a vocoder or a talk box |
-| Use recordings of singers | the colour of a voice | the choir sounds on a keyboard |
-| Generate the singing | nearly everything | Vocaloid, AI singing voices |
-
-Our first attempt played only the tune. The second began to imitate the movement.
+triangle wave. A voice starts as a buzz, and the throat and mouth shape it into vowels. [Chapter 9](/notes/mir/9-voices) is about how that works. Here
+we stay with what Strudel can do.
 
 ### The sounds Strudel gives us
 
@@ -267,10 +244,13 @@ plays the melody with expression, as a saxophone player would.
 
 ## Do it yourself
 
-After separating the whole song as in [chapter 6](/notes/mir/6-separation), run these from the root of
+Save your own copy of the song as `research/mir/audio/audio4.mp3`, and run these from the root of
 [our repository](https://github.com/MarcoAAlmeida/jaime):
 
 ```bash
+# separate the whole song
+uvx --python 3.12 --with numpy demucs@4.1.0 -n htdemucs -d cpu -o research/mir/listen/6-separation/full research/mir/audio/audio4.mp3
+
 uv run research/mir/7-from-sound-to-notes/melody.py         # first attempt
 uv run research/mir/7-from-sound-to-notes/melody2.py        # second attempt
 uv run research/mir/7-from-sound-to-notes/record_melody.py  # record Strudel, with this site running on your computer
@@ -281,7 +261,6 @@ uv run research/mir/7-from-sound-to-notes/sounds.py         # the waves and the 
 ## References
 
 1. M. Mauch, S. Dixon, [pYIN: A Fundamental Frequency Estimator Using Probabilistic Threshold Distributions](https://www.eecs.qmul.ac.uk/~simond/pub/2014/MauchDixon-PYIN-ICASSP2014.pdf), ICASSP 2014.
-2. University of New South Wales, [Voice Acoustics: an introduction](https://newt.phys.unsw.edu.au/jw/voice.html).
 
 ### Audio libraries
 

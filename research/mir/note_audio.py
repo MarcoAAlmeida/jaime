@@ -62,8 +62,7 @@ for note, name, source, start, seconds, channel in EXCERPTS:
     print(f"{note}/{name}  {len(x) / rate:.1f} s  {(HERE / note / name).stat().st_size // 1024} KB")
 
 # The parts Demucs separated (chapter 6), at one volume scale so that they add up to the song.
-STEMS = [("praieira", "audio2-a", 0, 15), ("fashion", "audio1-a", 0, 15), ("azul", "audio4-a", 0, 15), ("synth", "audio5-a", 0, 15),
-         ("rhapsody", "audio3-a", 0, 15), ("azul-voice", "../full/htdemucs/audio4", 15, 30)]
+STEMS = [("praieira", "audio2-a", 0, 15), ("rhapsody", "audio3-a", 0, 15)]
 for prefix, folder, start, seconds in STEMS:
     assert seconds <= 30
     parts = {}

@@ -21,13 +21,14 @@ anything about music.
 
 ## Where this is going
 
-We want a pipeline: a recording goes in, and a Strudel pattern for each instrument comes out. In this series we build and test its
+We want a pipeline: a recording goes in, and a Strudel pattern for each instrument comes out. Voices are
+left out: Strudel can't sing, as [chapter 7](/notes/mir/7-from-sound-to-notes) shows. In this series we build and test its
 pieces one by one. This is the whole picture, as we see it today:
 
 ```mermaid
 flowchart TD
-    clip([Audio clip]) --> split[Separate the parts with Demucs]
-    split --> part[Take one part: voice, drums, bass or everything else]
+    clip([Audio clip]) --> split[Separate the stems]
+    split --> part[Take one instrument: drums, bass or another]
     part --> write[Write a Strudel pattern]
     write --> play[Play it in Strudel and record it]
     play --> compare[Compare the recording with the original part]
@@ -45,7 +46,7 @@ to be built: today, we are the ones who decide what to change and when to stop.
 
 | Step | Where we work on it |
 | --- | --- |
-| Separate the parts | [Chapter 6](/notes/mir/6-separation) |
+| Separate the stems | [Chapter 6](/notes/mir/6-separation), and [chapter 8](/notes/mir/8-comparing-models) will compare models |
 | Write a pattern | Chapters [1](/notes/mir/1-hits) to [4](/notes/mir/4-notes) find the hits, the beat, the drums and the notes |
 | Record Strudel and compare | [Chapter 5](/notes/mir/5-sounding-alike) and [chapter 7](/notes/mir/7-from-sound-to-notes) |
 | Adapt, and stop | Not built yet |
@@ -64,7 +65,7 @@ The loop cannot go on forever. It stops at whichever comes first, and always kee
 **Measurements compare.** They give the same answer every time, and they say what is wrong, such as "64 milliseconds late". What we
 measure depends on the part:
 
-- **Voice and bass:** the pitch, and when it changes.
+- **Bass:** the pitch, and when it changes.
 - **Drums:** which drum, and when.
 - **Everything else:** several notes at once. We have no good measurement for this yet.
 
@@ -77,6 +78,8 @@ helping, a language model could rewrite the pattern itself.
   disagreed. A loop would chase that mistake, so a person listens at the end.
 - **It can cheat.** Hundreds of tiny notes might score well, and nobody could read or play with that pattern. Longer code
   has to cost points.
+
+Voices get two chapters of their own: [how they work](/notes/mir/9-voices), and [whether one can be switched for another](/notes/mir/10-switching-voices).
 
 The first step is the one this introduction covers: turning sound into numbers.
 

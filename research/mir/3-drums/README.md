@@ -152,7 +152,7 @@ backbeat are in the right places, but a few labels that repeat are a long way fr
 
 **A tie, and neither is good enough.** The two libraries give nearly the same labels, because the difficulty
 is not in the library. Drums and bass share the same frequencies, and a rule looking at bands cannot pull them apart.
-This is the point where separating the instruments first, with a trained model such as Demucs, should help most. That is the plan for chapter 6.
+This is the point where separating the instruments first, with a trained model such as Demucs, should help most. [Chapter 6](/notes/mir/6-separation) does the separating.
 
 ## Reproduce
 
