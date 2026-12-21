@@ -57,7 +57,7 @@ song, and want to go back.
 Going back is hard because the sum doesn't say what was added. If all you know is that two numbers add up to 10, they could be 6 and 4, or
 7 and 3. In the same way, many different sets of stems could add up to the same song.
 
-What helps is knowing what a drum, a bass or a voice usually sounds like. **Demucs**, a neural network from researchers at Meta, learned that from
+What helps is knowing what a drum, a bass or a voice usually sounds like. **[Demucs](https://github.com/adefossez/demucs)**, a neural network from researchers at Meta, learned that from
 examples. We used its fourth version, `htdemucs` [1]. This is how it was trained:
 
 1. Take a song whose real stems are available.
@@ -115,7 +115,7 @@ Other models know other stems, and work in other ways. [Chapter 8](/notes/mir/8-
 
 ## Try it
 
-You need [uv](https://docs.astral.sh/uv/), which downloads everything else, and a song of your own:
+You need [uv](https://github.com/astral-sh/uv), which downloads everything else, and a song of your own:
 
 ```bash
 uvx --python 3.12 --with numpy demucs@4.1.0 -n htdemucs -d cpu -o separated song.mp3
@@ -164,5 +164,5 @@ between notes and change the colour of a vowel. Next, we ask [whether Strudel ca
 
 ### Audio libraries
 
-- **wavesurfer.js**, [wavesurfer.xyz](https://wavesurfer.xyz/). Draws the waveforms in the players. BSD licence.
-- **audioMotion-analyzer**, [audiomotion.dev](https://audiomotion.dev/). Draws the moving frequency bars. AGPL licence.
+- **[wavesurfer.js](https://github.com/katspaugh/wavesurfer.js)**, [wavesurfer.xyz](https://wavesurfer.xyz/). Draws the waveforms in the players. BSD licence.
+- **[audioMotion-analyzer](https://github.com/hvianna/audioMotion-analyzer)**, [audiomotion.dev](https://audiomotion.dev/). Draws the moving frequency bars. AGPL licence.

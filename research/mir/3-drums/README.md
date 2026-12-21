@@ -15,7 +15,7 @@ We want to go from a recording:
 
 *Chico Science & Nação Zumbi, “A Praieira”, from* Da Lama ao Caos *(1994). Excerpt, [1:20 to 1:30](https://www.youtube.com/watch?v=jE6p22nz7CU&t=80s).*
 
-To its drum part in Strudel, where kick, snare and hi-hat are called `bd`, `sd` and `hh`. This is what our program wrote:
+To its drum part in [Strudel](https://codeberg.org/uzu/strudel), where kick, snare and hi-hat are called `bd`, `sd` and `hh`. This is what our program wrote:
 
 <audio controls src="strudel.mp3"></audio>
 
@@ -70,10 +70,10 @@ rule and fed it from each library in turn. For every hit from [chapter 1](/notes
 
 "Jumps" means reaching a quarter of that band's strong hits in the same clip.
 
-librosa has one more tool. **Harmonic-percussive separation** uses the fact that held notes
+[librosa](https://github.com/librosa/librosa) has one more tool. **Harmonic-percussive separation** uses the fact that held notes
 are horizontal lines in a spectrogram and drum hits are vertical ones. A median filter along each
 direction keeps one and suppresses the other [1]. We ran librosa with and without it. We found no
-equivalent in Essentia.
+equivalent in [Essentia](https://github.com/MTG/essentia).
 
 ## A test with a known answer
 
@@ -152,7 +152,7 @@ backbeat are in the right places, but a few labels that repeat are a long way fr
 
 **A tie, and neither is good enough.** The two libraries give nearly the same labels, because the difficulty
 is not in the library. Drums and bass share the same frequencies, and a rule looking at bands cannot pull them apart.
-This is the point where separating the instruments first, with a trained model such as Demucs, should help most. [Chapter 6](/notes/mir/6-separation) does the separating.
+This is the point where separating the instruments first, with a trained model such as [Demucs](https://github.com/adefossez/demucs), should help most. [Chapter 6](/notes/mir/6-separation) does the separating.
 
 ## Reproduce
 
@@ -165,7 +165,7 @@ a different sound for each label.
 
 ### Audio libraries
 
-- **librosa** 1.1.0, B. McFee and others, [doi.org/10.5281/zenodo.25199889](https://doi.org/10.5281/zenodo.25199889). Music analysis in Python. ISC licence.
-- **Essentia** 2.1-beta6, Music Technology Group, Universitat Pompeu Fabra, [essentia.upf.edu](https://essentia.upf.edu/). Audio and music analysis. AGPL licence.
-- **SoundFile**, [python-soundfile.readthedocs.io](https://python-soundfile.readthedocs.io/). Reads and writes audio files in Python.
-- **Strudel**, [strudel.cc](https://strudel.cc/) and [source code](https://codeberg.org/uzu/strudel). Plays the patterns. AGPL licence.
+- **[librosa](https://github.com/librosa/librosa)** 1.1.0, B. McFee and others, [doi.org/10.5281/zenodo.25199889](https://doi.org/10.5281/zenodo.25199889). Music analysis in Python. ISC licence.
+- **[Essentia](https://github.com/MTG/essentia)** 2.1-beta6, Music Technology Group, Universitat Pompeu Fabra, [essentia.upf.edu](https://essentia.upf.edu/). Audio and music analysis. AGPL licence.
+- **[SoundFile](https://github.com/bastibe/python-soundfile)**, [python-soundfile.readthedocs.io](https://python-soundfile.readthedocs.io/). Reads and writes audio files in Python.
+- **[Strudel](https://codeberg.org/uzu/strudel)**, [strudel.cc](https://strudel.cc/) and [source code](https://codeberg.org/uzu/strudel). Plays the patterns. AGPL licence.

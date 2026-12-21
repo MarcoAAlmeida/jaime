@@ -12,7 +12,7 @@ coverImage: voice.png
 **This chapter is being written.** Lessons 1 and 2 are done. The rest is the plan, and will change as the lessons are built.
 
 At the end of [chapter 6](/notes/mir/6-separation) we switched the music off and were left with Fairuz, alone. You can hear her whole song that way in
-[Voxscope's a cappella](/voxscope/a-cappella). In [chapter 7](/notes/mir/7-from-sound-to-notes) we gave a singer's notes to Strudel, and it didn't sound
+[Voxscope's a cappella](/voxscope/a-cappella). In [chapter 7](/notes/mir/7-from-sound-to-notes) we gave a singer's notes to [Strudel](https://codeberg.org/uzu/strudel), and it didn't sound
 like a singer. So what is in a voice, besides the notes?
 
 ![Spectrogram of eight seconds of Fairuz's voice](voice.png)
@@ -154,7 +154,7 @@ Compare "a" and "i": in "a" the harmonics around 600 Hz are loud, in "i" the lou
 The red line is only a sketch: we see the filter only where there is a harmonic, and between two harmonics we are guessing. To get numbers we use two
 tools, which estimate the filter from the whole sound:
 
-- **Praat** [2]. A free program for studying voices and speech, written by Paul Boersma and David Weenink at the University of Amsterdam, and the
+- **[Praat](https://github.com/praat/praat.github.io)** [2]. A free program for studying voices and speech, written by Paul Boersma and David Weenink at the University of Amsterdam, and the
   standard tool for this work. We run it from Python, through a library called Parselmouth [3].
 - **Linear prediction.** An older technique, from speech research. It asks: what smooth filter, fed with a buzz, would
   produce this sound? The peaks of that filter are the formants.
@@ -269,6 +269,6 @@ uv run research/mir/9-voices/lesson2.py            # lesson 2: the clips, the fi
 
 - **VocalSet**, J. Wilkins, P. Seetharaman, A. Wahl, B. Pardo, [zenodo.org/records/1442513](https://zenodo.org/records/1442513). CC BY 4.0.
 - **Children's Song Dataset**, S. Choi, W. Kim, S. Park, S. Yong, J. Nam, [zenodo.org/records/4916302](https://zenodo.org/records/4916302). CC BY-NC-SA 4.0.
-- **librosa** 1.1.0, B. McFee and others, [doi.org/10.5281/zenodo.25199889](https://doi.org/10.5281/zenodo.25199889). Pitch, with pYIN. ISC licence.
-- **Parselmouth** 0.4.7, [github.com/YannickJadoul/Parselmouth](https://github.com/YannickJadoul/Parselmouth). Praat in Python. GPL licence.
-- **Demucs** 4.1.0, [github.com/adefossez/demucs](https://github.com/adefossez/demucs). Separated the voices.
+- **[librosa](https://github.com/librosa/librosa)** 1.1.0, B. McFee and others, [doi.org/10.5281/zenodo.25199889](https://doi.org/10.5281/zenodo.25199889). Pitch, with pYIN. ISC licence.
+- **[Parselmouth](https://github.com/YannickJadoul/Parselmouth)** 0.4.7. Praat in Python. GPL licence.
+- **[Demucs](https://github.com/adefossez/demucs)** 4.1.0. Separated the voices.

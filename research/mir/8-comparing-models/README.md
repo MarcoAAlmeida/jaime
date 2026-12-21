@@ -21,7 +21,7 @@ instruments it knows?
 
 ## Why instrumental songs
 
-We want to turn stems into Strudel patterns, and [chapter 7](/notes/mir/7-from-sound-to-notes) showed that a singer is not something Strudel can
+We want to turn stems into [Strudel](https://codeberg.org/uzu/strudel) patterns, and [chapter 7](/notes/mir/7-from-sound-to-notes) showed that a singer is not something Strudel can
 play. Instruments are another matter. So we will choose songs without a voice, whose instruments match the stems the models know.
 
 They will come from [incompetech.com](https://incompetech.com/music/royalty-free/music.html), by Kevin MacLeod. Their licence
@@ -38,7 +38,7 @@ They will come from [incompetech.com](https://incompetech.com/music/royalty-free
 
 | Approach | Candidate | Stems |
 | --- | --- | --- |
-| Rules, nothing learned | librosa's split into sustained and percussive sound | 2 |
+| Rules, nothing learned | [librosa](https://github.com/librosa/librosa)'s split into sustained and percussive sound | 2 |
 | Neural network, reads the spectrogram | [Open-Unmix](https://github.com/sigsep/open-unmix-pytorch) | 4 |
 | Neural network, reads the spectrogram | [Spleeter](https://github.com/deezer/spleeter), from Deezer | 2, 4, or 5 with piano |
 | Reads the waveform and the spectrogram | [Demucs](https://github.com/adefossez/demucs), `htdemucs` | 4 |

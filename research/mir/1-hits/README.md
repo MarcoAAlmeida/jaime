@@ -16,11 +16,11 @@ Here are five seconds of synth music:
 *Synth-generated, no copyright. Excerpt, 1:04 to 1:09.*
 
 We asked two programs to say when each sound starts, and added a click at every moment they reported.
-First **librosa**:
+First **[librosa](https://github.com/librosa/librosa)**:
 
 <audio controls src="librosa.mp3"></audio>
 
-Then **Essentia**:
+Then **[Essentia](https://github.com/MTG/essentia)**:
 
 <audio controls src="essentia.mp3"></audio>
 
@@ -204,12 +204,12 @@ The first also writes `listen/1-hits/`: every clip, with a click on each hit.
 1. M. Müller, FMP Notebooks, [Onset Detection](https://www.audiolabs-erlangen.de/resources/MIR/FMP/C6/C6S1_OnsetDetection.html), following *Fundamentals of Music Processing*, Springer, 2015.
 2. M. Müller, FMP Notebooks, [Peak Picking](https://www.audiolabs-erlangen.de/resources/MIR/FMP/C6/C6S1_PeakPicking.html).
 3. librosa 1.1.0 documentation, [home page](https://librosa.org/doc/latest/index.html).
-4. Essentia, [home page](https://essentia.upf.edu/) and [licensing](https://essentia.upf.edu/licensing_information.html).
+4. Essentia, [home page](https://essentia.upf.edu/), [source code](https://github.com/MTG/essentia) and [licensing](https://essentia.upf.edu/licensing_information.html).
 5. Essentia 2.1-beta6 reference, [OnsetRate](https://essentia.upf.edu/reference/std_OnsetRate.html) and [OnsetDetection](https://essentia.upf.edu/reference/std_OnsetDetection.html).
 6. S. Böck, G. Widmer, [Maximum Filter Vibrato Suppression for Onset Detection](https://dafx.de/paper-archive/details/0oee-99Z88WL7pSo749gcA), DAFx 2013. We read the abstract, not the full paper.
 
 ### Audio libraries
 
-- **librosa** 1.1.0, B. McFee and others, [doi.org/10.5281/zenodo.25199889](https://doi.org/10.5281/zenodo.25199889). Music analysis in Python. ISC licence.
-- **Essentia** 2.1-beta6, Music Technology Group, Universitat Pompeu Fabra, [essentia.upf.edu](https://essentia.upf.edu/). Audio and music analysis. AGPL licence.
-- **SoundFile**, [python-soundfile.readthedocs.io](https://python-soundfile.readthedocs.io/). Reads and writes audio files in Python.
+- **[librosa](https://github.com/librosa/librosa)** 1.1.0, B. McFee and others, [doi.org/10.5281/zenodo.25199889](https://doi.org/10.5281/zenodo.25199889). Music analysis in Python. ISC licence.
+- **[Essentia](https://github.com/MTG/essentia)** 2.1-beta6, Music Technology Group, Universitat Pompeu Fabra, [essentia.upf.edu](https://essentia.upf.edu/). Audio and music analysis. AGPL licence.
+- **[SoundFile](https://github.com/bastibe/python-soundfile)**, [python-soundfile.readthedocs.io](https://python-soundfile.readthedocs.io/). Reads and writes audio files in Python.

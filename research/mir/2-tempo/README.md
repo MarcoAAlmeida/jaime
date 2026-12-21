@@ -15,18 +15,18 @@ This is what we want. From a recording:
 
 *Synth-generated, no copyright. Excerpt, 0:55 to 1:04.*
 
-To a click on every beat, found here by Essentia:
+To a click on every beat, found here by [Essentia](https://github.com/MTG/essentia):
 
 <audio controls src="essentia.mp3"></audio>
 
-The higher click is its best guess at where each bar starts. Strudel places events in cycles, not in seconds, so without
+The higher click is its best guess at where each bar starts. [Strudel](https://codeberg.org/uzu/strudel) places events in cycles, not in seconds, so without
 the beat, the hits from [chapter 1](/notes/mir/1-hits) cannot be written as a pattern.
 
 There are three ways to get this wrong, and all three happened to us.
 
 ## Problem 1: counting in threes
 
-The same recording, with the beats librosa found:
+The same recording, with the beats [librosa](https://github.com/librosa/librosa) found:
 
 <audio controls src="librosa.mp3"></audio>
 
@@ -175,6 +175,6 @@ every clip with its clicks to `listen/2-tempo/`.
 
 ### Audio libraries
 
-- **librosa** 1.1.0, B. McFee and others, [doi.org/10.5281/zenodo.25199889](https://doi.org/10.5281/zenodo.25199889). Music analysis in Python. ISC licence.
-- **Essentia** 2.1-beta6, Music Technology Group, Universitat Pompeu Fabra, [essentia.upf.edu](https://essentia.upf.edu/). Audio and music analysis. AGPL licence.
-- **SoundFile**, [python-soundfile.readthedocs.io](https://python-soundfile.readthedocs.io/). Reads and writes audio files in Python.
+- **[librosa](https://github.com/librosa/librosa)** 1.1.0, B. McFee and others, [doi.org/10.5281/zenodo.25199889](https://doi.org/10.5281/zenodo.25199889). Music analysis in Python. ISC licence.
+- **[Essentia](https://github.com/MTG/essentia)** 2.1-beta6, Music Technology Group, Universitat Pompeu Fabra, [essentia.upf.edu](https://essentia.upf.edu/). Audio and music analysis. AGPL licence.
+- **[SoundFile](https://github.com/bastibe/python-soundfile)**, [python-soundfile.readthedocs.io](https://python-soundfile.readthedocs.io/). Reads and writes audio files in Python.

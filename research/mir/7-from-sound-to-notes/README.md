@@ -27,7 +27,7 @@ parts:
   - { name: The band, file: band.mp3 }
 ---
 - **Pitch followed** is a plain tone that slides where the tracker heard the voice slide.
-- **Notes found** is the same melody as separate notes, the way Strudel needs it.
+- **Notes found** is the same melody as separate notes, the way [Strudel](https://codeberg.org/uzu/strudel) needs it.
 ::
 
 ![The pitch of the voice, and the notes we made from it](melody.png)
@@ -264,9 +264,9 @@ uv run research/mir/7-from-sound-to-notes/sounds.py         # the waves and the 
 
 ### Audio libraries
 
-- **Demucs** 4.1.0, [github.com/adefossez/demucs](https://github.com/adefossez/demucs). Separated the voice and the bass.
-- **librosa** 1.1.0, B. McFee and others, [doi.org/10.5281/zenodo.25199889](https://doi.org/10.5281/zenodo.25199889). Music analysis in Python. ISC licence.
-- **SoundFile**, [python-soundfile.readthedocs.io](https://python-soundfile.readthedocs.io/). Reads and writes audio files in Python.
-- **Strudel**, [strudel.cc](https://strudel.cc/) and [source code](https://codeberg.org/uzu/strudel). Plays the patterns. AGPL licence.
-- **wavesurfer.js**, [wavesurfer.xyz](https://wavesurfer.xyz/). Draws the waveforms in the players. BSD licence.
-- **audioMotion-analyzer**, [audiomotion.dev](https://audiomotion.dev/). Draws the moving frequency bars. AGPL licence.
+- **[Demucs](https://github.com/adefossez/demucs)** 4.1.0. Separated the voice and the bass.
+- **[librosa](https://github.com/librosa/librosa)** 1.1.0, B. McFee and others, [doi.org/10.5281/zenodo.25199889](https://doi.org/10.5281/zenodo.25199889). Music analysis in Python. ISC licence.
+- **[SoundFile](https://github.com/bastibe/python-soundfile)**, [python-soundfile.readthedocs.io](https://python-soundfile.readthedocs.io/). Reads and writes audio files in Python.
+- **[Strudel](https://codeberg.org/uzu/strudel)**, [strudel.cc](https://strudel.cc/) and [source code](https://codeberg.org/uzu/strudel). Plays the patterns. AGPL licence.
+- **[wavesurfer.js](https://github.com/katspaugh/wavesurfer.js)**, [wavesurfer.xyz](https://wavesurfer.xyz/). Draws the waveforms in the players. BSD licence.
+- **[audioMotion-analyzer](https://github.com/hvianna/audioMotion-analyzer)**, [audiomotion.dev](https://audiomotion.dev/). Draws the moving frequency bars. AGPL licence.

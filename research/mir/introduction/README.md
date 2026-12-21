@@ -16,12 +16,12 @@ measured tens of thousands of times per second. This introduction covers
 the first step from one to the other, which the rest of the series builds on.
 
 Everything here was computed with two general-purpose Python libraries:
-`soundfile` to decode the audio and NumPy for the arithmetic. Neither knows
+[`soundfile`](https://github.com/bastibe/python-soundfile) to decode the audio and [NumPy](https://github.com/numpy/numpy) for the arithmetic. Neither knows
 anything about music.
 
 ## Where this is going
 
-We want a pipeline: a recording goes in, and a Strudel pattern for each instrument comes out. Voices are
+We want a pipeline: a recording goes in, and a [Strudel](https://codeberg.org/uzu/strudel) pattern for each instrument comes out. Voices are
 left out: Strudel can't sing, as [chapter 7](/notes/mir/7-from-sound-to-notes) shows. In this series we build and test its
 pieces one by one. This is the whole picture, as we see it today:
 
@@ -221,7 +221,7 @@ bass returning.
 But a curve with peaks is not yet a list of hits. Which peaks count? How high
 must one be, and compared to what? When two are close together, is that one
 event or two? This is where music-specific libraries begin, and it is the
-subject of [chapter 1](/notes/mir/1-hits), where librosa and Essentia each answer on the same clips.
+subject of [chapter 1](/notes/mir/1-hits), where [librosa](https://github.com/librosa/librosa) and [Essentia](https://github.com/MTG/essentia) each answer on the same clips.
 
 ## Limitations
 
@@ -242,9 +242,9 @@ recording, cut with `research/mir/cut_clips.py`. The clip's times in the figures
 
 ### Audio libraries
 
-- **NumPy**, [numpy.org](https://numpy.org/). The arithmetic, including the Fourier transform.
-- **SoundFile**, [python-soundfile.readthedocs.io](https://python-soundfile.readthedocs.io/). Reads and writes audio files in Python.
-- **librosa** 1.1.0, B. McFee and others, [doi.org/10.5281/zenodo.25199889](https://doi.org/10.5281/zenodo.25199889). Music analysis in Python. ISC licence.
-- **Essentia** 2.1-beta6, Music Technology Group, Universitat Pompeu Fabra, [essentia.upf.edu](https://essentia.upf.edu/). Audio and music analysis. AGPL licence.
+- **[NumPy](https://github.com/numpy/numpy)**, [numpy.org](https://numpy.org/). The arithmetic, including the Fourier transform.
+- **[SoundFile](https://github.com/bastibe/python-soundfile)**, [python-soundfile.readthedocs.io](https://python-soundfile.readthedocs.io/). Reads and writes audio files in Python.
+- **[librosa](https://github.com/librosa/librosa)** 1.1.0, B. McFee and others, [doi.org/10.5281/zenodo.25199889](https://doi.org/10.5281/zenodo.25199889). Music analysis in Python. ISC licence.
+- **[Essentia](https://github.com/MTG/essentia)** 2.1-beta6, Music Technology Group, Universitat Pompeu Fabra, [essentia.upf.edu](https://essentia.upf.edu/). Audio and music analysis. AGPL licence.
 
 Used from chapter 1 on: librosa and Essentia.

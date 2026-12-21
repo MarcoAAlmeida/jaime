@@ -9,7 +9,7 @@ coverImage: versions.png
 
 # Why doesn't it sound alike?
 
-The last four chapters gave us hits, a tempo, drum labels and notes. That is enough to write a Strudel pattern,
+The last four chapters gave us hits, a tempo, drum labels and notes. That is enough to write a [Strudel](https://codeberg.org/uzu/strudel) pattern,
 play it, and ask the question that matters: does it sound like the recording? It took us three versions to get closer.
 
 **The recording**
@@ -151,6 +151,6 @@ From the repository root, after the earlier chapters: `uv run research/mir/previ
 
 ### Audio libraries
 
-- **librosa** 1.1.0, B. McFee and others, [doi.org/10.5281/zenodo.25199889](https://doi.org/10.5281/zenodo.25199889). Music analysis in Python. ISC licence.
-- **SoundFile**, [python-soundfile.readthedocs.io](https://python-soundfile.readthedocs.io/). Reads and writes audio files in Python.
-- **Strudel**, [strudel.cc](https://strudel.cc/) and [source code](https://codeberg.org/uzu/strudel). Plays the patterns. AGPL licence.
+- **[librosa](https://github.com/librosa/librosa)** 1.1.0, B. McFee and others, [doi.org/10.5281/zenodo.25199889](https://doi.org/10.5281/zenodo.25199889). Music analysis in Python. ISC licence.
+- **[SoundFile](https://github.com/bastibe/python-soundfile)**, [python-soundfile.readthedocs.io](https://python-soundfile.readthedocs.io/). Reads and writes audio files in Python.
+- **[Strudel](https://codeberg.org/uzu/strudel)**, [strudel.cc](https://strudel.cc/) and [source code](https://codeberg.org/uzu/strudel). Plays the patterns. AGPL licence.

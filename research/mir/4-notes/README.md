@@ -19,7 +19,7 @@ To its bass notes, found by a program and played here as a plain tone:
 
 <audio controls src="notes.mp3"></audio>
 
-The main ones are G♯, G, C♯ and D. In Strudel that is a line such as `note("g#1 g1 c#2 d2")`, so for every note we
+The main ones are G♯, G, C♯ and D. In [Strudel](https://codeberg.org/uzu/strudel) that is a line such as `note("g#1 g1 c#2 d2")`, so for every note we
 need its pitch, its start and its length.
 
 Here it goes well. Two things often go wrong, and you can hear both in another song.
@@ -32,11 +32,11 @@ In this riff, each bar ends with the same note struck twice, quickly:
 
 *Lady Gaga, “Fashion”, from the* Confessions of a Shopaholic *soundtrack. Excerpt, [0:02.6 to 0:06.7](https://www.youtube.com/watch?v=9fU60gxNScI&t=2s).*
 
-One tracker, librosa's pYIN, hears one long note instead of two:
+One tracker, [librosa](https://github.com/librosa/librosa)'s pYIN, hears one long note instead of two:
 
 <audio controls src="twice-pyin.mp3"></audio>
 
-Another, Essentia's YinFFT, keeps them apart:
+Another, [Essentia](https://github.com/MTG/essentia)'s YinFFT, keeps them apart:
 
 <audio controls src="twice-yinfft.mp3"></audio>
 
@@ -179,6 +179,6 @@ notes as a plain tone in the right. `midi_check.py` makes the comparison with th
 
 ### Audio libraries
 
-- **librosa** 1.1.0, B. McFee and others, [doi.org/10.5281/zenodo.25199889](https://doi.org/10.5281/zenodo.25199889). Music analysis in Python. ISC licence.
-- **Essentia** 2.1-beta6, Music Technology Group, Universitat Pompeu Fabra, [essentia.upf.edu](https://essentia.upf.edu/). Audio and music analysis. AGPL licence.
-- **SoundFile**, [python-soundfile.readthedocs.io](https://python-soundfile.readthedocs.io/). Reads and writes audio files in Python.
+- **[librosa](https://github.com/librosa/librosa)** 1.1.0, B. McFee and others, [doi.org/10.5281/zenodo.25199889](https://doi.org/10.5281/zenodo.25199889). Music analysis in Python. ISC licence.
+- **[Essentia](https://github.com/MTG/essentia)** 2.1-beta6, Music Technology Group, Universitat Pompeu Fabra, [essentia.upf.edu](https://essentia.upf.edu/). Audio and music analysis. AGPL licence.
+- **[SoundFile](https://github.com/bastibe/python-soundfile)**, [python-soundfile.readthedocs.io](https://python-soundfile.readthedocs.io/). Reads and writes audio files in Python.

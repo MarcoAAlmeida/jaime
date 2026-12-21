@@ -1,13 +1,13 @@
 # Music information retrieval (MIR)
 
-Getting from a recording to the information a Strudel pattern needs. This
+Getting from a recording to the information a [Strudel](https://codeberg.org/uzu/strudel) pattern needs. This
 page is the plan; the results become a series of articles for a MIR section
 on jaime.stream, and the base of an audio-to-Strudel pipeline, outlined in
 the [introduction](introduction/README.md#where-this-is-going).
 
 ## Goal
 
-Find out which library, **librosa** or **Essentia** (Python), serves the
+Find out which library, **[librosa](https://github.com/librosa/librosa)** or **[Essentia](https://github.com/MTG/essentia)** (Python), serves the
 pipeline better, by running both on the same real music. Chapters 1 to 5 use
 signal processing only. From chapter 6 on, AI models are considered too.
 
@@ -23,7 +23,7 @@ Each chapter takes one question. Chapters 1 to 4 answer it with both libraries.
 | 3 | [Drums](3-drums/README.md) | Which hits are kick, snare or hi-hat? | tie, neither good enough | published |
 | 4 | [Notes](4-notes/README.md) | What is the bass playing? | open | published |
 | 5 | [Sounding alike](5-sounding-alike/README.md) | Does the Strudel sound like the recording? | | published |
-| 6 | [Unmixing a song](6-separation/README.md) | What is stem separation, and how does Demucs work backwards from the mix? | | published |
+| 6 | [Unmixing a song](6-separation/README.md) | What is stem separation, and how does [Demucs](https://github.com/adefossez/demucs) work backwards from the mix? | | published |
 | 7 | [From sound to notes](7-from-sound-to-notes/README.md) | Can Strudel play a singer's melody? | | published |
 | 8 | [Comparing models](8-comparing-models/README.md) | Which model separates instrumental songs best? | | plan published |
 | 9 | [Voices](9-voices/README.md) | How does a voice work? | | plan published |
