@@ -50,7 +50,7 @@ more games on top of it. Two parts:
 | 3 | Design system: palette (dark first, light too), type, mascot use, tokens | Design System artifact, then `jaime/design/tokens` | done 2026-12-19 |
 | 4 | Showcase home page (studio front door; chat rooms out of the nav) | jaime | done 2026-12-19 |
 | 5 | Restyle the existing pages (Pattern Library, notes, account; the Composition Room waits for its refactor) | jaime | not started |
-| 6 | Bring the new look to games.jaime.stream | jaime-games | not started, if in scope |
+| 6 | Bring the new look to games.jaime.stream, with one game catalog | jaime-games, jaime, boterie | done 2026-12-21 ([Trello](https://trello.com/c/i027hrlo)): jah design system, `games/<id>/game.json` and `catalog.json`, the boterie games moved in, media in R2, jaime's homepage reads the catalog |
 
 ## Part 2: games (remaining days)
 
@@ -70,10 +70,9 @@ truth for goals and decisions.
 
 ## Open questions
 
-1. Scope of the rebranding: jaime.stream only, or games.jaime.stream too?
-2. The boterie experiments (LoRAs, images, video, audio): shown on the site
+1. The boterie experiments (LoRAs, images, video, audio): shown on the site
    as galleries and write-ups, or only mentioned?
-3. `@jah` chat and the Composition Room: open to visitors, or sign-in only
+2. `@jah` chat and the Composition Room: open to visitors, or sign-in only
    with the showcase describing them?
 
 ## Decisions
@@ -88,3 +87,8 @@ truth for goals and decisions.
 | 2026-12-18 | Repos refer to each other through `refers_to/` submodules, full mesh, `update = none`. |
 | 2026-12-18 | The platformer is completely redesigned in jaime-games; the old one in boterie is phased out. Other games will follow. |
 | 2026-12-18 | Work across the three repos is tracked on the Trello board jaime.stream. |
+| 2026-12-19 | games.jaime.stream is in the rebranding's scope (it gets jaime's design system, copied by hand; jaime is the source). |
+| 2026-12-19 | Every game lives in jaime-games, `games/<id>/` with a manifest; its `catalog.json` is the one list, which jaime's homepage reads. jaime hosts no games, and its old game URLs get no redirects. |
+| 2026-12-19 | From boterie, Tia's Atelier (runner), Tia's Atelier Room and The Last Fare move to jaime-games; jah's platformer moves as v0.1, made playable on phones and kept as a bad example of sprites under 2D deformation (the redesign follows). pet-chase and the hub are no longer published. |
+| 2026-12-19 | Games' large files go to the R2 bucket `jaime-games-media`, by version; jaime-games deploys on push (Workers Builds). |
+| 2026-12-21 | boterie and jaime-games are public. |
