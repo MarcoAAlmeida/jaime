@@ -1,0 +1,82 @@
+{
+ "a": {
+  "file": "m5_long_straight_a.wav",
+  "hz": 129.2,
+  "praat": [
+   640,
+   1125
+  ],
+  "prediction": [
+   615,
+   1073
+  ],
+  "agree": [
+   true,
+   true
+  ]
+ },
+ "e": {
+  "file": "m5_long_straight_e.wav",
+  "hz": 128.9,
+  "praat": [
+   550,
+   1511
+  ],
+  "prediction": [
+   538,
+   1492
+  ],
+  "agree": [
+   true,
+   true
+  ]
+ },
+ "i": {
+  "file": "m5_long_straight_i.wav",
+  "hz": 131.0,
+  "praat": [
+   307,
+   1985
+  ],
+  "prediction": [
+   310,
+   1878
+  ],
+  "agree": [
+   true,
+   true
+  ]
+ },
+ "o": {
+  "file": "m5_long_straight_o.wav",
+  "hz": 129.3,
+  "praat": [
+   630,
+   713
+  ],
+  "prediction": [
+   545,
+   817
+  ],
+  "agree": [
+   false,
+   false
+  ]
+ },
+ "u": {
+  "file": "m5_long_straight_u.wav",
+  "hz": 133.4,
+  "praat": [
+   343,
+   1008
+  ],
+  "prediction": [
+   313,
+   1014
+  ],
+  "agree": [
+   true,
+   true
+  ]
+ }
+}

@@ -9,7 +9,7 @@ coverImage: voice.png
 
 # How does a voice work?
 
-**This chapter is being written.** Lesson 1 is done. The rest is the plan, and will change as the lessons are built.
+**This chapter is being written.** Lessons 1 and 2 are done. The rest is the plan, and will change as the lessons are built.
 
 At the end of [chapter 6](/notes/mir/6-separation) we switched the music off and were left with Fairuz, alone. You can hear her whole song that way in
 [Voxscope's a cappella](/voxscope/a-cappella). In [chapter 7](/notes/mir/7-from-sound-to-notes) we gave a singer's notes to Strudel, and it didn't sound
@@ -103,12 +103,64 @@ Two things to notice:
   long: longer windows blur a moving harmonic, and on the made-up voice a 93 ms window found only 15 of its 25 harmonics.
 - **How far a harmonic moves** is the spread (standard deviation) of its frequency over the note.
 
+## Lesson 2: the filter
+
+Now one man from VocalSet sings the same note, C3, on five vowels:
+
+::stem-player
+---
+title: One note, five vowels
+credit: VocalSet, singer m5 (CC BY 4.0).
+parts:
+  - { name: "“a”", file: vowel-a.mp3 }
+  - { name: "“e”", file: vowel-e.mp3, on: false }
+  - { name: "“i”", file: vowel-i.mp3, on: false }
+  - { name: "“o”", file: vowel-o.mp3, on: false }
+  - { name: "“u”", file: vowel-u.mp3, on: false }
+---
+::
+
+![The harmonics of each vowel, the curve over their tops, and the first two formants](vowels.png)
+
+The note is the same, so the harmonics (grey) are in the same places in all five: every 129 Hz or so. What changes is how loud each one is. The red curve
+joins their tops, and its shape is the filter: the throat, tongue and lips. Its bumps are the **formants**. We mark the first two, F1 and F2, because two
+numbers are enough to tell these vowels apart:
+
+![The five vowels, placed by their first two formants](vowel-chart.png)
+
+| Vowel | F1 (Hz) | F2 (Hz) |
+| --- | --- | --- |
+| “a” | 640 | 1125 |
+| “e” | 550 | 1511 |
+| “i” | 307 | 1985 |
+| “o” | uncertain | uncertain |
+| “u” | 343 | 1008 |
+
+“i” and “u” share a low F1 and differ in F2. “a” has the highest F1.
+
+### Why “o” is uncertain
+
+We measure each formant twice, with two methods, and keep it only when they agree within 10%. They agree on four vowels, not on “o”: Praat finds
+630 and 713 Hz, linear prediction 545 and 817 Hz. In “o” the first two formants are close together, and close formants are easy to merge into one.
+Praat's manual warns about this: *"If you choose a too high ceiling, you may end up with too few formants in the low frequency region"* [2]. With a lower
+ceiling the two methods do agree on “o”. We kept the ceiling the manual gives for a man, 5,000 Hz, rather than pick the setting that gives the answer we
+expect.
+
+### How we measured it
+
+- **Two methods.** Praat [2], the standard program for studying voices, used from Python through Parselmouth [3]. And linear prediction, which fits a
+  smooth filter to the sound and reads its peaks. Both look for 5 formants below a ceiling: 5,000 Hz for a man, as Praat's manual advises.
+- **Tested first on made-up vowels.** A buzz through five resonances that we set ourselves, on three notes, steady and trembling. Both methods found
+  the first two formants within 10% on C3 and C4. On C5, 523 Hz, both failed: they took the note itself for the first formant. A third method, joining the tops of the
+  harmonics, missed formants that fall near the first harmonic, so we use it only to draw the red curve.
+- **Where the note is measured:** the middle of the held note, leaving out 0.2 seconds at each end, where the singer is still settling.
+
 ## The lessons still to come
 
 | # | Lesson | Taught with | What you will see and hear |
 | --- | --- | --- | --- |
 | 1 | **The source** | VocalSet, one held note | Done, above |
-| 2 | **The filter** | VocalSet, one singer on five vowels, same note | The note stays, the formants move |
+| 2 | **The filter** | VocalSet, one singer on five vowels, same note | Done, above |
 | 3 | **Same vowel, different singers** | VocalSet, a woman and a man on "a" | Why a high voice is harder to read: its harmonics are far apart, and a formant can fall between them |
 | 4 | **Consonants** | A children's song, one phrase | The noise inside each syllable, where there are no harmonics |
 | 5 | **The performance** | A children's song, and VocalSet | The written note against the sung pitch: slides, vibrato, timing. Then the same note sung straight, with vibrato and breathy |
@@ -166,15 +218,20 @@ uv run research/mir/9-voices/held.py test          # the held-note finder, on a 
 uv run research/mir/9-voices/vibrato_test.py       # steady or trembling, against VocalSet's labels
 uv run research/mir/9-voices/csd_test.py           # held notes and syllables, against the children's songs
 uv run research/mir/9-voices/lesson1.py            # lesson 1: the clips, the figures and the numbers
+uv run research/mir/9-voices/formants.py test      # lesson 2: three ways to find formants, on made-up vowels
+uv run research/mir/9-voices/lesson2.py            # lesson 2: the clips, the figures and the numbers
 ```
 
 ## References
 
 1. University of New South Wales, [Voice Acoustics: an introduction](https://newt.phys.unsw.edu.au/jw/voice.html).
+2. P. Boersma, D. Weenink, Praat manual, [Sound: To Formant (burg)...](https://www.fon.hum.uva.nl/praat/manual/Sound__To_Formant__burg____.html).
+3. Y. Jadoul, B. Thompson, B. de Boer, [Introducing Parselmouth: A Python interface to Praat](https://doi.org/10.1016/j.wocn.2018.07.001), Journal of Phonetics 71, 2018.
 
 ### Data and libraries
 
 - **VocalSet**, J. Wilkins, P. Seetharaman, A. Wahl, B. Pardo, [zenodo.org/records/1442513](https://zenodo.org/records/1442513). CC BY 4.0.
 - **Children's Song Dataset**, S. Choi, W. Kim, S. Park, S. Yong, J. Nam, [zenodo.org/records/4916302](https://zenodo.org/records/4916302). CC BY-NC-SA 4.0.
 - **librosa** 1.1.0, B. McFee and others, [doi.org/10.5281/zenodo.25199889](https://doi.org/10.5281/zenodo.25199889). Pitch, with pYIN. ISC licence.
+- **Parselmouth** 0.4.7, [github.com/YannickJadoul/Parselmouth](https://github.com/YannickJadoul/Parselmouth). Praat in Python. GPL licence.
 - **Demucs** 4.1.0, [github.com/adefossez/demucs](https://github.com/adefossez/demucs). Separated the voices.
