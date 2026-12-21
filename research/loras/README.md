@@ -70,6 +70,31 @@ Readers are fellow engineers. [The research guide](../README.md) has the rules
 for folders and publishing. Cite only sources actually read. Report failures.
 No filler.
 
+## Where the trained LoRAs are kept
+
+Not public. The working copy is on Marco's machine in boterie's gitignored
+outputs; a backup is in Cloudflare R2, bucket `boterie-studio` (private, no
+public access, location ENAM), in case the local copy is lost.
+
+| LoRA | R2 object | Local file (boterie) | SHA-256 |
+| --- | --- | --- | --- |
+| jah-q1 step 3000, trigger `jahlion`, base Qwen-Image-2512 (chosen 2026-12-21) | `loras/jah/jah-q1-step3000.safetensors` (295 MB) | `studio/outputs/jah/lora-jah-q1/out/jah-q1.safetensors` | `1047ce76456f3f986d96e82459087e899c2459844e4167aa6c033c353333629d` |
+
+To get it back (from any of the three repos, with wrangler logged in to the
+account):
+
+```bash
+pnpm exec wrangler r2 object get boterie-studio/loras/jah/jah-q1-step3000.safetensors \
+  --file jah-q1.safetensors --remote
+sha256sum jah-q1.safetensors   # must match the table
+```
+
+Then put it where it is used: `studio/outputs/jah/lora-jah-q1/out/` locally,
+or `models/loras/` of ComfyUI on a pod, under the name the batch expects
+(`jah-q1.safetensors`). To add one: `wrangler r2 object put
+boterie-studio/loras/<character>/<name>.safetensors --file <file> --remote`
+(wrangler uploads up to 300 MB in one go), then add a row here.
+
 ## Rights
 
 Every picture here is ours, made with models whose licences allow it:
