@@ -1,0 +1,20 @@
+{
+ "power_share": {
+  "all voices": 1.0,
+  "A lead": 0.92,
+  "A chorus": 0.066,
+  "B lead": 0.942,
+  "B chorus": 0.024
+ },
+ "stereo_width": {
+  "all voices": 0.037,
+  "A lead": 0.02,
+  "A chorus": 0.339,
+  "B lead": 0.022,
+  "B chorus": 0.335
+ },
+ "moments": {
+  "R6": 184,
+  "R7": 215
+ }
+}

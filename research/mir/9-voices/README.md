@@ -1,6 +1,6 @@
 ---
 title: How does a voice work?
-description: "The plan: what a voice is made of, taught with recordings of trained singers, then measured on Fairuz and Gal Costa."
+description: "The plan: what a voice is made of, taught with recordings of trained singers, then measured on Fairuz, Gal Costa and Gilberto Gil."
 published: true
 publishedAt: "2026-12-20"
 chapter: 9
@@ -9,7 +9,7 @@ coverImage: voice.png
 
 # How does a voice work?
 
-**This chapter is being written.** Lessons 1 to 4 are done. The rest is the plan, and will change as the lessons are built.
+**This chapter is being written.** Lessons 1 to 5 are done. The rest is the plan, and will change as the lessons are built.
 
 At the end of [chapter 6](/notes/mir/6-separation) we switched the music off and were left with Fairuz, alone. You can hear her whole song that way in
 [Voxscope's a cappella](/voxscope/a-cappella). In [chapter 7](/notes/mir/7-from-sound-to-notes) we gave a singer's notes to [Strudel](https://codeberg.org/uzu/strudel), and it didn't sound
@@ -192,7 +192,7 @@ vowels, such as the “ã” of *maçã* or *irmã*, which foreigners find so ha
 *limão*, [liˈmɐ̃w̃] [5].
 
 Here is one, sung by Gilberto Gil in his song Oslodum, next to an ordinary “a” from the same song. (Gil's voice was separated from the music and
-from a chorus behind him; a later lesson shows how.)
+from a chorus behind him; lesson 5 shows how.)
 
 ::stem-player
 ---
@@ -310,7 +310,11 @@ measure it, that group plays a known sound into the singer's mouth while she sin
 ### What it means for Fairuz and Gal Costa
 
 The notes we measured in lesson 1 are A4 and E4 for Fairuz, A♯4 and E4 for Gal Costa. On the made-up “a”, A4 is where the tools started to drift.
-So their formants will be reported in lesson 7 only where the note is low enough, and with this warning.
+So their formants will be reported in lesson 8 only where the note is low enough, and with this warning.
+
+Gilberto Gil, a man, sings lower: his short one-syllable notes in Oslodum are between A3 and E4. On the six heard as an oral “a”, the two tools
+agree, and put the first formant between 800 and 920 Hz, three or more times the note: well clear of the trap above. He is the first real singer
+whose vowels we can measure. (His nasal “ã”, in lesson 2, is another matter.)
 
 ### How we measured it
 
@@ -406,6 +410,112 @@ gap has no note and no formants to measure.
   26 to 50, which the tuning never saw. 3,235 syllables in all; on the check half, 255 start with a hiss and 506 with a stop.
 - **Which sound a syllable starts with** comes from the dataset's spelling of each syllable, such as `s_ii` for “C”.
 
+## Lesson 5: one voice out of many
+
+So far every recording had one singer. Many songs have more: a lead singer, and a chorus or backing singers behind. Gilberto Gil's Oslodum is
+one of them. This lesson is about pulling the lead singer away from the others, which the profiles in lesson 8 will need.
+
+### One “voice” part, many voices
+
+Demucs, from chapter 6, splits a song into voice, drums, bass and the rest. It was trained to tell voices from instruments, not one voice from
+another, so every singer goes into the same voice part. In Oslodum, that part holds Gil and the chorus together. That matters for everything we
+measure: a pitch tracker following two voices at once follows neither, and a formant measured on two singers belongs to nobody.
+
+Listen to eight seconds of that voice part, starting at 3:04, where the chorus comes in under Gil:
+
+::stem-player
+---
+title: Oslodum at 3:04, the voice part and two ways of splitting it
+credit: Gilberto Gil, “Oslodum”, from The WIRED CD (2004), via the Free Music Archive. Sampling Plus 1.0 licence. Changed - voices separated from the music by Demucs, then the lead from the chorus by two karaoke models.
+parts:
+  - { name: "All the voices", file: l5-r6-all.mp3 }
+  - { name: "A: Gil", file: l5-r6-a-lead.mp3, on: false }
+  - { name: "A: the chorus", file: l5-r6-a-chorus.mp3, on: false }
+  - { name: "B: Gil", file: l5-r6-b-lead.mp3, on: false }
+  - { name: "B: the chorus", file: l5-r6-b-chorus.mp3, on: false }
+---
+::
+
+### Karaoke models
+
+A karaoke machine needs exactly this: take out the lead singer, keep the music and the backing singers. So the models made for it, called
+**karaoke models**, split a voice part into the lead, and everything else. We run them on Demucs's voice part, so “everything else” is the chorus.
+
+Most karaoke models come from the community around [Ultimate Vocal Remover](https://github.com/Anjok07/ultimatevocalremovergui), a free program,
+and are named after the people who trained them. What they were trained on is mostly not described. We ran two, through
+[python-audio-separator](https://github.com/nomadkaraoke/python-audio-separator), which packages them:
+
+- **A: Mel-RoFormer Karaoke**, trained by aufr33 and viperx. Mel-RoFormer is a transformer, the same family as the language models: it cuts the
+  frequencies into overlapping bands and lets each band, at each moment, look at all the others [7]. It took 28 minutes on our computer's
+  processor for the 4-minute song.
+- **B: MDX-Net Karaoke 2**, from Ultimate Vocal Remover. MDX-Net is an older, smaller kind of network, from the 2021 Music Demixing Challenge, a
+  public contest for separation models [8]. It took 2 minutes.
+
+### What tells them apart
+
+A lead singer and a chorus are both voices: both have harmonics, formants, vibrato. So what can a model go by? The spectrograms of the moment you
+just heard show some of it:
+
+![Spectrograms of the voice part at 3:04, and model A's two parts](l5-spectrograms.png)
+
+Gil's harmonics (middle) bend and wave: he moves from note to note, with vibrato. The chorus (right) holds flat lines: a chord, held steady,
+under him. We also measured two things over the whole song, on what the models gave us:
+
+| | Share of the voice part's power | How wide in stereo |
+| --- | --- | --- |
+| A: Gil | 92% | 0.02 |
+| A: the chorus | 7% | 0.34 |
+| B: Gil | 94% | 0.02 |
+| B: the chorus | 2% | 0.34 |
+
+- **Gil is much louder:** about 11 dB louder than the chorus in model A's split.
+- **Gil is in the middle, the chorus is spread out.** The stereo width compares what differs between the left and right speakers with what they
+  share. Gil's 0.02 means he is almost the same on both sides, straight in the middle; the chorus is 17 times wider.
+
+These are measured on the models' outputs, so they describe the split, and not necessarily what the models looked at. But they are the kind of
+difference a model can learn: in this song, the lead is loud, centred and moving, the chorus quiet, wide and steady.
+
+### How well did they do?
+
+We listened to seven moments of the song, with each model's two parts side by side:
+
+- **0:30 to 2:21 (five moments):** no chorus at all. The voice part is Gil alone.
+- **3:04, the moment above:** the chorus and Gil overlap. Both models give a chorus you can recognise. Model A's Gil is much clearer than model B's.
+- **3:35:** both models get lost, and each part has some of both.
+
+::stem-player
+---
+title: Oslodum at 3:35, where both models fail
+credit: Gilberto Gil, “Oslodum”, from The WIRED CD (2004), via the Free Music Archive. Sampling Plus 1.0 licence. Changed - voices separated from the music by Demucs, then the lead from the chorus by two karaoke models.
+parts:
+  - { name: "All the voices", file: l5-r7-all.mp3 }
+  - { name: "A: Gil", file: l5-r7-a-lead.mp3, on: false }
+  - { name: "A: the chorus", file: l5-r7-a-chorus.mp3, on: false }
+---
+::
+
+So from here on, “Gil's voice” means model A's lead part, and we leave out 3:00 to 3:45, where the chorus is mixed in. In
+[Voxscope](/voxscope/a-cappella?song=oslodum) you can hear the whole song with Gil and the chorus apart.
+
+### What it changed, and what it didn't
+
+- **The sung passages:** measured on Demucs's voice part, Oslodum had a one-second “sung” moment at 0:09, and singing until 3:58. On Gil alone,
+  the 0:09 moment is gone, and his singing ends at 3:35. Both were the chorus.
+- **The held notes did not get better.** Lesson 1's finder found Gil's held notes at 0:57 and 2:21 again, and by ear both still run across more
+  than one syllable. There is no chorus at those moments, so the chorus was not the problem there. Our guess, not yet checked: Gil glides from
+  syllable to syllable on consonants like “l”, “d” and “m”, and lesson 4 showed those are the hardest to catch.
+- **Shorter notes worked.** Allowing notes of 0.3 seconds instead of 0.8, we picked Gil's 14 longest and listened to each: 11 were one syllable.
+  Those are the notes lessons 2 and 3 use.
+
+### How we did it
+
+- **The models:** python-audio-separator 0.49.1, with `mel_band_roformer_karaoke_aufr33_viperx_sdr_10.1956.ckpt` (A) and
+  `UVR_MDXNET_KARA_2.onnx` (B), run on the processor, on Demucs's voice part.
+- **Power share:** each part's total power, divided by the power of Demucs's voice part. The two parts of a model add up to about 99%.
+- **Stereo width:** the power of the difference between the two channels, divided by the power of their average, over the moments when that part
+  is sounding (within 30 dB of its loud moments).
+- **The listening:** seven 8-second moments, each with five clips on the same volume scale, judged by ear.
+
 ## The lessons still to come
 
 | # | Lesson | Taught with | What you will see and hear |
@@ -414,14 +524,15 @@ gap has no note and no formants to measure.
 | 2 | **The filter** | VocalSet, one singer on five vowels, same note | Done, above |
 | 3 | **Same vowel, different singers** | VocalSet, a woman and a man on "a" | Done, above |
 | 4 | **Consonants** | A children's song, one phrase | Done, above |
-| 5 | **The performance** | A children's song, and VocalSet | The written note against the sung pitch: slides, vibrato, timing. Then the same note sung straight, with vibrato and breathy |
-| 6 | **How instruments imitate it** | | Which parts of a voice a piano, a saxophone or a vocoder keeps |
-| 7 | **Two real singers** | Fairuz and Gal Costa | Each lesson's measurement, run on both |
+| 5 | **One voice out of many** | Gilberto Gil and a chorus | Done, above |
+| 6 | **The performance** | A children's song, and VocalSet | The written note against the sung pitch: slides, vibrato, timing. Then the same note sung straight, with vibrato and breathy |
+| 7 | **How instruments imitate it** | | Which parts of a voice a piano, a saxophone or a vocoder keeps |
+| 8 | **Three real singers** | Fairuz, Gal Costa and Gilberto Gil | Each lesson's measurement, run on all three |
 
-### Lesson 7: two voice profiles
+### Lesson 8: three voice profiles
 
-Every measurement from lessons 1 to 5 is first tested where we know the answer. VocalSet tells us which notes have vibrato, so a vibrato measurement has
-to tell those apart from the straight ones. Only then is it run on Fairuz and Gal Costa, with a moment from each song where you can hear it.
+Every measurement from lessons 1 to 6 is first tested where we know the answer. VocalSet tells us which notes have vibrato, so a vibrato measurement has
+to tell those apart from the straight ones. Only then is it run on Fairuz, Gal Costa and Gilberto Gil, with a moment from each song where you can hear it.
 
 VocalSet's 20 singers also give each number a scale: *faster vibrato than most of them*, for example, instead of a typical value quoted from memory.
 
@@ -434,10 +545,10 @@ VocalSet's 20 singers also give each number a scale: *faster vibrato than most o
 | Phrases and breaths | How long they sing before breathing | Mostly: echo blurs where a phrase ends |
 | Brightness | Bright or dark | Weakly: the studio and the separation change it too |
 | Breathiness | Clear or airy | Weakly: echo and leftover music sound like air |
-| Formants | The shape of the vowels | No, on voices this high. We will show why |
+| Formants | The shape of the vowels | For Gil, on his oral vowels. Not for the two women, whose notes are too high (lesson 3), and not on nasal vowels (lesson 2) |
 
 Gal Costa's voice sounds much clearer than Fairuz's, which has more echo. Comparing them tells us something about the singers, and something about what a
-recording hides.
+recording hides. Gil adds a man's voice in the same language as Gal Costa, and the only one of the three that had to be separated from a chorus first.
 
 ### The end: building a voice
 
@@ -460,7 +571,7 @@ What fails is reported as a failure.
 
 ## Do it yourself
 
-From the root of [our repository](https://github.com/MarcoAAlmeida/jaime), after separating both songs as in [chapter 6](/notes/mir/6-separation),
+From the root of [our repository](https://github.com/MarcoAAlmeida/jaime), after separating the songs as in [chapter 6](/notes/mir/6-separation),
 and with [VocalSet](https://zenodo.org/records/1442513) and the [Children's Song Dataset](https://zenodo.org/records/4916302) unpacked in
 `research/mir/audio/datasets/`:
 
@@ -472,9 +583,16 @@ uv run research/mir/9-voices/lesson1.py            # lesson 1: the clips, the fi
 uv run research/mir/9-voices/formants.py test      # lesson 2: three ways to find formants, on made-up vowels
 uv run research/mir/9-voices/lesson2.py            # lesson 2: the clips, the figures and the numbers
 uv run research/mir/9-voices/lesson3.py            # lesson 3: made-up vowels from low to high, and VocalSet's women
-uv run research/mir/9-voices/nasal.py              # lesson 2: Gil's “a” and “ã” (needs his voice separated, as in the later lesson)
+uv run research/mir/9-voices/nasal.py              # lesson 2: Gil's “a” and “ã” (needs his voice separated, as in lesson 5)
 uv run research/mir/9-voices/consonants.py         # lesson 4: the sound before every syllable of the 50 songs
 uv run research/mir/9-voices/lesson4.py            # lesson 4: the clips, the figure, and the four questions tested
+# lesson 5: the two karaoke models on Oslodum's voice part (they need ffmpeg on the PATH), then the measurements
+for m in mel_band_roformer_karaoke_aufr33_viperx_sdr_10.1956.ckpt UVR_MDXNET_KARA_2.onnx; do
+  uvx --python 3.12 --from "audio-separator[cpu]==0.49.1" --with audioread audio-separator \
+    research/mir/listen/6-separation/full/htdemucs/audio-7/vocals.wav -m $m \
+    --model_file_dir research/mir/listen/9-voices/lead/models --output_dir research/mir/listen/9-voices/lead/${m%%.*} --output_format WAV
+done
+uv run research/mir/9-voices/lesson5.py
 ```
 
 ## References
@@ -485,6 +603,8 @@ uv run research/mir/9-voices/lesson4.py            # lesson 4: the clips, the fi
 4. J. Wolfe, University of New South Wales, [Vocal resonance, resonance tuning and vowel changes (especially for sopranos)](https://newt.phys.unsw.edu.au/jw/soprane.html). Describes the study by E. Joliveau, J. Smith and J. Wolfe, Nature 427, 116 (2004).
 5. Wikipedia, [Portuguese phonology](https://en.wikipedia.org/wiki/Portuguese_phonology).
 6. UW Phonetics/Sociolinguistics Lab Wiki, [Nasals & Laterals](https://depts.washington.edu/phonlab/resources/nasals-laterals.pdf), University of Washington, 2015.
+7. J.-C. Wang, W.-T. Lu, M. Won, [Mel-Band RoFormer for Music Source Separation](https://arxiv.org/abs/2310.01809), 2023.
+8. Y. Mitsufuji and others, [Music Demixing Challenge 2021](https://arxiv.org/abs/2108.13559), 2021.
 
 ### Data and libraries
 
@@ -493,4 +613,5 @@ uv run research/mir/9-voices/lesson4.py            # lesson 4: the clips, the fi
 - **Children's Song Dataset**, S. Choi, W. Kim, S. Park, S. Yong, J. Nam, [zenodo.org/records/4916302](https://zenodo.org/records/4916302). CC BY-NC-SA 4.0.
 - **[librosa](https://github.com/librosa/librosa)** 1.1.0, B. McFee and others, [doi.org/10.5281/zenodo.25199889](https://doi.org/10.5281/zenodo.25199889). Pitch, with pYIN. ISC licence.
 - **[Parselmouth](https://github.com/YannickJadoul/Parselmouth)** 0.4.7. Praat in Python. GPL licence.
+- **[python-audio-separator](https://github.com/nomadkaraoke/python-audio-separator)** 0.49.1. Runs the karaoke models of lesson 5, made by the [Ultimate Vocal Remover](https://github.com/Anjok07/ultimatevocalremovergui) community.
 - **[Demucs](https://github.com/adefossez/demucs)** 4.1.0. Separated the voices.
