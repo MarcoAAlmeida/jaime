@@ -33,7 +33,8 @@ search for better ones.
 ## What it cost
 
 The base model is a 58 GB download. Training ran at about 3 seconds a step:
-3000 steps in 2.6 hours. With setup, before the pod's watchdog stopped it, the pod cost USD 2.56 ([numbers.json](numbers.json)).
+3000 steps in 2.6 hours. With setup, and 20 idle minutes before the pod's
+watchdog stopped it, the pod cost USD 2.56 ([numbers.json](numbers.json)).
 
 ## What it drew along the way
 
