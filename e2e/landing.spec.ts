@@ -32,14 +32,15 @@ test('the three doors lead to notes, games and the pattern library', async ({ pa
   await expect(page.getByTestId('door-read')).toContainText(/Read · (\d+ notes?|coming soon)/)
 })
 
-test('the games listed link to games.jaime.stream or to a game served here', async ({ page }) => {
+test('the games listed come from games.jaime.stream\'s catalog', async ({ page }) => {
   await page.goto('/')
   const tiles = page.getByTestId('games').getByTestId('game-card')
   expect(await tiles.count()).toBeGreaterThan(0)
-  for (const href of await tiles.evaluateAll(els => els.map(e => e.getAttribute('href')))) {
-    expect(href).toMatch(/^(https:\/\/|\/)/)
-    expect(href).not.toMatch(/^\/app\//)
-  }
+  for (const href of await tiles.evaluateAll(els => els.map(e => e.getAttribute('href'))))
+    expect(href).toMatch(/^https:\/\//)
+  // featured games come first, and the retired ones are gone
+  await expect(tiles.first()).toContainText(/Dotrioska|Two Dots Drop|Atelier Room|Last Fare/)
+  await expect(page.getByTestId('games')).not.toContainText(/pet-chase|The hub/)
 })
 
 test('the chat rooms are not linked from the homepage', async ({ page }) => {

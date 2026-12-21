@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { STATUS_LABELS } from '#shared/games'
+
 definePageMeta({ layout: 'landing' })
 
 useSeoMeta({
@@ -10,6 +12,9 @@ const { data: notes } = await useAsyncData('home-notes', () =>
   queryCollection('notes').order('publishedAt', 'DESC').order('chapter', 'ASC').all(),
 )
 const latestCover = computed(() => notes.value?.[0]?.coverImage)
+
+// games.jaime.stream's catalog (server/api/games.get.ts); empty if it can't be reached
+const { data: games } = await useFetch('/api/games', { key: 'home-games', default: () => [] })
 </script>
 
 <template>
@@ -77,7 +82,7 @@ const latestCover = computed(() => notes.value?.[0]?.coverImage)
           </span>
         </NuxtLink>
         <NuxtLink to="https://games.jaime.stream" class="bg-elevated sticker-lg group flex flex-col overflow-hidden rounded-2xl" data-testid="door-play">
-          <img src="/game-thumbs/dotrioska.webp" alt="" class="aspect-[16/10] w-full border-b-2 border-(--color-outline) object-cover">
+          <img src="https://games.jaime.stream/thumbs/dotrioska.png" alt="" class="aspect-[16/10] w-full border-b-2 border-(--color-outline) object-cover">
           <span class="flex flex-col gap-2.5 p-6">
             <span class="text-(--accent-text) font-mono text-xs tracking-widest uppercase">Play · in the browser</span>
             <span class="font-display text-highlighted text-2xl font-bold group-hover:underline">Small games</span>
@@ -143,9 +148,8 @@ const latestCover = computed(() => notes.value?.[0]?.coverImage)
           games.jaime.stream →
         </NuxtLink>
       </div>
-      <ul class="grid gap-6 sm:grid-cols-2 md:grid-cols-3">
-        <li v-for="game in GAMES" :key="game.url">
-          <!-- A plain link: the older games are static folders, not routes. -->
+      <ul v-if="games.length" class="grid gap-6 sm:grid-cols-2 md:grid-cols-3">
+        <li v-for="game in games" :key="game.id">
           <a
             :href="game.url"
             class="bg-elevated sticker group flex h-full flex-col overflow-hidden rounded-2xl"
@@ -160,7 +164,10 @@ const latestCover = computed(() => notes.value?.[0]?.coverImage)
             <span class="flex grow flex-col gap-1.5 p-5">
               <span class="flex items-start justify-between gap-2">
                 <span class="font-display text-highlighted text-lg font-bold group-hover:underline">{{ game.title }}</span>
-                <UBadge v-if="game.status" :label="game.status" color="neutral" variant="outline" class="mt-0.5 shrink-0" />
+                <span class="mt-0.5 flex shrink-0 gap-1.5">
+                  <UBadge v-if="game.version" :label="`v${game.version}`" color="neutral" variant="soft" />
+                  <UBadge v-if="STATUS_LABELS[game.status]" :label="STATUS_LABELS[game.status]" color="neutral" variant="outline" />
+                </span>
               </span>
               <span class="text-muted text-sm leading-relaxed">{{ game.about }}</span>
               <span class="text-muted mt-auto pt-2 font-mono text-xs">{{ game.how }}</span>
@@ -168,6 +175,10 @@ const latestCover = computed(() => notes.value?.[0]?.coverImage)
           </a>
         </li>
       </ul>
+      <p v-else class="text-muted" data-testid="games-unavailable">
+        The list of games couldn't be loaded just now. They're all at
+        <a href="https://games.jaime.stream" class="text-(--accent-text) font-bold hover:underline">games.jaime.stream</a>.
+      </p>
     </section>
   </div>
 </template>

@@ -15,7 +15,9 @@ what the app does today, and this section is orientation. What exists:
 
 - **Homepage** (`/`) — a studio front door: headline, notes as the
   primary action, three doors (Notes, Games, Pattern library) and
-  the games from `app/utils/games.ts`, a copy of the list in `jaime-games`.
+  the games from games.jaime.stream's `catalog.json` (`server/api/games.get.ts`,
+  cached five minutes; `shared/games.ts`). Games live only in `jaime-games`:
+  nothing about them is kept here.
 - **Chat rooms switched off** — the Composition Room, JAM and @jah
   answer 404 until they are refactored (Trello Backlog). The switch is
   `NUXT_PUBLIC_ROOMS_ENABLED` (off unless `true`, read at build time;
