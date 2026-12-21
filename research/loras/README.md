@@ -10,7 +10,8 @@ A jah LoRA that draws the same lion, in the same colours, in any pose, any
 outfit and any scene. It has three uses, and the chapters test all three:
 
 - **Character sheets**: turnarounds, expressions and poses, in six outfits
-  (relaxed jeans, karate gi, beachwear, suit, corporate nerd, fatigues).
+  (relaxed jeans, a white karate gi, beachwear, suit, corporate nerd,
+  fatigues), all flat colours with a bold outline.
 - **Illustrations for this site**: jah at a computer, typing, giving a
   presentation, scratching his head over a report, sunbathing; for the notes
   and for finding your way around the site.
@@ -23,7 +24,7 @@ editor given jah's master picture? Where it doesn't, the notes say so.
 
 Everything to make is listed, with an id each, in boterie's
 `studio/characters/jah/animations.md`: the outfits, the sheets, the
-illustrations and 123 animations with their key poses.
+illustrations and 118 animations with their key poses.
 
 ## Key poses, then motion
 
@@ -40,15 +41,12 @@ close), and the video model only fills in between neighbouring key poses.
 | --- | --- | --- | --- | --- |
 |  | [What is a LoRA?](introduction/README.md) | How does a small add-on teach a model a character? | done earlier | published |
 | 1 | [Choosing one jah](1-one-jah/README.md) | How did one crop of old art become a consistent character? | done (USD 0.57) | published |
-| 2 | The dataset | What does the LoRA learn from: the missing side and back views, scenes, new outfits? How do captions keep jah apart from his clothes? A drawing LoRA, an editor LoRA, or both? | about USD 1–2 | planned |
+| 2 | The dataset | What does the LoRA learn from: the missing side and back views, scenes, new outfits? How do captions keep jah apart from his clothes? A drawing LoRA (Qwen-Image) first. | about USD 1–2 | planned |
 | 3 | Training on a rented GPU | The settings, how long it takes and what it costs | about USD 3–4 | planned |
 | 4 | Does it still look like jah? | Sheets, illustrations and key poses, with and without the LoRA, same prompts and seeds | small | planned |
 | 5 | jah around the site | The character sheets and the illustrations, made with the LoRA | a few dollars | planned |
 | 6 | From LoRA to sprites | The platformer's frames: key poses, video in between, cut out, 128 px | about USD 5 | planned |
-| 7 | A fighter's moves | Every IKEMEN GO action, in the gi: guards, hits, falls, specials | to estimate | planned |
-
-`app/utils/topics.ts` still lists the old chapter 5 (*From LoRA to
-sprites*); it needs chapters 5 to 7 as above with the next site change.
+| 7 | A fighter's moves | Every IKEMEN GO action, in a plain white gi: guards, hits, falls and the two supers (the roar beam, the mane blaze) | to estimate | planned |
 
 ## How the chapters are made
 
