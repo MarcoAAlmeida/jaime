@@ -1,94 +1,106 @@
-# Roadmap: jaime.stream as a creative AI showcase
+# Roadmap
 
 The one roadmap for the jaime universe (`jaime`, `jaime-games`, `boterie`).
-Set 2026-12-18. Every earlier roadmap and plan is archived and no longer
-applies (`docs/99-archive/` in each repo).
+It lists what comes next and the decisions that shape it. Finished work and
+past plans are not kept here.
 
 ## Goal
 
-Use two weeks of PTO to turn jaime.stream into a showcase of AI used for
-creative work, using what the experiments so far taught us, then build
-more games on top of it. Two parts:
+jaime is a personal studio for AI used in creative work: music, images,
+voices and games, with jah, the relaxed lion, as mascot. The site shows the
+work as it happens, and the research behind it is written up for people who
+build things: fellow engineers, and people in creative AI.
 
-1. **Rebranding** (about 2 days): the new look and the showcase home page.
-2. **Games** (the remaining days): more mini-games, or an overarching game
-   that lets visitors play some of the mini-games as part of one
-   storyline. Not decided yet.
+## Principles
 
-- jaime is a personal studio for exploring AI outside corporate work
-  (document extraction, payroll). It is not a product and not a career
-  move; branding gets no more investment than it needs.
-- The site works as a portfolio of experiments: Strudel music and live
-  coding, the `@jah` chat, generative art (LoRAs, images, video, audio)
-  and games.
-- Presentable enough to share with fellow engineers; open to friends and
-  people in creative AI too.
-- Visitors playing the games, hearing patterns and joining the chat is
-  welcome where it already works. No plans at a larger scale: it is not a
-  high-visibility project.
+- **Showcase with a mascot.** The homepage presents the initiatives; it tells
+  no story of its own. jah is a nod to the Lion of Judah: keep him respectful.
+- **The look is jaime's design system**, dark first with light fully
+  supported. games.jaime.stream copies it by hand; jaime is the source.
+- **The domain is incidental.** Code and copy name the site in one place, so
+  a move to another domain is a config change.
+- **Research lives in `jaime/research/<topic>/`** and is published as notes.
+  **Games live in `jaime-games/games/<id>/`**, one manifest each, and its
+  `catalog.json` is the one list of games.
+- **Order, not dates.** Each workstream below says what it waits on, never
+  how long it takes.
 
-## Direction (decided)
+## Workstreams
 
-- **Showcase with a mascot.** The home page presents the experiments.
-  jah, the relaxed lion, is the mascot. The site itself tells no story,
-  has no band of characters, and its home page is not a game. (A story
-  may live inside a game in part 2; that is the game's business, not the
-  site's.)
-- **Complete visual overhaul**, with a new palette (not today's pine
-  green).
-- **Dark mode first, light mode fully supported.**
-- jah's canon character sheet is picked from the attempts in boterie, as a
-  task of its own. jah is a nod to the Lion of Judah: keep everything
-  about him respectful.
+### 1. Initiatives and editorial notes
 
-## Part 1: rebranding (about 2 days)
+The notes are the heart of the site, so they get edited like a publication,
+not dumped from the research folders.
 
-| # | Workstream | Repo | Status |
-| --- | --- | --- | --- |
-| 1 | Repo setup: common docs layout, archived plans, one roadmap, shared AGENTS.md section, `refers_to/` mesh | all three | done 2026-12-18 |
-| 2 | Pick jah's canon character sheet from the attempts | boterie | done 2026-12-18 (`boterie/studio/characters/jah/canon.md`) |
-| 3 | Design system: palette (dark first, light too), type, mascot use, tokens | Design System artifact, then `jaime/design/tokens` | done 2026-12-19 |
-| 4 | Showcase home page (studio front door; chat rooms out of the nav) | jaime | done 2026-12-19 |
-| 5 | Restyle the existing pages (Pattern Library, notes, account; the Composition Room waits for its refactor) | jaime | not started |
-| 6 | Bring the new look to games.jaime.stream, with one game catalog | jaime-games, jaime, boterie | done 2026-12-21 ([Trello](https://trello.com/c/i027hrlo)): jah design system, `games/<id>/game.json` and `catalog.json`, the boterie games moved in, media in R2, jaime's homepage reads the catalog |
+- **One way to describe an initiative.** An initiative is a research line or
+  a game: a title, a one-line goal, what it has shown so far, and where it is
+  going. The same fields feed a hero card on the homepage and the
+  initiative's index page.
+- **An index page per initiative** that opens with its goal and why it
+  matters, then lists its notes in reading order.
+- **An editorial pass over the published notes**: consistent titles,
+  descriptions and covers; each note says what question it answers and
+  links to the next.
+- **Restyle the remaining pages** (Pattern Library, account) in the same pass.
 
-## Part 2: games (remaining days)
+### 2. Research lines
 
-To shape once part 1 is done. The choice: more stand-alone mini-games, or
-one overarching game that strings some of them into a storyline.
+- **MIR: from a recording to a Strudel pattern** (`research/mir/`). Next are
+  chapters 8 to 10: comparing separation models, then voices and switching
+  voices.
+- **jah's identity: a look and a voice.** The jah LoRA (`research/loras/`)
+  gives him a consistent look; the voice work in MIR chapters 9 and 10 is
+  where his voice comes from. Sprites (chapters 5 to 7, on hold) follow when
+  a game needs them.
+- **Side-quest: an IKEMEN GO fighter.** Learn the workflow for adding a
+  character to IKEMEN GO, with jah as the target for the sprites. One
+  side-quest among many, not a goal of its own.
 
-## Tracking
+### 3. Games
 
-Implementation is tracked on the Trello board (below), plus session files
-in `boterie/studio/sessions/` for GPU work. This page keeps only status,
-decisions and open questions.
+- **Sprite Dojo** (jaime-games). Small sandboxes, like Tia's Atelier, to try
+  out characters and level building: a sprite set, a few tiles, one mechanic
+  at a time. It replaces the platformer redesign; jah's platformer v0.1 stays
+  up as the bad example. Waits on nothing: it starts with the sprites we have
+  and takes jah's as they arrive.
+- **Attrition** (jaime-games). A turn-based artillery game in low-poly 3D
+  with fog of war, for 2 to 6 sides, people or AI. Concept and six-phase plan:
+  [Attrition: vision and plan](https://claude.ai/artifact/YD92Q1KssnJ95cDUd4uXLT).
+  Phases 0 and 1 are a static Vite game (terrain, the arc, craters); the
+  room arrives in phase 2. Waits on nothing.
 
-The state of the work across the three repos is on the Trello board
-[jaime.stream](https://trello.com/b/SaSDl0es/jaimestream) (private): one card
-per workstream or task, labelled by repo. This page stays the source of
-truth for goals and decisions.
+### 4. Reach
+
+- **LinkedIn articles**, one per research line or milestone, with a short
+  demo or video each, written from the notes. They wait on the initiative
+  pages of workstream 1, which they link to.
+- **Later, roles to discuss:** a Telegram bot, a YouTube channel and a
+  Patreon page.
+
+## Where concepts live
+
+Concepts (games, research lines, features) are drafted as Claude Docs, where
+comments and suggestions are easy. Once a concept is settled enough to build
+from, its text moves into the repo that will build it, and the repo copy is
+the one that counts:
+
+- **Game concepts:** `jaime-games/concepts/<id>/README.md`. Not under
+  `games/`, where every folder must be a playable game with a `game.json`.
+  When the game starts, its manifest links back to the concept.
+- **Research concepts:** the topic's plan, `jaime/research/<topic>/README.md`.
+- **Site features:** `jaime/docs/03-knowledge/`.
 
 ## Open questions
 
-1. The boterie experiments (LoRAs, images, video, audio): shown on the site
-   as galleries and write-ups, or only mentioned?
-2. `@jah` chat and the Composition Room: open to visitors, or sign-in only
-   with the showcase describing them?
+1. What exactly goes on an initiative's hero card, and how many cards the
+   homepage shows.
+2. The roles of LinkedIn, Telegram, YouTube and Patreon (to discuss before
+   any of them is set up).
 
-## Decisions
+## Tracking
 
-| Date | Decision |
-| --- | --- |
-| 2026-12-18 | Showcase with a mascot, not the hub world as home page. |
-| 2026-12-18 | Rebranding takes about 2 days; the rest of the PTO goes to games (more mini-games, or an overarching game). |
-| 2026-12-18 | Earlier roadmaps are moot and archived: jaime's `@jah` intelligence roadmap, jaime-games' games roadmap, boterie's unified roadmap, hub-world vision and studio plans. |
-| 2026-12-18 | One roadmap, here; the other repos point to it. |
-| 2026-12-18 | Same docs layout in every repo (`docs/index.md`). |
-| 2026-12-18 | Repos refer to each other through `refers_to/` submodules, full mesh, `update = none`. |
-| 2026-12-18 | The platformer is completely redesigned in jaime-games; the old one in boterie is phased out. Other games will follow. |
-| 2026-12-18 | Work across the three repos is tracked on the Trello board jaime.stream. |
-| 2026-12-19 | games.jaime.stream is in the rebranding's scope (it gets jaime's design system, copied by hand; jaime is the source). |
-| 2026-12-19 | Every game lives in jaime-games, `games/<id>/` with a manifest; its `catalog.json` is the one list, which jaime's homepage reads. jaime hosts no games, and its old game URLs get no redirects. |
-| 2026-12-19 | From boterie, Tia's Atelier (runner), Tia's Atelier Room and The Last Fare move to jaime-games; jah's platformer moves as v0.1, made playable on phones and kept as a bad example of sprites under 2D deformation (the redesign follows). pet-chase and the hub are no longer published. |
-| 2026-12-19 | Games' large files go to the R2 bucket `jaime-games-media`, by version; jaime-games deploys on push (Workers Builds). |
-| 2026-12-21 | boterie and jaime-games are public. |
+Work is tracked on the Trello board
+[jaime.stream](https://trello.com/b/SaSDl0es/jaimestream) (private), one card
+per workstream or task, labelled by repo. GPU sessions are logged in
+`boterie/studio/sessions/`. This page stays the source of truth for goals
+and decisions.
