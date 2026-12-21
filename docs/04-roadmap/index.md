@@ -65,7 +65,7 @@ not dumped from the research folders.
   and takes jah's as they arrive.
 - **Attrition** (jaime-games). A turn-based artillery game in low-poly 3D
   with fog of war, for 2 to 6 sides, people or AI. Concept and six-phase plan:
-  [Attrition: vision and plan](https://claude.ai/artifact/YD92Q1KssnJ95cDUd4uXLT).
+  `jaime-games/concepts/attrition/README.md`.
   Phases 0 and 1 are a static Vite game (terrain, the arc, craters); the
   room arrives in phase 2. Waits on nothing.
 
