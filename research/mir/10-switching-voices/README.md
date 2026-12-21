@@ -18,8 +18,8 @@ Gal Costa were singing.
 
 ## What we start from
 
-[Chapter 9](/notes/mir/9-voices) measures both voices: their range, vibrato, slides, ornaments, breaths and brightness. Those profiles tell us what
-has to change.
+[Chapter 9](/notes/mir/9-voices) profiles three voices, Fairuz, Gal Costa and Gilberto Gil, with only what it could test: their range, their
+vibrato, and for Gil his vowels. Those profiles tell us part of what has to change.
 
 We will also need to hear whether a switch worked, beyond our own ears. A neural network can compare voices: it turns a recording into a list of numbers, a
 **voice embedding**, and similar voices get similar lists. One tool for this is [Resemblyzer](https://github.com/resemble-ai/Resemblyzer). It was made

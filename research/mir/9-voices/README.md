@@ -9,7 +9,7 @@ coverImage: voice.png
 
 # How does a voice work?
 
-**This chapter is being written.** Lessons 1 to 5 are done. The rest is the plan, and will change as the lessons are built.
+**This chapter is being written.** Lessons 1 to 6 are done. The rest is the plan, and will change as the lessons are built.
 
 At the end of [chapter 6](/notes/mir/6-separation) we switched the music off and were left with Fairuz, alone. You can hear her whole song that way in
 [Voxscope's a cappella](/voxscope/a-cappella). In [chapter 7](/notes/mir/7-from-sound-to-notes) we gave a singer's notes to [Strudel](https://codeberg.org/uzu/strudel), and it didn't sound
@@ -310,7 +310,7 @@ measure it, that group plays a known sound into the singer's mouth while she sin
 ### What it means for Fairuz and Gal Costa
 
 The notes we measured in lesson 1 are A4 and E4 for Fairuz, A♯4 and E4 for Gal Costa. On the made-up “a”, A4 is where the tools started to drift.
-So their formants will be reported in lesson 8 only where the note is low enough, and with this warning.
+So their formants can be reported in lesson 6 only where the note is low enough, and with this warning.
 
 Gilberto Gil, a man, sings lower: his short one-syllable notes in Oslodum are between A3 and E4. On the six heard as an oral “a”, the two tools
 agree, and put the first formant between 800 and 920 Hz, three or more times the note: well clear of the trap above. He is the first real singer
@@ -413,7 +413,7 @@ gap has no note and no formants to measure.
 ## Lesson 5: one voice out of many
 
 So far every recording had one singer. Many songs have more: a lead singer, and a chorus or backing singers behind. Gilberto Gil's Oslodum is
-one of them. This lesson is about pulling the lead singer away from the others, which the profiles in lesson 8 will need.
+one of them. This lesson is about pulling the lead singer away from the others, which the profiles in lesson 6 need.
 
 ### One “voice” part, many voices
 
@@ -516,39 +516,102 @@ So from here on, “Gil's voice” means model A's lead part, and we leave out 3
   is sounding (within 30 dB of its loud moments).
 - **The listening:** seven 8-second moments, each with five clips on the same volume scale, judged by ear.
 
-## The lessons still to come
+## Lesson 6: three voice profiles
 
-| # | Lesson | Taught with | What you will see and hear |
+A **voice profile** is a short list of numbers that describe one singer. Ours are built only from what lessons 1 to 5 tested, on recordings whose
+answer we knew. Anything we could not test is left out, not guessed. And each number is placed among VocalSet's 20 singers where we can, so it means
+something: *faster than most of them*, rather than a value on its own.
+
+The three singers, each on a note we measured:
+
+::stem-player
+---
+title: Fairuz, Gal Costa and Gilberto Gil
+credit: Fairuz, “Ya Sahir Al Aynayn”. Gal Costa, “Azul”, from Minha Voz (1982). Gilberto Gil, “Oslodum”, from The WIRED CD (2004), via the Free Music Archive, Sampling Plus 1.0 licence. All three voices separated from their music by us; Gil's also from a chorus.
+parts:
+  - { name: "Fairuz, E4", file: note-fairuz-trembles.mp3 }
+  - { name: "Gal Costa, E4", file: note-gal-trembles.mp3, on: false }
+  - { name: "Gilberto Gil, “a”", file: nasal-a.mp3, on: false }
+---
+::
+
+### Range
+
+![How much time each singer spends at each pitch](range.png)
+
+Each row shows how much of the song the singer spends at each pitch, from the pitch tracker of lesson 1. The line under it holds 90% of that time,
+and the circle is the middle.
+
+| | Low | Middle | High |
 | --- | --- | --- | --- |
-| 1 | **The source** | VocalSet, one held note | Done, above |
-| 2 | **The filter** | VocalSet, one singer on five vowels, same note | Done, above |
-| 3 | **Same vowel, different singers** | VocalSet, a woman and a man on "a" | Done, above |
-| 4 | **Consonants** | A children's song, one phrase | Done, above |
-| 5 | **One voice out of many** | Gilberto Gil and a chorus | Done, above |
-| 6 | **The performance** | A children's song, and VocalSet | The written note against the sung pitch: slides, vibrato, timing. Then the same note sung straight, with vibrato and breathy |
-| 7 | **How instruments imitate it** | | Which parts of a voice a piano, a saxophone or a vocoder keeps |
-| 8 | **Three real singers** | Fairuz, Gal Costa and Gilberto Gil | Each lesson's measurement, run on all three |
+| Fairuz | B3 | F♯4 | A♯4 |
+| Gal Costa | C♯4 | F♯4 | C5 |
+| Gilberto Gil | D3 | A3 | E4 |
 
-### Lesson 8: three voice profiles
+- **Fairuz and Gal Costa sit in the same place:** both have their middle on F♯4. Gal Costa goes higher, Fairuz a little lower.
+- **Gil sings about 8 semitones lower,** with his middle on A3. That is why lesson 3 could measure his vowels and not theirs.
+- **No octave mistakes:** a tracker that slips an octave jumps by about 12 semitones from one moment to the next. There are no such jumps in the
+  three tracks.
 
-Every measurement from lessons 1 to 6 is first tested where we know the answer. VocalSet tells us which notes have vibrato, so a vibrato measurement has
-to tell those apart from the straight ones. Only then is it run on Fairuz, Gal Costa and Gilberto Gil, with a moment from each song where you can hear it.
+This is the range of one song each, not of the singer: a song uses only part of what a voice can do.
 
-VocalSet's 20 singers also give each number a scale: *faster vibrato than most of them*, for example, instead of a typical value quoted from memory.
+### Vibrato
 
-| Feature | What it says | Can we trust it on these recordings? |
+Lesson 1 measured vibrato on held notes: how fast the pitch trembles, and how far it moves from the middle. Here we keep only the held notes that we
+heard as a single syllable (lesson 1), and place them among VocalSet's singers, each shown by the middle of their own vibrato notes:
+
+![Vibrato on the notes heard as one syllable, among VocalSet's singers](vibrato.png)
+
+| | Note | How fast | How wide | Among VocalSet's 20 singers |
+| --- | --- | --- | --- | --- |
+| Fairuz | E4 | 6.1 a second | 0.60 semitones | faster than 18, wider than 5 |
+| Gal Costa | F4 | 5.8 a second | 0.47 semitones | faster than 16, wider than 2 |
+| Gal Costa | E4 | 6.0 a second | 0.63 semitones | faster than 18, wider than 7 |
+| Gilberto Gil | | | | no held note of one syllable to measure |
+
+- **Both women's vibrato is faster and narrower than most of VocalSet's.** VocalSet's singers are trained, and were asked to sing vibrato as an
+  exercise; a popular singer's vibrato in a song may simply be a different thing.
+- **It rests on one note for Fairuz and two for Gal Costa.** Each sang one more held note, steady: Fairuz's A4 moves only 0.07 semitones, Gal Costa's
+  A♯4 0.25. That is all the long, one-syllable notes the two songs gave us.
+- **Gil has none.** His held notes all ran across syllables (lesson 5), and his shorter notes are too short to measure how fast a vibrato goes.
+
+### Formants
+
+Only Gil's can be measured: the two women sing too high (lesson 3). We keep his six notes heard as an oral “a”, and leave out the nasal “ã”
+(lesson 2). For a scale, VocalSet's men singing “a” on C4: 10 of the 11 men hold a C4, and both tools agree on 7 of them:
+
+![Gil's “a” among VocalSet's men](gil-formants.png)
+
+| | F1 (Hz) | F2 (Hz) |
 | --- | --- | --- |
-| Range | How high or low they sing, and where they mostly stay | Yes, after checking for octave mistakes |
-| Vibrato | How fast and how wide long notes tremble | Yes, if they hold enough long notes |
-| Slides | How they get from note to note | Mostly: it depends on how we define a slide |
-| Ornaments | How many turns they add | Mostly |
-| Phrases and breaths | How long they sing before breathing | Mostly: echo blurs where a phrase ends |
-| Brightness | Bright or dark | Weakly: the studio and the separation change it too |
-| Breathiness | Clear or airy | Weakly: echo and leftover music sound like air |
-| Formants | The shape of the vowels | For Gil, on his oral vowels. Not for the two women, whose notes are too high (lesson 3), and not on nasal vowels (lesson 2) |
+| Gilberto Gil, 6 notes | 796 to 921 | 1,289 to 1,399 |
+| VocalSet's men, 7 singers | 543 to 797 | 1,017 to 1,050 |
 
-Gal Costa's voice sounds much clearer than Fairuz's, which has more echo. Comparing them tells us something about the singers, and something about what a
-recording hides. Gil adds a man's voice in the same language as Gal Costa, and the only one of the three that had to be separated from a chorus first.
+Gil's “a” is apart from all of them: a higher F1, and an F2 about 250 Hz higher. We can't say why from these numbers. His “a” is a Portuguese “a” in
+a song, theirs a vowel sung as an exercise; his notes are A3 to E4, theirs C4; and his voice went through two separations. Any of these could move a
+formant.
+
+### The profiles
+
+| | Fairuz | Gal Costa | Gilberto Gil |
+| --- | --- | --- | --- |
+| Range in the song | B3 to A♯4, middle F♯4 | C♯4 to C5, middle F♯4 | D3 to E4, middle A3 |
+| Vibrato | faster and narrower than most trained singers (1 note) | the same (2 notes) | not measurable |
+| Formants | not measurable: too high | not measurable: too high | “a” more open and further forward than VocalSet's men |
+
+**What is not in them.** The plan also had slides between notes, ornaments, phrases and breathing, brightness and breathiness. None of them has a
+method we tested on a known answer, so none of them is here. The profiles are short because the rule is strict: a number goes in only if we know
+when it can be trusted.
+
+### How we measured it
+
+- **Range:** pYIN on each separated voice, all through the song: 227 seconds with a pitch for Fairuz, 152 for Gal Costa, 99 for Gil, leaving out
+  3:00 to 3:45 of Oslodum, where the chorus is mixed in (lesson 5). Low and high are the 5th and 95th percentiles.
+- **Vibrato:** lesson 1's held-note finder and vibrato measure, on the notes listed as one syllable in our listening notes. VocalSet's singers: the
+  median of each singer's notes labelled vibrato, from the same test as lesson 1.
+- **Formants:** Praat with a ceiling of 5,000 Hz, as for every man in this chapter, kept only where linear prediction agrees within 10%.
+
+## Still to come
 
 ### The end: building a voice
 
@@ -567,7 +630,7 @@ What fails is reported as a failure.
 
 ## What comes next
 
-[Chapter 10](/notes/mir/10-switching-voices) takes the two profiles, and tries to switch one voice for the other.
+[Chapter 10](/notes/mir/10-switching-voices) takes these profiles, and tries to switch one voice for another.
 
 ## Do it yourself
 
@@ -593,6 +656,7 @@ for m in mel_band_roformer_karaoke_aufr33_viperx_sdr_10.1956.ckpt UVR_MDXNET_KAR
     --model_file_dir research/mir/listen/9-voices/lead/models --output_dir research/mir/listen/9-voices/lead/${m%%.*} --output_format WAV
 done
 uv run research/mir/9-voices/lesson5.py
+uv run research/mir/9-voices/lesson6.py            # lesson 6: the three profiles
 ```
 
 ## References

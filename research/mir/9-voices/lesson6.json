@@ -1,0 +1,285 @@
+{
+ "range": {
+  "Fairuz": {
+   "low": "B3",
+   "middle": "F#4",
+   "high": "A#4",
+   "low_midi": 58.79,
+   "middle_midi": 65.59,
+   "high_midi": 70.19,
+   "seconds_with_pitch": 227,
+   "octave_jumps": 0
+  },
+  "Gal Costa": {
+   "low": "C#4",
+   "middle": "F#4",
+   "high": "C5",
+   "low_midi": 61.49,
+   "middle_midi": 65.69,
+   "high_midi": 71.79,
+   "seconds_with_pitch": 152,
+   "octave_jumps": 0
+  },
+  "Gilberto Gil": {
+   "low": "D3",
+   "middle": "A3",
+   "high": "E4",
+   "low_midi": 50.14,
+   "middle_midi": 57.19,
+   "high_midi": 63.69,
+   "seconds_with_pitch": 99,
+   "octave_jumps": 0
+  }
+ },
+ "vibrato": {
+  "Fairuz": [
+   {
+    "at": "3:43.2",
+    "note": "E4",
+    "heard": "trembles",
+    "rate_hz": 6.12,
+    "depth_semitones": 0.6,
+    "seconds": 1.09
+   },
+   {
+    "at": "4:27.0",
+    "note": "A4",
+    "heard": "steady",
+    "rate_hz": null,
+    "depth_semitones": 0.07,
+    "seconds": 0.86
+   }
+  ],
+  "Gal Costa": [
+   {
+    "at": "0:35.7",
+    "note": "F4",
+    "heard": "trembles",
+    "rate_hz": 5.78,
+    "depth_semitones": 0.47,
+    "seconds": 0.84
+   },
+   {
+    "at": "2:08.1",
+    "note": "E4",
+    "heard": "trembles",
+    "rate_hz": 5.97,
+    "depth_semitones": 0.63,
+    "seconds": 0.85
+   },
+   {
+    "at": "0:48.1",
+    "note": "A#4",
+    "heard": "steady",
+    "rate_hz": null,
+    "depth_semitones": 0.25,
+    "seconds": 1.12
+   }
+  ]
+ },
+ "vocalset_vibrato": {
+  "female1": {
+   "rate_hz": 5.93,
+   "depth_semitones": 1.0,
+   "notes": 65
+  },
+  "female2": {
+   "rate_hz": 5.19,
+   "depth_semitones": 0.88,
+   "notes": 91
+  },
+  "female3": {
+   "rate_hz": 4.94,
+   "depth_semitones": 0.71,
+   "notes": 76
+  },
+  "female4": {
+   "rate_hz": 6.14,
+   "depth_semitones": 0.67,
+   "notes": 57
+  },
+  "female5": {
+   "rate_hz": 5.68,
+   "depth_semitones": 1.03,
+   "notes": 73
+  },
+  "female6": {
+   "rate_hz": 5.82,
+   "depth_semitones": 0.62,
+   "notes": 81
+  },
+  "female7": {
+   "rate_hz": 5.0,
+   "depth_semitones": 0.74,
+   "notes": 70
+  },
+  "female8": {
+   "rate_hz": 5.78,
+   "depth_semitones": 0.69,
+   "notes": 78
+  },
+  "female9": {
+   "rate_hz": 5.36,
+   "depth_semitones": 0.98,
+   "notes": 64
+  },
+  "male1": {
+   "rate_hz": 4.94,
+   "depth_semitones": 0.85,
+   "notes": 46
+  },
+  "male10": {
+   "rate_hz": 5.24,
+   "depth_semitones": 0.92,
+   "notes": 21
+  },
+  "male11": {
+   "rate_hz": 5.4,
+   "depth_semitones": 0.73,
+   "notes": 57
+  },
+  "male2": {
+   "rate_hz": 4.96,
+   "depth_semitones": 0.61,
+   "notes": 50
+  },
+  "male3": {
+   "rate_hz": 5.76,
+   "depth_semitones": 0.55,
+   "notes": 71
+  },
+  "male4": {
+   "rate_hz": 5.28,
+   "depth_semitones": 0.76,
+   "notes": 49
+  },
+  "male5": {
+   "rate_hz": 4.97,
+   "depth_semitones": 0.46,
+   "notes": 70
+  },
+  "male6": {
+   "rate_hz": 6.41,
+   "depth_semitones": 0.56,
+   "notes": 70
+  },
+  "male7": {
+   "rate_hz": 5.49,
+   "depth_semitones": 0.94,
+   "notes": 63
+  },
+  "male8": {
+   "rate_hz": 5.53,
+   "depth_semitones": 0.48,
+   "notes": 83
+  },
+  "male9": {
+   "rate_hz": 5.07,
+   "depth_semitones": 0.34,
+   "notes": 76
+  }
+ },
+ "gil_formants": {
+  "gil": [
+   {
+    "row": "S1",
+    "note": "B3",
+    "praat": [
+     837,
+     1298
+    ]
+   },
+   {
+    "row": "S4",
+    "note": "B3",
+    "praat": [
+     838,
+     1289
+    ]
+   },
+   {
+    "row": "S8",
+    "note": "E4",
+    "praat": [
+     921,
+     1295
+    ]
+   },
+   {
+    "row": "S10",
+    "note": "B3",
+    "praat": [
+     825,
+     1399
+    ]
+   },
+   {
+    "row": "S11",
+    "note": "B3",
+    "praat": [
+     916,
+     1365
+    ]
+   },
+   {
+    "row": "S14",
+    "note": "B3",
+    "praat": [
+     796,
+     1304
+    ]
+   }
+  ],
+  "vocalset_men_c4": [
+   {
+    "singer": "male1",
+    "praat": [
+     797,
+     1029
+    ]
+   },
+   {
+    "singer": "male10",
+    "praat": [
+     636,
+     1027
+    ]
+   },
+   {
+    "singer": "male11",
+    "praat": [
+     769,
+     1045
+    ]
+   },
+   {
+    "singer": "male5",
+    "praat": [
+     609,
+     1017
+    ]
+   },
+   {
+    "singer": "male7",
+    "praat": [
+     653,
+     1043
+    ]
+   },
+   {
+    "singer": "male8",
+    "praat": [
+     543,
+     1044
+    ]
+   },
+   {
+    "singer": "male9",
+    "praat": [
+     765,
+     1050
+    ]
+   }
+  ]
+ }
+}
