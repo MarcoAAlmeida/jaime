@@ -9,7 +9,7 @@ coverImage: voice.png
 
 # How does a voice work?
 
-**This chapter is a plan.** It has the basics, and the lessons we will build.
+**This chapter is being written.** Lesson 1 is done. The rest is the plan, and will change as the lessons are built.
 
 At the end of [chapter 6](/notes/mir/6-separation) we switched the music off and were left with Fairuz, alone. You can hear her whole song that way in
 [Voxscope's a cappella](/voxscope/a-cappella). In [chapter 7](/notes/mir/7-from-sound-to-notes) we gave a singer's notes to Strudel, and it didn't sound
@@ -44,11 +44,70 @@ So the lessons use two collections of English and vowel recordings, where every 
 | [VocalSet](https://zenodo.org/records/1442513) | 20 trained singers, 11 men and 9 women, singing the five vowels in 17 techniques, such as vibrato, straight and breathy. Every file says who sings, which vowel and which technique | CC BY 4.0 |
 | [Children's Song Dataset](https://zenodo.org/records/4916302) | 50 English children's songs by one singer, each in two keys, with the written notes and the timing of every syllable | CC BY-NC-SA 4.0 |
 
-## The lessons
+## Lesson 1: the source
+
+Five held notes. The first is a trained singer from VocalSet, singing "a" without vibrato. Then a steady note and a trembling one from each of our
+singers. Play them one at a time with **Solo**:
+
+::stem-player
+---
+title: Five held notes
+credit: VocalSet, singer f3 (CC BY 4.0). Fairuz, “Ya Sahir Al Aynayn”. Gal Costa, “Azul”, from Minha Voz (1982).
+parts:
+  - { name: "VocalSet, straight", file: note-vocalset.mp3 }
+  - { name: "Fairuz, steady", file: note-fairuz-steady.mp3, on: false }
+  - { name: "Fairuz, trembles", file: note-fairuz-trembles.mp3, on: false }
+  - { name: "Gal Costa, steady", file: note-gal-steady.mp3, on: false }
+  - { name: "Gal Costa, trembles", file: note-gal-trembles.mp3, on: false }
+---
+::
+
+### A note is a stack
+
+![The VocalSet note as a wave, and as the harmonics it is made of](source.png)
+
+The vocal folds open and close 265 times a second, so the wave repeats every 3.8 milliseconds. That sets the note: C4. But any shape that repeats is made of the note's
+frequency plus its multiples: 529 Hz, 794 Hz, and so on. The less it looks like a smooth wave, the more of them it has. These are the **harmonics**,
+numbered in the picture. Up to 8,000 Hz there is room for 30 of them, and 25 stand out.
+
+### Steady and trembling
+
+![The four notes from the songs, as spectrograms](notes.png)
+
+Each line is one harmonic. On the trembling notes they wave together, because each harmonic follows the note.
+
+| Note | Pitch | Harmonics that stand out, up to 8,000 Hz | By ear |
+| --- | --- | --- | --- |
+| Fairuz, steady | A4, 442 Hz | 18 of 18 | steady |
+| Fairuz, trembles | E4, 335 Hz | 5 of 23 | trembles |
+| Gal Costa, steady | A♯4, 463 Hz | 17 of 17 | steady |
+| Gal Costa, trembles | E4, 330 Hz | 9 of 24 | trembles |
+
+Two things to notice:
+
+1. **The higher a harmonic, the more it moves.** The 4th harmonic is four times the note, so when the note moves, it should move four times as far. On the
+   trembling notes it moves 47 Hz, against 14 Hz for Fairuz's 1st harmonic and 19 Hz for Gal Costa's: 3.4 and 2.5 times as far. That is why the top of
+   Gal Costa's steady note waves in the picture, although we hear it as steady: a small wobble, multiplied.
+2. **The steady notes keep every harmonic, the trembling ones far fewer.** We checked that this is not our measurement: on a made-up voice with vibrato, it
+   finds all 25 harmonics. With two notes of each, we can't say yet whether it is about vibrato, or about these two moments of these two songs.
+
+### How we measured it
+
+- **Held notes** are found by `held.py`: at least 0.8 seconds on one note, once the vibrato is smoothed away, and split where the sound changes as it
+  does at a consonant. We then listened to each one, and kept only notes heard as one syllable. Of the eight we checked, three crossed from one syllable into
+  the next.
+- **Steady or trembling** was measured too: a note counts as trembling when it moves at least 0.45 semitones from its middle. That threshold comes from
+  VocalSet, where the singers say which notes have vibrato: tried on five singers it had not seen, it got 91% of the steady notes and 84% of the trembling
+  ones right. On our four notes, it agrees with our ears.
+- **A harmonic stands out** when it is at least 10 decibels louder than the level halfway to its neighbours. We measure it in windows six cycles of the note
+  long: longer windows blur a moving harmonic, and on the made-up voice a 93 ms window found only 15 of its 25 harmonics.
+- **How far a harmonic moves** is the spread (standard deviation) of its frequency over the note.
+
+## The lessons still to come
 
 | # | Lesson | Taught with | What you will see and hear |
 | --- | --- | --- | --- |
-| 1 | **The source** | VocalSet, one held note | Its harmonics, and why a note is a stack |
+| 1 | **The source** | VocalSet, one held note | Done, above |
 | 2 | **The filter** | VocalSet, one singer on five vowels, same note | The note stays, the formants move |
 | 3 | **Same vowel, different singers** | VocalSet, a woman and a man on "a" | Why a high voice is harder to read: its harmonics are far apart, and a formant can fall between them |
 | 4 | **Consonants** | A children's song, one phrase | The noise inside each syllable, where there are no harmonics |
@@ -96,6 +155,26 @@ What fails is reported as a failure.
 
 [Chapter 10](/notes/mir/10-switching-voices) takes the two profiles, and tries to switch one voice for the other.
 
+## Do it yourself
+
+From the root of [our repository](https://github.com/MarcoAAlmeida/jaime), after separating both songs as in [chapter 6](/notes/mir/6-separation),
+and with [VocalSet](https://zenodo.org/records/1442513) and the [Children's Song Dataset](https://zenodo.org/records/4916302) unpacked in
+`research/mir/audio/datasets/`:
+
+```bash
+uv run research/mir/9-voices/held.py test          # the held-note finder, on a made-up voice
+uv run research/mir/9-voices/vibrato_test.py       # steady or trembling, against VocalSet's labels
+uv run research/mir/9-voices/csd_test.py           # held notes and syllables, against the children's songs
+uv run research/mir/9-voices/lesson1.py            # lesson 1: the clips, the figures and the numbers
+```
+
 ## References
 
 1. University of New South Wales, [Voice Acoustics: an introduction](https://newt.phys.unsw.edu.au/jw/voice.html).
+
+### Data and libraries
+
+- **VocalSet**, J. Wilkins, P. Seetharaman, A. Wahl, B. Pardo, [zenodo.org/records/1442513](https://zenodo.org/records/1442513). CC BY 4.0.
+- **Children's Song Dataset**, S. Choi, W. Kim, S. Park, S. Yong, J. Nam, [zenodo.org/records/4916302](https://zenodo.org/records/4916302). CC BY-NC-SA 4.0.
+- **librosa** 1.1.0, B. McFee and others, [doi.org/10.5281/zenodo.25199889](https://doi.org/10.5281/zenodo.25199889). Pitch, with pYIN. ISC licence.
+- **Demucs** 4.1.0, [github.com/adefossez/demucs](https://github.com/adefossez/demucs). Separated the voices.
