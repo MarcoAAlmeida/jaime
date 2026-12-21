@@ -185,6 +185,45 @@ Praat has to be told how high to look: a ceiling. A longer vocal tract has lower
 gives 5,000 Hz for an average man, and warns: *"If you choose a too high ceiling, you may end up with too few formants in the low frequency region"* [2].
 With a lower ceiling, the two tools do agree on “o”. We kept the manual's value, rather than choose the setting that gives the answer we expect.
 
+### When the nose joins in
+
+Everything above assumes the air leaves through the mouth. Brazilian Portuguese has vowels where part of it leaves through the nose: the nasal
+vowels, such as the “ã” of *maçã* or *irmã*, which foreigners find so hard to say. Phoneticians write it with a different symbol, [ɐ̃], as in
+*limão*, [liˈmɐ̃w̃] [5].
+
+Here is one, sung by Gilberto Gil in his song Oslodum, next to an ordinary “a” from the same song. (Gil's voice was separated from the music and
+from a chorus behind him; a later lesson shows how.)
+
+::stem-player
+---
+title: Gil's “a” and “ã”
+credit: Gilberto Gil, “Oslodum”, from The WIRED CD (2004), via the Free Music Archive. Sampling Plus 1.0 licence. Changed - his voice separated from the music and the chorus.
+parts:
+  - { name: "“a”", file: nasal-a.mp3 }
+  - { name: "“ã”", file: nasal-an.mp3, on: false }
+---
+::
+
+For a nasal vowel the soft palate, at the back of the roof of the mouth, drops and opens the way into the nose. The filter now has two branches:
+the mouth, and the nose. The nose has resonances of its own, and the space inside it also **absorbs** some frequencies instead of passing them on.
+A page from the University of Washington's phonetics lab gives typical values: nose resonances *"around 400, 1200, 2000 Hz"*, and
+*"anti-resonances around 680 and 2040 Hz"*. It adds that the extra absorption leaves *"formants (particularly F1) with wider bandwidths and less
+energy"* [6].
+
+![Gil's harmonics in the “a” and the “ã”](nasal.png)
+
+The bars are the harmonics of each note, measured as in lesson 1: how far each one is below the loudest. In the “a”, the loudest harmonics are
+at 736 and 982 Hz: that is the mouth's first formant (the grey band). In the “ã”, the harmonics in the same band are 19 to 26 dB weaker, and the
+loudest one is the note itself, at 221 Hz.
+
+Both tools give the “a” a first formant of 835 Hz, as expected. For the “ã” they agree too, on **310 Hz**, the number we would expect from a
+“u”. Both tools assume the filter only has resonances; neither can represent a frequency being absorbed. So they read the pile-up of sound at
+the bottom as the first formant.
+
+What we can't tell from one note: how much of the change is the nose, and how much is the tongue sitting differently for [ɐ̃]. A softer,
+less forceful note also loses its upper harmonics, and we can't rule that out either. What we can say: on a nasal vowel, a formant number
+from these tools is not to be trusted, even when two of them agree.
+
 ### How we checked the tools
 
 - **On made-up vowels first.** We made a buzz and passed it through five resonances that we set ourselves, so we knew the right answer. On C3 and C4,
@@ -433,6 +472,7 @@ uv run research/mir/9-voices/lesson1.py            # lesson 1: the clips, the fi
 uv run research/mir/9-voices/formants.py test      # lesson 2: three ways to find formants, on made-up vowels
 uv run research/mir/9-voices/lesson2.py            # lesson 2: the clips, the figures and the numbers
 uv run research/mir/9-voices/lesson3.py            # lesson 3: made-up vowels from low to high, and VocalSet's women
+uv run research/mir/9-voices/nasal.py              # lesson 2: Gil's “a” and “ã” (needs his voice separated, as in the later lesson)
 uv run research/mir/9-voices/consonants.py         # lesson 4: the sound before every syllable of the 50 songs
 uv run research/mir/9-voices/lesson4.py            # lesson 4: the clips, the figure, and the four questions tested
 ```
@@ -443,9 +483,12 @@ uv run research/mir/9-voices/lesson4.py            # lesson 4: the clips, the fi
 2. P. Boersma, D. Weenink, Praat manual, [Sound: To Formant (burg)...](https://www.fon.hum.uva.nl/praat/manual/Sound__To_Formant__burg____.html).
 3. Y. Jadoul, B. Thompson, B. de Boer, [Introducing Parselmouth: A Python interface to Praat](https://doi.org/10.1016/j.wocn.2018.07.001), Journal of Phonetics 71, 2018.
 4. J. Wolfe, University of New South Wales, [Vocal resonance, resonance tuning and vowel changes (especially for sopranos)](https://newt.phys.unsw.edu.au/jw/soprane.html). Describes the study by E. Joliveau, J. Smith and J. Wolfe, Nature 427, 116 (2004).
+5. Wikipedia, [Portuguese phonology](https://en.wikipedia.org/wiki/Portuguese_phonology).
+6. UW Phonetics/Sociolinguistics Lab Wiki, [Nasals & Laterals](https://depts.washington.edu/phonlab/resources/nasals-laterals.pdf), University of Washington, 2015.
 
 ### Data and libraries
 
+- **Oslodum**, Gilberto Gil, from The WIRED CD: Rip. Sample. Mash. Share. (2004), [freemusicarchive.org](https://freemusicarchive.org/music/Gilberto_Gil/The_WIRED_CD_Rip_Sample_Mash_Share/Oslodum/). [Sampling Plus 1.0](https://creativecommons.org/licenses/sampling+/1.0/). We separated his voice from the music and from the chorus.
 - **VocalSet**, J. Wilkins, P. Seetharaman, A. Wahl, B. Pardo, [zenodo.org/records/1442513](https://zenodo.org/records/1442513). CC BY 4.0.
 - **Children's Song Dataset**, S. Choi, W. Kim, S. Park, S. Yong, J. Nam, [zenodo.org/records/4916302](https://zenodo.org/records/4916302). CC BY-NC-SA 4.0.
 - **[librosa](https://github.com/librosa/librosa)** 1.1.0, B. McFee and others, [doi.org/10.5281/zenodo.25199889](https://doi.org/10.5281/zenodo.25199889). Pitch, with pYIN. ISC licence.
