@@ -1,0 +1,17 @@
+{
+  "made": {
+    "jah-q1-test-1": 54,
+    "jah-sheets-1": 120,
+    "jah-sheets-2": 108,
+    "jah-compare-lora": 64,
+    "jah-compare-editor": 60,
+    "jah-back34-1": 48
+  },
+  "made_total": 454,
+  "cost_usd": {
+    "test": 0.33,
+    "sheets": 1.19,
+    "compare": 0.5,
+    "back34": 0.11
+  }
+}

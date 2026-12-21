@@ -141,8 +141,91 @@ def one_jah():
     batches = ["jah-master-1", "jah-master-fix-1", "jah-sheet-1", "jah-sheet-2", "jah-sheet-2-fatigues",
                "jah-sheet-3-eyes", "jah-sheet-3-fatigues", "jah-mascot-1"]
     counts, total = made(batches)
-    kept = len(list((JAH / "picks").glob("*.png")))
+    kept = 35  # picks/ at the end of 2026-12-18; it has grown since (chapter 2)
     numbers = {"made": counts, "made_total": total, "kept": kept, "cost_usd": 0.57}  # cost: balance 20.07 -> 19.50, session 2026-12-18 #1
+    (here / "numbers.json").write_text(json.dumps(numbers, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps(numbers))
+
+
+# --- chapters 2-4 -------------------------------------------------------------------------------
+
+def strip(files, height=300, gap=6):
+    """Pictures in one row, same height, on white."""
+    ims = [Image.open(f).convert("RGB") for f in files]
+    ims = [i.resize((round(i.width * height / i.height), height), Image.LANCZOS) for i in ims]
+    row = Image.new("RGB", (sum(i.width for i in ims) + gap * (len(ims) - 1), height), "white")
+    x = 0
+    for i in ims:
+        row.paste(i, (x, 0))
+        x += i.width + gap
+    return row
+
+
+def grid(files, cols, cell=200, gap=4):
+    ims = [Image.open(f).convert("RGB") for f in files]
+    ims = [i.resize((cell, round(i.height * cell / i.width)), Image.LANCZOS) for i in ims]
+    h = max(i.height for i in ims)
+    rows = -(-len(ims) // cols)
+    sheet = Image.new("RGB", (cols * (cell + gap) - gap, rows * (h + gap) - gap), "white")
+    for n, i in enumerate(ims):
+        sheet.paste(i, ((n % cols) * (cell + gap), (n // cols) * (h + gap)))
+    return fit(sheet)
+
+
+def batch(name, concept, model="*"):
+    return sorted((OUT / name).glob(f"{model}/{concept}/*.png"))
+
+
+def dataset():
+    here = HERE / "2-dataset"
+    picks = sorted(p for p in (JAH / "picks").glob("*.png") if p.stem not in ("expressions", "turnaround"))
+    save(grid(picks, 10, 140), here / "dataset.webp")
+    save(fit(strip([JAH / "picks" / f"face-{n}.png" for n in ("laugh", "surprised", "sulky", "sleepy")])), here / "faces.webp")
+    save(labelled([("Round 1:\n\"three-quarter\nback view\"", strip(batch("jah-dataset-1", "view-back34")[:4])),
+                   ("Round 2:\nsays where\nhe looks", strip([JAH / "picks" / f"{n}.png" for n in
+                                                              ("gi-pose-walk", "nerd-pose-stance", "gi-view-side", "nerd-pose-roar")]))]),
+         here / "gaze.webp")
+    counts, total = made(["jah-dataset-1", "jah-dataset-2", "jah-faces-1"])
+    numbers = {"made": counts, "made_total": total, "pictures": len(picks), "training_images": 2 * len(picks),
+               "cost_usd_rounds_1_2": 0.38}  # balance 19.50 -> 19.12, session 2026-12-20 #1; faces ran on the training pod
+    (here / "numbers.json").write_text(json.dumps(numbers, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps(numbers))
+
+
+def training():
+    here = HERE / "3-training"
+    samples = sorted((OUT / "lora-jah-q1/out/samples").glob("*.jpg"), key=lambda f: f.name.split("__")[1])
+    rows = [(f"Step {s}", strip([f for f in samples if int(f.name.split("__")[1].split("_")[0]) == s], 400))
+            for s in (0, 1000, 2000, 3000)]
+    save(labelled(rows), here / "samples.webp")
+    numbers = {"base": "Qwen/Qwen-Image-2512", "trainer": "ostris/ai-toolkit 8aec173", "rank": 16, "lr": 1e-4,
+               "steps": 3000, "seconds_per_step": 3, "training_hours": 2.6, "training_images": 140,
+               "gpu": "A40 48 GB, USD 0.59/h", "cost_usd": 2.56}  # balance 19.06 -> 16.50, session 2026-12-21 #1
+    (here / "numbers.json").write_text(json.dumps(numbers, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps(numbers))
+
+
+def does_it_hold():
+    here = HERE / "4-does-it-hold"
+    rows = []
+    for concept, label in (("pose-run", "Run"), ("pose-roundhouse-kick", "Kick"), ("turn-back", "Back"),
+                           ("new-bicycle", "Bicycle\n(new scene)"), ("new-rain", "Rain\n(new scene)")):
+        rows.append((label, strip(batch("jah-compare-lora", concept) + batch("jah-compare-editor", concept), 340)))
+    save(labelled(rows), here / "compare.webp")
+    save(labelled([(f"Step {s}", strip(batch("jah-q1-test-1", "no-gaze-guitar", f"s{s}") + batch("jah-q1-test-1", "gi-kick", f"s{s}"), 360)) for s in (1000, 2000, 3000)]),
+         here / "checkpoints.webp")
+    save(labelled([("LoRA,\nasked to\nlook away", strip(batch("jah-q1-test-1", "gi-kick", "s3000") + batch("jah-q1-test-1", "reading-tree", "s3000"), 340)),
+                   ("Side views", strip(batch("jah-q1-test-1", "walk-left", "s3000") + batch("jah-q1-test-1", "nerd-laptop", "s3000"), 340))]),
+         here / "gaze.webp")
+    save(labelled([("LoRA", strip(batch("jah-sheets-1", "turn-jeans-back34")[:3], 360)),
+                   ("Editor, from\nthe back view", strip(batch("jah-back34-1", "back34-jeans-a")[:3], 360))]), here / "back34.webp")
+    save(fit(Image.open(JAH / "keep/sheet-turn-jeans.png")), here / "sheet-turn-jeans.webp")
+    save(fit(Image.open(JAH / "keep/sheet-faces.png")), here / "sheet-faces.webp")
+    save(fit(Image.open(JAH / "keep/sheet-poses-gi.png")), here / "sheet-poses-gi.webp")
+    save(fit(Image.open(JAH / "keep/sheet-outfits-lora.png")), here / "sheet-outfits.webp")
+    counts, total = made(["jah-q1-test-1", "jah-sheets-1", "jah-sheets-2", "jah-compare-lora", "jah-compare-editor", "jah-back34-1"])
+    numbers = {"made": counts, "made_total": total,
+               "cost_usd": {"test": 0.33, "sheets": 1.19, "compare": 0.50, "back34": 0.11}}  # balances, session 2026-12-21 #1
     (here / "numbers.json").write_text(json.dumps(numbers, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(numbers))
 
@@ -151,3 +234,6 @@ if __name__ == "__main__":
     print(f"boterie: {BOTERIE}")
     introduction()
     one_jah()
+    dataset()
+    training()
+    does_it_hold()

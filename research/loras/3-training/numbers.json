@@ -1,0 +1,12 @@
+{
+  "base": "Qwen/Qwen-Image-2512",
+  "trainer": "ostris/ai-toolkit 8aec173",
+  "rank": 16,
+  "lr": 0.0001,
+  "steps": 3000,
+  "seconds_per_step": 3,
+  "training_hours": 2.6,
+  "training_images": 140,
+  "gpu": "A40 48 GB, USD 0.59/h",
+  "cost_usd": 2.56
+}

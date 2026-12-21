@@ -1,0 +1,11 @@
+{
+  "made": {
+    "jah-dataset-1": 64,
+    "jah-dataset-2": 72,
+    "jah-faces-1": 16
+  },
+  "made_total": 152,
+  "pictures": 70,
+  "training_images": 140,
+  "cost_usd_rounds_1_2": 0.38
+}

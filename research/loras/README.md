@@ -26,6 +26,9 @@ Everything to make is listed, with an id each, in boterie's
 `studio/characters/jah/animations.md`: the outfits, the sheets, the
 illustrations and 118 animations with their key poses.
 
+Chapters 5 to 7 are on hold (2026-12-21): after chapter 4 we stopped
+training LoRAs. The LoRA is kept with these notes in case a later use needs it.
+
 ## Key poses, then motion
 
 Tia Retrô, the atelier's character, was animated with one video clip per
@@ -41,9 +44,9 @@ close), and the video model only fills in between neighbouring key poses.
 | --- | --- | --- | --- | --- |
 |  | [What is a LoRA?](introduction/README.md) | How does a small add-on teach a model a character? | done earlier | published |
 | 1 | [Choosing one jah](1-one-jah/README.md) | How did one crop of old art become a consistent character? | done (USD 0.57) | published |
-| 2 | The dataset | What does the LoRA learn from: the missing side and back views, scenes, new outfits? How do captions keep jah apart from his clothes? A drawing LoRA (Qwen-Image) first. | about USD 1–2 | planned |
-| 3 | Training on a rented GPU | The settings, how long it takes and what it costs | about USD 3–4 | planned |
-| 4 | Does it still look like jah? | Sheets, illustrations and key poses, with and without the LoRA, same prompts and seeds | small | planned |
+| 2 | [The dataset](2-dataset/README.md) | What does the LoRA learn from: the missing side and back views, scenes, new outfits? How do captions keep jah apart from his clothes? | USD 0.38 | draft |
+| 3 | [Training on a rented GPU](3-training/README.md) | The settings, how long it takes and what it costs | USD 2.56 | draft |
+| 4 | [Does it still look like jah?](4-does-it-hold/README.md) | Sheets, illustrations and key poses, with and without the LoRA, same prompts and seeds | USD 2.13 | draft |
 | 5 | jah around the site | The character sheets and the illustrations, made with the LoRA | a few dollars | planned |
 | 6 | From LoRA to sprites | The platformer's frames: key poses, video in between, cut out, 128 px | about USD 5 | planned |
 | 7 | A fighter's moves | Every IKEMEN GO action, in a plain white gi: guards, hits, falls and the two supers (the roar beam, the mane blaze) | to estimate | planned |
