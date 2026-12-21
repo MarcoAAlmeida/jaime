@@ -1,13 +1,82 @@
 {
  "about": "Held notes found by held.py, judged by ear by the author on 2026-12-20 (listening page, round 2). 'measured' is what held.py said.",
  "notes": [
-  {"singer": "Fairuz", "at": "3:43.2", "note": "E4", "syllables": 1, "heard": "trembles", "measured": "trembles", "depth": 0.61},
-  {"singer": "Fairuz", "at": "4:27.0", "note": "A4", "syllables": 1, "heard": "steady", "measured": "steady", "depth": 0.08},
-  {"singer": "Fairuz", "at": "4:42.3", "note": "D4", "syllables": 2, "heard": null, "measured": "steady", "depth": 0.44, "remark": "two syllables, probably"},
-  {"singer": "Fairuz", "at": "2:27.8", "note": "A4", "syllables": 3, "heard": null, "measured": "steady", "depth": 0.22, "remark": "round 1: in the middle of 'ha-bi-bi'"},
-  {"singer": "Gal Costa", "at": "0:35.7", "note": "F4", "syllables": 1, "heard": "steady", "measured": "trembles", "depth": 0.47},
-  {"singer": "Gal Costa", "at": "2:08.1", "note": "E4", "syllables": 1, "heard": "trembles", "measured": "trembles", "depth": 0.63},
-  {"singer": "Gal Costa", "at": "2:52.8", "note": "F4", "syllables": 2, "heard": null, "measured": "steady", "depth": 0.16},
-  {"singer": "Gal Costa", "at": "0:48.1", "note": "A#4", "syllables": 1, "heard": null, "measured": "steady", "depth": 0.26, "remark": "round 1: a held note"}
+  {
+   "singer": "Fairuz",
+   "at": "3:43.2",
+   "note": "E4",
+   "syllables": 1,
+   "heard": "trembles",
+   "measured": "trembles",
+   "depth": 0.61
+  },
+  {
+   "singer": "Fairuz",
+   "at": "4:27.0",
+   "note": "A4",
+   "syllables": 1,
+   "heard": "steady",
+   "measured": "steady",
+   "depth": 0.08
+  },
+  {
+   "singer": "Fairuz",
+   "at": "4:42.3",
+   "note": "D4",
+   "syllables": 2,
+   "heard": null,
+   "measured": "steady",
+   "depth": 0.44,
+   "remark": "two syllables, probably"
+  },
+  {
+   "singer": "Fairuz",
+   "at": "2:27.8",
+   "note": "A4",
+   "syllables": 3,
+   "heard": null,
+   "measured": "steady",
+   "depth": 0.22,
+   "remark": "round 1: in the middle of 'ha-bi-bi'"
+  },
+  {
+   "singer": "Gal Costa",
+   "at": "0:35.7",
+   "note": "F4",
+   "syllables": 1,
+   "heard": "trembles",
+   "measured": "trembles",
+   "depth": 0.47,
+   "remark": "first heard as steady; on listening again, trembles"
+  },
+  {
+   "singer": "Gal Costa",
+   "at": "2:08.1",
+   "note": "E4",
+   "syllables": 1,
+   "heard": "trembles",
+   "measured": "trembles",
+   "depth": 0.63,
+   "remark": "confirmed on listening again"
+  },
+  {
+   "singer": "Gal Costa",
+   "at": "2:52.8",
+   "note": "F4",
+   "syllables": 2,
+   "heard": null,
+   "measured": "steady",
+   "depth": 0.16
+  },
+  {
+   "singer": "Gal Costa",
+   "at": "0:48.1",
+   "note": "A#4",
+   "syllables": 1,
+   "heard": null,
+   "measured": "steady",
+   "depth": 0.26,
+   "remark": "round 1: a held note"
+  }
  ]
 }
