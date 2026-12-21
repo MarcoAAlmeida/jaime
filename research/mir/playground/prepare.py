@@ -44,6 +44,14 @@ SONGS = {
         "voice": ["full/htdemucs/audio4/vocals.wav"],
         "music": [f"full/htdemucs/audio4/{part}.wav" for part in ("drums", "bass", "other")],
     },
+    "oslodum": {
+        "title": "Oslodum",
+        "credit": "Gilberto Gil, from The WIRED CD (2004). Sampling Plus 1.0 licence; voice and music separated by us",
+        "live": None,  # open licence: the whole song
+        "fmin": 65,  # a man's voice goes lower than the others
+        "voice": ["full/htdemucs/audio-7/vocals.wav"],
+        "music": [f"full/htdemucs/audio-7/{part}.wav" for part in ("drums", "bass", "other")],
+    },
 }
 HOP = 512
 
@@ -67,10 +75,10 @@ def passages(voice, sr, below=18, gap=5):
     return found
 
 
-def pitch(voice, sr):
+def pitch(voice, sr, fmin=130):
     """Semitones (MIDI numbers) over time, None where there is no clear pitch."""
     y = librosa.resample(voice, orig_sr=sr, target_sr=22050)
-    f0, voiced, _ = librosa.pyin(y, sr=22050, fmin=130, fmax=1050, frame_length=2048, hop_length=HOP)
+    f0, voiced, _ = librosa.pyin(y, sr=22050, fmin=fmin, fmax=1050, frame_length=2048, hop_length=HOP)
     loud = 20 * np.log10(librosa.feature.rms(y=y, frame_length=2048, hop_length=HOP)[0] + 1e-9)
     keep = voiced & (loud > np.percentile(loud, 95) - 30)
     return [round(float(m), 2) if k else None for m, k in zip(librosa.hz_to_midi(f0), keep)]
@@ -112,7 +120,7 @@ for name in sys.argv[1:] or SONGS:
     both /= max(1, np.abs(both).max())  # the parts can add up to more than full volume
     sf.write(OUT / f"{name}.flac", both, sr, subtype="PCM_16")
     mono = voice.mean(axis=1)
-    sung, midi = passages(mono, sr), pitch(mono, sr)
+    sung, midi = passages(mono, sr), pitch(mono, sr, song.get("fmin", 130))
     data = {"title": song["title"], "credit": song["credit"], "passages": sung, "step": HOP / 22050, "midi": midi}
     (OUT / f"{name}.json").write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
     publish(name, both, sr, song["live"], sung, midi, HOP / 22050)

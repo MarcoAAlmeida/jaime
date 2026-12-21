@@ -8,7 +8,7 @@ import type { Region } from 'wavesurfer.js/plugins/regions'
 // media element plays both, so they can't drift apart, and a slower speed
 // keeps the pitch. `src` plus .json has the sung passages and the pitch of
 // the voice, measured beforehand.
-const props = defineProps<{ src: string, credit: string, full?: boolean }>()
+const props = defineProps<{ src: string, credit: string, licence?: { label: string, to: string }, full?: boolean }>()
 
 interface Measured { passages: [number, number][], step: number, midi: (number | null)[] }
 interface Passage { id: string, label: string, start: number, end: number }
@@ -419,6 +419,9 @@ onBeforeUnmount(() => {
       </div>
       <p class="text-muted min-w-40 flex-1 text-sm" data-testid="voxscope-credit">
         {{ credit }}
+        <template v-if="licence">
+          Licence: <ULink :to="licence.to" target="_blank" class="text-(--accent-text) underline">{{ licence.label }}</ULink>.
+        </template>
       </p>
     </header>
 

@@ -16,6 +16,13 @@ test('a song loads with its sung passages, and the menu changes the song', async
   await expect(page).toHaveURL(/song=azul/)
   await expect(page.getByTestId('voxscope-credit')).toContainText('Gal Costa')
   await expect(page.getByTestId('voxscope-passage')).toHaveCount(1, { timeout: 30_000 })
+
+  // An openly licensed song names its licence, with a link.
+  await page.getByTestId('voxscope-song').selectOption('oslodum')
+  await expect(page.getByTestId('voxscope-credit')).toContainText('Gilberto Gil')
+  await expect(page.getByTestId('voxscope-credit').getByRole('link', { name: 'Sampling Plus 1.0' }))
+    .toHaveAttribute('href', 'https://creativecommons.org/licenses/sampling+/1.0/')
+  await expect(page.getByTestId('voxscope-play')).toBeEnabled({ timeout: 30_000 })
 })
 
 test('a phone held upright shows only the note to turn it', async ({ page }) => {

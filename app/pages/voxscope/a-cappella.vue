@@ -15,6 +15,12 @@ const SONGS = [
     title: 'Azul',
     credit: 'Written by Djavan, sung by Gal Costa, from Minha Voz (1982). 30 seconds, from 0:10 to 0:40.',
   },
+  {
+    id: 'oslodum',
+    title: 'Oslodum',
+    credit: 'Gilberto Gil, from The WIRED CD: Rip. Sample. Mash. Share. (2004), via the Free Music Archive. The whole song. Changed: voice and music separated.',
+    licence: { label: 'Sampling Plus 1.0', to: 'https://creativecommons.org/licenses/sampling+/1.0/' },
+  },
 ]
 
 const route = useRoute()
@@ -108,7 +114,7 @@ useSeoMeta({
         </header>
 
         <ClientOnly>
-          <VoxscopePlayer :key="song.id" :src="`/songs/${song.id}`" :credit="song.credit" :full="full" />
+          <VoxscopePlayer :key="song.id" :src="`/songs/${song.id}`" :credit="song.credit" :licence="song.licence" :full="full" />
         </ClientOnly>
       </div>
 
