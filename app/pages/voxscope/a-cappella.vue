@@ -16,6 +16,16 @@ const SONGS = [
     credit: 'Written by Djavan, sung by Gal Costa, from Minha Voz (1982). 30 seconds, from 0:10 to 0:40.',
   },
   {
+    id: 'agua-de-beber-1',
+    title: 'Água de Beber, 0:00–0:24',
+    credit: 'Sung by Nara Leão, written by Antônio Carlos Jobim and Vinícius de Moraes. 24 seconds, from 0:00 to 0:24.',
+  },
+  {
+    id: 'agua-de-beber-2',
+    title: 'Água de Beber, 1:32–2:02',
+    credit: 'Sung by Nara Leão, written by Antônio Carlos Jobim and Vinícius de Moraes. 30 seconds, from 1:32 to 2:02.',
+  },
+  {
     id: 'oslodum',
     title: 'Oslodum',
     credit: 'Gilberto Gil, from The WIRED CD: Rip. Sample. Mash. Share. (2004), via the Free Music Archive. The whole song. Changed: voices and music separated, and Gil separated from the chorus.',

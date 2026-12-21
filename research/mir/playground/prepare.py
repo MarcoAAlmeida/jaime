@@ -48,6 +48,21 @@ SONGS = {
         "voice": ["full/htdemucs/audio4/vocals.wav"],
         "music": [f"full/htdemucs/audio4/{part}.wav" for part in ("drums", "bass", "other")],
     },
+    # Two short sections of one song, each its own entry.
+    "agua-de-beber-1": {
+        "title": "Água de Beber, 0:00–0:24",
+        "credit": "Sung by Nara Leão, written by Antônio Carlos Jobim and Vinícius de Moraes",
+        "live": (0, 24),
+        "voice": ["full/htdemucs/audio-8/vocals.wav"],
+        "music": [f"full/htdemucs/audio-8/{part}.wav" for part in ("drums", "bass", "other")],
+    },
+    "agua-de-beber-2": {
+        "title": "Água de Beber, 1:32–2:02",
+        "credit": "Sung by Nara Leão, written by Antônio Carlos Jobim and Vinícius de Moraes",
+        "live": (92, 122),
+        "voice": ["full/htdemucs/audio-8/vocals.wav"],
+        "music": [f"full/htdemucs/audio-8/{part}.wav" for part in ("drums", "bass", "other")],
+    },
     "oslodum": {
         "title": "Oslodum",
         "credit": "Gilberto Gil, from The WIRED CD (2004). Sampling Plus 1.0 licence; voices and music separated by us",
