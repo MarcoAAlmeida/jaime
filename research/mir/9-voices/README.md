@@ -9,7 +9,7 @@ coverImage: voice.png
 
 # How does a voice work?
 
-**This chapter is being written.** Lessons 1 and 2 are done. The rest is the plan, and will change as the lessons are built.
+**This chapter is being written.** Lessons 1 to 3 are done. The rest is the plan, and will change as the lessons are built.
 
 At the end of [chapter 6](/notes/mir/6-separation) we switched the music off and were left with Fairuz, alone. You can hear her whole song that way in
 [Voxscope's a cappella](/voxscope/a-cappella). In [chapter 7](/notes/mir/7-from-sound-to-notes) we gave a singer's notes to [Strudel](https://codeberg.org/uzu/strudel), and it didn't sound
@@ -159,7 +159,8 @@ tools, which estimate the filter from the whole sound:
 - **Linear prediction.** An older technique, from speech research. It asks: what smooth filter, fed with a buzz, would
   produce this sound? The peaks of that filter are the formants.
 
-Both can be wrong, in different ways. So we measure every formant with both, and keep a number only when the two agree within 10%.
+Both can be wrong, in different ways. So we measure every formant with both, and keep a number only when the two agree within 10%. (Lesson 3 shows
+where this check stops working.)
 
 | Vowel | F1 (Hz) | F2 (Hz) |
 | --- | --- | --- |
@@ -192,13 +193,100 @@ With a lower ceiling, the two tools do agree on “o”. We kept the manual's va
 - **The red line,** joining the tops of the harmonics, missed formants close to the note itself in that test. So we use it only for drawing.
 - **Where the note is measured:** the middle of the held note, leaving out 0.2 seconds at each end, where the singer is still settling.
 
+## Lesson 3: same vowel, different singers
+
+Lesson 2 measured a man singing low. Most of the singers we care about, Fairuz and Gal Costa included, are women singing much higher. This lesson asks
+whether the same measurement still works up there. The short answer is no, and the reason is worth understanding.
+
+Listen to the same vowel, “a”, first from a man on a low note, then from one woman on three notes going up:
+
+::stem-player
+---
+title: The same “a”, from low to high
+credit: VocalSet, singers m5 and f2 (CC BY 4.0).
+parts:
+  - { name: "A man, C3", file: l3-1.mp3 }
+  - { name: "A woman, C4", file: l3-2.mp3, on: false }
+  - { name: "The same woman, C5", file: l3-3.mp3, on: false }
+  - { name: "The same woman, F5", file: l3-4.mp3, on: false }
+---
+::
+
+### Looking through a fence
+
+From lesson 1: a sung note is a stack of harmonics, at the note, twice the note, three times, and so on. From lesson 2: the throat and mouth make some
+of them louder, and the shape of that filter, its formants, is what makes the vowel.
+
+But we never see the filter itself. We only see how loud each harmonic is, so each harmonic is one point on the filter's curve. It is like looking at
+a landscape through a fence: you see it only through the gaps. A low note has its harmonics close together, many gaps, and you see most of the
+landscape. A high note has them far apart, and you see a few slices of it.
+
+![The same vowel at four notes: the harmonics, and the red line joining their tops](fence.png)
+
+Read it like lesson 2's picture: frequency left to right, loudness up, the grey peaks are harmonics and the red line joins their tops. On the man's
+C3 there are 23 harmonics below 3,000 Hz, and the red line has a clear shape. On the woman's F5 there are 4, and the red line is almost straight: its
+points are too far apart to show a bump. The vowel's formants are still there, in her throat and mouth, but the sound no longer shows them.
+
+### What the tools do with a high note
+
+Praat and linear prediction, the two tools from lesson 2, still give an answer on every note. To see whether to believe it, we went back to the
+made-up vowels, where we know the answer, and sang them from C3 up to F♯5:
+
+![The first formant found by both tools, on made-up vowels sung from low to high](sweep.png)
+
+Left to right is the note sung. The blue line is the first formant we built into the vowel. The dashed line is the note itself.
+
+- **Made-up “a”**, first formant 750 Hz: both tools find it, within 10%, on almost every note up to G♯4. From A4 they drift, and from D5 they
+  stop looking for the formant at all: they report the note. On F5 and F♯5 they are right again, but only by luck: those notes are close to 750 Hz.
+- **Made-up “u”**, first formant 320 Hz: the tools are mostly right while the note stays below the formant. From F4 up, they report the note.
+
+The reason is the fence. Nothing in the sound is lower than the note: the first harmonic is the lowest thing there is. So once the note is near or
+above the first formant, the loudest low peak is the note itself, and the tools take it for the formant.
+
+### Two tools agreeing is not enough
+
+On the made-up vowels, from D5 up, Praat and linear prediction agree with each other, and both are wrong. They are reading the same few harmonics,
+so they make the same mistake. The check from lesson 2, keeping a number only when both agree, can't catch this.
+
+VocalSet's nine women each sing “a” on three long notes: around C4, around C5, and F5 or F♯5. On their highest note, the two tools agree for all
+nine women, and for all nine, the first two “formants” they report are the note and twice the note, within 5%: the first two harmonics.
+
+| Woman's note | Notes | The tools agree | ...and report the first two harmonics |
+| --- | --- | --- | --- |
+| C4 | 9 | 5 | 0 |
+| C5 or C♯5 | 9 | 4 | 1 |
+| F5 or F♯5 | 9 | 9 | 9 |
+
+So we add a second rule: when the first formant comes out at the note itself, we report it as unknown, not as a measurement.
+
+### Or is it real?
+
+There is a catch. Sopranos do move their first formant up to the note they sing. The University of New South Wales group measured it, and found
+that sopranos *"tune the lowest resonance of the vocal tract rather precisely to equal the pitch they are singing"*, in the top half of their
+range [4].
+
+So on a high note, a first formant at the note may be the singer's doing, or the tools' mistake. From the sound alone we can't tell them apart. To
+measure it, that group plays a known sound into the singer's mouth while she sings [4]. We only have the recording.
+
+### What it means for Fairuz and Gal Costa
+
+The notes we measured in lesson 1 are A4 and E4 for Fairuz, A♯4 and E4 for Gal Costa. On the made-up “a”, A4 is where the tools started to drift.
+So their formants will be reported in lesson 7 only where the note is low enough, and with this warning.
+
+### How we measured it
+
+- **The same tools and settings as lesson 2,** with Praat's ceiling at 5,500 Hz for the women, the value its manual gives for an average woman [2].
+- **The made-up vowels** are lesson 2's, with a slight tremble (0.3 semitones), sung on every note from C3 to F♯5.
+- **VocalSet:** every woman's straight “a” in the long-tone recordings, measured in the middle of each held note, as in lesson 2.
+- **“The first two harmonics”** means the first formant within 5% of the note, and the second within 5% of twice the note.
+
 ## The lessons still to come
 
 | # | Lesson | Taught with | What you will see and hear |
 | --- | --- | --- | --- |
 | 1 | **The source** | VocalSet, one held note | Done, above |
 | 2 | **The filter** | VocalSet, one singer on five vowels, same note | Done, above |
-| 3 | **Same vowel, different singers** | VocalSet, a woman and a man on "a" | Why a high voice is harder to read: its harmonics are far apart, and a formant can fall between them |
+| 3 | **Same vowel, different singers** | VocalSet, a woman and a man on "a" | Done, above |
 | 4 | **Consonants** | A children's song, one phrase | The noise inside each syllable, where there are no harmonics |
 | 5 | **The performance** | A children's song, and VocalSet | The written note against the sung pitch: slides, vibrato, timing. Then the same note sung straight, with vibrato and breathy |
 | 6 | **How instruments imitate it** | | Which parts of a voice a piano, a saxophone or a vocoder keeps |
@@ -257,6 +345,7 @@ uv run research/mir/9-voices/csd_test.py           # held notes and syllables, a
 uv run research/mir/9-voices/lesson1.py            # lesson 1: the clips, the figures and the numbers
 uv run research/mir/9-voices/formants.py test      # lesson 2: three ways to find formants, on made-up vowels
 uv run research/mir/9-voices/lesson2.py            # lesson 2: the clips, the figures and the numbers
+uv run research/mir/9-voices/lesson3.py            # lesson 3: made-up vowels from low to high, and VocalSet's women
 ```
 
 ## References
@@ -264,6 +353,7 @@ uv run research/mir/9-voices/lesson2.py            # lesson 2: the clips, the fi
 1. University of New South Wales, [Voice Acoustics: an introduction](https://newt.phys.unsw.edu.au/jw/voice.html).
 2. P. Boersma, D. Weenink, Praat manual, [Sound: To Formant (burg)...](https://www.fon.hum.uva.nl/praat/manual/Sound__To_Formant__burg____.html).
 3. Y. Jadoul, B. Thompson, B. de Boer, [Introducing Parselmouth: A Python interface to Praat](https://doi.org/10.1016/j.wocn.2018.07.001), Journal of Phonetics 71, 2018.
+4. J. Wolfe, University of New South Wales, [Vocal resonance, resonance tuning and vowel changes (especially for sopranos)](https://newt.phys.unsw.edu.au/jw/soprane.html). Describes the study by E. Joliveau, J. Smith and J. Wolfe, Nature 427, 116 (2004).
 
 ### Data and libraries
 

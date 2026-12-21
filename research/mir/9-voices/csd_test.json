@@ -1,0 +1,182 @@
+{
+ "tune": [
+  {
+   "split": "none",
+   "value": null,
+   "notes": 624,
+   "crossing": 247,
+   "long_syllables": 383,
+   "long_found": 316
+  },
+  {
+   "split": "quieter, dB",
+   "value": 2,
+   "notes": 430,
+   "crossing": 91,
+   "long_syllables": 383,
+   "long_found": 246
+  },
+  {
+   "split": "quieter, dB",
+   "value": 3,
+   "notes": 508,
+   "crossing": 131,
+   "long_syllables": 383,
+   "long_found": 288
+  },
+  {
+   "split": "quieter, dB",
+   "value": 4,
+   "notes": 541,
+   "crossing": 159,
+   "long_syllables": 383,
+   "long_found": 304
+  },
+  {
+   "split": "quieter, dB",
+   "value": 6,
+   "notes": 561,
+   "crossing": 177,
+   "long_syllables": 383,
+   "long_found": 316
+  },
+  {
+   "split": "quieter, dB",
+   "value": 8,
+   "notes": 578,
+   "crossing": 198,
+   "long_syllables": 383,
+   "long_found": 316
+  },
+  {
+   "split": "quieter, dB",
+   "value": 10,
+   "notes": 586,
+   "crossing": 207,
+   "long_syllables": 383,
+   "long_found": 316
+  },
+  {
+   "split": "sound changes",
+   "value": 5,
+   "notes": 417,
+   "crossing": 48,
+   "long_syllables": 383,
+   "long_found": 267
+  },
+  {
+   "split": "sound changes",
+   "value": 8,
+   "notes": 478,
+   "crossing": 90,
+   "long_syllables": 383,
+   "long_found": 304
+  },
+  {
+   "split": "sound changes",
+   "value": 12,
+   "notes": 506,
+   "crossing": 116,
+   "long_syllables": 383,
+   "long_found": 315
+  },
+  {
+   "split": "sound changes",
+   "value": 20,
+   "notes": 528,
+   "crossing": 144,
+   "long_syllables": 383,
+   "long_found": 318
+  }
+ ],
+ "check": [
+  {
+   "split": "none",
+   "value": null,
+   "notes": 516,
+   "crossing": 163,
+   "long_syllables": 286,
+   "long_found": 269
+  },
+  {
+   "split": "quieter, dB",
+   "value": 2,
+   "notes": 312,
+   "crossing": 32,
+   "long_syllables": 286,
+   "long_found": 169
+  },
+  {
+   "split": "quieter, dB",
+   "value": 3,
+   "notes": 405,
+   "crossing": 60,
+   "long_syllables": 286,
+   "long_found": 232
+  },
+  {
+   "split": "quieter, dB",
+   "value": 4,
+   "notes": 446,
+   "crossing": 94,
+   "long_syllables": 286,
+   "long_found": 251
+  },
+  {
+   "split": "quieter, dB",
+   "value": 6,
+   "notes": 487,
+   "crossing": 128,
+   "long_syllables": 286,
+   "long_found": 266
+  },
+  {
+   "split": "quieter, dB",
+   "value": 8,
+   "notes": 499,
+   "crossing": 141,
+   "long_syllables": 286,
+   "long_found": 268
+  },
+  {
+   "split": "quieter, dB",
+   "value": 10,
+   "notes": 502,
+   "crossing": 145,
+   "long_syllables": 286,
+   "long_found": 268
+  },
+  {
+   "split": "sound changes",
+   "value": 5,
+   "notes": 336,
+   "crossing": 5,
+   "long_syllables": 286,
+   "long_found": 228
+  },
+  {
+   "split": "sound changes",
+   "value": 8,
+   "notes": 376,
+   "crossing": 20,
+   "long_syllables": 286,
+   "long_found": 262
+  },
+  {
+   "split": "sound changes",
+   "value": 12,
+   "notes": 408,
+   "crossing": 45,
+   "long_syllables": 286,
+   "long_found": 266
+  },
+  {
+   "split": "sound changes",
+   "value": 20,
+   "notes": 436,
+   "crossing": 72,
+   "long_syllables": 286,
+   "long_found": 268
+  }
+ ]
+}

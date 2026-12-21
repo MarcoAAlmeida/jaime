@@ -1,0 +1,1358 @@
+{
+ "made_up": {
+  "a": {
+   "true": [
+    750,
+    1200
+   ],
+   "notes": [
+    {
+     "hz": 131,
+     "praat": [
+      750,
+      1184
+     ],
+     "prediction": [
+      756,
+      1194
+     ],
+     "agree": true,
+     "first_two_harmonics": false,
+     "note": "C3"
+    },
+    {
+     "hz": 139,
+     "praat": [
+      738,
+      1200
+     ],
+     "prediction": [
+      732,
+      1209
+     ],
+     "agree": true,
+     "first_two_harmonics": false,
+     "note": "C#3"
+    },
+    {
+     "hz": 147,
+     "praat": [
+      734,
+      1183
+     ],
+     "prediction": [
+      733,
+      1188
+     ],
+     "agree": true,
+     "first_two_harmonics": false,
+     "note": "D3"
+    },
+    {
+     "hz": 156,
+     "praat": [
+      758,
+      1207
+     ],
+     "prediction": [
+      765,
+      1223
+     ],
+     "agree": true,
+     "first_two_harmonics": false,
+     "note": "D#3"
+    },
+    {
+     "hz": 165,
+     "praat": [
+      746,
+      1172
+     ],
+     "prediction": [
+      736,
+      1174
+     ],
+     "agree": true,
+     "first_two_harmonics": false,
+     "note": "E3"
+    },
+    {
+     "hz": 175,
+     "praat": [
+      722,
+      1208
+     ],
+     "prediction": [
+      717,
+      1209
+     ],
+     "agree": true,
+     "first_two_harmonics": false,
+     "note": "F3"
+    },
+    {
+     "hz": 185,
+     "praat": [
+      740,
+      1189
+     ],
+     "prediction": [
+      737,
+      1195
+     ],
+     "agree": true,
+     "first_two_harmonics": false,
+     "note": "F#3"
+    },
+    {
+     "hz": 196,
+     "praat": [
+      759,
+      1176
+     ],
+     "prediction": [
+      768,
+      1189
+     ],
+     "agree": true,
+     "first_two_harmonics": false,
+     "note": "G3"
+    },
+    {
+     "hz": 208,
+     "praat": [
+      761,
+      1214
+     ],
+     "prediction": [
+      776,
+      1231
+     ],
+     "agree": true,
+     "first_two_harmonics": false,
+     "note": "G#3"
+    },
+    {
+     "hz": 220,
+     "praat": [
+      739,
+      1177
+     ],
+     "prediction": [
+      685,
+      1116
+     ],
+     "agree": true,
+     "first_two_harmonics": false,
+     "note": "A3"
+    },
+    {
+     "hz": 233,
+     "praat": [
+      707,
+      1169
+     ],
+     "prediction": [
+      698,
+      1169
+     ],
+     "agree": true,
+     "first_two_harmonics": false,
+     "note": "A#3"
+    },
+    {
+     "hz": 247,
+     "praat": [
+      737,
+      1221
+     ],
+     "prediction": [
+      741,
+      1226
+     ],
+     "agree": true,
+     "first_two_harmonics": false,
+     "note": "B3"
+    },
+    {
+     "hz": 262,
+     "praat": [
+      775,
+      1213
+     ],
+     "prediction": [
+      780,
+      1273
+     ],
+     "agree": true,
+     "first_two_harmonics": false,
+     "note": "C4"
+    },
+    {
+     "hz": 277,
+     "praat": [
+      778,
+      1131
+     ],
+     "prediction": [
+      786,
+      1143
+     ],
+     "agree": true,
+     "first_two_harmonics": false,
+     "note": "C#4"
+    },
+    {
+     "hz": 294,
+     "praat": [
+      748,
+      1175
+     ],
+     "prediction": [
+      723,
+      1175
+     ],
+     "agree": true,
+     "first_two_harmonics": false,
+     "note": "D4"
+    },
+    {
+     "hz": 311,
+     "praat": [
+      704,
+      1226
+     ],
+     "prediction": [
+      690,
+      1229
+     ],
+     "agree": true,
+     "first_two_harmonics": false,
+     "note": "D#4"
+    },
+    {
+     "hz": 330,
+     "praat": [
+      703,
+      1234
+     ],
+     "prediction": [
+      666,
+      1137
+     ],
+     "agree": true,
+     "first_two_harmonics": false,
+     "note": "E4"
+    },
+    {
+     "hz": 349,
+     "praat": [
+      705,
+      1155
+     ],
+     "prediction": [
+      692,
+      1089
+     ],
+     "agree": true,
+     "first_two_harmonics": false,
+     "note": "F4"
+    },
+    {
+     "hz": 370,
+     "praat": [
+      736,
+      1136
+     ],
+     "prediction": [
+      733,
+      1119
+     ],
+     "agree": true,
+     "first_two_harmonics": false,
+     "note": "F#4"
+    },
+    {
+     "hz": 392,
+     "praat": [
+      775,
+      1181
+     ],
+     "prediction": [
+      777,
+      1184
+     ],
+     "agree": true,
+     "first_two_harmonics": false,
+     "note": "G4"
+    },
+    {
+     "hz": 415,
+     "praat": [
+      797,
+      1237
+     ],
+     "prediction": [
+      819,
+      1248
+     ],
+     "agree": true,
+     "first_two_harmonics": false,
+     "note": "G#4"
+    },
+    {
+     "hz": 440,
+     "praat": [
+      838,
+      1294
+     ],
+     "prediction": [
+      864,
+      1345
+     ],
+     "agree": true,
+     "first_two_harmonics": false,
+     "note": "A4"
+    },
+    {
+     "hz": 466,
+     "praat": [
+      903,
+      1253
+     ],
+     "prediction": [
+      932,
+      1485
+     ],
+     "agree": false,
+     "first_two_harmonics": false,
+     "note": "A#4"
+    },
+    {
+     "hz": 494,
+     "praat": [
+      705,
+      1046
+     ],
+     "prediction": [
+      530,
+      1004
+     ],
+     "agree": false,
+     "first_two_harmonics": false,
+     "note": "B4"
+    },
+    {
+     "hz": 523,
+     "praat": [
+      639,
+      1073
+     ],
+     "prediction": [
+      539,
+      1055
+     ],
+     "agree": false,
+     "first_two_harmonics": false,
+     "note": "C5"
+    },
+    {
+     "hz": 554,
+     "praat": [
+      596,
+      1121
+     ],
+     "prediction": [
+      561,
+      1113
+     ],
+     "agree": true,
+     "first_two_harmonics": false,
+     "note": "C#5"
+    },
+    {
+     "hz": 587,
+     "praat": [
+      610,
+      1178
+     ],
+     "prediction": [
+      593,
+      1178
+     ],
+     "agree": true,
+     "first_two_harmonics": true,
+     "note": "D5"
+    },
+    {
+     "hz": 622,
+     "praat": [
+      628,
+      1247
+     ],
+     "prediction": [
+      625,
+      1239
+     ],
+     "agree": true,
+     "first_two_harmonics": true,
+     "note": "D#5"
+    },
+    {
+     "hz": 659,
+     "praat": [
+      660,
+      1323
+     ],
+     "prediction": [
+      661,
+      1311
+     ],
+     "agree": true,
+     "first_two_harmonics": true,
+     "note": "E5"
+    },
+    {
+     "hz": 698,
+     "praat": [
+      698,
+      1395
+     ],
+     "prediction": [
+      700,
+      1378
+     ],
+     "agree": true,
+     "first_two_harmonics": true,
+     "note": "F5"
+    },
+    {
+     "hz": 740,
+     "praat": [
+      739,
+      1405
+     ],
+     "prediction": [
+      741,
+      1442
+     ],
+     "agree": true,
+     "first_two_harmonics": false,
+     "note": "F#5"
+    }
+   ]
+  },
+  "u": {
+   "true": [
+    320,
+    800
+   ],
+   "notes": [
+    {
+     "hz": 131,
+     "praat": [
+      314,
+      789
+     ],
+     "prediction": [
+      311,
+      786
+     ],
+     "agree": true,
+     "first_two_harmonics": false,
+     "note": "C3"
+    },
+    {
+     "hz": 139,
+     "praat": [
+      309,
+      807
+     ],
+     "prediction": [
+      307,
+      806
+     ],
+     "agree": true,
+     "first_two_harmonics": false,
+     "note": "C#3"
+    },
+    {
+     "hz": 147,
+     "praat": [
+      310,
+      791
+     ],
+     "prediction": [
+      305,
+      778
+     ],
+     "agree": true,
+     "first_two_harmonics": false,
+     "note": "D3"
+    },
+    {
+     "hz": 156,
+     "praat": [
+      315,
+      786
+     ],
+     "prediction": [
+      313,
+      780
+     ],
+     "agree": true,
+     "first_two_harmonics": false,
+     "note": "D#3"
+    },
+    {
+     "hz": 165,
+     "praat": [
+      328,
+      814
+     ],
+     "prediction": [
+      327,
+      811
+     ],
+     "agree": true,
+     "first_two_harmonics": false,
+     "note": "E3"
+    },
+    {
+     "hz": 175,
+     "praat": [
+      342,
+      811
+     ],
+     "prediction": [
+      341,
+      807
+     ],
+     "agree": true,
+     "first_two_harmonics": false,
+     "note": "F3"
+    },
+    {
+     "hz": 185,
+     "praat": [
+      347,
+      778
+     ],
+     "prediction": [
+      341,
+      764
+     ],
+     "agree": true,
+     "first_two_harmonics": false,
+     "note": "F#3"
+    },
+    {
+     "hz": 196,
+     "praat": [
+      339,
+      785
+     ],
+     "prediction": [
+      338,
+      786
+     ],
+     "agree": true,
+     "first_two_harmonics": false,
+     "note": "G3"
+    },
+    {
+     "hz": 208,
+     "praat": [
+      332,
+      819
+     ],
+     "prediction": [
+      341,
+      823
+     ],
+     "agree": true,
+     "first_two_harmonics": false,
+     "note": "G#3"
+    },
+    {
+     "hz": 220,
+     "praat": [
+      325,
+      818
+     ],
+     "prediction": [
+      328,
+      825
+     ],
+     "agree": true,
+     "first_two_harmonics": false,
+     "note": "A3"
+    },
+    {
+     "hz": 233,
+     "praat": [
+      307,
+      771
+     ],
+     "prediction": [
+      294,
+      746
+     ],
+     "agree": true,
+     "first_two_harmonics": false,
+     "note": "A#3"
+    },
+    {
+     "hz": 247,
+     "praat": [
+      291,
+      761
+     ],
+     "prediction": [
+      279,
+      743
+     ],
+     "agree": true,
+     "first_two_harmonics": false,
+     "note": "B3"
+    },
+    {
+     "hz": 262,
+     "praat": [
+      288,
+      787
+     ],
+     "prediction": [
+      281,
+      781
+     ],
+     "agree": true,
+     "first_two_harmonics": false,
+     "note": "C4"
+    },
+    {
+     "hz": 277,
+     "praat": [
+      294,
+      828
+     ],
+     "prediction": [
+      291,
+      819
+     ],
+     "agree": true,
+     "first_two_harmonics": false,
+     "note": "C#4"
+    },
+    {
+     "hz": 294,
+     "praat": [
+      304,
+      848
+     ],
+     "prediction": [
+      303,
+      837
+     ],
+     "agree": true,
+     "first_two_harmonics": false,
+     "note": "D4"
+    },
+    {
+     "hz": 311,
+     "praat": [
+      320,
+      844
+     ],
+     "prediction": [
+      317,
+      795
+     ],
+     "agree": true,
+     "first_two_harmonics": false,
+     "note": "D#4"
+    },
+    {
+     "hz": 330,
+     "praat": [
+      336,
+      788
+     ],
+     "prediction": [
+      333,
+      751
+     ],
+     "agree": true,
+     "first_two_harmonics": false,
+     "note": "E4"
+    },
+    {
+     "hz": 349,
+     "praat": [
+      356,
+      766
+     ],
+     "prediction": [
+      351,
+      730
+     ],
+     "agree": true,
+     "first_two_harmonics": false,
+     "note": "F4"
+    },
+    {
+     "hz": 370,
+     "praat": [
+      375,
+      763
+     ],
+     "prediction": [
+      372,
+      752
+     ],
+     "agree": true,
+     "first_two_harmonics": true,
+     "note": "F#4"
+    },
+    {
+     "hz": 392,
+     "praat": [
+      398,
+      794
+     ],
+     "prediction": [
+      393,
+      788
+     ],
+     "agree": true,
+     "first_two_harmonics": true,
+     "note": "G4"
+    },
+    {
+     "hz": 415,
+     "praat": [
+      420,
+      840
+     ],
+     "prediction": [
+      416,
+      831
+     ],
+     "agree": true,
+     "first_two_harmonics": true,
+     "note": "G#4"
+    },
+    {
+     "hz": 440,
+     "praat": [
+      442,
+      894
+     ],
+     "prediction": [
+      440,
+      883
+     ],
+     "agree": true,
+     "first_two_harmonics": true,
+     "note": "A4"
+    },
+    {
+     "hz": 466,
+     "praat": [
+      467,
+      951
+     ],
+     "prediction": [
+      466,
+      937
+     ],
+     "agree": true,
+     "first_two_harmonics": true,
+     "note": "A#4"
+    },
+    {
+     "hz": 494,
+     "praat": [
+      494,
+      1015
+     ],
+     "prediction": [
+      494,
+      989
+     ],
+     "agree": true,
+     "first_two_harmonics": true,
+     "note": "B4"
+    },
+    {
+     "hz": 523,
+     "praat": [
+      523,
+      1078
+     ],
+     "prediction": [
+      523,
+      1043
+     ],
+     "agree": true,
+     "first_two_harmonics": true,
+     "note": "C5"
+    },
+    {
+     "hz": 554,
+     "praat": [
+      554,
+      1109
+     ],
+     "prediction": [
+      554,
+      1095
+     ],
+     "agree": true,
+     "first_two_harmonics": true,
+     "note": "C#5"
+    },
+    {
+     "hz": 587,
+     "praat": [
+      586,
+      1158
+     ],
+     "prediction": [
+      587,
+      1170
+     ],
+     "agree": true,
+     "first_two_harmonics": true,
+     "note": "D5"
+    },
+    {
+     "hz": 622,
+     "praat": [
+      620,
+      1214
+     ],
+     "prediction": [
+      622,
+      1227
+     ],
+     "agree": true,
+     "first_two_harmonics": true,
+     "note": "D#5"
+    },
+    {
+     "hz": 659,
+     "praat": [
+      657,
+      1249
+     ],
+     "prediction": [
+      659,
+      2521
+     ],
+     "agree": false,
+     "first_two_harmonics": false,
+     "note": "E5"
+    },
+    {
+     "hz": 698,
+     "praat": [
+      697,
+      1148
+     ],
+     "prediction": [
+      699,
+      1375
+     ],
+     "agree": false,
+     "first_two_harmonics": false,
+     "note": "F5"
+    },
+    {
+     "hz": 740,
+     "praat": [
+      738,
+      963
+     ],
+     "prediction": [
+      741,
+      1404
+     ],
+     "agree": false,
+     "first_two_harmonics": false,
+     "note": "F#5"
+    }
+   ]
+  }
+ },
+ "vocalset": {
+  "female1": [
+   {
+    "note": "C4",
+    "hz": 261,
+    "praat": [
+     701,
+     1294
+    ],
+    "prediction": [
+     724,
+     1312
+    ],
+    "agree": true,
+    "first_two_harmonics": false
+   },
+   {
+    "note": "C5",
+    "hz": 526,
+    "praat": [
+     718,
+     1528
+    ],
+    "prediction": [
+     550,
+     1074
+    ],
+    "agree": false,
+    "first_two_harmonics": false
+   },
+   {
+    "note": "F5",
+    "hz": 706,
+    "praat": [
+     706,
+     1430
+    ],
+    "prediction": [
+     705,
+     1423
+    ],
+    "agree": true,
+    "first_two_harmonics": true
+   }
+  ],
+  "female2": [
+   {
+    "note": "C4",
+    "hz": 261,
+    "praat": [
+     702,
+     1340
+    ],
+    "prediction": [
+     723,
+     1344
+    ],
+    "agree": true,
+    "first_two_harmonics": false
+   },
+   {
+    "note": "C5",
+    "hz": 525,
+    "praat": [
+     744,
+     1428
+    ],
+    "prediction": [
+     572,
+     1096
+    ],
+    "agree": false,
+    "first_two_harmonics": false
+   },
+   {
+    "note": "F5",
+    "hz": 712,
+    "praat": [
+     711,
+     1424
+    ],
+    "prediction": [
+     710,
+     1421
+    ],
+    "agree": true,
+    "first_two_harmonics": true
+   }
+  ],
+  "female3": [
+   {
+    "note": "C4",
+    "hz": 264,
+    "praat": [
+     767,
+     1166
+    ],
+    "prediction": [
+     760,
+     1143
+    ],
+    "agree": true,
+    "first_two_harmonics": false
+   },
+   {
+    "note": "C#5",
+    "hz": 544,
+    "praat": [
+     669,
+     1130
+    ],
+    "prediction": [
+     562,
+     1099
+    ],
+    "agree": false,
+    "first_two_harmonics": false
+   },
+   {
+    "note": "F#5",
+    "hz": 720,
+    "praat": [
+     723,
+     1443
+    ],
+    "prediction": [
+     720,
+     1440
+    ],
+    "agree": true,
+    "first_two_harmonics": true
+   }
+  ],
+  "female4": [
+   {
+    "note": "C4",
+    "hz": 262,
+    "praat": [
+     615,
+     1085
+    ],
+    "prediction": [
+     1074,
+     3026
+    ],
+    "agree": false,
+    "first_two_harmonics": false
+   },
+   {
+    "note": "C5",
+    "hz": 524,
+    "praat": [
+     544,
+     1055
+    ],
+    "prediction": [
+     527,
+     1050
+    ],
+    "agree": true,
+    "first_two_harmonics": true
+   },
+   {
+    "note": "F5",
+    "hz": 703,
+    "praat": [
+     704,
+     1406
+    ],
+    "prediction": [
+     702,
+     1402
+    ],
+    "agree": true,
+    "first_two_harmonics": true
+   }
+  ],
+  "female5": [
+   {
+    "note": "C4",
+    "hz": 258,
+    "praat": [
+     574,
+     1068
+    ],
+    "prediction": [
+     508,
+     1049
+    ],
+    "agree": false,
+    "first_two_harmonics": false
+   },
+   {
+    "note": "C5",
+    "hz": 530,
+    "praat": [
+     1049,
+     1338
+    ],
+    "prediction": [
+     537,
+     1061
+    ],
+    "agree": false,
+    "first_two_harmonics": false
+   },
+   {
+    "note": "F5",
+    "hz": 706,
+    "praat": [
+     711,
+     1415
+    ],
+    "prediction": [
+     706,
+     1411
+    ],
+    "agree": true,
+    "first_two_harmonics": true
+   }
+  ],
+  "female6": [
+   {
+    "note": "C4",
+    "hz": 267,
+    "praat": [
+     944,
+     1268
+    ],
+    "prediction": [
+     1013,
+     1326
+    ],
+    "agree": true,
+    "first_two_harmonics": false
+   },
+   {
+    "note": "C5",
+    "hz": 530,
+    "praat": [
+     1045,
+     1161
+    ],
+    "prediction": [
+     558,
+     1067
+    ],
+    "agree": false,
+    "first_two_harmonics": false
+   },
+   {
+    "note": "F5",
+    "hz": 716,
+    "praat": [
+     717,
+     1467
+    ],
+    "prediction": [
+     716,
+     1432
+    ],
+    "agree": true,
+    "first_two_harmonics": true
+   }
+  ],
+  "female7": [
+   {
+    "note": "C4",
+    "hz": 258,
+    "praat": [
+     803,
+     1225
+    ],
+    "prediction": [
+     943,
+     1274
+    ],
+    "agree": false,
+    "first_two_harmonics": false
+   },
+   {
+    "note": "C5",
+    "hz": 526,
+    "praat": [
+     562,
+     1055
+    ],
+    "prediction": [
+     529,
+     1053
+    ],
+    "agree": true,
+    "first_two_harmonics": false
+   },
+   {
+    "note": "F5",
+    "hz": 718,
+    "praat": [
+     727,
+     1454
+    ],
+    "prediction": [
+     719,
+     1426
+    ],
+    "agree": true,
+    "first_two_harmonics": true
+   }
+  ],
+  "female8": [
+   {
+    "note": "C4",
+    "hz": 266,
+    "praat": [
+     591,
+     1303
+    ],
+    "prediction": [
+     757,
+     1421
+    ],
+    "agree": false,
+    "first_two_harmonics": false
+   },
+   {
+    "note": "C5",
+    "hz": 531,
+    "praat": [
+     556,
+     1145
+    ],
+    "prediction": [
+     536,
+     1078
+    ],
+    "agree": true,
+    "first_two_harmonics": false
+   },
+   {
+    "note": "F5",
+    "hz": 716,
+    "praat": [
+     716,
+     1432
+    ],
+    "prediction": [
+     715,
+     1431
+    ],
+    "agree": true,
+    "first_two_harmonics": true
+   }
+  ],
+  "female9": [
+   {
+    "note": "C4",
+    "hz": 267,
+    "praat": [
+     783,
+     1078
+    ],
+    "prediction": [
+     809,
+     1093
+    ],
+    "agree": true,
+    "first_two_harmonics": false
+   },
+   {
+    "note": "C5",
+    "hz": 534,
+    "praat": [
+     1064,
+     1573
+    ],
+    "prediction": [
+     1068,
+     1653
+    ],
+    "agree": true,
+    "first_two_harmonics": false
+   },
+   {
+    "note": "F#5",
+    "hz": 720,
+    "praat": [
+     720,
+     1441
+    ],
+    "prediction": [
+     719,
+     1436
+    ],
+    "agree": true,
+    "first_two_harmonics": true
+   }
+  ],
+  "male5": [
+   {
+    "note": "C3",
+    "hz": 129,
+    "praat": [
+     640,
+     1125
+    ],
+    "prediction": [
+     615,
+     1073
+    ],
+    "agree": true,
+    "first_two_harmonics": false
+   },
+   {
+    "note": "C4",
+    "hz": 262,
+    "praat": [
+     609,
+     1017
+    ],
+    "prediction": [
+     603,
+     1032
+    ],
+    "agree": true,
+    "first_two_harmonics": false
+   },
+   {
+    "note": "F4",
+    "hz": 352,
+    "praat": [
+     705,
+     1210
+    ],
+    "prediction": [
+     700,
+     1055
+    ],
+    "agree": false,
+    "first_two_harmonics": false
+   }
+  ]
+ },
+ "women": {
+  "lowest": {
+   "notes": 9,
+   "agree": 5,
+   "agree_on_first_two_harmonics": 0,
+   "names": [
+    "C4"
+   ]
+  },
+  "middle": {
+   "notes": 9,
+   "agree": 4,
+   "agree_on_first_two_harmonics": 1,
+   "names": [
+    "C#5",
+    "C5"
+   ]
+  },
+  "highest": {
+   "notes": 9,
+   "agree": 9,
+   "agree_on_first_two_harmonics": 9,
+   "names": [
+    "F#5",
+    "F5"
+   ]
+  }
+ }
+}
