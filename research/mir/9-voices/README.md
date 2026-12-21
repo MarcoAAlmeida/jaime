@@ -9,7 +9,7 @@ coverImage: voice.png
 
 # How does a voice work?
 
-**This chapter is being written.** Lessons 1 to 3 are done. The rest is the plan, and will change as the lessons are built.
+**This chapter is being written.** Lessons 1 to 4 are done. The rest is the plan, and will change as the lessons are built.
 
 At the end of [chapter 6](/notes/mir/6-separation) we switched the music off and were left with Fairuz, alone. You can hear her whole song that way in
 [Voxscope's a cappella](/voxscope/a-cappella). In [chapter 7](/notes/mir/7-from-sound-to-notes) we gave a singer's notes to [Strudel](https://codeberg.org/uzu/strudel), and it didn't sound
@@ -280,6 +280,93 @@ So their formants will be reported in lesson 7 only where the note is low enough
 - **VocalSet:** every woman's straight “a” in the long-tone recordings, measured in the middle of each held note, as in lesson 2.
 - **“The first two harmonics”** means the first formant within 5% of the note, and the second within 5% of twice the note.
 
+## Lesson 4: consonants
+
+Lessons 1 to 3 were all about vowels: the vocal folds make a buzz, a stack of harmonics, and the throat and mouth shape it. A vowel is the mouth held
+open while the buzz goes through. A **consonant** is what happens when the mouth narrows or closes. This lesson shows the three main ways it can do
+that, and how well a program can tell them apart.
+
+We use the Children's Song Dataset here, because it says which syllable is sung when, and how each one is spelled. Listen to five syllables from its
+alphabet song, each starting a quarter of a second before its vowel:
+
+::stem-player
+---
+title: Five consonants, from the alphabet song
+credit: Children's Song Dataset, song 1 (CC BY-NC-SA 4.0).
+parts:
+  - { name: "“C”", file: c-1.mp3 }
+  - { name: "“Z”", file: c-2.mp3, on: false }
+  - { name: "“P”", file: c-3.mp3, on: false }
+  - { name: "“B”", file: c-4.mp3, on: false }
+  - { name: "“my”", file: c-5.mp3, on: false }
+---
+::
+
+### Three ways to make a consonant
+
+- **A hiss.** Bring the tongue close to the teeth, leave a narrow gap, and push air through: “s”. The air rushes and swirls, and makes noise. Noise
+  has no note, so it has no harmonics: it spreads over many frequencies at once, mostly high ones. “f”, “sh” and “th” are made the same way, at other
+  places in the mouth.
+- **A stop.** Close the mouth completely, with the lips for “p” or the tongue for “t” and “k”. For a moment, little or no sound comes out. Then the
+  air bursts out, and the vowel starts.
+- **A hum.** Close the mouth, but let the buzz out through the nose: “m”, “n”. The harmonics are still there, but the nose lets out only the low ones,
+  so the hum sounds muffled.
+
+There is one more choice: whether the vocal folds buzz at the same time. Put a hand on your throat and say “sss”, then “zzz”: the hiss is the same,
+but in “z” you feel the buzz. “b” is “p” with the buzz on. Phoneticians call this **voiced** (buzz on) and **voiceless** (buzz off).
+
+### Seeing them
+
+![Spectrograms of five syllables, a quarter of a second before the vowel and after](consonants.png)
+
+These are spectrograms, as in lesson 1: time runs left to right, frequency goes up, brighter is louder. The dashed line is where the dataset says the
+vowel starts. After it, every panel looks alike: the stack of harmonics, the buzz of a vowel. Before it, they differ:
+
+- **“C”:** a cloud of noise from about 4 to 10 kHz, and no harmonics. That is the hiss of the “s”.
+- **“Z”:** the same high cloud. Here it is short, and the harmonics under it are faint: this child's “z” is not much buzzier than an “s”.
+- **“P”** and **“B”:** a dark gap across every frequency. That is the closed mouth.
+- **“my”:** the low harmonics carry on, and the part above them goes dark. That is the hum of the “m”, coming out of the nose.
+
+The dataset marks the start of each syllable where its vowel begins, so the consonant sits just before the mark. Across all 50 songs, for syllables
+that start with “s”, “f” and the like, 44% of the sound's power is above 4,000 Hz in the 60 ms before the mark, and 8% once the vowel is under way.
+For syllables that start with a vowel, it is 6% before the mark.
+
+### Can a program tell them apart?
+
+We turned each thing we saw into a question about the 0.15 seconds before each vowel, and asked it of every syllable in the 50 songs:
+
+| Question | How it is measured | Should find | Finds | Leaves the others alone |
+| --- | --- | --- | --- | --- |
+| Is there a hiss? | How much of the sound is above 4,000 Hz | s, sh, f, th, ch | 99% | 87% |
+| Does the sound stop? | How much quieter it gets than the vowel after it | p, t, k, b, d, g | 92% | 70% |
+| Is the voice on during the hiss? | How much of the time pYIN hears a note | z, v, th as in “the”, j | 58% | 95% |
+| Is it a hum? | How much quieter it gets than the vowel after it | m, n | 80% | 52% |
+
+- **The hiss is easy.** Few other sounds in these songs have that much power so high up.
+- **The stop is good, with false alarms.** 30% of syllables that start with a vowel also get flagged: the singer often takes a breath, or simply
+  pauses, before a vowel, and a pause looks just like a closed mouth.
+- **The buzz during a hiss is weak.** It finds only 58% of them. In the “Z” above, the buzz under the hiss is faint; if many of these “z” and “v”
+  are sung that way, no measure of the buzz could find them. We haven't checked that by ear.
+- **The hum is a failure.** An “m” is only a little quieter than an open vowel, and the measure flags half of the vowels too. Telling a hum from a
+  vowel needs to look at which harmonics are missing, not just at how loud the sound is.
+
+### What it means for the rest of the chapter
+
+In these songs the consonants come just before each vowel, between the held parts of the notes. That is why lesson 1's held-note finder cuts a
+note where the sound suddenly changes: a consonant is such a change. And it is why the measurements in this chapter are made on vowels: a hiss or a
+gap has no note and no formants to measure.
+
+### How we measured it
+
+- **Where to look:** the 0.15 seconds before each syllable's labelled start. We used only syllables that come after a vowel, so that what we measure
+  is the syllable's own consonant and not the end of the one before.
+- **The three measurements:** the share of the sound's power above 4,000 Hz (for the hiss); how many decibels quieter the quietest moment is than the
+  middle of the vowel that follows (for the stop and the hum); and how much of the time pYIN, the pitch tracker from lesson 1, hears a note (for
+  the buzz).
+- **Tuned on half, checked on the other half:** each question's threshold was chosen on songs 1 to 25, and the numbers in the table come from songs
+  26 to 50, which the tuning never saw. 3,235 syllables in all; on the check half, 255 start with a hiss and 506 with a stop.
+- **Which sound a syllable starts with** comes from the dataset's spelling of each syllable, such as `s_ii` for “C”.
+
 ## The lessons still to come
 
 | # | Lesson | Taught with | What you will see and hear |
@@ -287,7 +374,7 @@ So their formants will be reported in lesson 7 only where the note is low enough
 | 1 | **The source** | VocalSet, one held note | Done, above |
 | 2 | **The filter** | VocalSet, one singer on five vowels, same note | Done, above |
 | 3 | **Same vowel, different singers** | VocalSet, a woman and a man on "a" | Done, above |
-| 4 | **Consonants** | A children's song, one phrase | The noise inside each syllable, where there are no harmonics |
+| 4 | **Consonants** | A children's song, one phrase | Done, above |
 | 5 | **The performance** | A children's song, and VocalSet | The written note against the sung pitch: slides, vibrato, timing. Then the same note sung straight, with vibrato and breathy |
 | 6 | **How instruments imitate it** | | Which parts of a voice a piano, a saxophone or a vocoder keeps |
 | 7 | **Two real singers** | Fairuz and Gal Costa | Each lesson's measurement, run on both |
@@ -346,6 +433,8 @@ uv run research/mir/9-voices/lesson1.py            # lesson 1: the clips, the fi
 uv run research/mir/9-voices/formants.py test      # lesson 2: three ways to find formants, on made-up vowels
 uv run research/mir/9-voices/lesson2.py            # lesson 2: the clips, the figures and the numbers
 uv run research/mir/9-voices/lesson3.py            # lesson 3: made-up vowels from low to high, and VocalSet's women
+uv run research/mir/9-voices/consonants.py         # lesson 4: the sound before every syllable of the 50 songs
+uv run research/mir/9-voices/lesson4.py            # lesson 4: the clips, the figure, and the four questions tested
 ```
 
 ## References

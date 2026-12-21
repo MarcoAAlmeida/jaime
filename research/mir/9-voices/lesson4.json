@@ -1,0 +1,73 @@
+{
+ "syllables": 3235,
+ "tests": [
+  {
+   "question": "Is there a hiss?",
+   "measure": "hiss",
+   "threshold": 0.147,
+   "finds": "s sh f th ch",
+   "leaves": "a ae ai ao au e ei eo er i ii oi oo ou u uu m n",
+   "tune": {
+    "found": 0.94,
+    "left_alone": 0.93
+   },
+   "check": {
+    "found": 0.99,
+    "left_alone": 0.87,
+    "n_found": 255,
+    "n_left": 391
+   }
+  },
+  {
+   "question": "Does the sound stop?",
+   "measure": "quiet",
+   "threshold": 9.7,
+   "finds": "p t k b d g",
+   "leaves": "a ae ai ao au e ei eo er i ii oi oo ou u uu m n",
+   "tune": {
+    "found": 0.89,
+    "left_alone": 0.78
+   },
+   "check": {
+    "found": 0.92,
+    "left_alone": 0.7,
+    "n_found": 506,
+    "n_left": 391
+   }
+  },
+  {
+   "question": "Is the voice on during the hiss?",
+   "measure": "buzz",
+   "threshold": 0.808,
+   "finds": "z v dh zh j",
+   "leaves": "s sh f th ch",
+   "tune": {
+    "found": 0.72,
+    "left_alone": 0.89
+   },
+   "check": {
+    "found": 0.58,
+    "left_alone": 0.95,
+    "n_found": 91,
+    "n_left": 255
+   }
+  },
+  {
+   "question": "Is it a hum?",
+   "measure": "quiet",
+   "threshold": 3.4,
+   "finds": "m n",
+   "leaves": "a ae ai ao au e ei eo er i ii oi oo ou u uu",
+   "tune": {
+    "found": 0.75,
+    "left_alone": 0.6
+   },
+   "check": {
+    "found": 0.8,
+    "left_alone": 0.52,
+    "n_found": 172,
+    "n_left": 219
+   }
+  }
+ ]
+}
