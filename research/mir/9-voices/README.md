@@ -74,7 +74,7 @@ numbered in the picture. Up to 8,000 Hz there is room for 30 of them, and 25 sta
 
 ![The four notes from the songs, as spectrograms](notes.png)
 
-Each line is one harmonic. On the trembling notes they wave together, because each harmonic follows the note.
+These are spectrograms: time runs left to right, frequency goes up, and brighter means louder. Each line is one harmonic. On the trembling notes they wave together, because each harmonic follows the note.
 
 | Note | Pitch | Harmonics that stand out, up to 8,000 Hz | By ear |
 | --- | --- | --- | --- |
@@ -96,16 +96,20 @@ Two things to notice:
 - **Held notes** are found by `held.py`: at least 0.8 seconds on one note, once the vibrato is smoothed away, and split where the sound changes as it
   does at a consonant. We then listened to each one, and kept only notes heard as one syllable. Of the eight we checked, three crossed from one syllable into
   the next.
-- **Steady or trembling** was measured too: a note counts as trembling when it moves at least 0.45 semitones from its middle. That threshold comes from
+- **Steady or trembling** was measured too: a note counts as trembling when it moves at least 0.45 semitones from its middle (a semitone is the step
+  between two neighbouring keys on a piano). That threshold comes from
   VocalSet, where the singers say which notes have vibrato: tried on five singers it had not seen, it got 91% of the steady notes and 84% of the trembling
   ones right. On our four notes, it agrees with our ears.
-- **A harmonic stands out** when it is at least 10 decibels louder than the level halfway to its neighbours. We measure it in windows six cycles of the note
+- **A harmonic stands out** when it is at least 10 decibels (dB, the usual unit of loudness) louder than the level halfway to its neighbours. We measure it in windows six cycles of the note
   long: longer windows blur a moving harmonic, and on the made-up voice a 93 ms window found only 15 of its 25 harmonics.
-- **How far a harmonic moves** is the spread (standard deviation) of its frequency over the note.
+- **How far a harmonic moves** is how far, on average, its frequency strays from its middle over the note (its standard deviation).
 
 ## Lesson 2: the filter
 
-Now one man from VocalSet sings the same note, C3, on five vowels:
+Lesson 1 showed what the vocal folds make: a note, and a stack of harmonics above it. This lesson is about what happens to that stack on its way out,
+through the throat and the mouth. It is what makes an "a" sound different from an "i".
+
+Listen first. One man from VocalSet sings the same note, C3, on five vowels:
 
 ::stem-player
 ---
@@ -120,13 +124,42 @@ parts:
 ---
 ::
 
+### Resonance, and formants
+
+Blow across the top of a bottle and it sounds one note: the air inside vibrates easily at that frequency and hardly at all at others. That is a
+**resonance**. Pour in some water, the space gets smaller, and the note goes up.
+
+Your throat and mouth are a space like that, only with a more complicated shape, so they have several resonances at once. They don't make a sound by
+themselves: they take the stack of harmonics from the vocal folds and make the harmonics near a resonance louder, and the others quieter. That is
+why we call them a **filter**.
+
+Move your tongue, or round your lips, and you change the shape of the space, so the resonances move. Each vowel is a different shape, and so a different
+set of resonances. These resonances of the voice are called **formants**. They are numbered from the lowest: **F1**, **F2**, and so on. The first two are
+usually enough to tell vowels apart [1].
+
+### Seeing the filter
+
 ![The harmonics of each vowel, the curve over their tops, and the first two formants](vowels.png)
 
-The note is the same, so the harmonics (grey) are in the same places in all five: every 129 Hz or so. What changes is how loud each one is. The red curve
-joins their tops, and its shape is the filter: the throat, tongue and lips. Its bumps are the **formants**. We mark the first two, F1 and F2, because two
-numbers are enough to tell these vowels apart:
+How to read the picture: left to right is frequency, from low to high. Up is loudness. Each vowel has its own row.
 
-![The five vowels, placed by their first two formants](vowel-chart.png)
+- **The grey peaks are the harmonics.** The note is the same, so they are in the same places in every row: about every 129 Hz.
+- **Their heights are not the same.** That is the filter at work.
+- **The red line joins their tops.** It is the shape of the filter, as far as we can see it. Its bumps are the formants, marked F1 and F2.
+
+Compare "a" and "i": in "a" the harmonics around 600 Hz are loud, in "i" the loud ones are around 300 Hz and again near 2,000 Hz.
+
+### Measuring formants
+
+The red line is only a sketch: we see the filter only where there is a harmonic, and between two harmonics we are guessing. To get numbers we use two
+tools, which estimate the filter from the whole sound:
+
+- **Praat** [2]. A free program for studying voices and speech, written by Paul Boersma and David Weenink at the University of Amsterdam, and the
+  standard tool for this work. We run it from Python, through a library called Parselmouth [3].
+- **Linear prediction.** An older technique, from speech research. It asks: what smooth filter, fed with a buzz, would
+  produce this sound? The peaks of that filter are the formants.
+
+Both can be wrong, in different ways. So we measure every formant with both, and keep a number only when the two agree within 10%.
 
 | Vowel | F1 (Hz) | F2 (Hz) |
 | --- | --- | --- |
@@ -136,23 +169,27 @@ numbers are enough to tell these vowels apart:
 | “o” | uncertain | uncertain |
 | “u” | 343 | 1008 |
 
-“i” and “u” share a low F1 and differ in F2. “a” has the highest F1.
+Two numbers per vowel can be drawn as a map:
+
+![The five vowels, placed by their first two formants](vowel-chart.png)
+
+“i” and “u” both have a low F1, and are told apart by F2. “a” has the highest F1.
 
 ### Why “o” is uncertain
 
-We measure each formant twice, with two methods, and keep it only when they agree within 10%. They agree on four vowels, not on “o”: Praat finds
-630 and 713 Hz, linear prediction 545 and 817 Hz. In “o” the first two formants are close together, and close formants are easy to merge into one.
-Praat's manual warns about this: *"If you choose a too high ceiling, you may end up with too few formants in the low frequency region"* [2]. With a lower
-ceiling the two methods do agree on “o”. We kept the ceiling the manual gives for a man, 5,000 Hz, rather than pick the setting that gives the answer we
-expect.
+On “o”, the two tools disagree: Praat finds 630 and 713 Hz, linear prediction 545 and 817 Hz. In “o” the first two formants are close together,
+and two close peaks are easy to read as one.
 
-### How we measured it
+Praat has to be told how high to look: a ceiling. A longer vocal tract has lower resonances, so a man needs a lower ceiling than a woman. Praat's manual
+gives 5,000 Hz for an average man, and warns: *"If you choose a too high ceiling, you may end up with too few formants in the low frequency region"* [2].
+With a lower ceiling, the two tools do agree on “o”. We kept the manual's value, rather than choose the setting that gives the answer we expect.
 
-- **Two methods.** Praat [2], the standard program for studying voices, used from Python through Parselmouth [3]. And linear prediction, which fits a
-  smooth filter to the sound and reads its peaks. Both look for 5 formants below a ceiling: 5,000 Hz for a man, as Praat's manual advises.
-- **Tested first on made-up vowels.** A buzz through five resonances that we set ourselves, on three notes, steady and trembling. Both methods found
-  the first two formants within 10% on C3 and C4. On C5, 523 Hz, both failed: they took the note itself for the first formant. A third method, joining the tops of the
-  harmonics, missed formants that fall near the first harmonic, so we use it only to draw the red curve.
+### How we checked the tools
+
+- **On made-up vowels first.** We made a buzz and passed it through five resonances that we set ourselves, so we knew the right answer. On C3 and C4,
+  steady and trembling, both tools found the first two formants within 10%. On C5, 523 Hz, both failed: they took the note itself for the first formant.
+  The harmonics are too far apart there to show the filter. Lesson 3 shows what that means for high voices.
+- **The red line,** joining the tops of the harmonics, missed formants close to the note itself in that test. So we use it only for drawing.
 - **Where the note is measured:** the middle of the held note, leaving out 0.2 seconds at each end, where the singer is still settling.
 
 ## The lessons still to come

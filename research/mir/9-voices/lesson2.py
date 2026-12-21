@@ -79,7 +79,7 @@ for v, part, rate, hz, praat, agree in rows:
     else:  # the two methods disagree: show both, joined
         other = out[v]["prediction"]
         ax.plot([praat[1], other[1]], [praat[0], other[0]], color="#d9730d", lw=2, ls="--", marker="o")
-        ax.annotate("the two methods disagree", (other[1], other[0]), xytext=(8, -14), textcoords="offset points", fontsize=8, color="#d9730d")
+        ax.annotate("Praat and linear prediction disagree", (other[1], other[0]), xytext=(8, -14), textcoords="offset points", fontsize=8, color="#d9730d")
     ax.annotate(f"“{v}”", (praat[1], praat[0]), xytext=(7, 4), textcoords="offset points", fontsize=12)
 ax.set_xlabel("F2 (Hz)"); ax.set_ylabel("F1 (Hz)")
 ax.set_title("Five vowels, placed by their first two formants", loc="left")
