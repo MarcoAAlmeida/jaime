@@ -23,6 +23,11 @@ test('a song loads with its sung passages, and the menu changes the song', async
   await expect(page.getByTestId('voxscope-credit').getByRole('link', { name: 'Sampling Plus 1.0' }))
     .toHaveAttribute('href', 'https://creativecommons.org/licenses/sampling+/1.0/')
   await expect(page.getByTestId('voxscope-play')).toBeEnabled({ timeout: 30_000 })
+
+  // Oslodum has three parts: the music, Gil, and the chorus behind him.
+  await expect(page.getByTestId('voxscope-chorus')).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Chorus only' })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'All', exact: true })).toBeVisible()
 })
 
 test('a phone held upright shows only the note to turn it', async ({ page }) => {

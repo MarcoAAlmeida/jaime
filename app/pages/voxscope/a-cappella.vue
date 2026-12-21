@@ -18,7 +18,7 @@ const SONGS = [
   {
     id: 'oslodum',
     title: 'Oslodum',
-    credit: 'Gilberto Gil, from The WIRED CD: Rip. Sample. Mash. Share. (2004), via the Free Music Archive. The whole song. Changed: voice and music separated.',
+    credit: 'Gilberto Gil, from The WIRED CD: Rip. Sample. Mash. Share. (2004), via the Free Music Archive. The whole song. Changed: voices and music separated, and Gil separated from the chorus.',
     licence: { label: 'Sampling Plus 1.0', to: 'https://creativecommons.org/licenses/sampling+/1.0/' },
   },
 ]
@@ -119,7 +119,10 @@ useSeoMeta({
       </div>
 
       <p class="text-muted mt-6 max-w-3xl text-sm">
-        Both parts come from one ordinary recording. Demucs, an AI model, separated them, and librosa measured the pitch of the voice.
+        All the parts come from one ordinary recording. Demucs, an AI model, separated them, and librosa measured the pitch of the voice.
+        <template v-if="song.id === 'oslodum'">
+          A second model, Mel-Roformer Karaoke, then separated Gil from the chorus.
+        </template>
         <ULink to="/notes/mir/6-separation" class="text-(--accent-text) underline">How the separation works</ULink>
         ·
         <ULink to="/copyright" class="text-(--accent-text) underline">Music and copyright</ULink>

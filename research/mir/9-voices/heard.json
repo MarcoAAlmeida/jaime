@@ -77,6 +77,291 @@
    "measured": "steady",
    "depth": 0.26,
    "remark": "a held note (round 1), steady (round 2)"
+  },
+  {
+   "singer": "Gilberto Gil",
+   "at": "0:57.6",
+   "note": "B3",
+   "syllables": "more than 1",
+   "heard": "a backing chorus is mixed into the separated voice"
+  },
+  {
+   "singer": "Gilberto Gil",
+   "at": "1:39.3",
+   "note": "B3",
+   "syllables": "more than 1",
+   "heard": "a backing chorus is mixed into the separated voice"
+  },
+  {
+   "singer": "Gilberto Gil",
+   "at": "2:21.5",
+   "note": "B3",
+   "syllables": "more than 1",
+   "heard": "a backing chorus is mixed into the separated voice"
+  },
+  {
+   "singer": "Gilberto Gil",
+   "at": "3:04.3",
+   "note": "D4",
+   "syllables": "more than 1",
+   "heard": "a backing chorus is mixed into the separated voice"
+  }
+ ],
+ "lead_and_chorus": [
+  {
+   "song": "Oslodum",
+   "rows": "R1-R5 (0:30, 0:57, 1:20, 1:39, 2:21)",
+   "heard": "no chorus in the voice part: Gil alone"
+  },
+  {
+   "song": "Oslodum",
+   "rows": "R6 (3:04)",
+   "heard": "chorus mixed with Gil; both models give a recognisable chorus; model A (Mel-Roformer) gives a much clearer Gil than B (MDX-Net)"
+  },
+  {
+   "song": "Oslodum",
+   "rows": "R7 (3:35)",
+   "heard": "both models lost: chorus and Gil mixed in their outputs"
+  }
+ ],
+ "gil_short_notes": [
+  {
+   "row": "S1",
+   "start": 36.52,
+   "end": 37.16,
+   "note": "B3",
+   "praat": [
+    837,
+    1298
+   ],
+   "prediction": [
+    857,
+    1341
+   ],
+   "agree": true,
+   "syllables": "one",
+   "vowel_heard": "a"
+  },
+  {
+   "row": "S2",
+   "start": 50.71,
+   "end": 51.44,
+   "note": "A3",
+   "praat": [
+    302,
+    1131
+   ],
+   "prediction": [
+    323,
+    1037
+   ],
+   "agree": true,
+   "syllables": "more",
+   "vowel_heard": "other"
+  },
+  {
+   "row": "S3",
+   "start": 52.06,
+   "end": 52.59,
+   "note": "B3",
+   "praat": [
+    259,
+    921
+   ],
+   "prediction": [
+    257,
+    849
+   ],
+   "agree": true,
+   "syllables": "one",
+   "vowel_heard": "u"
+  },
+  {
+   "row": "S4",
+   "start": 57.56,
+   "end": 58.39,
+   "note": "B3",
+   "praat": [
+    838,
+    1289
+   ],
+   "prediction": [
+    877,
+    1320
+   ],
+   "agree": true,
+   "syllables": "one",
+   "vowel_heard": "a"
+  },
+  {
+   "row": "S5",
+   "start": 59.96,
+   "end": 60.49,
+   "note": "A3",
+   "praat": [
+    525,
+    1244
+   ],
+   "prediction": [
+    378,
+    1348
+   ],
+   "agree": false,
+   "syllables": "one",
+   "vowel_heard": "a"
+  },
+  {
+   "row": "S6",
+   "start": 78.61,
+   "end": 79.21,
+   "note": "B3",
+   "praat": [
+    600,
+    1455
+   ],
+   "prediction": [
+    374,
+    720
+   ],
+   "agree": false,
+   "syllables": "one",
+   "vowel_heard": "a"
+  },
+  {
+   "row": "S7",
+   "start": 82.08,
+   "end": 82.65,
+   "note": "A3",
+   "praat": [
+    432,
+    1740
+   ],
+   "prediction": [
+    450,
+    1727
+   ],
+   "agree": true,
+   "syllables": "one",
+   "vowel_heard": "e"
+  },
+  {
+   "row": "S8",
+   "start": 91.35,
+   "end": 91.86,
+   "note": "E4",
+   "praat": [
+    921,
+    1295
+   ],
+   "prediction": [
+    915,
+    1304
+   ],
+   "agree": true,
+   "syllables": "one",
+   "vowel_heard": "a"
+  },
+  {
+   "row": "S9",
+   "start": 92.61,
+   "end": 93.18,
+   "note": "A3",
+   "praat": [
+    843,
+    1365
+   ],
+   "prediction": [
+    874,
+    1442
+   ],
+   "agree": true,
+   "syllables": "more",
+   "vowel_heard": "a"
+  },
+  {
+   "row": "S10",
+   "start": 99.25,
+   "end": 99.96,
+   "note": "B3",
+   "praat": [
+    825,
+    1399
+   ],
+   "prediction": [
+    876,
+    1456
+   ],
+   "agree": true,
+   "syllables": "one",
+   "vowel_heard": "a"
+  },
+  {
+   "row": "S11",
+   "start": 141.47,
+   "end": 142.32,
+   "note": "B3",
+   "praat": [
+    916,
+    1365
+   ],
+   "prediction": [
+    929,
+    1429
+   ],
+   "agree": true,
+   "syllables": "one",
+   "vowel_heard": "a"
+  },
+  {
+   "row": "S12",
+   "start": 143.89,
+   "end": 144.42,
+   "note": "A3",
+   "praat": [
+    319,
+    1263
+   ],
+   "prediction": [
+    348,
+    1360
+   ],
+   "agree": true,
+   "syllables": "one",
+   "vowel_heard": "a"
+  },
+  {
+   "row": "S13",
+   "start": 155.57,
+   "end": 156.31,
+   "note": "A3",
+   "praat": [
+    380,
+    1162
+   ],
+   "prediction": [
+    412,
+    2212
+   ],
+   "agree": false,
+   "syllables": "more",
+   "vowel_heard": "u"
+  },
+  {
+   "row": "S14",
+   "start": 162.48,
+   "end": 163.28,
+   "note": "B3",
+   "praat": [
+    796,
+    1304
+   ],
+   "prediction": [
+    796,
+    1285
+   ],
+   "agree": true,
+   "syllables": "one",
+   "vowel_heard": "a"
   }
  ]
 }

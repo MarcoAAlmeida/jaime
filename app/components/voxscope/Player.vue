@@ -3,25 +3,30 @@ import type WaveSurfer from 'wavesurfer.js'
 import type RegionsPlugin from 'wavesurfer.js/plugins/regions'
 import type { Region } from 'wavesurfer.js/plugins/regions'
 
-// A song with its voice and its music apart, on two waveforms. `src` plus
-// .webm is one file of four channels (music in 1-2, voice in 3-4): one
-// media element plays both, so they can't drift apart, and a slower speed
-// keeps the pitch. `src` plus .json has the sung passages and the pitch of
-// the voice, measured beforehand.
+// A song with its voice and its music apart, one waveform each. `src` plus
+// .webm is one file of two channels per part (music in 1-2, voice in 3-4,
+// and so on): one media element plays them all, so they can't drift apart,
+// and a slower speed keeps the pitch. `src` plus .json names the parts, and
+// has the sung passages and the pitch of the voice (the second part),
+// measured beforehand.
 const props = defineProps<{ src: string, credit: string, licence?: { label: string, to: string }, full?: boolean }>()
 
-interface Measured { passages: [number, number][], step: number, midi: (number | null)[] }
+interface Measured { parts?: string[], passages: [number, number][], step: number, midi: (number | null)[] }
 interface Passage { id: string, label: string, start: number, end: number }
 type Look = 'bars' | 'line' | 'gradient'
 
-const PARTS = ['music', 'voice'] as const
-const CSS = ['--brand-text', '--accent-text'] as const
+const CSS = ['--brand-text', '--accent-text', '--mint-text'] as const
 const NOTES = 'C C# D Eb E F F# G Ab A Bb B'.split(' ')
-const MIXES = [{ label: 'Music only', to: [1, 0] }, { label: 'Voice only', to: [0, 1] }, { label: 'Both', to: [1, 1] }]
+const capital = (word: string) => word[0]!.toUpperCase() + word.slice(1)
 
 const root = ref<HTMLElement>()
-const musicEl = ref<HTMLElement>()
-const voiceEl = ref<HTMLElement>()
+// Most songs have two parts; the names come with the song.
+const parts = ref(['music', 'voice'])
+const partEls: HTMLElement[] = []
+const mixes = computed(() => [
+  ...parts.value.map((name, i) => ({ label: `${capital(name)} only`, to: parts.value.map((_, j) => Number(i === j)) })),
+  { label: parts.value.length > 2 ? 'All' : 'Both', to: parts.value.map(() => 1) },
+])
 const ready = ref(false)
 const error = ref(false)
 const playing = ref(false)
@@ -82,9 +87,14 @@ async function load() {
       get(`${props.src}.webm`).then(r => r.blob()),
     ])
     // 16 kHz is enough to draw the waveforms and the spectrogram.
-    const raw = await new OfflineAudioContext(4, 1, 16000).decodeAudioData(await blob.arrayBuffer())
+    const raw = await new OfflineAudioContext(2, 1, 16000).decodeAudioData(await blob.arrayBuffer())
     if (gone) return
-    if (raw.numberOfChannels !== 4) throw new Error(`expected 4 channels, got ${raw.numberOfChannels}`)
+    const names = json.parts ?? ['music', 'voice']
+    if (raw.numberOfChannels !== names.length * 2) throw new Error(`expected ${names.length * 2} channels, got ${raw.numberOfChannels}`)
+    parts.value = names
+    volumes.value = names.map(() => 1)
+    await nextTick() // one waveform container per part
+    if (gone) return
     measured = json
     duration.value = raw.duration
 
@@ -92,7 +102,7 @@ async function load() {
     media = new Audio(address)
     media.onplay = media.onpause = () => { playing.value = !media!.paused }
 
-    waves = [musicEl.value!, voiceEl.value!].map((container, part) => WaveSurfer.create({
+    waves = partEls.slice(0, names.length).map((container, part) => WaveSurfer.create({
       container,
       media,
       peaks: [mono(raw, part * 2)],
@@ -105,17 +115,17 @@ async function load() {
     // Before this, a waveform has no length, and passages would come out empty.
     await Promise.all(waves.map(wave => new Promise<void>(resolve => wave.once('ready', () => resolve()))))
     if (gone) return
-    const [music] = waves as [WaveSurfer, WaveSurfer]
+    const music = waves[0]!
     waves.forEach((wave, i) => {
-      const other = waves[1 - i]!
+      const others = waves.filter((_, j) => j !== i)
       wave.registerPlugin(Hover.create({ formatTimeCallback: clock }))
       wave.registerPlugin(Zoom.create({ maxZoom: 300 }))
       wave.on('zoom', (value) => {
-        if (Math.abs(value - (other.options.minPxPerSec || 0)) > 0.5) other.zoom(value)
+        others.forEach((other) => { if (Math.abs(value - (other.options.minPxPerSec || 0)) > 0.5) other.zoom(value) })
         zoom.value = value
       })
       wave.on('scroll', (_start, _end, left) => {
-        if (Math.abs(other.getScroll() - left) > 1) other.setScroll(left)
+        others.forEach((other) => { if (Math.abs(other.getScroll() - left) > 1) other.setScroll(left) })
       })
       wave.on('interaction', () => { active.value = undefined })
     })
@@ -156,7 +166,7 @@ function mono(buffer: AudioBuffer, from: number) {
 function style(part: number) {
   const css = getComputedStyle(document.documentElement)
   const value = (name: string) => css.getPropertyValue(name).trim()
-  const full = value(CSS[part]!)
+  const full = value(CSS[part % CSS.length]!)
   const rest = `color-mix(in srgb, ${full} 40%, ${value('--surface')})`
   const cursorColor = value('--ink')
   if (look.value === 'line') return { barWidth: 0, barGap: 0, barRadius: 0, waveColor: rest, progressColor: full, cursorColor }
@@ -174,7 +184,7 @@ const mode = useColorMode()
 const restyle = () => nextTick(() => waves.forEach((wave, i) => wave.setOptions(style(i))))
 watch([look, () => mode.value], restyle)
 
-// On the full screen, the two waveforms share the height left over.
+// On the full screen, the waveforms share the height left over.
 async function fit() {
   await nextTick()
   const stage = root.value?.parentElement
@@ -182,8 +192,9 @@ async function fit() {
   if (!waveformsOn.value) height.value = THIN
   else if (!props.full) height.value = usual
   else {
-    const others = [...stage.children].reduce((sum, el) => sum + (el as HTMLElement).offsetHeight, 0) - 2 * height.value
-    height.value = Math.max(64, Math.min(400, Math.floor((window.innerHeight - others - 48) / 2)))
+    const count = parts.value.length
+    const others = [...stage.children].reduce((sum, el) => sum + (el as HTMLElement).offsetHeight, 0) - count * height.value
+    height.value = Math.max(64, Math.min(400, Math.floor((window.innerHeight - others - 48) / count)))
   }
 }
 watch(height, (value) => {
@@ -198,10 +209,13 @@ function wire() {
   if (ctx || !media) return
   ctx = new AudioContext()
   const source = ctx.createMediaElementSource(media)
-  source.channelCount = 4
-  const split = ctx.createChannelSplitter(4)
+  const channels = parts.value.length * 2
+  source.channelCount = channels
+  source.channelCountMode = 'explicit'
+  source.channelInterpretation = 'discrete'
+  const split = ctx.createChannelSplitter(channels)
   source.connect(split)
-  gains = PARTS.map((_, part) => {
+  gains = parts.value.map((_, part) => {
     const stereo = ctx!.createChannelMerger(2)
     split.connect(stereo, part * 2, 0)
     split.connect(stereo, part * 2 + 1, 1)
@@ -213,7 +227,7 @@ function wire() {
 }
 function mix() {
   // A short ramp: switching at once would click.
-  gains.forEach((gain, part) => gain.gain.setTargetAtTime(volumes.value[part]! * (part ? drawn : 1), ctx!.currentTime, 0.02))
+  gains.forEach((gain, part) => gain.gain.setTargetAtTime(volumes.value[part]! * (part === 1 ? drawn : 1), ctx!.currentTime, 0.02))
 }
 watch(volumes, mix, { deep: true })
 watch(speed, (value) => { if (media) media.playbackRate = value })
@@ -408,7 +422,7 @@ onBeforeUnmount(() => {
       <span class="text-muted font-mono text-sm tabular-nums">{{ clock(time) }} / {{ clock(duration) }}</span>
       <div class="flex gap-2">
         <UButton
-          v-for="m in MIXES"
+          v-for="m in mixes"
           :key="m.label"
           :label="m.label"
           color="neutral"
@@ -436,13 +450,13 @@ onBeforeUnmount(() => {
     </div>
 
     <div class="border-default border-t px-3 py-2 sm:px-5">
-      <div v-for="(part, i) in PARTS" :key="part" class="py-1">
-        <div class="mb-1 flex items-center gap-4 text-sm" :style="{ color: `var(${CSS[i]})` }">
-          <span class="w-12 font-bold capitalize">{{ part }}</span>
+      <div v-for="(part, i) in parts" :key="part" class="py-1">
+        <div class="mb-1 flex items-center gap-4 text-sm" :style="{ color: `var(${CSS[i % CSS.length]})` }">
+          <span class="w-14 font-bold capitalize">{{ part }}</span>
           <input v-model.number="volumes[i]" type="range" min="0" max="1" step="0.01" class="w-32 accent-current" :aria-label="`Volume of the ${part}`">
           <span v-if="i === 1" class="font-mono text-(--mint-text)" data-testid="voxscope-note">{{ note }}</span>
         </div>
-        <div :ref="(el) => { if (i) voiceEl = el as HTMLElement; else musicEl = el as HTMLElement }" :style="{ minHeight: `${height}px` }" :data-testid="`voxscope-${part}`" />
+        <div :ref="(el) => { if (el) partEls[i] = el as HTMLElement }" :style="{ minHeight: `${height}px` }" :data-testid="`voxscope-${part.toLowerCase()}`" />
       </div>
       <p class="text-muted mt-1 text-xs">
         {{ drawOn
