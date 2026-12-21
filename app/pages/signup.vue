@@ -149,7 +149,7 @@ async function submit() {
         />
         <p v-if="devLink" class="mt-4 text-xs">
           <span class="text-dimmed">dev link: </span>
-          <ULink :to="devLink" class="text-primary break-all" data-testid="dev-link">{{ devLink }}</ULink>
+          <ULink :to="devLink" external class="text-primary break-all" data-testid="dev-link">{{ devLink }}</ULink>
         </p>
       </div>
     </div>

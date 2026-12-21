@@ -27,6 +27,10 @@ const gameIconsSubset = GAME_ICONS_IN_USE.length > 0
     )
   : null
 
+// Folders the site never serves, kept out of dev file watching.
+// A regular expression, because chokidar 4 takes no glob patterns.
+const WATCH_IGNORED = /[\\/](?:refers_to|research[\\/]mir[\\/](?:audio|listen|clips)|research[\\/]loras|tmp)(?:[\\/]|$)/
+
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
@@ -161,7 +165,16 @@ export default defineNuxtConfig({
         'wavesurfer.js',
         ...['regions', 'timeline', 'minimap', 'hover', 'zoom', 'spectrogram', 'envelope'].map(p => `wavesurfer.js/plugins/${p}`)
       ]
+    },
+    server: {
+      // Dev only. The local container polls every watched file over a
+      // slow Windows mount; thousands of research recordings and the
+      // reference clones it never serves slowed it to minutes a compile.
+      watch: { ignored: WATCH_IGNORED }
     }
+  },
+  watchers: {
+    chokidar: { ignored: WATCH_IGNORED }
   },
   hooks: {
     'content:file:afterParse': ({ content }) => toNote(content)

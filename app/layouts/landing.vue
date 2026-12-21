@@ -1,15 +1,21 @@
 <script setup lang="ts">
 import type { NavigationMenuItem } from '@nuxt/ui'
+import { isOperator } from '#shared/operator'
 
 // Public shell (site root, notes, copyright, signup): the jah logo with
 // the wordmark, the site's sections, and a quiet footer.
-const items: NavigationMenuItem[] = [
+const sections: NavigationMenuItem[] = [
   { label: 'Notes', to: '/notes' },
   { label: 'Voxscope', to: '/voxscope' },
   { label: 'Games', to: 'https://games.jaime.stream' },
   { label: 'Patterns', to: '/app/patterns' },
   { label: 'Copyright', to: '/copyright' }
 ]
+// Shortcuts is Marco's alone, so only Marco sees it in the menu.
+const { user } = useAuth()
+const items = computed(() => isOperator(user.value)
+  ? [...sections, { label: 'Shortcuts', to: '/shortcuts' }]
+  : sections)
 </script>
 
 <template>
