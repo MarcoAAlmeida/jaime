@@ -1,7 +1,8 @@
 ---
 title: Training on a rented GPU
 description: 140 images, 3000 steps, 2.6 hours on a rented A40 and USD 2.56, and what the model drew along the way.
-published: false
+published: true
+publishedAt: "2026-12-21"
 chapter: 3
 coverImage: samples.webp
 ---

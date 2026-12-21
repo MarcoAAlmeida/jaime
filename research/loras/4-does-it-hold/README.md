@@ -1,7 +1,8 @@
 ---
 title: Does it still look like jah?
 description: The LoRA against the image editor on the same scenes and seeds, the sheets it made, and the views neither could draw.
-published: false
+published: true
+publishedAt: "2026-12-21"
 chapter: 4
 coverImage: compare.webp
 ---

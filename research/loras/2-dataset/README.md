@@ -1,7 +1,8 @@
 ---
 title: The dataset
 description: Seventy pictures of one lion, each with a caption that names everything about the picture except the lion.
-published: false
+published: true
+publishedAt: "2026-12-21"
 chapter: 2
 coverImage: dataset.webp
 ---
