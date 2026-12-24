@@ -63,11 +63,16 @@ not dumped from the research folders.
   at a time. It replaces the platformer redesign; jah's platformer v0.1 stays
   up as the bad example. Waits on nothing: it starts with the sprites we have
   and takes jah's as they arrive.
-- **Attrition** (jaime-games). A turn-based artillery game in low-poly 3D
-  with fog of war, for 2 to 6 sides, people or AI. Concept and six-phase plan:
-  `jaime-games/concepts/attrition/README.md`.
-  Phases 0 and 1 are a static Vite game (terrain, the arc, craters); the
-  room arrives in phase 2. Waits on nothing.
+- **Attrition** (jaime-games). A turn-based artillery game, becoming a
+  game of strategic decisions: you command, your units act. Two invented
+  nations on a desert front, advisors as the interface, solo against the AI
+  and, from slice 4, two people on two phones. Concept and plan:
+  `jaime-games/concepts/attrition/README.md`. After slice 4, four tracks,
+  each opening with a discussion: rules that decide the match (fog of war
+  from scratch, battery range, movement), then **AI**, the main reason for
+  the game (how AI works, learned by building its opponents), the look
+  (camera, board, terrain, unit art), and strategy (faction choices, new
+  units). Waits on nothing.
 
 ### 4. Reach
 
