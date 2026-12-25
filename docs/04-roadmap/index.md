@@ -56,8 +56,8 @@ not dumped from the research folders.
   we learn while making Attrition: how other games solve its problems, what
   we tried, and above all how AI works, learned by building its opponents.
   Its plan carries the game's four tracks (rules, AI, the look, strategy).
-  The look comes first: an isometric diorama as the main road, and a 3D
-  model pipeline in boterie as the second.
+  Chapters 1 (terrain) and 2 (a miniature world) are published; chapter 3
+  is the 3D model pipeline in boterie for the game's pieces.
 - **Side-quest: an IKEMEN GO fighter.** Learn the workflow for adding a
   character to IKEMEN GO, with jah as the target for the sprites. One
   side-quest among many, not a goal of its own.
@@ -72,13 +72,14 @@ not dumped from the research folders.
 - **Attrition** (jaime-games). A turn-based artillery game, becoming a
   game of strategic decisions: you command, your units act. Two invented
   nations on a desert front, advisors as the interface, solo against the AI
-  and, from slice 4, two people on two phones. Concept and plan:
-  `jaime-games/concepts/attrition/README.md`. After slice 4, four tracks,
-  each opening with a discussion: rules that decide the match (fog of war
-  from scratch, battery range, movement), then **AI**, the main reason for
-  the game (how AI works, learned by building its opponents), the look
-  (camera, board, terrain, unit art), and strategy (faction choices, new
-  units). Waits on nothing.
+  and two people on two phones (slice 4, first played on 2026-12-25).
+  Concept and plan: `jaime-games/concepts/attrition/README.md`. Four
+  tracks: rules that decide the match (slice 5: surveillance drones as the
+  only fog lifter, real range and movement, unit cards in real units), then
+  **AI**, the main reason for the game (how AI works, learned by building
+  its opponents), the look (decided: a 3D miniature world on the rules' hex
+  board, 3D pieces from boterie; built after slice 5), and strategy
+  (faction choices, new units). Waits on nothing.
 
 ### 4. Reach
 

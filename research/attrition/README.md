@@ -24,7 +24,12 @@ with AI.
 Slices 0 to 4 built it from nothing: a generated desert, a gun with
 ballistics and wind, a crew that brackets its shots, a front that fights by
 itself, voices and sound, advisors as the interface, an event log of every
-match, and, under way, two people playing on two phones.
+match, and two people playing on two phones, through a match room on
+Cloudflare. The first match between two people was played on 2026-12-25.
+
+Next is slice 5, the first of track A: surveillance drones as the only way
+to see the enemy, a battery's range and movement made real, and every
+number on a unit card in real units.
 
 ## Roadmap
 
@@ -34,18 +39,40 @@ AI learns to play.
 
 | Track | Question | Status |
 | --- | --- | --- |
-| A · Rules that decide the match | Fog of war from scratch, battery range, and battery movement redesigned around range | after slice 4 |
+| A · Rules that decide the match | Fog of war from scratch, battery range, and battery movement redesigned around range | slice 5 decided, then tuned by play |
 | B · AI | Which kinds of opponent are realistic (scripted, search, learning from matches, self-play, language models), and what each teaches | after track A |
-| C · The look | Camera, board, terrain and art: how to make the game attractive | started |
+| C · The look | Camera, board, terrain and art: how to make the game attractive | decided ([chapter 2](2-miniature-world/README.md)); built after slice 5 |
 | D · Strategy | Faction choices at setup, new unit types | after A and B |
+
+### Track A, the rules: slice 5
+
+Decided on 2026-12-25. A round is 3 minutes of game time, and every
+quantity is in real units (metres, km/h, minutes), kept on unit cards whose
+values are tentative and will be tuned over a few sessions of play. A hex
+grid over the whole map, 256 m tiles, records terrain, placement and what
+each side has uncovered; ballistics, sensors, speeds and ranges stay in
+metres.
+
+- **Fog of war:** only surveillance drones uncover the enemy. A drone flies
+  a diamond over an enemy front segment, a lap in about five rounds;
+  barracks shoot at drones near them. Ground and buildings once seen stay
+  known; the enemy battery leaves a ghost when no drone sees it.
+- **Range** comes from the gun's muzzle velocity: about 6 km, so reaching
+  the enemy's rear means moving up into ground its drones scan.
+- **Movement:** straight to a point at the speed of the ground, no firing
+  in a round it moves, and firing only within a depot's reach.
+- **Night** is cosmetic only. Agents, radar, attack drones and air defence
+  come later.
+
+The full list is in the concept, under "Slice 5, decided".
 
 ### Track C, the look
 
 Decided on 2026-12-25, after the first SVG mocks (an angle alone gave no
 diorama feel, and 20 hexes across lost the scale):
 
-- **The world is 3D, made in code:** many small terraced tiles (about
-  150 to 200 m each, 50 to 65 across the map), with props built from
+- **The world is 3D, made in code:** one terraced tile per hex of the
+  rules' board (256 m, 40 across the map), with props built from
   simple shapes (rocks, scrub, palms, sandbags, tents, tanks), a sun with
   shadows, ambient occlusion and tilt-shift depth of field. Zoomed out it
   reads as a miniature; zoomed in, tiles and pieces become readable.
@@ -54,6 +81,9 @@ diorama feel, and 20 hexes across lost the scale):
   main road for the pieces**: low-poly models in the cast's style.
 - **Detail follows the zoom:** far out, pieces show as clear markers;
   close in, as full models.
+- **Pieces and props are drawn 3 to 4 times true size;** the rules keep
+  true distances. The desert stays sparse for now.
+- **A day and night cycle**, as a look only.
 - 2D painting stays for the portraits, the interface and effects that look
   the same from every side (smoke, fire, flags).
 
