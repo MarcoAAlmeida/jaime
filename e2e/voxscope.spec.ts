@@ -92,6 +92,8 @@ test('Gibberish loads a language with its lines, and the menu changes the langua
   await expect(page.getByRole('heading', { level: 1, name: 'Gibberish' })).toBeVisible()
   await expect(page.getByTestId('voxscope-play')).toBeEnabled({ timeout: 30_000 })
   await expect(page.getByRole('button', { name: 'Gibberish only' })).toBeVisible()
+  // one take at a time: no button plays both
+  await expect(page.getByRole('button', { name: 'Both', exact: true })).toHaveCount(0)
   await expect(page.getByTestId('voxscope-passage')).toHaveCount(3)
   await expect(page.getByTestId('voxscope-lines')).toContainText('Segurando o fogo')
 

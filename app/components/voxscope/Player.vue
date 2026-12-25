@@ -9,7 +9,8 @@ import type { Region } from 'wavesurfer.js/plugins/regions'
 // and a slower speed keeps the pitch. `src` plus .json names the parts, and
 // has the sung passages and the pitch of the voice (the second part),
 // measured beforehand, and can name the passages ("labels").
-const props = defineProps<{ src: string, credit: string, licence?: { label: string, to: string }, full?: boolean }>()
+// `alone`: one part heard at a time (two takes of the same thing, not layers of one song).
+const props = defineProps<{ src: string, credit: string, licence?: { label: string, to: string }, full?: boolean, alone?: boolean }>()
 
 interface Measured { parts?: string[], passages: [number, number][], labels?: string[], step: number, midi: (number | null)[] }
 interface Passage { id: string, label: string, start: number, end: number }
@@ -25,7 +26,7 @@ const parts = ref(['music', 'voice'])
 const partEls: HTMLElement[] = []
 const mixes = computed(() => [
   ...parts.value.map((name, i) => ({ label: `${capital(name)} only`, to: parts.value.map((_, j) => Number(i === j)) })),
-  { label: parts.value.length > 2 ? 'All' : 'Both', to: parts.value.map(() => 1) },
+  ...(props.alone ? [] : [{ label: parts.value.length > 2 ? 'All' : 'Both', to: parts.value.map(() => 1) }]),
 ])
 const ready = ref(false)
 const error = ref(false)
@@ -92,7 +93,7 @@ async function load() {
     const names = json.parts ?? ['music', 'voice']
     if (raw.numberOfChannels !== names.length * 2) throw new Error(`expected ${names.length * 2} channels, got ${raw.numberOfChannels}`)
     parts.value = names
-    volumes.value = names.map(() => 1)
+    volumes.value = names.map((_, i) => props.alone ? Number(i === 0) : 1)
     await nextTick() // one waveform container per part
     if (gone) return
     measured = json
@@ -454,7 +455,7 @@ onBeforeUnmount(() => {
       <div v-for="(part, i) in parts" :key="part" class="py-1">
         <div class="mb-1 flex items-center gap-4 text-sm" :style="{ color: `var(${CSS[i % CSS.length]})` }">
           <span class="w-14 font-bold capitalize">{{ part }}</span>
-          <input v-model.number="volumes[i]" type="range" min="0" max="1" step="0.01" class="w-32 accent-current" :aria-label="`Volume of the ${part}`">
+          <input v-if="!alone" v-model.number="volumes[i]" type="range" min="0" max="1" step="0.01" class="w-32 accent-current" :aria-label="`Volume of the ${part}`">
           <span v-if="i === 1" class="font-mono text-(--mint-text)" data-testid="voxscope-note">{{ note }}</span>
         </div>
         <div :ref="(el) => { if (el) partEls[i] = el as HTMLElement }" :style="{ minHeight: `${height}px` }" :data-testid="`voxscope-${part.toLowerCase()}`" />
