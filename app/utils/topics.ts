@@ -29,6 +29,18 @@ export const TOPICS: Topic[] = [
       { chapter: 1, title: 'Choosing one jah', description: 'Settling on a single look, and the 35 pictures the LoRA will learn from.' },
     ],
   },
+  {
+    slug: 'attrition',
+    title: 'Attrition',
+    description: 'Building a strategy game with AI, and AI opponents for a strategy game: how it looks, how a match is won, and how it learns to play.',
+    image: '/topics/attrition.webp',
+    planned: [
+      { chapter: 0, title: 'Introduction', description: 'How a playable game was made in a few days, and what AI did in it.' },
+      { chapter: 1, title: 'How games handle terrain', description: 'Tiles, hexes or heightmaps; top-down, isometric or free 3D: what other games chose, and why.' },
+      { chapter: 2, title: 'An isometric diorama', description: 'Attrition as a small tiled board seen from a fixed angle.' },
+      { chapter: 3, title: 'From a picture to a 3D model', description: "Can AI make the game's pieces in 3D, in the cast's style?" },
+    ],
+  },
 ]
 
 export const chapterLabel = (chapter?: number | null) =>

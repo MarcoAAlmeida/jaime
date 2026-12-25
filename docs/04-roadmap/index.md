@@ -52,6 +52,12 @@ not dumped from the research folders.
   gives him a consistent look; the voice work in MIR chapters 9 and 10 is
   where his voice comes from. Sprites (chapters 5 to 7, on hold) follow when
   a game needs them.
+- **Attrition: a strategy game and its AI** (`research/attrition/`). What
+  we learn while making Attrition: how other games solve its problems, what
+  we tried, and above all how AI works, learned by building its opponents.
+  Its plan carries the game's four tracks (rules, AI, the look, strategy).
+  The look comes first: an isometric diorama as the main road, and a 3D
+  model pipeline in boterie as the second.
 - **Side-quest: an IKEMEN GO fighter.** Learn the workflow for adding a
   character to IKEMEN GO, with jah as the target for the sprites. One
   side-quest among many, not a goal of its own.
