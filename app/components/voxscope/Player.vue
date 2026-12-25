@@ -10,7 +10,8 @@ import type { Region } from 'wavesurfer.js/plugins/regions'
 // has the sung passages and the pitch of the voice (the second part),
 // measured beforehand, and can name the passages ("labels").
 // `alone`: one part heard at a time (two takes of the same thing, not layers of one song).
-const props = defineProps<{ src: string, credit: string, licence?: { label: string, to: string }, full?: boolean, alone?: boolean }>()
+// `radio`: a switch to hear it over a field radio, a narrow band with a little grit.
+const props = defineProps<{ src: string, credit: string, licence?: { label: string, to: string }, full?: boolean, alone?: boolean, radio?: boolean }>()
 
 interface Measured { parts?: string[], passages: [number, number][], labels?: string[], step: number, midi: (number | null)[] }
 interface Passage { id: string, label: string, start: number, end: number }
@@ -44,12 +45,15 @@ const drawOn = ref(false)
 const passages = ref<Passage[]>([])
 const active = ref<string>()
 const repeat = ref(false)
+const radioOn = ref(false)
 
 let measured: Measured
 let media: HTMLAudioElement | undefined
 let address = ''
 let ctx: AudioContext | undefined
 let gains: GainNode[] = []
+let out: GainNode | undefined // every part goes through here, then straight out or over the radio
+let radioIn: AudioNode | undefined
 let drawn = 1 // the volume from the line drawn over the voice
 let waves: WaveSurfer[] = []
 let regions: InstanceType<typeof RegionsPlugin> | undefined
@@ -216,14 +220,27 @@ function wire() {
   source.channelInterpretation = 'discrete'
   const split = ctx.createChannelSplitter(channels)
   source.connect(split)
+  out = ctx.createGain()
   gains = parts.value.map((_, part) => {
     const stereo = ctx!.createChannelMerger(2)
     split.connect(stereo, part * 2, 0)
     split.connect(stereo, part * 2 + 1, 1)
     const gain = ctx!.createGain()
-    stereo.connect(gain).connect(ctx!.destination)
+    stereo.connect(gain).connect(out!)
     return gain
   })
+  // the radio: cut the lows and highs, then clip a little
+  const low = ctx.createBiquadFilter()
+  low.type = 'highpass'
+  low.frequency.value = 450
+  const high = ctx.createBiquadFilter()
+  high.type = 'lowpass'
+  high.frequency.value = 2800
+  const grit = ctx.createWaveShaper()
+  grit.curve = Float32Array.from({ length: 256 }, (_, i) => Math.tanh(2.2 * (i / 128 - 1)))
+  low.connect(high).connect(grit).connect(ctx.destination)
+  radioIn = low
+  route()
   mix()
 }
 function mix() {
@@ -231,6 +248,12 @@ function mix() {
   gains.forEach((gain, part) => gain.gain.setTargetAtTime(volumes.value[part]! * (part === 1 ? drawn : 1), ctx!.currentTime, 0.02))
 }
 watch(volumes, mix, { deep: true })
+function route() {
+  if (!out || !ctx) return
+  out.disconnect()
+  out.connect(radioOn.value ? radioIn! : ctx.destination)
+}
+watch(radioOn, route)
 watch(speed, (value) => { if (media) media.playbackRate = value })
 
 async function play() {
@@ -472,6 +495,7 @@ onBeforeUnmount(() => {
         <UButton label="Waveforms" size="sm" color="neutral" :variant="waveformsOn ? 'solid' : 'outline'" :aria-pressed="waveformsOn" data-testid="voxscope-waveforms" @click="waveformsOn = !waveformsOn" />
         <UButton label="Pitch of the voice" size="sm" color="neutral" :variant="pitchOn ? 'solid' : 'outline'" :aria-pressed="pitchOn" :disabled="!ready" @click="pitchOn = !pitchOn" />
         <UButton label="Spectrogram" size="sm" color="neutral" :variant="spectrogramOn ? 'solid' : 'outline'" :aria-pressed="spectrogramOn" :disabled="!ready" @click="spectrogramOn = !spectrogramOn" />
+        <UButton v-if="radio" label="Over the radio" icon="i-lucide-radio" size="sm" color="neutral" :variant="radioOn ? 'solid' : 'outline'" :aria-pressed="radioOn" data-testid="voxscope-radio" @click="radioOn = !radioOn" />
         <UButton label="Draw the voice's volume" size="sm" color="neutral" :variant="drawOn ? 'solid' : 'outline'" :aria-pressed="drawOn" :disabled="!ready" @click="drawOn = !drawOn" />
       </div>
       <label class="flex items-center gap-2">Speed

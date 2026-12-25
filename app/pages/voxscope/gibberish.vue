@@ -116,7 +116,7 @@ useSeoMeta({
         </header>
 
         <ClientOnly>
-          <VoxscopePlayer :key="language.value" :src="`/voxscope/gibberish/${language.value}`" :credit="credit" :licence="language.licence" :full="full" alone />
+          <VoxscopePlayer :key="language.value" :src="`/voxscope/gibberish/${language.value}`" :credit="credit" :licence="language.licence" :full="full" alone radio />
         </ClientOnly>
       </div>
 
