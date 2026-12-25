@@ -110,8 +110,8 @@ export default defineNuxtConfig({
     },
     clientBundle: {
       scan: true,
-      // the flags of Voxscope's Gibberish languages: six icons, not the whole set
-      icons: [...GAME_ICONS_IN_USE.map(name => `game-icons:${name}`), ...['br', 'es', 'fr', 'it', 'us', 'gb'].map(flag => `circle-flags:${flag}`)],
+      // the flags of Voxscope's Gibberish languages: 14 icons, not the whole set
+      icons: [...GAME_ICONS_IN_USE.map(name => `game-icons:${name}`), ...['br', 'es', 'fr', 'it', 'us', 'gb', 'cn', 'jp', 'jo', 'ir', 'ru', 'am', 'gr', 'ke'].map(flag => `circle-flags:${flag}`)],
       includeCustomCollections: true
     },
     fallbackToApi: false

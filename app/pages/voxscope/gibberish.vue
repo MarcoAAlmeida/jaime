@@ -12,6 +12,14 @@ const LANGUAGES = [
   { value: 'it', label: 'Italiano', icon: 'circle-flags:it', voice: 'paola', licence: { label: 'CC BY 4.0 (its base model)', to: 'https://creativecommons.org/licenses/by/4.0/' } },
   { value: 'en-us', label: 'English (US)', icon: 'circle-flags:us', voice: 'joe' },
   { value: 'en-gb', label: 'English (UK)', icon: 'circle-flags:gb', voice: 'cori', licence: { label: 'CC BY 4.0', to: 'https://creativecommons.org/licenses/by/4.0/' } },
+  { value: 'zh', label: '中文', icon: 'circle-flags:cn', voice: 'chaowen', licence: { label: 'CC BY 4.0 (its base model)', to: 'https://creativecommons.org/licenses/by/4.0/' } },
+  { value: 'ja', label: '日本語', icon: 'circle-flags:jp', voice: 'kokoro' },
+  { value: 'ar', label: 'العربية', icon: 'circle-flags:jo', voice: 'clartts', licence: { label: 'CC BY 4.0', to: 'https://creativecommons.org/licenses/by/4.0/' } },
+  { value: 'fa', label: 'فارسی', icon: 'circle-flags:ir', voice: 'amir' },
+  { value: 'ru', label: 'Русский', icon: 'circle-flags:ru', voice: 'denis' },
+  { value: 'el', label: 'Ελληνικά', icon: 'circle-flags:gr', voice: 'rapunzelina', licence: { label: 'CC BY 4.0 (its base model)', to: 'https://creativecommons.org/licenses/by/4.0/' } },
+  { value: 'sw', label: 'Kiswahili', icon: 'circle-flags:ke', voice: 'lanfrica', licence: { label: 'CC BY 4.0', to: 'https://creativecommons.org/licenses/by/4.0/' } },
+  { value: 'hy', label: 'Հայերեն', icon: 'circle-flags:am', voice: 'gor', licence: { label: 'GPL 2.0', to: 'https://www.gnu.org/licenses/old-licenses/gpl-2.0.html' } },
 ]
 
 const route = useRoute()
@@ -23,7 +31,7 @@ const id = computed({
 const credit = computed(() => `Read by Piper's ${language.value.voice} voice, synthetic.${language.value.licence ? '' : ' Voice in the public domain.'}`)
 
 // The text of each line, real and made up.
-const lines = ref<Record<string, { real: string, fake: string }[]>>({})
+const lines = ref<Record<string, { real: string, fake: string, en: string }[]>>({})
 onMounted(async () => {
   try { lines.value = await $fetch('/voxscope/gibberish/lines.json') }
   catch { /* the player still works without them */ }
@@ -125,17 +133,20 @@ useSeoMeta({
           <p class="text-highlighted font-bold">
             {{ WHO[i] }}
           </p>
-          <p class="text-muted">
+          <p class="text-muted" dir="auto">
             {{ line.real }}
           </p>
-          <p class="text-(--mint-text) mt-1 italic">
+          <p class="text-(--mint-text) mt-1 italic" dir="auto">
             {{ line.fake }}
+          </p>
+          <p v-if="!language.value.startsWith('en')" class="text-dimmed mt-1">
+            {{ line.en }}
           </p>
         </li>
       </ol>
 
       <p class="text-muted mt-6 max-w-3xl text-sm">
-        Each made-up word keeps the syllables of the word it replaces, and the same word always becomes the same made-up one: listen for it coming back.
+        Each made-up word keeps the syllables of the word it replaces (in Chinese, each character becomes another), and the same word always becomes the same made-up one: listen for it coming back.
         The lines are from the cast of Attrition, translated by Claude. The voices are Piper's, made by a neural network.
         <ULink to="https://github.com/OHF-Voice/piper1-gpl" target="_blank" class="text-(--accent-text) underline">Piper</ULink>
       </p>

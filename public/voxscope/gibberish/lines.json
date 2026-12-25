@@ -2,85 +2,239 @@
  "pt": [
   {
    "real": "Segurando o fogo, senhor. O projétil mais barato é o que a gente não dispara.",
-   "fake": "Veveisiquinho gi nicou, nedado. Gi queirridé trá nomoches vu gi nu ru tavinho fi fipenchida."
+   "fake": "Veveisiquinho gi nicou, nedado. Gi queirridé trá nomoches vu gi nu ru tavinho fi fipenchida.",
+   "en": "Holding fire, sir. The cheapest shell is the one we don't fire."
   },
   {
    "real": "Sem alvo? Então a gente espera. Já esperei mais por coisa pior.",
-   "fake": "Di ringos? Rulá ru tavinho taitimes. Di silunpões trá gi goté gres."
+   "fake": "Di ringos? Rulá ru tavinho taitimes. Di silunpões trá gi goté gres.",
+   "en": "No target? Then we wait. I've waited longer for worse."
   },
   {
    "real": "Sargento Hamza! Bem-vindo, recruta! Antes do canhão, o mapa. Antes do mapa, entusiasmo!",
-   "fake": "Zunbluncou Hamza! Jô-males, mulonfé! Dunches bu nufês, gi dinna. Dunches bu dinna, guinpeibosão!"
+   "fake": "Zunbluncou Hamza! Jô-males, mulonfé! Dunches bu nufês, gi dinna. Dunches bu dinna, guinpeibosão!",
+   "en": "Sergeant Hamza! Welcome, recruit! Before the gun, the map. Before the map, enthusiasm!"
   }
  ],
  "es": [
   {
    "real": "Alto el fuego, señor. El proyectil más barato es el que no disparamos.",
-   "fake": "Buprito bo reilla, juequer. Bo veo mu lucamar ce bo chi ri chaneplesquir."
+   "fake": "Buprito bo reilla, juequer. Bo veo mu lucamar ce bo chi ri chaneplesquir.",
+   "en": "Holding fire, sir. The cheapest shell is the one we don't fire."
   },
   {
    "real": "¿Sin blanco? Pues esperamos. He esperado más por cosas peores.",
-   "fake": "¿Du tenar? Trán chanquemetro. Bo quesrarupal mu ñu tietos dessas."
+   "fake": "¿Du tenar? Trán chanquemetro. Bo quesrarupal mu ñu tietos dessas.",
+   "en": "No target? Then we wait. I've waited longer for worse."
   },
   {
    "real": "¡Sargento Hamza! ¡Bienvenido, recluta! Antes del cañón, el mapa. ¡Antes del mapa, entusiasmo!",
-   "fake": "¡Sorreifes Hamza! ¡Chelitreisez, mesangía! Diedón bri ñelas, bo renmo. ¡Diedón bri renmo, luesechitrida!"
+   "fake": "¡Sorreifes Hamza! ¡Chelitreisez, mesangía! Diedón bri ñelas, bo renmo. ¡Diedón bri renmo, luesechitrida!",
+   "en": "Sergeant Hamza! Welcome, recruit! Before the gun, the map. Before the map, enthusiasm!"
   }
  ],
  "fr": [
   {
    "real": "On retient le tir, mon commandant. L'obus le moins cher, c'est celui qu'on ne tire pas.",
-   "fake": "Mé gantain lé chu, ri deulidé. P'prafanque lé doir dain, p'blu crarent r'mé gué té dô."
+   "fake": "Mé gantain lé chu, ri deulidé. P'prafanque lé doir dain, p'blu crarent r'mé gué té dô.",
+   "en": "Holding fire, sir. The cheapest shell is the one we don't fire."
   },
   {
    "real": "Pas de cible ? Alors on attend. J'ai attendu plus longtemps pour pire.",
-   "fake": "Dô vé cain? Fogais mé setion. Ç'lé souseumelle rinment baufelle teuse teau."
+   "fake": "Dô vé cain? Fogais mé setion. Ç'lé souseumelle rinment baufelle teuse teau.",
+   "en": "No target? Then we wait. I've waited longer for worse."
   },
   {
    "real": "Sergent Hamza ! Bienvenue, recrue ! Avant le canon, la carte. Avant la carte, l'enthousiasme !",
-   "fake": "Peur Hamza! Rètairon, riteur! Siment lé leulard, bé preau. Siment bé preau, p'linoijé!"
+   "fake": "Peur Hamza! Rètairon, riteur! Siment lé leulard, bé preau. Siment bé preau, p'linoijé!",
+   "en": "Sergeant Hamza! Welcome, recruit! Before the gun, the map. Before the map, enthusiasm!"
   }
  ],
  "it": [
   {
    "real": "Cessate il fuoco, signore. Il proiettile più economico è quello che non spariamo.",
-   "fake": "Leghusetto gnu schiossione, duoionnato. Gnu mosiospa gnu tobopravonna gnu mivoni pu tè brufiechi."
+   "fake": "Leghusetto gnu schiossione, duoionnato. Gnu mosiospa gnu tobopravonna gnu mivoni pu tè brufiechi.",
+   "en": "Holding fire, sir. The cheapest shell is the one we don't fire."
   },
   {
    "real": "Nessun bersaglio? Allora aspettiamo. Ho aspettato di più per molto peggio.",
-   "fake": "Lodato sievopire? Siomudello nuodasetarre. Vu sommonoprerò fiò gnu sbi ghezzetto gagrale."
+   "fake": "Lodato sievopire? Siomudello nuodasetarre. Vu sommonoprerò fiò gnu sbi ghezzetto gagrale.",
+   "en": "No target? Then we wait. I've waited longer for worse."
   },
   {
    "real": "Sergente Hamza! Benvenuta, recluta! Prima del cannone, la mappa. Prima della mappa, l'entusiasmo!",
-   "fake": "Lobrogletto Hamza! Machiamosello, tafuotella! Vuostente fiò tuozzetella, bo ghecale. Vuostente duocherò ghecale, z'griosiorimetto!"
+   "fake": "Lobrogletto Hamza! Machiamosello, tafuotella! Vuostente fiò tuozzetella, bo ghecale. Vuostente duocherò ghecale, z'griosiorimetto!",
+   "en": "Sergeant Hamza! Welcome, recruit! Before the gun, the map. Before the map, enthusiasm!"
   }
  ],
  "en-us": [
   {
    "real": "Holding fire, sir. The cheapest shell is the one we don't fire.",
-   "fake": "Statow trent, zub. Dorv retort wile fen dorv thoz thoz zubwob trent."
+   "fake": "Statow trent, zub. Dorv retort wile fen dorv thoz thoz zubwob trent.",
+   "en": "Holding fire, sir. The cheapest shell is the one we don't fire."
   },
   {
    "real": "No target? Then we wait. I've waited longer for worse.",
-   "fake": "Mip stakick? Kule thoz laly. Jupgrum keday pafed thoz jate."
+   "fake": "Mip stakick? Kule thoz laly. Jupgrum keday pafed thoz jate.",
+   "en": "No target? Then we wait. I've waited longer for worse."
   },
   {
    "real": "Sergeant Hamza! Welcome, recruit! Before the gun, the map. Before the map, enthusiasm!",
-   "fake": "Lithist Hamza! Flumrull, senle! Gimock dorv hev, dorv dorv. Gimock dorv dorv, warsinthoy!"
+   "fake": "Lithist Hamza! Flumrull, senle! Gimock dorv hev, dorv dorv. Gimock dorv dorv, warsinthoy!",
+   "en": "Sergeant Hamza! Welcome, recruit! Before the gun, the map. Before the map, enthusiasm!"
   }
  ],
  "en-gb": [
   {
    "real": "Holding fire, sir. The cheapest shell is the one we don't fire.",
-   "fake": "Statow trent, zub. Dorv retort wile fen dorv thoz thoz zubwob trent."
+   "fake": "Statow trent, zub. Dorv retort wile fen dorv thoz thoz zubwob trent.",
+   "en": "Holding fire, sir. The cheapest shell is the one we don't fire."
   },
   {
    "real": "No target? Then we wait. I've waited longer for worse.",
-   "fake": "Mip stakick? Kule thoz laly. Jupgrum keday pafed thoz jate."
+   "fake": "Mip stakick? Kule thoz laly. Jupgrum keday pafed thoz jate.",
+   "en": "No target? Then we wait. I've waited longer for worse."
   },
   {
    "real": "Sergeant Hamza! Welcome, recruit! Before the gun, the map. Before the map, enthusiasm!",
-   "fake": "Lithist Hamza! Flumrull, senle! Gimock dorv hev, dorv dorv. Gimock dorv dorv, warsinthoy!"
+   "fake": "Lithist Hamza! Flumrull, senle! Gimock dorv hev, dorv dorv. Gimock dorv dorv, warsinthoy!",
+   "en": "Sergeant Hamza! Welcome, recruit! Before the gun, the map. Before the map, enthusiasm!"
+  }
+ ],
+ "zh": [
+  {
+   "real": "停火，长官。最便宜的炮弹，就是我们不发射的那一发。",
+   "fake": "但引，写至。接公矿道矿地，对压难指管统转道上里统。",
+   "en": "Holding fire, sir. The cheapest shell is the one we don't fire."
+  },
+  {
+   "real": "没有目标？那我们就等。比这更糟的，我等得更久。",
+   "fake": "计平界资？上难指对因。角法集精道，难因上集越。",
+   "en": "No target? Then we wait. I've waited longer for worse."
+  },
+  {
+   "real": "哈姆扎中士！欢迎你，新兵！大炮之前，先学地图。地图之前，先有热情！",
+   "fake": "哈姆扎做革！志无步，建展！展矿体马，场业面受。面受体马，场平速维！",
+   "en": "Sergeant Hamza! Welcome, recruit! Before the gun, the map. Before the map, enthusiasm!"
+  }
+ ],
+ "ja": [
+  {
+   "real": "射撃中止です、閣下。一番安い砲弾は、撃たない砲弾です。",
+   "fake": "じっしぼみんぜよ、ぴうぜ。ごむめなもめんこげねらあ、ごきせぎじとんりぜよ。",
+   "en": "Holding fire, sir. The cheapest shell is the one we don't fire."
+  },
+  {
+   "real": "目標なし？なら待とう。もっと悪い時を、もっと長く待ったことがある。",
+   "fake": "のとっもたね？おもさっむ。ぞこうねじしとおん、ぞこうそんすししあかりそじな。",
+   "en": "No target? Then we wait. I've waited longer for worse."
+  },
+  {
+   "real": "ハムザ軍曹だ！ようこそ、新兵！大砲の前に、地図。地図の前に、熱意だ！",
+   "fake": "ハムザたぜおふじ！わげたじ、しわけて！まんにのんじがぶ、ひん。さろなじがぶ、たねれや！",
+   "en": "Sergeant Hamza! Welcome, recruit! Before the gun, the map. Before the map, enthusiasm!"
+  }
+ ],
+ "ar": [
+  {
+   "real": "أوقفوا النار يا سيدي. أرخص قذيفة هي التي لا نطلقها.",
+   "fake": "بِرَلِ البَدَ شَ صَبْوَ. سُومَا جُتَاعِرْ تَسْ الغَا مُبْ شِرَحَرْ.",
+   "en": "Holding fire, sir. The cheapest shell is the one we don't fire."
+  },
+  {
+   "real": "لا هدف؟ إذن ننتظر. انتظرت أطول من أجل ما هو أسوأ.",
+   "fake": "مُبْ حُطَ؟ تِنُو جُوبَتَ. رِبُنَا لِنُو لَا فَمَا طَا سَا هُورُبْ.",
+   "en": "No target? Then we wait. I've waited longer for worse."
+  },
+  {
+   "real": "الرقيب حمزة! أهلاً بك أيها المجند! قبل المدفع، الخريطة. قبل الخريطة، الحماس!",
+   "fake": "المَبْنِي حمزة! يَخِ نِتْ جَجِيبْ البِحُتْ! حُتَا الحَحَا، الزَاكِيِ. حُتَا الزَاكِيِ، الكُورَ!",
+   "en": "Sergeant Hamza! Welcome, recruit! Before the gun, the map. Before the map, enthusiasm!"
+  }
+ ],
+ "fa": [
+  {
+   "real": "آتش را نگه دارید، قربان. ارزان‌ترین گلوله همانی است که شلیک نمی‌کنیم.",
+   "fake": "دِرُو لَ سِکْکَی گِکِبَاها، گُرُونِ. کَافَسَشِیدِ خُتْنَتْبَا رَرُوفِشْان سَانَا گِی شُوگَ رُکَیُبَا.",
+   "en": "Holding fire, sir. The cheapest shell is the one we don't fire."
+  },
+  {
+   "real": "هدفی نیست؟ پس صبر می‌کنیم. برای بدتر از این، بیشتر صبر کرده‌ام.",
+   "fake": "زَاشُو بَزِ؟ فُو فُگِیی شَجَهِیی. رَسِی چُویِی بِی جُزِیی، هَازَدْدُمْ فُگِیی رِینَزِی.",
+   "en": "No target? Then we wait. I've waited longer for worse."
+  },
+  {
+   "real": "گروهبان حمزه! خوش آمدی، سرباز تازه‌کار! قبل از توپ، نقشه. قبل از نقشه، شور و شوق!",
+   "fake": "نِیدِیتَاخُها حمزه! زَتُان مِیرَ، مَکَنَها مُلِیسَاسَا! کُوگَا بِی کِیمَا، شَاسَا. کُوگَا بِی شَاسَا، لُچُنْ بِتْ سِمَ!",
+   "en": "Sergeant Hamza! Welcome, recruit! Before the gun, the map. Before the map, enthusiasm!"
+  }
+ ],
+ "ru": [
+  {
+   "real": "Прекращаем огонь, господин. Самый дешёвый снаряд — тот, который мы не выпускаем.",
+   "fake": "Стумясагрка нохец, тебызий. Гыгрой шамнядик беплать — дро, пебокок жа жость ковубумка.",
+   "en": "Holding fire, sir. The cheapest shell is the one we don't fire."
+  },
+  {
+   "real": "Нет цели? Тогда ждём. Я ждал и дольше, и ради худшего.",
+   "fake": "Дов довий? Нымить тик. Пи дка жать лехи, жать тогем сожибра.",
+   "en": "No target? Then we wait. I've waited longer for worse."
+  },
+  {
+   "real": "Сержант Хамза! Добро пожаловать, новобранец! Прежде пушки — карта. Прежде карты — энтузиазм!",
+   "fake": "Мебение Хамза! Дрыкик релепыве, домнылумец! Прыдение кракий — дызня. Прыдение нонить — сыбрекраскение!",
+   "en": "Sergeant Hamza! Welcome, recruit! Before the gun, the map. Before the map, enthusiasm!"
+  }
+ ],
+ "hy": [
+  {
+   "real": "Կրակը դադարեցնե՛լ, պարոն։ Ամենաէժան արկը այն է, որը մենք չենք արձակում։",
+   "fake": "հողում րէռավինե՛լ, ֆառակ։ նիլավիվուզը կագան հով խություն, հեչներ թներ մից դահոյոց։",
+   "en": "Holding fire, sir. The cheapest shell is the one we don't fire."
+  },
+  {
+   "real": "Թիրախ չկա՞։ Ուրեմն սպասում ենք։ Ավելի վատի համար ավելի երկար եմ սպասել։",
+   "fake": "լիկով յնե՞ր։ նուջար րաքակ նություն։ ջուգիկի բէցել լենել դիշարներ դուտով բություն տակել։",
+   "en": "No target? Then we wait. I've waited longer for worse."
+  },
+  {
+   "real": "Սերժանտ Համզա՜։ Բարի գալուստ, նորակոչիկ։ Թնդանոթից առաջ՝ քարտեզը։ Քարտեզից առաջ՝ եռանդը։",
+   "fake": "վիրի Համզա՜։ ձուգել չեշի, քիչովիյի։ րունունյան լովներ՝ րաշեհար։ սէմէմներ լովներ՝ ղապինան։",
+   "en": "Sergeant Hamza! Welcome, recruit! Before the gun, the map. Before the map, enthusiasm!"
+  }
+ ],
+ "el": [
+  {
+   "real": "Παύση πυρός, κύριε. Το φθηνότερο βλήμα είναι αυτό που δεν ρίχνουμε.",
+   "fake": "Μοφέμει χούρουν, κωντήμης. Γετε λοδισηκής φεικρεί χόπης ποτσοκάκι σων νια μειτώπετε.",
+   "en": "Holding fire, sir. The cheapest shell is the one we don't fire."
+  },
+  {
+   "real": "Κανένας στόχος; Τότε περιμένουμε. Έχω περιμένει περισσότερο για χειρότερα.",
+   "fake": "Κίτατας κοιτάκι; Κολάκι γιδωπουλάσι. Λόχα θεσοίχαιπμα καστοιφοδόμμα καιζεί μποιφίλησι.",
+   "en": "No target? Then we wait. I've waited longer for worse."
+  },
+  {
+   "real": "Λοχίας Χαμζά! Καλώς ήρθες, νεοσύλλεκτε! Πριν από το πυροβόλο, ο χάρτης. Πριν από τον χάρτη, ο ενθουσιασμός!",
+   "fake": "Χαγάφι Χαμζά! Σόβος γρούλες, γρουμοίβωσαλο! Σα ντωστί βο στηκώκηκι, γες κουμπάκι. Σα ντωστί φικος γραίντετε, γες τιτρολεταχός!",
+   "en": "Sergeant Hamza! Welcome, recruit! Before the gun, the map. Before the map, enthusiasm!"
+  }
+ ],
+ "sw": [
+  {
+   "real": "Acheni kufyatua risasi, bwana. Kombora rahisi zaidi ni lile tusilolifyatua.",
+   "fake": "Nepani nelukiwi alihi, fami. Tatera kuetu ningoki ju hela yuwonabikaita.",
+   "en": "Holding fire, sir. The cheapest shell is the one we don't fire."
+  },
+  {
+   "real": "Hakuna lengo? Basi tunasubiri. Nimesubiri muda mrefu zaidi kwa mabaya zaidi.",
+   "fake": "Wunacha ngeho? Nyaga gitalishoso. Reshakoteku kava iyo ningoki a ndoholi ningoki.",
+   "en": "No target? Then we wait. I've waited longer for worse."
+  },
+  {
+   "real": "Sajenti Hamza! Karibu, askari mpya! Kabla ya mzinga, ramani. Kabla ya ramani, hamasa!",
+   "fake": "Nisiku Hamza! Mimbihu, sholomo ko! Posa nde toka, yebedi. Posa nde yebedi, vivota!",
+   "en": "Sergeant Hamza! Welcome, recruit! Before the gun, the map. Before the map, enthusiasm!"
   }
  ]
 }

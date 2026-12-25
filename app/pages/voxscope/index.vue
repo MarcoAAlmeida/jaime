@@ -7,7 +7,7 @@ definePageMeta({
 })
 const DEMOS = [
   { to: '/voxscope/a-cappella', title: 'A cappella', text: 'A song with the voice and the music apart: hear each one alone, and see the melody being sung.', icon: 'i-lucide-mic-vocal' },
-  { to: '/voxscope/gibberish', title: 'Gibberish', text: 'A language as a foreigner hears it: real lines, then made-up words with the same sounds, in six languages.', icon: 'i-lucide-languages' },
+  { to: '/voxscope/gibberish', title: 'Gibberish', text: 'A language as a foreigner hears it: real lines, then made-up words with the same sounds, in 14 languages.', icon: 'i-lucide-languages' },
 ]
 
 useSeoMeta({

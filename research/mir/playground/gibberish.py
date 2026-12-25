@@ -5,7 +5,7 @@
 
     uv run research/mir/playground/gibberish.py <lines.json> <wav folder>
 
-The input is three lines from the cast of Attrition (games.jaime.stream), in six
+The input is three lines from the cast of Attrition (games.jaime.stream), in 14
 languages, each also turned into made-up words with that language's own sounds:
 <lines.json> holds the text, and the WAV folder the same lines read by Piper
 (https://github.com/OHF-Voice/piper1-gpl), named <line>-<language>-<real|fake>-<voice>.wav.
@@ -15,7 +15,7 @@ For each language it writes, to public/voxscope/gibberish/:
               line at the same moments, so switching between them stays in place.
   <id>.json   the parts' names, each line as a passage, and the pitch of the gibberish,
               in the format of prepare.py, for app/components/voxscope/Player.vue.
-And lines.json, the text of every line, for the page.
+And lines.json, the text of every line, real, made up and in English, for the page.
 """
 import json
 import subprocess
@@ -31,7 +31,13 @@ LIVE = Path(__file__).parent.parent.parent.parent / "public/voxscope/gibberish"
 LINES = [0, 3, 5]  # which of the six lines: two officers and the drill instructor
 WHO = ["Qasr, fire control", "Dunes, fire control", "Dunes, drill instructor"]  # who says each, the passages' names
 # id on the page: (id in the input, voice)
-LANGUAGES = {"pt": ("pt", "cadu"), "es": ("es", "davefx"), "fr": ("fr", "gilles"), "it": ("it", "paola"), "en-us": ("en", "joe"), "en-gb": ("gb", "cori")}
+LANGUAGES = {
+    "pt": ("pt", "cadu"), "es": ("es", "davefx"), "fr": ("fr", "gilles"), "it": ("it", "paola"),
+    "en-us": ("en", "joe"), "en-gb": ("gb", "cori"),
+    "zh": ("zh", "chaowen"), "ja": ("ja", "kokoro"), "ar": ("ar", "clartts"),
+    "fa": ("fa", "amir"), "ru": ("ru", "denis"), "hy": ("hy", "gor"),
+    "el": ("el", "rapunzelina"), "sw": ("sw", "lanfrica"),
+}
 SR = 22050
 HOP = 256
 GAP = 0.7  # seconds of quiet after each line
@@ -65,7 +71,7 @@ def main(lines_file, wavs):
         midi = [round(float(m), 2) if v else None for m, v in zip(librosa.hz_to_midi(f0), voiced)]
         out = {"parts": ["real", "gibberish"], "passages": passages, "labels": WHO, "step": HOP / SR, "midi": midi}
         (LIVE / f"{page_id}.json").write_text(json.dumps(out), encoding="utf-8")
-        text[page_id] = [{"real": langs[lang_id]["lines"][i]["real"], "fake": langs[lang_id]["lines"][i]["fake"]} for i in LINES]
+        text[page_id] = [{"real": langs[lang_id]["lines"][i]["real"], "fake": langs[lang_id]["lines"][i]["fake"], "en": data["who"][i]["en"]} for i in LINES]
         print(f"{page_id}: {at:.1f} s, {voice}, {(LIVE / f'{page_id}.webm').stat().st_size // 1024} KB")
     (LIVE / "lines.json").write_text(json.dumps(text, ensure_ascii=False, indent=1), encoding="utf-8")
 
