@@ -1,0 +1,86 @@
+{
+ "pt": [
+  {
+   "real": "Segurando o fogo, senhor. O projétil mais barato é o que a gente não dispara.",
+   "fake": "Veveisiquinho gi nicou, nedado. Gi queirridé trá nomoches vu gi nu ru tavinho fi fipenchida."
+  },
+  {
+   "real": "Sem alvo? Então a gente espera. Já esperei mais por coisa pior.",
+   "fake": "Di ringos? Rulá ru tavinho taitimes. Di silunpões trá gi goté gres."
+  },
+  {
+   "real": "Sargento Hamza! Bem-vindo, recruta! Antes do canhão, o mapa. Antes do mapa, entusiasmo!",
+   "fake": "Zunbluncou Hamza! Jô-males, mulonfé! Dunches bu nufês, gi dinna. Dunches bu dinna, guinpeibosão!"
+  }
+ ],
+ "es": [
+  {
+   "real": "Alto el fuego, señor. El proyectil más barato es el que no disparamos.",
+   "fake": "Buprito bo reilla, juequer. Bo veo mu lucamar ce bo chi ri chaneplesquir."
+  },
+  {
+   "real": "¿Sin blanco? Pues esperamos. He esperado más por cosas peores.",
+   "fake": "¿Du tenar? Trán chanquemetro. Bo quesrarupal mu ñu tietos dessas."
+  },
+  {
+   "real": "¡Sargento Hamza! ¡Bienvenido, recluta! Antes del cañón, el mapa. ¡Antes del mapa, entusiasmo!",
+   "fake": "¡Sorreifes Hamza! ¡Chelitreisez, mesangía! Diedón bri ñelas, bo renmo. ¡Diedón bri renmo, luesechitrida!"
+  }
+ ],
+ "fr": [
+  {
+   "real": "On retient le tir, mon commandant. L'obus le moins cher, c'est celui qu'on ne tire pas.",
+   "fake": "Mé gantain lé chu, ri deulidé. P'prafanque lé doir dain, p'blu crarent r'mé gué té dô."
+  },
+  {
+   "real": "Pas de cible ? Alors on attend. J'ai attendu plus longtemps pour pire.",
+   "fake": "Dô vé cain? Fogais mé setion. Ç'lé souseumelle rinment baufelle teuse teau."
+  },
+  {
+   "real": "Sergent Hamza ! Bienvenue, recrue ! Avant le canon, la carte. Avant la carte, l'enthousiasme !",
+   "fake": "Peur Hamza! Rètairon, riteur! Siment lé leulard, bé preau. Siment bé preau, p'linoijé!"
+  }
+ ],
+ "it": [
+  {
+   "real": "Cessate il fuoco, signore. Il proiettile più economico è quello che non spariamo.",
+   "fake": "Leghusetto gnu schiossione, duoionnato. Gnu mosiospa gnu tobopravonna gnu mivoni pu tè brufiechi."
+  },
+  {
+   "real": "Nessun bersaglio? Allora aspettiamo. Ho aspettato di più per molto peggio.",
+   "fake": "Lodato sievopire? Siomudello nuodasetarre. Vu sommonoprerò fiò gnu sbi ghezzetto gagrale."
+  },
+  {
+   "real": "Sergente Hamza! Benvenuta, recluta! Prima del cannone, la mappa. Prima della mappa, l'entusiasmo!",
+   "fake": "Lobrogletto Hamza! Machiamosello, tafuotella! Vuostente fiò tuozzetella, bo ghecale. Vuostente duocherò ghecale, z'griosiorimetto!"
+  }
+ ],
+ "en-us": [
+  {
+   "real": "Holding fire, sir. The cheapest shell is the one we don't fire.",
+   "fake": "Statow trent, zub. Dorv retort wile fen dorv thoz thoz zubwob trent."
+  },
+  {
+   "real": "No target? Then we wait. I've waited longer for worse.",
+   "fake": "Mip stakick? Kule thoz laly. Jupgrum keday pafed thoz jate."
+  },
+  {
+   "real": "Sergeant Hamza! Welcome, recruit! Before the gun, the map. Before the map, enthusiasm!",
+   "fake": "Lithist Hamza! Flumrull, senle! Gimock dorv hev, dorv dorv. Gimock dorv dorv, warsinthoy!"
+  }
+ ],
+ "en-gb": [
+  {
+   "real": "Holding fire, sir. The cheapest shell is the one we don't fire.",
+   "fake": "Statow trent, zub. Dorv retort wile fen dorv thoz thoz zubwob trent."
+  },
+  {
+   "real": "No target? Then we wait. I've waited longer for worse.",
+   "fake": "Mip stakick? Kule thoz laly. Jupgrum keday pafed thoz jate."
+  },
+  {
+   "real": "Sergeant Hamza! Welcome, recruit! Before the gun, the map. Before the map, enthusiasm!",
+   "fake": "Lithist Hamza! Flumrull, senle! Gimock dorv hev, dorv dorv. Gimock dorv dorv, warsinthoy!"
+  }
+ ]
+}

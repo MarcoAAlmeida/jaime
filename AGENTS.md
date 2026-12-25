@@ -63,6 +63,11 @@ what the app does today, and this section is orientation. What exists:
   voice and the music apart, on two waveforms (`app/components/voxscope/Player.vue`). Landscape only. Its
   files in `public/songs/` come from `research/mir/playground/prepare.py`,
   next to the local version that plays whole songs (`serve.mjs`).
+  The second, **Gibberish**, has three lines in six languages, each beside
+  made-up words with that language's sounds, on the same player; a language
+  menu with flags (the six `circle-flags` icons are bundled in
+  `nuxt.config.ts`). Its files in `public/voxscope/gibberish/` come from
+  `research/mir/playground/gibberish.py`. `/voxscope` lists the demos.
 - **Games** — `/games` redirects to games.jaime.stream, the landing page of
   `jaime-games`.
 - **Content** — the curated patterns (`content/patterns/`)

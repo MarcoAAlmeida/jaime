@@ -8,10 +8,10 @@ import type { Region } from 'wavesurfer.js/plugins/regions'
 // and so on): one media element plays them all, so they can't drift apart,
 // and a slower speed keeps the pitch. `src` plus .json names the parts, and
 // has the sung passages and the pitch of the voice (the second part),
-// measured beforehand.
+// measured beforehand, and can name the passages ("labels").
 const props = defineProps<{ src: string, credit: string, licence?: { label: string, to: string }, full?: boolean }>()
 
-interface Measured { parts?: string[], passages: [number, number][], step: number, midi: (number | null)[] }
+interface Measured { parts?: string[], passages: [number, number][], labels?: string[], step: number, midi: (number | null)[] }
 interface Passage { id: string, label: string, start: number, end: number }
 type Look = 'bars' | 'line' | 'gradient'
 
@@ -244,8 +244,9 @@ const toggle = () => playing.value ? media!.pause() : play()
 function listPassages() {
   passages.value = regions!.getRegions().map((region: Region) => {
     const sung = region.id.startsWith('sung-')
-    names[region.id] ??= sung ? `Sung ${region.id.slice(5)}` : `Mine ${++mine}`
-    return { id: region.id, label: `${names[region.id]} ${clock(region.start)}–${clock(region.end)}`, start: region.start, end: region.end }
+    const given = sung ? measured.labels?.[Number(region.id.slice(5)) - 1] : undefined
+    names[region.id] ??= given ?? (sung ? `Sung ${region.id.slice(5)}` : `Mine ${++mine}`)
+    return { id: region.id, label: given ?? `${names[region.id]} ${clock(region.start)}–${clock(region.end)}`, start: region.start, end: region.end }
   })
 }
 const names: Record<string, string> = {}
@@ -461,7 +462,7 @@ onBeforeUnmount(() => {
       <p class="text-muted mt-1 text-xs">
         {{ drawOn
           ? 'Double-click on the voice to add a point, then drag it. Low means quiet. Drag a point off the waveform to remove it.'
-          : 'Click to jump. Drag on the music to mark a passage. Scroll the mouse wheel over a waveform to zoom.' }}
+          : `Click to jump. Drag on the ${parts[0]} to mark a passage. Scroll the mouse wheel over a waveform to zoom.` }}
       </p>
     </div>
 

@@ -1,11 +1,14 @@
 import { expect, test } from '@playwright/test'
 
-// Voxscope is a series; its first demo, A cappella, has a song with the
-// voice and the music apart. For landscape only.
+// Voxscope is a series of demos about voices; its address lists them. The
+// first, A cappella, has a song with the voice and the music apart; the
+// second, Gibberish, a language next to made-up words with its sounds.
+// For landscape only.
 test.describe.configure({ retries: 1 })
 
 test('a song loads with its sung passages, and the menu changes the song', async ({ page }) => {
   await page.goto('/voxscope')
+  await page.getByRole('link', { name: /A cappella/ }).click()
   await expect(page).toHaveURL(/\/voxscope\/a-cappella$/)
   await expect(page.getByRole('heading', { level: 1, name: 'A cappella' })).toBeVisible()
   await expect(page.getByTestId('voxscope-play')).toBeEnabled({ timeout: 30_000 })
@@ -32,7 +35,7 @@ test('a song loads with its sung passages, and the menu changes the song', async
 
 test('a phone held upright shows only the note to turn it', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
-  await page.goto('/voxscope')
+  await page.goto('/voxscope/a-cappella')
   await expect(page.getByTestId('voxscope-turn')).toBeVisible()
   await expect(page.getByTestId('voxscope-player')).toBeHidden()
 
@@ -82,4 +85,24 @@ test('on a phone the waveforms start thin, and a switch makes them big', async (
   await expect.poll(async () => (await music.boundingBox())!.height).toBeGreaterThan(thin + 20)
   await toggle.click()
   await expect.poll(async () => (await music.boundingBox())!.height).toBeLessThan(thin + 5)
+})
+
+test('Gibberish loads a language with its lines, and the menu changes the language', async ({ page }) => {
+  await page.goto('/voxscope/gibberish')
+  await expect(page.getByRole('heading', { level: 1, name: 'Gibberish' })).toBeVisible()
+  await expect(page.getByTestId('voxscope-play')).toBeEnabled({ timeout: 30_000 })
+  await expect(page.getByRole('button', { name: 'Gibberish only' })).toBeVisible()
+  await expect(page.getByTestId('voxscope-passage')).toHaveCount(3)
+  await expect(page.getByTestId('voxscope-lines')).toContainText('Segurando o fogo')
+
+  await page.getByTestId('voxscope-language').click()
+  await page.getByRole('option', { name: 'Italiano' }).click()
+  await expect(page).toHaveURL(/lang=it/)
+  await expect(page.getByTestId('voxscope-credit')).toContainText('paola')
+  await expect(page.getByTestId('voxscope-lines')).toContainText('Cessate il fuoco')
+})
+
+test('an old link to a song still opens A cappella', async ({ page }) => {
+  await page.goto('/voxscope?song=azul')
+  await expect(page).toHaveURL(/\/voxscope\/a-cappella\?song=azul$/)
 })
