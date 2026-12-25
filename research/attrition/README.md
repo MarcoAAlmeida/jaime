@@ -41,15 +41,21 @@ AI learns to play.
 
 ### Track C, the look
 
-Two roads, explored in this order:
+Decided on 2026-12-25, after the first SVG mocks (an angle alone gave no
+diorama feel, and 20 hexes across lost the scale):
 
-1. **An isometric diorama** (main road). A fixed, angled view of a small
-   board built from tiles, probably hexes, with pieces whose art matches the
-   cast's portraits. First a mood board and mocks, then a prototype in
-   Babylon.js.
-2. **A 3D model pipeline in boterie** (second road). Can an AI turn a
-   character or building picture into a usable low-poly 3D model? Tried on
-   rented GPUs in boterie, and compared with painted 2D sprites.
+- **The world is 3D, made in code:** many small terraced tiles (about
+  150 to 200 m each, 50 to 65 across the map), with props built from
+  simple shapes (rocks, scrub, palms, sandbags, tents, tanks), a sun with
+  shadows, ambient occlusion and tilt-shift depth of field. Zoomed out it
+  reads as a miniature; zoomed in, tiles and pieces become readable.
+- **The pieces are 3D models in the game**, because the shell camera sees
+  them from any angle. That makes the **3D model pipeline in boterie the
+  main road for the pieces**: low-poly models in the cast's style.
+- **Detail follows the zoom:** far out, pieces show as clear markers;
+  close in, as full models.
+- 2D painting stays for the portraits, the interface and effects that look
+  the same from every side (smoke, fire, flags).
 
 ## Chapters
 
@@ -57,8 +63,8 @@ Two roads, explored in this order:
 | --- | --- | --- | --- |
 |  | Introduction | How was a playable game made in a few days, and what did AI do in it? | planned |
 | 1 | [How games handle terrain](1-terrain/README.md) | Tiles, hexes or heightmaps; top-down, isometric or free 3D: what do other games do, and why? | published |
-| 2 | An isometric diorama | What does Attrition look like as a small tiled board seen from a fixed angle? | planned |
-| 3 | From a picture to a 3D model | Can AI make the game's pieces in 3D, in the cast's style? | planned |
+| 2 | A miniature world | What does Attrition look like as a 3D world of small tiles, props and light, and what did the first flat mocks get wrong? | planned |
+| 3 | From a picture to a 3D model | Can AI make the game's pieces as low-poly 3D models in the cast's style? | planned |
 
 Later chapters follow the tracks: range and fog of war, then the AI.
 
