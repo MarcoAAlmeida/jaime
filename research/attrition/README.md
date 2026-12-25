@@ -63,7 +63,7 @@ diorama feel, and 20 hexes across lost the scale):
 | --- | --- | --- | --- |
 |  | Introduction | How was a playable game made in a few days, and what did AI do in it? | planned |
 | 1 | [How games handle terrain](1-terrain/README.md) | Tiles, hexes or heightmaps; top-down, isometric or free 3D: what do other games do, and why? | published |
-| 2 | A miniature world | What does Attrition look like as a 3D world of small tiles, props and light, and what did the first flat mocks get wrong? | planned |
+| 2 | [A miniature world](2-miniature-world/README.md) | What does Attrition look like as a 3D world of small tiles, props and light, and what did the first flat mocks get wrong? | published |
 | 3 | From a picture to a 3D model | Can AI make the game's pieces as low-poly 3D models in the cast's style? | planned |
 
 Later chapters follow the tracks: range and fog of war, then the AI.

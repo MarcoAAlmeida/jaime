@@ -36,7 +36,6 @@ export const TOPICS: Topic[] = [
     image: '/topics/attrition.webp',
     planned: [
       { chapter: 0, title: 'Introduction', description: 'How a playable game was made in a few days, and what AI did in it.' },
-      { chapter: 2, title: 'A miniature world', description: 'Attrition as a 3D world of small tiles, props and light.' },
       { chapter: 3, title: 'From a picture to a 3D model', description: "Can AI make the game's pieces as low-poly 3D models, in the cast's style?" },
     ],
   },
