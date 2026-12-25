@@ -56,7 +56,7 @@ Two roads, explored in this order:
 | # | Chapter | Question | Status |
 | --- | --- | --- | --- |
 |  | Introduction | How was a playable game made in a few days, and what did AI do in it? | planned |
-| 1 | [How games handle terrain](1-terrain/README.md) | Tiles, hexes or heightmaps; top-down, isometric or free 3D: what do other games do, and why? | draft |
+| 1 | [How games handle terrain](1-terrain/README.md) | Tiles, hexes or heightmaps; top-down, isometric or free 3D: what do other games do, and why? | published |
 | 2 | An isometric diorama | What does Attrition look like as a small tiled board seen from a fixed angle? | planned |
 | 3 | From a picture to a 3D model | Can AI make the game's pieces in 3D, in the cast's style? | planned |
 

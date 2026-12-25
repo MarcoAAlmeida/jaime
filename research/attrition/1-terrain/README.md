@@ -1,7 +1,8 @@
 ---
 title: How games handle terrain
 description: Tiles, hexes or heightmaps, seen from above, at an angle or in free 3D. What Cannon Fodder, Warzone 2100, Beyond All Reason, Battle for Wesnoth, Unity of Command II and a few tactics games chose, and what it means for Attrition.
-published: false
+published: true
+publishedAt: "2026-12-24"
 chapter: 1
 ---
 

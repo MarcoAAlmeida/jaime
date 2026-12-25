@@ -36,7 +36,6 @@ export const TOPICS: Topic[] = [
     image: '/topics/attrition.webp',
     planned: [
       { chapter: 0, title: 'Introduction', description: 'How a playable game was made in a few days, and what AI did in it.' },
-      { chapter: 1, title: 'How games handle terrain', description: 'Tiles, hexes or heightmaps; top-down, isometric or free 3D: what other games chose, and why.' },
       { chapter: 2, title: 'An isometric diorama', description: 'Attrition as a small tiled board seen from a fixed angle.' },
       { chapter: 3, title: 'From a picture to a 3D model', description: "Can AI make the game's pieces in 3D, in the cast's style?" },
     ],
