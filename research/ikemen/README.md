@@ -11,7 +11,8 @@ Learn what a fighting game character is made of, then make one of our own:
 **Dalva**, the taxi driver from
 [The Last Fare](https://games.jaime.stream/last-fare/), in her yellow
 uniform, drawn with AI from her existing look. The research is published
-here. The game itself is played locally; no build is hosted.
+here. The full game is played locally; a small version, with Dalva and King,
+is at [games.jaime.stream](https://games.jaime.stream/pulp-fight/).
 
 jah's fighter ([LoRA notes](../loras/README.md), chapters 5 to 7) stays on
 hold. What we learn here applies to him too.
@@ -23,6 +24,7 @@ hold. What we learn here applies to him too.
 | 1 | [Inside a character](1-inside-a-character/README.md) | How do sprites work, and what does a new character take? | written |
 | 2 | Choosing her moves | Which existing fighter moves the way Dalva would? | King, by Jmorphman (2026-12-25) |
 | 3 | [From one fighter to another](3-from-one-fighter-to-another/README.md) | Can AI redraw a move with a new character, and keep her the same in every frame? | first try written: single poses. Movement not tried yet |
+| 7 | [The game in a browser](7-the-game-in-a-browser/README.md) | Can it run on a web page, and load fast enough? | written |
 
 ## Decided (2026-12-25)
 
