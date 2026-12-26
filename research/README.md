@@ -12,7 +12,7 @@ research/
     README.md              the plan: goal, list of notes, status
     <note>/                one folder per note
       README.md            the note itself
-      *.png, *.mp3         images and clips the note uses
+      *.png, *.mp3, *.mp4  images, sound clips and videos the note uses
       *.py, *.json         scripts and results behind it
     audio/                 source recordings, never in git
     clips/                 cuts made from them, never in git
@@ -38,7 +38,7 @@ coverImage: spectrogram.png   # optional
 ---
 ```
 
-- The site gets only published notes, and only the images and audio they use.
+- The site gets only published notes, and only the images, audio and video they use.
   Those files must be in the note's own folder.
 - `/notes` lists the topics, and each topic's page lists its notes by `chapter`.
   Add a new topic, or a placeholder for a planned note, in `app/utils/topics.ts`.

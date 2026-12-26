@@ -113,8 +113,9 @@ body is about 100 pixels tall.
   frames with only one or two going wrong.
 - **Saying which way she faces**, pose by pose.
 
-These are ready but haven't been tried. After that comes the real question:
-whether Dalva stays the same from one frame to the next once she moves.
+After that comes the real question: whether Dalva stays the same from one frame
+to the next once she moves. [Chapter 4](../4-a-fighter-in-one-night/README.md) has
+the answer.
 
 ## Credits
 

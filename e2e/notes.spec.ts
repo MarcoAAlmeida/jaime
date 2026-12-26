@@ -55,3 +55,20 @@ test('a published note renders, with its images and audio', async ({ page }) => 
   const clip = await page.locator('main audio').first().getAttribute('src')
   expect((await page.request.get(clip!)).headers()['content-type']).toBe('audio/mpeg')
 })
+
+test('a note plays its videos, also when the browser cannot stream them', async ({ page }) => {
+  // The first request fails, as it does in Safari; the page then fetches the file whole.
+  let refused = false
+  await page.route('**/kata.mp4', (route) => {
+    if (refused) return route.continue()
+    refused = true
+    return route.abort()
+  })
+  await page.goto('/notes/ikemen/4-a-fighter-in-one-night')
+  const film = page.locator('main video').first()
+  await expect(film).toHaveAttribute('src', /^blob:/, { timeout: 15_000 })
+  await expect.poll(() => film.evaluate(v => (v as HTMLVideoElement).readyState)).toBeGreaterThan(0)
+
+  const clip = await page.locator('main video').nth(1).getAttribute('src')
+  expect((await page.request.get(clip!)).headers()['content-type']).toBe('video/mp4')
+})

@@ -23,7 +23,9 @@ hold. What we learn here applies to him too.
 | --- | --- | --- | --- |
 | 1 | [Inside a character](1-inside-a-character/README.md) | How do sprites work, and what does a new character take? | written |
 | 2 | Choosing her moves | Which existing fighter moves the way Dalva would? | King, by Jmorphman (2026-12-25) |
-| 3 | [From one fighter to another](3-from-one-fighter-to-another/README.md) | Can AI redraw a move with a new character, and keep her the same in every frame? | first try written: single poses. Movement not tried yet |
+| 3 | [From one fighter to another](3-from-one-fighter-to-another/README.md) | Can AI redraw a move with a new character, and keep her the same in every frame? | written: single poses, 15 of 84 kept |
+| 4 | [A fighter in one night](4-a-fighter-in-one-night/README.md) | Can she have every move, and can the two of them be filmed? | written |
+| 5 | [How a special move is made](5-how-a-special-move-is-made/README.md) | How does a move work, and can she borrow one from another fighter? | written; the Hadouken itself not tried yet |
 | 7 | [The game in a browser](7-the-game-in-a-browser/README.md) | Can it run on a web page, and load fast enough? | written |
 
 ## Decided (2026-12-25)
@@ -41,6 +43,9 @@ hold. What we learn here applies to him too.
 - `survey.py` counts what each character is made of, into `survey.csv`.
 - `figures.py` draws the figures of note 1, `redraw_figures.py` those of note 3
   (from pictures in boterie's `studio/outputs/`, which is not in git).
+- `moves.py` plays a character's animations into animated pictures, with the
+  game's timing. `evening_figures.py` uses it for note 4, which also needs
+  boterie's outputs, and `special_figures.py` for note 5.
 
 The characters are other people's work and are not in this repo. The scripts
 take the path to an installed `chars` folder.

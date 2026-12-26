@@ -5,13 +5,13 @@ import { fileURLToPath } from 'node:url'
 // Notes are written where the research happens: one folder per topic,
 // research/<topic>/<note>/README.md, next to its scripts, data and images.
 // Only a README with `published: true` in its front matter reaches the
-// site, at /notes/<topic>/<note>, and only the images and audio it uses.
+// site, at /notes/<topic>/<note>, and only the images, audio and video it uses.
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url))
 const RESEARCH = join(ROOT, 'research')
 const ASSETS = join(ROOT, 'node_modules/.cache/research-notes')
 const ASSET_URL = '/research'
-const ASSET = /(?:\.\/)?([\w-]+\.(?:png|jpe?g|webp|svg|mp3|ogg|wav))/
+const ASSET = /(?:\.\/)?([\w-]+\.(?:png|jpe?g|webp|svg|mp3|ogg|wav|mp4))/
 
 /** Published notes, as '<topic>/<note>'. Read when the config loads. */
 export function publishedNotes(): string[] {
@@ -72,6 +72,7 @@ export function toNote(content: NoteContent) {
     if (props && node[0] === 'pre' && props.language === 'mermaid')
       node.splice(0, node.length, 'mermaid-diagram', { code: props.code })
     if (props && typeof props.src === 'string') props.src = served(props.src)
+    if (props && node[0] === 'video') node[0] = 'note-video'
     // The files listed for a component, such as the stem player's parts.
     if (props && typeof props[':parts'] === 'string')
       props[':parts'] = JSON.stringify((JSON.parse(props[':parts']) as { file: string }[]).map(part => ({ ...part, file: served(part.file) })))
