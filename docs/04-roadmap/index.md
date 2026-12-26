@@ -59,8 +59,10 @@ not dumped from the research folders.
   Chapters 1 (terrain) and 2 (a miniature world) are published; chapter 3
   is the 3D model pipeline in boterie for the game's pieces.
 - **Side-quest: an IKEMEN GO fighter.** Learn the workflow for adding a
-  character to IKEMEN GO, with jah as the target for the sprites. One
-  side-quest among many, not a goal of its own.
+  character to IKEMEN GO (`research/ikemen/`), with Dalva from The Last Fare
+  as the first one; jah's sprites stay on hold. The research is published,
+  the game is played locally. One side-quest among many, not a goal of its
+  own.
 
 ### 3. Games
 

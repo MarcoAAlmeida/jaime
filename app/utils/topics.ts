@@ -39,6 +39,12 @@ export const TOPICS: Topic[] = [
       { chapter: 3, title: 'From a picture to a 3D model', description: "Can AI make the game's pieces as low-poly 3D models, in the cast's style?" },
     ],
   },
+  {
+    slug: 'ikemen',
+    title: 'A fighter for IKEMEN GO',
+    description: 'What a fighting game character is made of, and making one with AI: Dalva, the taxi driver from The Last Fare.',
+    image: '/research/ikemen/1-inside-a-character/cast.webp',
+  },
 ]
 
 export const chapterLabel = (chapter?: number | null) =>
