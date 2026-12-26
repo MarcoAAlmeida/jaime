@@ -13,7 +13,7 @@ Dalva has [all of King's moves](../4-a-fighter-in-one-night/README.md). Can she
 borrow one from somebody else, such as Ryu's Hadouken?
 
 **Yes, most of it.** The fireball can be copied as it is, and the throw has to be
-drawn again.
+drawn again. [Chapter 6](../6-dalva-learns-the-hadouken/README.md) shows the result.
 
 ![Ryu throws a fireball that flies across and hits Dalva](hadouken.webp)
 
@@ -144,11 +144,10 @@ King has nothing on down, forward + punch, so Dalva can keep both fireballs.
 Other moves can be borrowed the same way. Throws are harder, because they also
 take over the opponent's body.
 
-## The next try
+## Did it work?
 
-First, a test that costs nothing: Ryu's ball, thrown with one of the punches Dalva
-already has. If it feels right in a match, she gets her own 11 drawings, and
-perhaps a ball of her own.
+Yes. [Chapter 6](../6-dalva-learns-the-hadouken/README.md) borrows the move with Ryu's
+own body first, and then draws it for Dalva.
 
 ## Credits
 

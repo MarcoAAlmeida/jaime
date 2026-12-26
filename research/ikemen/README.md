@@ -25,14 +25,15 @@ hold. What we learn here applies to him too.
 | 2 | Choosing her moves | Which existing fighter moves the way Dalva would? | King, by Jmorphman (2026-12-25) |
 | 3 | [From one fighter to another](3-from-one-fighter-to-another/README.md) | Can AI redraw a move with a new character, and keep her the same in every frame? | written: single poses, 15 of 84 kept |
 | 4 | [A fighter in one night](4-a-fighter-in-one-night/README.md) | Can she have every move, and can the two of them be filmed? | written |
-| 5 | [How a special move is made](5-how-a-special-move-is-made/README.md) | How does a move work, and can she borrow one from another fighter? | written; the Hadouken itself not tried yet |
+| 5 | [How a special move is made](5-how-a-special-move-is-made/README.md) | How does a move work, and can she borrow one from another fighter? | written |
+| 6 | [Dalva learns the Hadouken](6-dalva-learns-the-hadouken/README.md) | Does the borrowed move work, and can she have it with her own body? | written |
 | 7 | [The game in a browser](7-the-game-in-a-browser/README.md) | Can it run on a web page, and load fast enough? | written |
 
 ## Decided (2026-12-25)
 
 - **Finish:** poster shading with a dark outline, 32 colours, about 424 px
   tall on a 1280×720 screen. Chosen from three mock-ups made in boterie.
-- **Default look first.** Other suit colours come later, as palettes.
+- **Default look first.** Other suit colours came later, as palettes (note 6).
 - **Moves:** King's, 255 drawings of her 794. The list is in boterie,
   `studio/characters/nina/ikemen/shots.json`.
 
@@ -46,6 +47,7 @@ hold. What we learn here applies to him too.
 - `moves.py` plays a character's animations into animated pictures, with the
   game's timing. `evening_figures.py` uses it for note 4, which also needs
   boterie's outputs, and `special_figures.py` for note 5.
+- `throw_figures.py` draws the figures of note 6, from boterie's outputs.
 
 The characters are other people's work and are not in this repo. The scripts
 take the path to an installed `chars` folder.
