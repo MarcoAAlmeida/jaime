@@ -22,7 +22,7 @@ hold. What we learn here applies to him too.
 | --- | --- | --- | --- |
 | 1 | [Inside a character](1-inside-a-character/README.md) | How do sprites work, and what does a new character take? | written |
 | 2 | Choosing her moves | Which existing fighter moves the way Dalva would? | King, by Jmorphman (2026-12-25) |
-| 3 | From one fighter to another | Can AI redraw a move with a new character, and keep her the same in every frame? | planned |
+| 3 | [From one fighter to another](3-from-one-fighter-to-another/README.md) | Can AI redraw a move with a new character, and keep her the same in every frame? | first try written: single poses. Movement not tried yet |
 
 ## Decided (2026-12-25)
 
@@ -37,7 +37,8 @@ hold. What we learn here applies to him too.
 - `character.py` reads a character folder. It uses the sprite reader in
   boterie, `studio/scripts/ikemen_sff.py`.
 - `survey.py` counts what each character is made of, into `survey.csv`.
-- `figures.py` draws the figures.
+- `figures.py` draws the figures of note 1, `redraw_figures.py` those of note 3
+  (from pictures in boterie's `studio/outputs/`, which is not in git).
 
 The characters are other people's work and are not in this repo. The scripts
 take the path to an installed `chars` folder.
