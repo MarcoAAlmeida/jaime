@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { StudioDrawing, StudioMark, StudioPicture, StudioRun } from '#shared/studio'
+import type { StudioDrawing, StudioMark, StudioMove, StudioPicture, StudioRun } from '#shared/studio'
 import { drawingOf } from '#shared/studio'
 
 definePageMeta({ layout: 'landing', middleware: 'operator' })
@@ -137,7 +137,28 @@ const lanes = computed(() => {
 // ---- Progress
 const drawn = computed(() => manifest.value.drawings.filter(d => tries.value.has(d.id)).length)
 const decided = computed(() => manifest.value.drawings.filter(d => markOf(`drawing/${d.id}`).verdict).length)
-const isDone = (m: { frames: { drawing: string }[] }) => m.frames.every(f => markOf(`drawing/${f.drawing}`).verdict)
+const isMarked = (drawing: string) => Boolean(markOf(`drawing/${drawing}`).verdict)
+const isDone = (m: StudioMove) => m.frames.every(f => isMarked(f.drawing))
+/** Has a drawing that is ready and not marked yet. */
+const isWaiting = (m: StudioMove) => m.frames.some(f => tries.value.has(f.drawing) && !isMarked(f.drawing))
+
+// ---- Filter of the list. The open move stays in it, so marking its last
+// drawing doesn't make it vanish.
+const filter = ref<'all' | 'waiting' | 'done'>('all')
+const filters = computed(() => {
+  const all = manifest.value.moves
+  return [
+    { value: 'all' as const, label: 'All', count: all.length },
+    { value: 'waiting' as const, label: 'To mark', count: all.filter(isWaiting).length },
+    { value: 'done' as const, label: 'Marked', count: all.filter(isDone).length },
+  ]
+})
+const matches = (m: StudioMove) => filter.value === 'all' || (filter.value === 'waiting' ? isWaiting(m) : isDone(m))
+const listed = computed(() => manifest.value.moves.filter(m => m.id === moveId.value || matches(m)))
+function setFilter(value: typeof filter.value) {
+  filter.value = value
+  if (move.value && !matches(move.value)) moveId.value = manifest.value.moves.find(matches)?.id ?? moveId.value
+}
 function acceptAll() {
   for (const d of used.value) {
     const p = chosen(d)
@@ -167,9 +188,22 @@ function acceptAll() {
     />
 
     <div class="grid gap-6 lg:grid-cols-[14rem_minmax(0,1fr)]">
-      <nav aria-label="Moves" class="border-default flex max-h-40 flex-col overflow-y-auto rounded border p-1 lg:sticky lg:top-20 lg:max-h-[calc(100dvh-7rem)] lg:self-start">
+      <div class="flex flex-col gap-2 lg:sticky lg:top-20 lg:max-h-[calc(100dvh-7rem)] lg:self-start">
+      <div role="group" aria-label="Filter moves" class="flex flex-wrap gap-1">
         <UButton
-          v-for="m in manifest.moves"
+          v-for="f in filters"
+          :key="f.value"
+          :label="`${f.label} ${f.count}`"
+          size="xs"
+          color="neutral"
+          :variant="filter === f.value ? 'solid' : 'soft'"
+          :aria-pressed="filter === f.value"
+          @click="setFilter(f.value)"
+        />
+      </div>
+      <nav aria-label="Moves" class="border-default flex max-h-40 min-h-0 flex-col overflow-y-auto rounded border p-1 lg:max-h-none">
+        <UButton
+          v-for="m in listed"
           :key="m.id"
           :label="m.title"
           :trailing-icon="isDone(m) ? 'i-lucide-check' : undefined"
@@ -182,6 +216,7 @@ function acceptAll() {
           @click="moveId = m.id"
         />
       </nav>
+      </div>
 
       <main v-if="move" class="flex min-w-0 flex-col gap-6">
         <section class="flex flex-col gap-3">
