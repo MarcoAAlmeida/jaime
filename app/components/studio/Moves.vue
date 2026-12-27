@@ -128,11 +128,17 @@ function setFilter(value: typeof filter.value) {
   filter.value = value
   if (move.value && !matches(move.value)) moveId.value = manifest.value.moves.find(matches)?.id ?? moveId.value
 }
-// Rejected shows only the rejected drawings of the open move. One that gets
-// accepted there stays until the filter or the move changes.
+
+// ---- Filter of the open move's drawings; the list's Rejected sets it too.
+// A drawing marked while it is on stays until the filter or the move changes.
+const only = ref<'all' | 'accept' | 'reject' | 'none'>('all')
+const isKind = (d: StudioDrawing, kind: typeof only.value) => kind === 'all' || (markOf(`drawing/${d.id}`).verdict ?? 'none') === kind
+const drawingFilters = computed(() => ([['all', 'All'], ['accept', 'Accepted'], ['reject', 'Rejected'], ['none', 'Not marked']] as const)
+  .map(([value, label]) => ({ value, label, count: used.value.filter(d => isKind(d, value)).length })))
+watch(filter, f => (only.value = f === 'rejected' ? 'reject' : 'all'))
 const kept = ref(new Set<string>())
-watch([filter, moveId], () => (kept.value = new Set(used.value.map(d => d.id).filter(isRejected))))
-const shown = computed(() => filter.value === 'rejected' ? used.value.filter(d => kept.value.has(d.id) || isRejected(d.id)) : used.value)
+watch([only, moveId], () => (kept.value = new Set(used.value.filter(d => isKind(d, only.value)).map(d => d.id))))
+const shown = computed(() => used.value.filter(d => kept.value.has(d.id) || isKind(d, only.value)))
 function acceptAll() {
   for (const d of used.value) {
     const p = chosen(d)
@@ -225,8 +231,21 @@ function acceptAll() {
         />
       </section>
 
-      <p v-if="shown.length < used.length" class="text-muted text-sm" data-testid="studio-shown">
-        {{ shown.length ? `Showing ${shown.length} of this move's ${used.length} drawings: the rejected ones.` : 'No rejected drawings in this move.' }}
+      <div role="group" aria-label="Filter drawings" class="flex flex-wrap items-center gap-1">
+        <span class="mr-2 text-sm font-bold">Drawings</span>
+        <UButton
+          v-for="f in drawingFilters"
+          :key="f.value"
+          :label="`${f.label} ${f.count}`"
+          size="xs"
+          color="neutral"
+          :variant="only === f.value ? 'solid' : 'soft'"
+          :aria-pressed="only === f.value"
+          @click="only = f.value"
+        />
+      </div>
+      <p v-if="!shown.length" class="text-muted text-sm">
+        No drawings here.
       </p>
       <section
         v-for="d in shown"
