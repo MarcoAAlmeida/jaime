@@ -1,4 +1,29 @@
+import type { Page } from '@playwright/test'
+import { Buffer } from 'node:buffer'
+import { existsSync, readFileSync } from 'node:fs'
 import { expect, test } from '@playwright/test'
+import { studioToken } from '../server/studio/tokens'
+
+const SIGN_IN = '/auth/github?e2e=1&next=/&e2e_id=555001&e2e_login=MarcoAAlmeida&e2e_email=e2e-operator@example.com'
+const secret = existsSync('.dev.vars') ? /^STUDIO_SECRET=["']?([^"'\r\n]+)/m.exec(readFileSync('.dev.vars', 'utf8'))?.[1] : undefined
+const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==', 'base64')
+
+/** Puts a run on the local site, with no marks, and opens it. */
+async function openRun(page: Page, run: string, manifest: object, files: string[]) {
+  const bearer = async (scope: 'add' | 'manage') => ({ authorization: `Bearer ${await studioToken(secret!, scope, run)}` })
+  for (const f of files)
+    expect((await page.request.put(`/api/studio/runs/${run}/files/${f}`, { headers: { ...await bearer('add'), 'content-type': 'image/png' }, data: PNG })).ok()).toBe(true)
+  expect((await page.request.put(`/api/studio/runs/${run}/manifest`, { headers: await bearer('manage'), data: manifest })).ok()).toBe(true)
+  await page.goto(SIGN_IN)
+  // In the page, because the session cookie is Secure and page.request won't send it over http.
+  await page.evaluate(async (base) => {
+    const { marks } = await (await fetch(base)).json() as { marks: { item: string }[] }
+    for (const { item } of marks)
+      await fetch(`${base}/marks`, { method: 'PUT', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ item, verdict: null, pick: null, note: '' }) })
+  }, `/api/studio/runs/${run}`)
+  await page.goto(`/studio/${run}`)
+  await page.waitForLoadState('networkidle')
+}
 
 test('the operator opens the studio from the menu', async ({ page }) => {
   await page.goto('/auth/github?e2e=1&next=/&e2e_id=555001'
@@ -11,4 +36,67 @@ test('the operator opens the studio from the menu', async ({ page }) => {
 test('nobody else can open the studio or a run', async ({ page }) => {
   for (const path of ['/studio', '/studio/any-run', '/api/studio/runs'])
     expect((await page.goto(path))?.status(), path).toBe(404)
+})
+
+test.describe('reviewing', () => {
+  test.skip(!secret, 'needs STUDIO_SECRET in .dev.vars')
+
+  test('pictures: each one has its own mark and note, in the list and enlarged', async ({ page }) => {
+    await openRun(page, 'e2e-pictures', {
+      kind: 'pictures', title: 'Hats', createdAt: '2026-01-01T00:00:00Z', drawings: [], moves: [],
+      groups: [{ id: 'hat', title: 'Hat', refs: [{ label: 'Reference', file: 'refs/hat.png' }], variants: [{ id: 'a', label: 'Soft' }, { id: 'a-2', label: 'Hard' }] }, { id: 'shoe', title: 'Shoe' }],
+    }, ['refs/hat.png', 'tries/hat/a-1.png', 'tries/hat/a-2-1.png', 'tries/hat/a-2-2.png', 'tries/shoe/x.png'])
+    const cards = page.getByTestId('studio-picture')
+    await expect(cards).toHaveCount(3)
+    await expect(cards.nth(1)).toContainText('Hard · 1')
+    await expect(page.getByTestId('studio-reference')).toBeVisible()
+
+    await cards.nth(0).getByRole('button', { name: 'Accept' }).click()
+    await expect(page.getByTestId('studio-progress')).toHaveText('4 pictures, 1 marked')
+    await expect(page.getByRole('button', { name: 'To mark 2' })).toBeVisible()
+
+    // Enlarged: letters typed in a note don't mark, and moving on keeps the note.
+    await page.getByRole('button', { name: 'Enlarge Hard · 1' }).click()
+    await expect(page.getByTestId('studio-large')).toBeVisible()
+    await page.keyboard.press('r')
+    await page.getByLabel('Feedback on Hard · 1, enlarged').fill('')
+    await page.getByLabel('Feedback on Hard · 1, enlarged').pressSequentially('a rare hat')
+    await page.keyboard.press('ArrowRight')
+    await expect(page.getByTestId('studio-large')).toHaveAttribute('alt', 'Hard · 1')
+    await page.getByRole('button', { name: 'Next picture' }).click()
+    await expect(page.getByTestId('studio-large')).toHaveAttribute('alt', 'Hard · 2')
+    await page.getByLabel('Feedback on Hard · 2, enlarged').fill('half written')
+    await page.keyboard.press('Escape')
+    await expect(page.getByTestId('studio-large')).toBeHidden()
+    await expect(page.getByTestId('studio-saved')).toHaveText('Saved')
+
+    await page.reload()
+    await expect(page.getByLabel('Feedback on Hard · 1')).toHaveValue('a rare hat')
+    await expect(page.getByLabel('Feedback on Hard · 2')).toHaveValue('half written')
+    await expect(cards.nth(1).getByRole('button', { name: 'Reject' })).toHaveAttribute('aria-pressed', 'true')
+    await expect(page.getByTestId('studio-progress')).toHaveText('4 pictures, 2 marked')
+    await page.waitForLoadState('networkidle')
+    await page.getByRole('button', { name: 'Marked 2' }).click()
+    await expect(cards).toHaveCount(2)
+  })
+
+  test('moves: a move plays and its drawing is marked', async ({ page }) => {
+    await openRun(page, 'e2e-moves', {
+      title: 'Walk', createdAt: '2026-01-01T00:00:00Z',
+      drawings: ['1', '2'].map(id => ({ id, label: `0,${id}`, axis: [0, 1], scale: 1, refs: { King: { file: 'refs/king.png', axis: [0, 1], scale: 1 } } })),
+      moves: [{ id: '0', title: 'Stance', frames: [{ drawing: '1', ticks: 6 }, { drawing: '2', ticks: 6 }] }, { id: '5', title: 'Turning', frames: [{ drawing: '2', ticks: 6 }] }],
+    }, ['refs/king.png', 'tries/1/a-1.png', 'tries/1/a-2.png', 'tries/2/a-1.png'])
+    await expect(page.getByTestId('studio-progress')).toHaveText('2 of 2 drawn, 0 marked')
+    await page.getByRole('button', { name: 'Game', exact: true }).click()
+    for (const n of [1, 2]) // the frame shown now is the solid one, and it changes by itself
+      await expect(page.getByRole('button', { name: `Show frame ${n}` })).toHaveClass(/bg-inverted/)
+    await page.getByTestId('studio-drawing').first().getByRole('button', { name: 'Accept try 2' }).click()
+    await expect(page.getByTestId('studio-progress')).toHaveText('2 of 2 drawn, 1 marked')
+    await expect(page.getByRole('button', { name: 'To mark 2' })).toBeVisible()
+    await page.getByRole('button', { name: 'Accept everything unmarked' }).click()
+    await expect(page.getByRole('button', { name: 'Marked 2' })).toBeVisible()
+    await expect(page.getByTestId('studio-saved')).toHaveText('Saved')
+    await page.reload()
+    await expect(page.getByTestId('studio-progress')).toHaveText('2 of 2 drawn, 2 marked')
+  })
 })

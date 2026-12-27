@@ -26,11 +26,27 @@ export interface StudioMove {
   frames: { drawing: string, ticks: number, x?: number, y?: number, flip?: boolean }[]
 }
 
+/** Pictures of one subject: a face, a costume sheet, a cover. */
+export interface StudioGroup {
+  id: string
+  title: string
+  note?: string
+  /** Pictures to compare with. */
+  refs?: { label: string, file: string }[]
+  /** The settings tried, by the start of the file name: "<id>-…". */
+  variants?: { id: string, label: string }[]
+}
+
 export interface StudioManifest {
+  /** How the run is reviewed; 'moves' when missing. */
+  kind?: 'moves' | 'pictures'
   title: string
   createdAt: string
+  /** For 'moves'; empty for 'pictures'. */
   drawings: StudioDrawing[]
   moves: StudioMove[]
+  /** For 'pictures' only. */
+  groups?: StudioGroup[]
 }
 
 export interface StudioMark {
@@ -52,10 +68,21 @@ export interface StudioRun {
 
 const RUN = /^[a-z0-9][a-z0-9-]{0,63}$/
 const FILE = /^(?:tries|refs)(?:\/[A-Za-z0-9_-][A-Za-z0-9._-]{0,99}){1,3}\.(?:png|jpg|webp)$/
-const ITEM = /^(?:drawing|move)\/[A-Za-z0-9._-]{1,64}$/
+const ITEM = /^(?:drawing|move|group)\/[A-Za-z0-9._-]{1,64}$/
+const PICTURE = /^picture\/[A-Za-z0-9_-][A-Za-z0-9._-]{0,63}\/[A-Za-z0-9_-][A-Za-z0-9._-]{0,99}\.(?:png|jpg|webp)$/
+const GROUP = /^[A-Za-z0-9_-][A-Za-z0-9._-]{0,63}$/
 
 export const isRunId = (s: unknown): s is string => typeof s === 'string' && RUN.test(s)
 export const isRunFile = (s: unknown): s is string => typeof s === 'string' && FILE.test(s)
-export const isMarkItem = (s: unknown): s is string => typeof s === 'string' && ITEM.test(s)
-/** The drawing a try belongs to. */
+export const isMarkItem = (s: unknown): s is string => typeof s === 'string' && (ITEM.test(s) || PICTURE.test(s))
+/** A group's or a variant's id: it has to fit the path of an upload. */
+export const isGroupId = (s: unknown): s is string => typeof s === 'string' && GROUP.test(s)
+/** The drawing or group a try belongs to. */
 export const drawingOf = (file: string): string => file.split('/')[1] ?? ''
+/** The mark of one picture: "picture/<group>/<file name>". */
+export const pictureItem = (file: string): string => file.replace(/^tries\//, 'picture/')
+/** The variant that made a picture. The longest id wins: "a-2-1.png" is a-2's, not a's. */
+export function variantOf<T extends { id: string }>(file: string, variants: T[]): T | undefined {
+  const name = file.split('/').pop() ?? ''
+  return variants.filter(v => name.startsWith(`${v.id}-`)).sort((a, b) => b.id.length - a.id.length)[0]
+}

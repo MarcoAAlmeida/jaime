@@ -3,6 +3,7 @@ import { beforeEach, describe, expect, it } from 'vitest'
 import { issueToken } from '../server/auth/tokens'
 import { findOrCreateUser } from '../server/auth/users'
 import { studioToken } from '../server/studio/tokens'
+import { variantOf } from '../shared/studio'
 
 const db = env.PATTERNS_DB
 const RUN = 'dalva-test'
@@ -101,5 +102,46 @@ describe('reviewing a run', () => {
     const bad = { ...MANIFEST, drawings: [] }
     const res = await call(`/${RUN}/manifest`, { ...await bearer('manage'), 'content-type': 'application/json' }, 'PUT', JSON.stringify(bad))
     expect(res.status).toBe(400)
+  })
+})
+
+describe('a run of pictures', () => {
+  const GROUP = { id: 'face.front', title: 'Face', refs: [{ label: 'Reference', file: 'refs/a.png' }], variants: [{ id: 'a', label: 'LoRA 0.30' }] }
+  const PICTURES = { kind: 'pictures', title: 'Faces', createdAt: '2026-12-27T19:00:00Z', drawings: [], moves: [], groups: [GROUP] }
+  const put = async (m: object) => call(`/${RUN}/manifest`, { ...await bearer('manage'), 'content-type': 'application/json' }, 'PUT', JSON.stringify(m))
+
+  it('keeps one mark for each picture and one for the group', async () => {
+    expect((await put(PICTURES)).status).toBe(200)
+    await upload('tries/face.front/a-x_00001_.png')
+    const cookie = await operator()
+    const save = (m: object) => call(`/${RUN}/marks`, { cookie, 'content-type': 'application/json' }, 'PUT', JSON.stringify(m))
+    const marks = [
+      { item: 'group/face.front', verdict: null, pick: null, note: 'older' },
+      { item: 'picture/face.front/a-x_00001_.jpg', verdict: 'reject', pick: null, note: '' },
+      { item: 'picture/face.front/a-x_00001_.png', verdict: 'accept', pick: null, note: '' },
+    ]
+    for (const m of marks) expect((await save(m)).status, m.item).toBe(200)
+    expect(await (await call(`/${RUN}`, { cookie })).json()).toMatchObject({ manifest: PICTURES, tries: ['tries/face.front/a-x_00001_.png'], marks })
+    for (const item of ['picture/face.front', 'picture/../a.png', 'picture/a/b/c.png', 'picture/a/b.html'])
+      expect((await save({ item, verdict: 'accept' })).status, item).toBe(400)
+  })
+
+  it('refuses contents that do not fit the kind, and names that do not fit a path', async () => {
+    const bad = [
+      { ...PICTURES, kind: undefined }, { ...PICTURES, kind: 'moves' }, { ...PICTURES, kind: 'films' }, { ...PICTURES, groups: undefined }, { ...PICTURES, groups: [] },
+      { ...PICTURES, groups: [GROUP, GROUP] }, { ...PICTURES, drawings: MANIFEST.drawings, moves: MANIFEST.moves }, { ...MANIFEST, kind: 'pictures' },
+      { ...PICTURES, groups: [{ ...GROUP, id: '.hidden' }] }, { ...PICTURES, groups: [{ ...GROUP, id: 'a/b' }] },
+      { ...PICTURES, groups: [{ ...GROUP, refs: [{ label: 'x', file: '../secret' }] }] }, { ...PICTURES, groups: [{ ...GROUP, variants: [{ id: 'a b', label: 'x' }] }] },
+    ]
+    for (const m of bad) expect((await put(m)).status, JSON.stringify(m)).toBe(400)
+    expect((await put({ ...MANIFEST, kind: 'moves' })).status).toBe(200)
+  })
+
+  it('knows which variant made a picture', () => {
+    const variants = [{ id: 'a' }, { id: 'a-2' }, { id: 'lora-030' }]
+    expect(variantOf('tries/x/a-2-1.png', variants)?.id).toBe('a-2')
+    expect(variantOf('tries/x/a-1.png', variants)?.id).toBe('a')
+    expect(variantOf('tries/x/lora-030-front_00001_.png', variants)?.id).toBe('lora-030')
+    expect(variantOf('tries/x/b-1.png', variants)).toBeUndefined()
   })
 })

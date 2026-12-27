@@ -1,0 +1,209 @@
+<script setup lang="ts">
+import type { StudioRun } from '#shared/studio'
+import type { StudioMarks } from '~/composables/useStudioMarks'
+import { pictureItem, variantOf } from '#shared/studio'
+
+// A run of still pictures (faces, costume sheets, covers): each one is
+// accepted or rejected on its own, beside the group's references.
+const props = defineProps<{ run: StudioRun, marks: StudioMarks, tries: Map<string, string[]> }>()
+const { markOf, setMark, toggle } = props.marks
+const url = (file: string) => `/api/studio/runs/${props.run.run}/files/${file}`
+
+interface Picture { file: string, item: string, label: string }
+
+// ---- Which group is open
+const groups = computed(() => props.run.manifest.groups ?? [])
+const groupId = ref(groups.value[0]?.id ?? '')
+const group = computed(() => groups.value.find(g => g.id === groupId.value))
+const verdictOf = (p: { item: string }) => markOf(p.item).verdict
+const isMarked = (file: string) => Boolean(markOf(pictureItem(file)).verdict)
+const countOf = (id: string) => {
+  const files = props.tries.get(id) ?? []
+  return `${files.filter(isMarked).length}/${files.length}`
+}
+
+/** The open group's pictures, numbered within the variant that made them. */
+const sections = computed(() => {
+  const variants = group.value?.variants ?? []
+  const by = new Map<string, string[]>()
+  for (const f of props.tries.get(groupId.value) ?? []) {
+    const id = variantOf(f, variants)?.id ?? ''
+    by.set(id, [...(by.get(id) ?? []), f])
+  }
+  const known = [...variants, { id: '', label: variants.length ? 'Other' : '' }]
+  return known.filter(v => v.id || by.has('')).map(v => ({
+    ...v,
+    pictures: [...(by.get(v.id) ?? [])].sort().map((file, i): Picture =>
+      ({ file, item: pictureItem(file), label: v.label ? `${v.label} · ${i + 1}` : String(i + 1) })),
+  }))
+})
+const pictures = computed(() => sections.value.flatMap(s => s.pictures))
+
+// ---- Filter. A picture marked while the filter is on stays until the
+// filter or the group changes, so nothing jumps while marking.
+const filter = ref<'all' | 'waiting' | 'done'>('all')
+const kept = ref(new Set<string>())
+watch([filter, groupId], () => (kept.value = new Set()))
+const filters = computed(() => {
+  const done = pictures.value.filter(verdictOf).length
+  return [
+    { value: 'all' as const, label: 'All', count: pictures.value.length },
+    { value: 'waiting' as const, label: 'To mark', count: pictures.value.length - done },
+    { value: 'done' as const, label: 'Marked', count: done },
+  ]
+})
+const isShown = (p: Picture) => filter.value === 'all' || kept.value.has(p.file) || (filter.value === 'done') === Boolean(verdictOf(p))
+const shownSections = computed(() => sections.value.map(s => ({ ...s, shown: s.pictures.filter(isShown) })))
+const shown = computed(() => shownSections.value.flatMap(s => s.shown))
+
+function mark(p: Picture, verdict: 'accept' | 'reject') {
+  kept.value.add(p.file)
+  toggle(p.item, verdict)
+}
+const saveNote = (item: string, note: string) => setMark(item, { note })
+
+// ---- The large view
+const open = ref(false)
+const file = ref('')
+const withRefs = ref(true)
+const at = computed(() => shown.value.findIndex(p => p.file === file.value))
+const large = computed(() => shown.value[at.value])
+const refLarge = ref<{ label: string, file: string }>()
+function enlarge(p: Picture) {
+  refLarge.value = undefined
+  file.value = p.file
+  open.value = true
+}
+function enlargeRef(r: { label: string, file: string }) {
+  refLarge.value = r
+  open.value = true
+}
+function step(by: number) {
+  const n = shown.value.length
+  if (open.value && !refLarge.value && n) file.value = shown.value[(at.value + by + n) % n]!.file
+}
+const markLarge = (verdict: 'accept' | 'reject') => {
+  if (open.value && !refLarge.value && large.value) mark(large.value, verdict)
+}
+// These do nothing while a note is being written.
+defineShortcuts({
+  arrowright: () => step(1),
+  arrowleft: () => step(-1),
+  a: () => markLarge('accept'),
+  r: () => markLarge('reject'),
+})
+</script>
+
+<template>
+  <div class="grid gap-6 lg:grid-cols-[14rem_minmax(0,1fr)]">
+    <div class="flex min-w-0 flex-col gap-3 lg:sticky lg:top-20 lg:max-h-[calc(100dvh-7rem)] lg:self-start lg:overflow-y-auto">
+      <nav aria-label="Groups" class="border-default flex max-h-40 shrink-0 flex-col overflow-y-auto rounded border p-1 lg:max-h-none">
+        <UButton
+          v-for="g in groups"
+          :key="g.id"
+          :variant="g.id === groupId ? 'soft' : 'ghost'"
+          :color="g.id === groupId ? 'primary' : 'neutral'"
+          :aria-current="g.id === groupId"
+          size="sm"
+          class="shrink-0 justify-between text-left"
+          data-testid="studio-group"
+          @click="groupId = g.id"
+        >
+          {{ g.title }} <span class="text-muted">{{ countOf(g.id) }}</span>
+        </UButton>
+      </nav>
+      <div v-if="group?.refs?.length" class="flex gap-3 overflow-x-auto lg:flex-col">
+        <figure v-for="r in group.refs" :key="r.file" class="w-32 shrink-0 lg:w-full">
+          <button type="button" class="block w-full cursor-zoom-in" :aria-label="`Enlarge ${r.label}`" @click="enlargeRef(r)">
+            <img :src="url(r.file)" :alt="r.label" class="w-full rounded" data-testid="studio-reference">
+          </button>
+          <figcaption class="text-muted mt-1 text-sm">
+            {{ r.label }}
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <main v-if="group" class="flex min-w-0 flex-col gap-6">
+      <section class="flex flex-col gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <h2 class="text-highlighted mr-2 text-xl font-bold">
+            {{ group.title }}
+          </h2>
+          <div role="group" aria-label="Filter pictures" class="flex flex-wrap gap-1">
+            <UButton
+              v-for="f in filters"
+              :key="f.value"
+              :label="`${f.label} ${f.count}`"
+              size="xs"
+              color="neutral"
+              :variant="filter === f.value ? 'solid' : 'soft'"
+              :aria-pressed="filter === f.value"
+              @click="filter = f.value"
+            />
+          </div>
+        </div>
+        <p v-if="group.note" class="text-muted text-sm">
+          {{ group.note }}
+        </p>
+        <StudioNote
+          :key="group.id"
+          :item="`group/${group.id}`"
+          :value="markOf(`group/${group.id}`).note"
+          :label="`Feedback on ${group.title}`"
+          placeholder="Feedback on the whole group"
+          @save="saveNote"
+        />
+      </section>
+
+      <section v-for="s in shownSections" :key="s.id" data-testid="studio-variant">
+        <h3 v-if="s.label" class="mb-2 font-bold">
+          {{ s.label }} <span class="text-muted text-sm font-normal">{{ s.pictures.length ? `${s.shown.length} of ${s.pictures.length}` : 'Not drawn yet.' }}</span>
+        </h3>
+        <div class="grid gap-4 sm:grid-cols-2 2xl:grid-cols-3">
+          <article
+            v-for="p in s.shown"
+            :key="p.file"
+            class="border-default flex flex-col gap-2 rounded-lg border-2 p-2"
+            :class="{ 'border-success': verdictOf(p) === 'accept', 'border-error': verdictOf(p) === 'reject' }"
+            data-testid="studio-picture"
+          >
+            <button type="button" class="block w-full cursor-zoom-in" :aria-label="`Enlarge ${p.label}`" @click="enlarge(p)">
+              <img :src="url(p.file)" :alt="p.label" loading="lazy" decoding="async" class="min-h-40 w-full rounded object-contain">
+            </button>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="mr-auto text-sm font-bold">{{ p.label }}</span>
+              <UButton label="Accept" size="xs" color="success" :variant="verdictOf(p) === 'accept' ? 'solid' : 'soft'" :aria-pressed="verdictOf(p) === 'accept'" @click="mark(p, 'accept')" />
+              <UButton label="Reject" size="xs" color="error" :variant="verdictOf(p) === 'reject' ? 'solid' : 'soft'" :aria-pressed="verdictOf(p) === 'reject'" @click="mark(p, 'reject')" />
+            </div>
+            <StudioNote :item="p.item" :value="markOf(p.item).note" :label="`Feedback on ${p.label}`" placeholder="Feedback" @save="saveNote" />
+          </article>
+        </div>
+      </section>
+      <p v-if="!shown.length" class="text-muted">
+        No pictures here.
+      </p>
+    </main>
+
+    <UModal v-model:open="open" fullscreen :title="refLarge?.label ?? large?.label ?? 'Picture'" :ui="{ body: 'flex min-h-0 flex-1 flex-col gap-3 p-3 sm:p-3' }">
+      <template #body>
+        <img v-if="refLarge" :src="url(refLarge.file)" :alt="refLarge.label" class="min-h-0 flex-1 object-contain">
+        <template v-else-if="large">
+          <div class="flex min-h-0 flex-1 gap-3">
+            <img v-if="withRefs && group?.refs?.[0]" :src="url(group.refs[0].file)" :alt="group.refs[0].label" class="hidden min-w-0 max-w-[28%] object-contain md:block">
+            <img :key="large.file" :src="url(large.file)" :alt="large.label" class="min-w-0 flex-1 object-contain" data-testid="studio-large">
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <UButton icon="i-lucide-chevron-left" aria-label="Previous picture" color="neutral" variant="soft" @click="step(-1)" />
+            <span class="text-muted text-sm">{{ at + 1 }} of {{ shown.length }}</span>
+            <UButton icon="i-lucide-chevron-right" aria-label="Next picture" color="neutral" variant="soft" @click="step(1)" />
+            <UButton label="Accept (A)" color="success" :variant="verdictOf(large) === 'accept' ? 'solid' : 'soft'" @click="markLarge('accept')" />
+            <UButton label="Reject (R)" color="error" :variant="verdictOf(large) === 'reject' ? 'solid' : 'soft'" @click="markLarge('reject')" />
+            <UButton v-if="group?.refs?.length" class="hidden md:inline-flex" :label="withRefs ? 'Hide reference' : 'Show reference'" color="neutral" variant="ghost" @click="withRefs = !withRefs" />
+          </div>
+          <StudioNote :key="large.item" :item="large.item" :value="markOf(large.item).note" :label="`Feedback on ${large.label}, enlarged`" placeholder="Feedback" @save="saveNote" />
+        </template>
+      </template>
+    </UModal>
+  </div>
+</template>
