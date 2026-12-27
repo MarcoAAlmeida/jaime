@@ -43,6 +43,11 @@
       "migrations_dir": "migrations/patterns"
     }
   ],
+  // The studio's review tool (/studio): pictures sent by rented machines,
+  // served only to Marco through the Worker. The bucket has no public address.
+  "r2_buckets": [
+    { "binding": "STUDIO", "bucket_name": "jaime-studio-review" }
+  ],
   "migrations": [
     { "tag": "v1", "new_sqlite_classes": ["$DurableObject"] }
   ],

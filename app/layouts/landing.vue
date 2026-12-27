@@ -11,10 +11,10 @@ const sections: NavigationMenuItem[] = [
   { label: 'Patterns', to: '/app/patterns' },
   { label: 'Copyright', to: '/copyright' }
 ]
-// Shortcuts is Marco's alone, so only Marco sees it in the menu.
+// Studio and Shortcuts are Marco's alone, so only Marco sees them in the menu.
 const { user } = useAuth()
 const items = computed(() => isOperator(user.value)
-  ? [...sections, { label: 'Shortcuts', to: '/shortcuts' }]
+  ? [...sections, { label: 'Studio', to: '/studio' }, { label: 'Shortcuts', to: '/shortcuts' }]
   : sections)
 </script>
 

@@ -68,6 +68,15 @@ what the app does today, and this section is orientation. What exists:
   menu with flags (its `circle-flags` icons are bundled in
   `nuxt.config.ts`). Its files in `public/voxscope/gibberish/` come from
   `research/mir/playground/gibberish.py`. `/voxscope` lists the demos.
+- **Studio** (`/studio`) — the art studio's review tool, for the operator
+  only (404 for anyone else). A run is one batch of drawings from boterie:
+  every move plays beside the originals, and each drawing's tries are
+  accepted or rejected, with notes. Pictures are in the private R2 bucket
+  `jaime-studio-review` (binding `STUDIO`), marks in `PATTERNS_DB`
+  (`studio_marks`). Rented machines send pictures to `/api/studio` with a
+  token made from the `STUDIO_SECRET` Worker secret (`server/studio/tokens.ts`):
+  it can only add pictures to one run. The scripts are boterie's
+  `studio/scripts/studio-run.py` and `studio-send.sh`.
 - **Games** — `/games` redirects to games.jaime.stream, the landing page of
   `jaime-games`.
 - **Content** — the curated patterns (`content/patterns/`)

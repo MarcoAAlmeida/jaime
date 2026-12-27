@@ -73,6 +73,7 @@ export default defineConfig(async () => {
             // fixed here so the suite never depends on the gitignored
             // .dev.vars (or a real secret).
             GAMES_VERIFY_SECRET: 'test-verify-secret',
+            STUDIO_SECRET: 'test-studio-secret',
           },
         },
       }),

@@ -1,0 +1,33 @@
+import type { H3Event } from 'h3'
+import type { StudioScope } from '../studio/tokens'
+import { isRunId } from '#shared/studio'
+import { hasStudioToken } from '../studio/tokens'
+
+function studioEnv(event: H3Event): Env | undefined {
+  return (event.context.cloudflare as { env?: Env } | undefined)?.env
+}
+
+export function useStudioBucket(event: H3Event): R2Bucket {
+  const bucket = studioEnv(event)?.STUDIO
+  if (!bucket) throw createError({ statusCode: 500, statusMessage: 'STUDIO binding is not available' })
+  return bucket
+}
+
+/** The run in the URL, or a 404. */
+export function studioRun(event: H3Event): string {
+  const run = getRouterParam(event, 'run')
+  if (!isRunId(run)) throw createError({ statusCode: 404, statusMessage: 'Not Found' })
+  return run
+}
+
+/** A machine's token for this run, or a 404, as for /admin. */
+export async function requireStudioToken(event: H3Event, scope: StudioScope, run: string): Promise<void> {
+  if (!await hasStudioToken(studioEnv(event)?.STUDIO_SECRET, getRequestHeader(event, 'authorization'), scope, run))
+    throw createError({ statusCode: 404, statusMessage: 'Not Found' })
+}
+
+/** Marco signed in, or the `manage` token. */
+export async function requireStudioReader(event: H3Event, run: string): Promise<void> {
+  if (getRequestHeader(event, 'authorization')) await requireStudioToken(event, 'manage', run)
+  else await requireOperator(event)
+}
