@@ -41,18 +41,25 @@ const pictures = computed(() => sections.value.flatMap(s => s.pictures))
 
 // ---- Filter. A picture marked while the filter is on stays until the
 // filter or the group changes, so nothing jumps while marking.
-const filter = ref<'all' | 'waiting' | 'done'>('all')
+const filter = ref<'all' | 'waiting' | 'rejected' | 'done'>('all')
 const kept = ref(new Set<string>())
 watch([filter, groupId], () => (kept.value = new Set()))
+const TESTS = {
+  all: () => true,
+  waiting: (p: Picture) => !verdictOf(p),
+  rejected: (p: Picture) => verdictOf(p) === 'reject',
+  done: (p: Picture) => Boolean(verdictOf(p)),
+}
 const filters = computed(() => {
   const done = pictures.value.filter(verdictOf).length
   return [
     { value: 'all' as const, label: 'All', count: pictures.value.length },
     { value: 'waiting' as const, label: 'To mark', count: pictures.value.length - done },
+    { value: 'rejected' as const, label: 'Rejected', count: pictures.value.filter(TESTS.rejected).length },
     { value: 'done' as const, label: 'Marked', count: done },
   ]
 })
-const isShown = (p: Picture) => filter.value === 'all' || kept.value.has(p.file) || (filter.value === 'done') === Boolean(verdictOf(p))
+const isShown = (p: Picture) => kept.value.has(p.file) || TESTS[filter.value](p)
 const shownSections = computed(() => sections.value.map(s => ({ ...s, shown: s.pictures.filter(isShown) })))
 const shown = computed(() => shownSections.value.flatMap(s => s.shown))
 

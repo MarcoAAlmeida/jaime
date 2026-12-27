@@ -106,24 +106,33 @@ const isMarked = (drawing: string) => Boolean(markOf(`drawing/${drawing}`).verdi
 const isDone = (m: StudioMove) => m.frames.every(f => isMarked(f.drawing))
 /** Has a drawing that is ready and not marked yet. */
 const isWaiting = (m: StudioMove) => m.frames.some(f => tries.value.has(f.drawing) && !isMarked(f.drawing))
+const isRejected = (drawing: string) => markOf(`drawing/${drawing}`).verdict === 'reject'
+const hasRejected = (m: StudioMove) => m.frames.some(f => isRejected(f.drawing))
 
 // ---- Filter of the list. The open move stays in it, so marking its last
 // drawing doesn't make it vanish.
-const filter = ref<'all' | 'waiting' | 'done'>('all')
+const filter = ref<'all' | 'waiting' | 'rejected' | 'done'>('all')
 const filters = computed(() => {
   const all = manifest.value.moves
   return [
     { value: 'all' as const, label: 'All', count: all.length },
     { value: 'waiting' as const, label: 'To mark', count: all.filter(isWaiting).length },
+    { value: 'rejected' as const, label: 'Rejected', count: all.filter(hasRejected).length },
     { value: 'done' as const, label: 'Marked', count: all.filter(isDone).length },
   ]
 })
-const matches = (m: StudioMove) => filter.value === 'all' || (filter.value === 'waiting' ? isWaiting(m) : isDone(m))
+const TESTS = { all: () => true, waiting: isWaiting, rejected: hasRejected, done: isDone }
+const matches = (m: StudioMove) => TESTS[filter.value](m)
 const listed = computed(() => manifest.value.moves.filter(m => m.id === moveId.value || matches(m)))
 function setFilter(value: typeof filter.value) {
   filter.value = value
   if (move.value && !matches(move.value)) moveId.value = manifest.value.moves.find(matches)?.id ?? moveId.value
 }
+// Rejected shows only the rejected drawings of the open move. One that gets
+// accepted there stays until the filter or the move changes.
+const kept = ref(new Set<string>())
+watch([filter, moveId], () => (kept.value = new Set(used.value.map(d => d.id).filter(isRejected))))
+const shown = computed(() => filter.value === 'rejected' ? used.value.filter(d => kept.value.has(d.id) || isRejected(d.id)) : used.value)
 function acceptAll() {
   for (const d of used.value) {
     const p = chosen(d)
@@ -216,8 +225,11 @@ function acceptAll() {
         />
       </section>
 
+      <p v-if="shown.length < used.length" class="text-muted text-sm" data-testid="studio-shown">
+        {{ shown.length ? `Showing ${shown.length} of this move's ${used.length} drawings: the rejected ones.` : 'No rejected drawings in this move.' }}
+      </p>
       <section
-        v-for="d in used"
+        v-for="d in shown"
         :key="d.id"
         class="border-default rounded-lg border-2 p-3"
         :class="{ 'border-success': markOf(`drawing/${d.id}`).verdict === 'accept', 'border-error': markOf(`drawing/${d.id}`).verdict === 'reject' }"

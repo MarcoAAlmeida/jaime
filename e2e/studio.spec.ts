@@ -78,6 +78,9 @@ test.describe('reviewing', () => {
     await page.waitForLoadState('networkidle')
     await page.getByRole('button', { name: 'Marked 2' }).click()
     await expect(cards).toHaveCount(2)
+    await page.getByRole('button', { name: 'Rejected 1' }).click()
+    await expect(cards).toHaveCount(1)
+    await expect(cards).toContainText('Hard · 1')
   })
 
   test('moves: a move plays and its drawing is marked', async ({ page }) => {
@@ -98,5 +101,20 @@ test.describe('reviewing', () => {
     await expect(page.getByTestId('studio-saved')).toHaveText('Saved')
     await page.reload()
     await expect(page.getByTestId('studio-progress')).toHaveText('2 of 2 drawn, 2 marked')
+    await page.waitForLoadState('networkidle')
+
+    // Rejected: only the moves with a rejected drawing, and only that drawing.
+    const cards = page.getByTestId('studio-drawing')
+    await page.getByRole('button', { name: 'Rejected 0' }).click()
+    await expect(cards).toHaveCount(0)
+    await page.getByRole('button', { name: 'All 2' }).click()
+    await cards.first().getByRole('button', { name: 'Reject all tries' }).click()
+    await page.getByRole('button', { name: 'Rejected 1' }).click()
+    await expect(page.getByTestId('studio-move')).toHaveCount(1)
+    await expect(cards).toHaveCount(1)
+    await expect(cards).toContainText('sprite 0,1')
+    await cards.getByRole('button', { name: 'Accept try 1' }).click()
+    await expect(page.getByRole('button', { name: 'Rejected 0' })).toBeVisible()
+    await expect(cards).toHaveCount(1) // it doesn't jump away while he works on it
   })
 })
