@@ -28,7 +28,8 @@ hold. What we learn here applies to him too.
 | 5 | [How a special move is made](5-how-a-special-move-is-made/README.md) | How does a move work, and can she borrow one from another fighter? | written |
 | 6 | [Dalva learns the Hadouken](6-dalva-learns-the-hadouken/README.md) | Does the borrowed move work, and can she have it with her own body? | written |
 | 7 | [The game in a browser](7-the-game-in-a-browser/README.md) | Can it run on a web page, and load fast enough? | written |
-| 8 | [A roster of painters](8-a-roster-of-painters/README.md) | Can each new fighter carry the style of a famous pulp artist? | provisional notes (2026-12-27) |
+| 8 | [From concept to sprites](8-from-concept-to-sprites/README.md) | How do we make the next fighter without the rework of the first two? | proposal (2026-12-27) |
+| 9 | [A roster of painters](9-a-roster-of-painters/README.md) | Which pulp artist paints each issue, and who fights in it? | research (2026-12-27) |
 
 ## Decided (2026-12-25)
 
