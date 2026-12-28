@@ -253,7 +253,7 @@ function acceptAll() {
           </figure>
           <figure v-for="(file, i) in tries.get(d.id) ?? []" :key="file">
             <StudioSprite :picture="asTry(d, file)" :image="images.get(file)" :box="box" :zoom="1.5" />
-            <figcaption class="mt-1">
+            <figcaption class="mt-1 flex flex-wrap items-center gap-1">
               <UButton
                 :label="`Accept try ${i + 1}`"
                 size="xs"
@@ -262,6 +262,7 @@ function acceptAll() {
                 data-testid="studio-accept"
                 @click="toggle(`drawing/${d.id}`, 'accept', file)"
               />
+              <StudioSave :run="id" :file="file" :label="`try ${i + 1} of sprite ${d.label}`" />
             </figcaption>
           </figure>
         </div>

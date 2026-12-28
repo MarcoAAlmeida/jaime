@@ -163,6 +163,7 @@ defineShortcuts({
             </button>
             <div class="flex flex-wrap items-center gap-2">
               <span class="mr-auto text-sm font-bold">{{ p.label }}</span>
+              <StudioSave :run="run.run" :file="p.file" :label="p.label" />
               <UButton v-if="isFilm(p.file)" icon="i-lucide-maximize-2" :aria-label="`Enlarge ${p.label}`" size="xs" color="neutral" variant="ghost" @click="enlarge(p)" />
               <UButton label="Accept" size="xs" color="success" :variant="verdictOf(p) === 'accept' ? 'solid' : 'soft'" :aria-pressed="verdictOf(p) === 'accept'" @click="mark(p, 'accept')" />
               <UButton label="Reject" size="xs" color="error" :variant="verdictOf(p) === 'reject' ? 'solid' : 'soft'" :aria-pressed="verdictOf(p) === 'reject'" @click="mark(p, 'reject')" />
@@ -191,6 +192,7 @@ defineShortcuts({
             <UButton icon="i-lucide-chevron-right" aria-label="Next picture" color="neutral" variant="soft" @click="step(1)" />
             <UButton label="Accept (A)" color="success" :variant="verdictOf(large) === 'accept' ? 'solid' : 'soft'" @click="markLarge('accept')" />
             <UButton label="Reject (R)" color="error" :variant="verdictOf(large) === 'reject' ? 'solid' : 'soft'" @click="markLarge('reject')" />
+            <StudioSave :run="run.run" :file="large.file" :label="`${large.label}, enlarged`" />
             <UButton v-if="group?.refs?.length" class="hidden md:inline-flex" :label="withRefs ? 'Hide reference' : 'Show reference'" color="neutral" variant="ghost" @click="withRefs = !withRefs" />
           </div>
           <StudioNote :key="large.item" :item="large.item" :value="markOf(large.item).note" :label="`Feedback on ${large.label}, enlarged`" placeholder="Feedback" @save="saveNote" />

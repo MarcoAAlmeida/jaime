@@ -135,6 +135,37 @@ test.describe('reviewing', () => {
     await expect.poll(() => page.getByTestId('studio-large').evaluate((v: HTMLVideoElement) => v.videoWidth)).toBe(160)
   })
 
+  test('a picture can be downloaded and shared as a file', async ({ page }) => {
+    // The share menu belongs to the system, so a stand-in notes what it is given. The first try comes too late after the click.
+    await page.addInitScript(() => {
+      const shared: string[] = []
+      let late = true
+      Object.assign(window, { shared })
+      Object.defineProperty(navigator, 'canShare', { value: () => true, configurable: true })
+      Object.defineProperty(navigator, 'share', { configurable: true, value: async ({ files }: { files: File[] }) => {
+        if (late) {
+          late = false
+          throw new DOMException('Too late', 'NotAllowedError')
+        }
+        shared.push(...files.map(f => `${f.name} ${f.type} ${f.size}`))
+      } })
+    })
+    await openRun(page, 'e2e-save', { kind: 'pictures', title: 'Hats', createdAt: '2026-01-01T00:00:00Z', drawings: [], moves: [], groups: [{ id: 'hat', title: 'Hat' }] }, ['tries/hat/a-1.png'])
+    const saving = page.waitForEvent('download')
+    await page.getByRole('link', { name: 'Download 1' }).click()
+    const download = await saving
+    expect(download.suggestedFilename()).toBe('e2e-save-hat-a-1.png')
+    expect(readFileSync(await download.path())).toEqual(PNG)
+
+    await page.getByRole('button', { name: 'Share 1' }).click()
+    await page.getByRole('button', { name: 'Ready: share 1' }).click()
+    await expect(page.getByRole('button', { name: 'Share 1' })).toBeVisible()
+    expect(await page.evaluate(() => (window as unknown as { shared: string[] }).shared)).toEqual([`e2e-save-hat-a-1.png image/png ${PNG.length}`])
+
+    await page.getByRole('button', { name: 'Enlarge 1' }).click()
+    await expect(page.getByRole('link', { name: 'Download 1, enlarged' })).toBeVisible()
+  })
+
   test('the list: previews, filters and order', async ({ page }) => {
     const pictures = (title: string, createdAt: string) => ({ kind: 'pictures', title, createdAt, drawings: [], moves: [], groups: [{ id: 'g', title: 'G' }] })
     await openRun(page, 'e2e-list-old', pictures('Listed B', '2026-01-02T12:00:00Z'), ['tries/g/a-1.png', 'tries/g/a-2.png'])

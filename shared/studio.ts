@@ -112,6 +112,8 @@ export const isGroupId = (s: unknown): s is string => typeof s === 'string' && G
 export const drawingOf = (file: string): string => file.split('/')[1] ?? ''
 /** The mark of one picture: "picture/<group>/<file name>". */
 export const pictureItem = (file: string): string => file.replace(/^tries\//, 'picture/')
+/** The name a picture gets outside the studio: "<run>-<group>-<file name>". */
+export const pictureName = (run: string, file: string): string => [run, ...file.split('/').slice(1)].join('-')
 /** The picture an accepted mark stands for. */
 export const acceptedFile = (m: { item: string, pick: string | null }): string => m.pick ?? m.item.replace(/^picture\//, 'tries/')
 /** The variant that made a picture. The longest id wins: "a-2-1.png" is a-2's, not a's. */

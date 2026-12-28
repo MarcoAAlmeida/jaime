@@ -75,7 +75,9 @@ what the app does today, and this section is orientation. What exists:
   pictures in groups, such as portraits and scenes (`Pictures.vue`). Both
   have notes, the states To mark, Accepted and Rejected as tabs, and a
   feedback filter apart from them. A picture can be a film (mp4 or webm, up
-  to 40 MB), served in parts so the player can skip. The list of runs is a table with a preview, review
+  to 40 MB), served in parts so the player can skip. Each one can be
+  downloaded or sent with the device's share menu, as a file: there are no
+  public links (`Save.vue`). The list of runs is a table with a preview, review
   progress and size, to sort and filter. From it Marco clears the rejected
   pictures or the unchosen tries of accepted drawings (marks stay) in the runs he selects, or deletes whole runs
   (`server/studio/clearing.ts`, operator only); it warns about accepted
