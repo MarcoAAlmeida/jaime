@@ -20,6 +20,30 @@ const SHORTCUTS: Shortcut[] = [
     url: 'https://claude.ai/code/session_018b8TXsZi8fMifYER5B1zDv',
     logo: 'claude',
   },
+  {
+    label: 'jaime',
+    description: 'The site and the research notes',
+    url: 'https://github.com/MarcoAAlmeida/jaime',
+    logo: 'github',
+  },
+  {
+    label: 'jaime-games',
+    description: 'The games site',
+    url: 'https://github.com/MarcoAAlmeida/jaime-games',
+    logo: 'github',
+  },
+  {
+    label: 'boterie',
+    description: 'The art studio',
+    url: 'https://github.com/MarcoAAlmeida/boterie',
+    logo: 'github',
+  },
+  {
+    label: 'pulp-fight',
+    description: 'The fighting game, on IKEMEN GO',
+    url: 'https://github.com/MarcoAAlmeida/pulp-fight',
+    logo: 'github',
+  },
 ]
 
 // GET /api/admin/shortcuts — the operator's development links; 404 for

@@ -8,7 +8,9 @@ const OPERATOR = '/auth/github?e2e=1&next=/shortcuts&e2e_id=555001'
 test('the operator finds Shortcuts in the menu, with a logo on each link', async ({ page }) => {
   await page.goto(OPERATOR)
   await page.waitForURL(/\/shortcuts/)
-  await expect(page.getByTestId('shortcut')).toHaveCount(3)
+  await expect(page.getByTestId('shortcut')).toHaveCount(7)
+  for (const repo of ['jaime', 'jaime-games', 'boterie', 'pulp-fight'])
+    await expect(page.locator(`a[data-testid="shortcut"][href="https://github.com/MarcoAAlmeida/${repo}"]`)).toHaveCount(1)
   await expect(page.getByTestId('shortcut').first().locator('svg path')).toHaveCount(1)
   await expect(page.getByRole('link', { name: 'Shortcuts' }).first()).toBeAttached()
 })
