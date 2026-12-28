@@ -28,6 +28,7 @@ async function openRun(page: Page, run: string, manifest: object, files: string[
 test('the operator opens the studio from the menu', async ({ page }) => {
   await page.goto('/auth/github?e2e=1&next=/&e2e_id=555001'
     + '&e2e_login=MarcoAAlmeida&e2e_email=e2e-operator@example.com')
+  await expect(page.getByRole('banner').getByRole('listitem')).toHaveText(['Notes', 'Voxscope', 'Studio', 'Games', 'Patterns', 'Copyright', 'Shortcuts'])
   await page.getByRole('link', { name: 'Studio', exact: true }).first().click()
   await expect(page).toHaveURL(/\/studio$/)
   await expect(page.getByRole('heading', { name: 'Studio' })).toBeVisible()

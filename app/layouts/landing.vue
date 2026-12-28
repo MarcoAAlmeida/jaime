@@ -14,7 +14,7 @@ const sections: NavigationMenuItem[] = [
 // Studio and Shortcuts are Marco's alone, so only Marco sees them in the menu.
 const { user } = useAuth()
 const items = computed(() => isOperator(user.value)
-  ? [...sections, { label: 'Studio', to: '/studio' }, { label: 'Shortcuts', to: '/shortcuts' }]
+  ? [...sections.flatMap(s => s.label === 'Voxscope' ? [s, { label: 'Studio', to: '/studio' }] : [s]), { label: 'Shortcuts', to: '/shortcuts' }]
   : sections)
 </script>
 
