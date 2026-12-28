@@ -96,14 +96,16 @@ export interface StudioRun {
 }
 
 const RUN = /^[a-z0-9][a-z0-9-]{0,63}$/
-const FILE = /^(?:tries|refs)(?:\/[A-Za-z0-9_-][A-Za-z0-9._-]{0,99}){1,3}\.(?:png|jpg|webp)$/
+const FILE = /^(?:tries|refs)(?:\/[A-Za-z0-9_-][A-Za-z0-9._-]{0,99}){1,3}\.(?:png|jpg|webp|mp4|webm)$/
 const ITEM = /^(?:drawing|move|group)\/[A-Za-z0-9._-]{1,64}$/
-const PICTURE = /^picture\/[A-Za-z0-9_-][A-Za-z0-9._-]{0,63}\/[A-Za-z0-9_-][A-Za-z0-9._-]{0,99}\.(?:png|jpg|webp)$/
+const PICTURE = /^picture\/[A-Za-z0-9_-][A-Za-z0-9._-]{0,63}\/[A-Za-z0-9_-][A-Za-z0-9._-]{0,99}\.(?:png|jpg|webp|mp4|webm)$/
 const GROUP = /^[A-Za-z0-9_-][A-Za-z0-9._-]{0,63}$/
 
 export const isRunId = (s: unknown): s is string => typeof s === 'string' && RUN.test(s)
 export const isRunFile = (s: unknown): s is string => typeof s === 'string' && FILE.test(s)
 export const isMarkItem = (s: unknown): s is string => typeof s === 'string' && (ITEM.test(s) || PICTURE.test(s))
+/** A film is reviewed like a picture, with a player in its place. */
+export const isFilm = (file: string): boolean => /\.(?:mp4|webm)$/.test(file)
 /** A group's or a variant's id: it has to fit the path of an upload. */
 export const isGroupId = (s: unknown): s is string => typeof s === 'string' && GROUP.test(s)
 /** The drawing or group a try belongs to. */

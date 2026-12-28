@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { StudioRun } from '#shared/studio'
 import type { StudioMarks } from '~/composables/useStudioMarks'
-import { pictureItem, variantOf } from '#shared/studio'
+import { isFilm, pictureItem, variantOf } from '#shared/studio'
 
 // A run of still pictures (faces, costume sheets, covers): each one is
 // accepted or rejected on its own, beside the group's references.
@@ -157,11 +157,13 @@ defineShortcuts({
             :class="{ 'border-success': verdictOf(p) === 'accept', 'border-error': verdictOf(p) === 'reject' }"
             data-testid="studio-picture"
           >
-            <button type="button" class="block w-full cursor-zoom-in" :aria-label="`Enlarge ${p.label}`" @click="enlarge(p)">
+            <video v-if="isFilm(p.file)" :src="url(p.file)" :aria-label="p.label" controls loop playsinline preload="metadata" class="w-full rounded" data-testid="studio-film" />
+            <button v-else type="button" class="block w-full cursor-zoom-in" :aria-label="`Enlarge ${p.label}`" @click="enlarge(p)">
               <img :src="url(p.file)" :alt="p.label" loading="lazy" decoding="async" class="min-h-40 w-full rounded object-contain">
             </button>
             <div class="flex flex-wrap items-center gap-2">
               <span class="mr-auto text-sm font-bold">{{ p.label }}</span>
+              <UButton v-if="isFilm(p.file)" icon="i-lucide-maximize-2" :aria-label="`Enlarge ${p.label}`" size="xs" color="neutral" variant="ghost" @click="enlarge(p)" />
               <UButton label="Accept" size="xs" color="success" :variant="verdictOf(p) === 'accept' ? 'solid' : 'soft'" :aria-pressed="verdictOf(p) === 'accept'" @click="mark(p, 'accept')" />
               <UButton label="Reject" size="xs" color="error" :variant="verdictOf(p) === 'reject' ? 'solid' : 'soft'" :aria-pressed="verdictOf(p) === 'reject'" @click="mark(p, 'reject')" />
             </div>
@@ -180,7 +182,8 @@ defineShortcuts({
         <template v-else-if="large">
           <div class="flex min-h-0 flex-1 gap-3">
             <img v-if="withRefs && group?.refs?.[0]" :src="url(group.refs[0].file)" :alt="group.refs[0].label" class="hidden min-w-0 max-w-[28%] object-contain md:block">
-            <img :key="large.file" :src="url(large.file)" :alt="large.label" class="min-w-0 flex-1 object-contain" data-testid="studio-large">
+            <video v-if="isFilm(large.file)" :key="large.file" :src="url(large.file)" :aria-label="large.label" controls autoplay loop playsinline class="min-w-0 flex-1 object-contain" data-testid="studio-large" />
+            <img v-else :key="large.file" :src="url(large.file)" :alt="large.label" class="min-w-0 flex-1 object-contain" data-testid="studio-large">
           </div>
           <div class="flex flex-wrap items-center gap-2">
             <UButton icon="i-lucide-chevron-left" aria-label="Previous picture" color="neutral" variant="soft" @click="step(-1)" />

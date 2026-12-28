@@ -39,6 +39,26 @@ const upload = async (path = FILE, headers?: Record<string, string>, body = png)
   call(`/${RUN}/files/${path}`, headers ?? await bearer('add'), 'PUT', body)
 const create = async () => call(`/${RUN}/manifest`, { ...await bearer('manage'), 'content-type': 'application/json' }, 'PUT', JSON.stringify(MANIFEST))
 
+describe('films', () => {
+  it('are stored, and served whole or in parts', async () => {
+    const film = 'tries/scene/a.mp4'
+    expect((await upload(film, undefined, new Uint8Array([0, 1, 2, 3, 4, 5, 6, 7, 8, 9]))).status).toBe(201)
+    const cookie = await operator()
+    const get = (range?: string, file = film) => call(`/${RUN}/files/${file}`, range ? { cookie, range } : { cookie })
+    const whole = await get()
+    expect([whole.status, whole.headers.get('content-type'), whole.headers.get('accept-ranges')]).toEqual([200, 'video/mp4', 'bytes'])
+    expect((await whole.arrayBuffer()).byteLength).toBe(10)
+    for (const [range, from, bytes] of [['bytes=2-4', '2-4', [2, 3, 4]], ['bytes=7-', '7-9', [7, 8, 9]], ['bytes=-2', '8-9', [8, 9]], ['bytes=8-99', '8-9', [8, 9]]] as const) {
+      const part = await get(range)
+      expect([part.status, part.headers.get('content-range')], range).toEqual([206, `bytes ${from}/10`])
+      expect([...new Uint8Array(await part.arrayBuffer())], range).toEqual(bytes)
+    }
+    expect((await get('bytes=10-')).status).toBe(416)
+    expect((await get('bytes=0-1', 'tries/scene/none.mp4')).status).toBe(404)
+    expect((await call(`/${RUN}/files/${film}`, { range: 'bytes=0-1' })).status).toBe(404) // signed out
+  })
+})
+
 describe('a machine adding pictures', () => {
   it('adds one, and a retry keeps the first', async () => {
     expect((await upload()).status).toBe(201)

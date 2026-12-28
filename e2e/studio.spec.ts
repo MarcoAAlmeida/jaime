@@ -101,6 +101,40 @@ test.describe('reviewing', () => {
     await expect(cards).toHaveCount(3)
   })
 
+  test('films: one plays, can be skipped through, and is marked like a picture', async ({ page }) => {
+    await page.goto('/')
+    const film = Buffer.from(await page.evaluate(async () => {
+      const canvas = Object.assign(document.createElement('canvas'), { width: 160, height: 90 })
+      const c = canvas.getContext('2d')!
+      const paint = setInterval(() => {
+        c.fillStyle = `hsl(${performance.now() / 5} 80% 50%)`
+        c.fillRect(0, 0, 160, 90)
+      }, 40)
+      const recorder = new MediaRecorder(canvas.captureStream(25), { mimeType: 'video/webm' })
+      const parts: Blob[] = []
+      recorder.ondataavailable = e => parts.push(e.data)
+      recorder.start()
+      await new Promise(r => setTimeout(r, 1200))
+      await new Promise((r) => { recorder.onstop = r; recorder.stop() })
+      clearInterval(paint)
+      return btoa(String.fromCharCode(...new Uint8Array(await new Blob(parts).arrayBuffer())))
+    }), 'base64')
+    // A stored file never changes, so each run of this test needs its own name.
+    const name = `tries/scene/take-${Date.now()}.webm`
+    const sent = await page.request.put(`/api/studio/runs/e2e-film/files/${name}`, { headers: { 'authorization': `Bearer ${await studioToken(secret!, 'add', 'e2e-film')}`, 'content-type': 'video/webm' }, data: film })
+    expect(sent.status()).toBe(201)
+    await openRun(page, 'e2e-film', { kind: 'pictures', title: 'Training', createdAt: '2026-01-01T00:00:00Z', drawings: [], moves: [], groups: [{ id: 'scene', title: 'Scene' }] }, [])
+    const card = page.getByTestId('studio-picture').last()
+    const player = card.getByTestId('studio-film')
+    await expect.poll(() => player.evaluate((v: HTMLVideoElement) => v.videoWidth)).toBe(160)
+    await player.evaluate(async (v: HTMLVideoElement) => { v.muted = true; await v.play() })
+    await expect.poll(() => player.evaluate((v: HTMLVideoElement) => v.currentTime)).toBeGreaterThan(0.1)
+    await card.getByRole('button', { name: 'Accept' }).click()
+    await expect(card.getByRole('button', { name: 'Accept' })).toHaveAttribute('aria-pressed', 'true')
+    await card.getByRole('button', { name: /^Enlarge/ }).click()
+    await expect.poll(() => page.getByTestId('studio-large').evaluate((v: HTMLVideoElement) => v.videoWidth)).toBe(160)
+  })
+
   test('the list: previews, filters and order', async ({ page }) => {
     const pictures = (title: string, createdAt: string) => ({ kind: 'pictures', title, createdAt, drawings: [], moves: [], groups: [{ id: 'g', title: 'G' }] })
     await openRun(page, 'e2e-list-old', pictures('Listed B', '2026-01-02T12:00:00Z'), ['tries/g/a-1.png', 'tries/g/a-2.png'])

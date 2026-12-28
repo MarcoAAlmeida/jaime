@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { TableColumn } from '@nuxt/ui'
 import type { StudioRunSummary } from '#shared/studio'
+import { isFilm } from '#shared/studio'
 
 // The studio's review tool. Not-found for anyone but Marco, like /admin.
 definePageMeta({ layout: 'landing', middleware: 'operator' })
@@ -114,7 +115,8 @@ const arrow = (sorted: false | 'asc' | 'desc') => sorted === 'asc' ? 'i-lucide-a
         </template>
         <template #preview-cell="{ row: { original: r } }">
           <NuxtLink :to="`/studio/${r.run}`" tabindex="-1" aria-hidden="true" class="bg-elevated flex size-24 items-center justify-center overflow-hidden rounded-md">
-            <img v-if="r.preview" :src="`/api/studio/runs/${r.run}/files/${r.preview}`" alt="" loading="lazy" decoding="async" class="size-full object-contain" data-testid="studio-preview">
+            <video v-if="r.preview && isFilm(r.preview)" :src="`/api/studio/runs/${r.run}/files/${r.preview}#t=0.1`" muted playsinline preload="metadata" class="size-full object-contain" data-testid="studio-preview" />
+            <img v-else-if="r.preview" :src="`/api/studio/runs/${r.run}/files/${r.preview}`" alt="" loading="lazy" decoding="async" class="size-full object-contain" data-testid="studio-preview">
             <UIcon v-else name="i-lucide-image" class="text-dimmed size-6" />
           </NuxtLink>
         </template>
