@@ -41,7 +41,7 @@ const total = computed(() => fileSize(shown.value.reduce((sum, r) => sum + r.byt
 const selection = ref<Record<string, boolean>>({})
 const selected = computed(() => shown.value.filter(r => selection.value[r.run]))
 const clearing = ref(false)
-const action = ref<'rejected' | 'all'>('rejected')
+const action = ref<StudioClearingAction>('rejected')
 function clear(what: typeof action.value) {
   action.value = what
   clearing.value = true
@@ -86,6 +86,7 @@ const arrow = (sorted: false | 'asc' | 'desc') => sorted === 'asc' ? 'i-lucide-a
       <div v-if="selected.length" class="bg-elevated mb-4 flex flex-wrap items-center gap-2 rounded-md px-3 py-2" data-testid="studio-selected">
         <span class="mr-auto text-sm">{{ selected.length }} selected, {{ fileSize(selected.reduce((sum, r) => sum + r.bytes, 0)) }}</span>
         <UButton label="Clear rejected pictures" icon="i-lucide-eraser" color="neutral" variant="outline" size="sm" @click="clear('rejected')" />
+        <UButton label="Clear unchosen tries" icon="i-lucide-copy-x" color="neutral" variant="outline" size="sm" @click="clear('unchosen')" />
         <UButton label="Delete sessions" icon="i-lucide-trash-2" color="error" variant="soft" size="sm" @click="clear('all')" />
       </div>
       <StudioClearing v-model:open="clearing" :runs="selected" :action="action" @done="cleared" />

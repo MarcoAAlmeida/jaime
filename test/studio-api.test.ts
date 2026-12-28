@@ -207,6 +207,25 @@ describe('clearing a run', () => {
     expect(await keys()).not.toContain(`runs/${RUN}/tries/1/old.png`)
   })
 
+  it('clears the tries he passed over, only for drawings with an accepted one', async () => {
+    const drawings = ['1', '2', '3', '4'].map(id => ({ ...MANIFEST.drawings[0], id }))
+    await call(`/${RUN}/manifest`, { ...await bearer('manage'), ...json }, 'PUT', JSON.stringify({ ...MANIFEST, drawings }))
+    for (const d of ['1', '2', '3', '4']) for (const t of ['a', 'b', 'c']) await upload(`tries/${d}/${t}.png`)
+    await mark('drawing/1', 'accept', 'tries/1/b.png')
+    await mark('drawing/2', 'reject')
+    await mark('drawing/4', 'accept', 'tries/4/gone.png') // its accepted try isn't stored: keep what there is
+    await new Promise(r => setTimeout(r, 20))
+    await upload('tries/1/later.png')
+    const before = await keys()
+    expect((await call(`/${RUN}/unchosen?files=3`, { cookie }, 'DELETE')).status).toBe(409)
+    expect((await call(`/${RUN}/unchosen?files=2`, await bearer('manage'), 'DELETE')).status).toBe(404)
+    expect(await keys()).toEqual(before)
+    expect((await call(`/${RUN}/unchosen?files=2`, { cookie }, 'DELETE')).status).toBe(200)
+    // The pictures' own marks (one accepted, one unmarked in the same group) change nothing.
+    expect(await keys()).toEqual(before.filter(k => k !== `runs/${RUN}/tries/1/a.png` && k !== `runs/${RUN}/tries/1/c.png`))
+    expect((await (await call(`/${RUN}`, { cookie })).json() as { marks: unknown[] }).marks).toHaveLength(5)
+  })
+
   it('deletes the whole run and nothing else', async () => {
     const { all, unarchived } = await plan()
     expect(unarchived).toEqual([A])

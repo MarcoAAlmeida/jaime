@@ -4,3 +4,6 @@ export type StudioState = 'all' | 'waiting' | 'accept' | 'reject'
 export type StudioFeedback = 'any' | 'with' | 'without'
 
 export const fitsFeedback = (feedback: StudioFeedback, has: boolean): boolean => feedback === 'any' || (feedback === 'with') === has
+
+/** What can be cleared from runs: rejected pictures, tries passed over, or the whole run. */
+export type StudioClearingAction = 'rejected' | 'unchosen' | 'all'

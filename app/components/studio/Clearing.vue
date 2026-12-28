@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import type { StudioClearing, StudioRunSummary } from '#shared/studio'
+import type { StudioClearingAction } from '~/utils/studioFilter'
 
 // Asks before removing pictures or whole sessions, with what each would lose.
-const props = defineProps<{ runs: StudioRunSummary[], action: 'rejected' | 'all' }>()
+const props = defineProps<{ runs: StudioRunSummary[], action: StudioClearingAction }>()
 const emit = defineEmits<{ done: [] }>()
 const open = defineModel<boolean>('open', { required: true })
 
@@ -32,11 +33,16 @@ watch(open, (now) => {
   load()
 })
 
-const amountOf = (p: Plan) => whole.value ? p.clearing.all : p.clearing.rejected
+const TEXTS: Record<StudioClearingAction, { title: string, about: string }> = {
+  rejected: { title: 'Clear rejected pictures?', about: 'This removes the pictures you rejected from the studio for good. Accepted and unmarked pictures, marks and notes stay.' },
+  unchosen: { title: 'Clear unchosen tries?', about: 'Where you accepted one try of a fighter\'s drawing, this removes its other tries from the studio for good. The accepted try, marks and notes stay, and so does every drawing without an accepted try.' },
+  all: { title: '', about: 'This removes their pictures, marks and notes from the studio for good. The R2 archive and the files on your computer stay.' },
+}
+const amountOf = (p: Plan) => p.clearing[props.action]
 const total = computed(() => plans.value.reduce((t, p) => ({ files: t.files + amountOf(p).files, bytes: t.bytes + amountOf(p).bytes }), { files: 0, bytes: 0 }))
 const unarchived = computed(() => whole.value ? plans.value.reduce((n, p) => n + p.clearing.unarchived.length, 0) : 0)
 const count = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`
-const title = computed(() => whole.value ? `Delete ${count(props.runs.length, 'session')}?` : 'Clear rejected pictures?')
+const title = computed(() => whole.value ? `Delete ${count(props.runs.length, 'session')}?` : TEXTS[props.action].title)
 const ready = computed(() => !loading.value && plans.value.length > 0 && (whole.value || total.value.files > 0) && (!unarchived.value || anyway.value))
 
 async function confirm() {
@@ -45,7 +51,7 @@ async function confirm() {
   try {
     for (const p of plans.value) {
       if (whole.value) await $fetch(`/api/studio/runs/${p.run}`, { method: 'DELETE', query: { files: p.clearing.all.files, unarchived: p.clearing.unarchived.length } })
-      else if (p.clearing.rejected.files) await $fetch(`/api/studio/runs/${p.run}/rejected`, { method: 'DELETE', query: { files: p.clearing.rejected.files } })
+      else if (amountOf(p).files) await $fetch(`/api/studio/runs/${p.run}/${props.action}`, { method: 'DELETE', query: { files: amountOf(p).files } })
     }
     open.value = false
   }
@@ -67,9 +73,7 @@ async function confirm() {
     <template #body>
       <div class="flex flex-col gap-4" data-testid="studio-clearing">
         <p>
-          {{ whole
-            ? 'This removes their pictures, marks and notes from the studio for good. The R2 archive and the files on your computer stay.'
-            : 'This removes the pictures you rejected from the studio for good. Accepted and unmarked pictures, marks and notes stay.' }}
+          {{ TEXTS[action].about }}
         </p>
         <p v-if="loading" class="text-muted">
           Counting…

@@ -81,6 +81,8 @@ export interface StudioClearing {
   all: StudioAmount
   /** Rejected pictures that were there when Marco rejected them. */
   rejected: StudioAmount
+  /** The other tries of drawings with an accepted one, if they were there when Marco chose. */
+  unchosen: StudioAmount
   /** Accepted pictures that aren't in boterie's R2 archive, as far as its script has told us. */
   unarchived: string[]
 }

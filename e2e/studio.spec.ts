@@ -212,5 +212,18 @@ test.describe('reviewing', () => {
     await expect(moves).toHaveText(['Stance', 'Turning']) // both use that sprite
     await page.getByRole('button', { name: 'No feedback 0' }).click()
     await expect(list.getByRole('tab', { name: 'Accepted 0' })).toBeVisible()
+    await expect(page.getByTestId('studio-saved')).toHaveText('Saved')
+
+    // Clearing the tries he passed over leaves the accepted one. Both drawings are accepted; the first has two tries.
+    await page.goto('/studio')
+    await page.waitForLoadState('networkidle')
+    await page.getByLabel('Search sessions').fill('e2e-moves')
+    await page.getByRole('checkbox', { name: 'Select Walk' }).click()
+    await page.getByRole('button', { name: 'Clear unchosen tries' }).click()
+    await page.getByRole('button', { name: /^Clear 1 picture,/ }).click()
+    await expect(page.getByTestId('studio-clearing')).toBeHidden()
+    await page.getByTestId('studio-run').click()
+    await expect(cards.first().getByTestId('studio-accept')).toHaveCount(1)
+    await expect(page.getByTestId('studio-progress')).toHaveText('2 of 2 drawn, 0 to mark')
   })
 })
