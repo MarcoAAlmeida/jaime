@@ -101,41 +101,39 @@ const lanes = computed(() => {
   ]
 })
 
-// ---- Marked moves
-const isMarked = (drawing: string) => Boolean(markOf(`drawing/${drawing}`).verdict)
-const isDone = (m: StudioMove) => m.frames.every(f => isMarked(f.drawing))
-/** Has a drawing that is ready and not marked yet. */
-const isWaiting = (m: StudioMove) => m.frames.some(f => tries.value.has(f.drawing) && !isMarked(f.drawing))
-const isRejected = (drawing: string) => markOf(`drawing/${drawing}`).verdict === 'reject'
+// ---- The states of drawings and moves
+const stateOf = (drawing: string) => markOf(`drawing/${drawing}`).verdict
+const isRejected = (drawing: string) => stateOf(drawing) === 'reject'
+const isAccepted = (m: StudioMove) => m.frames.every(f => stateOf(f.drawing) === 'accept')
 const hasRejected = (m: StudioMove) => m.frames.some(f => isRejected(f.drawing))
+/** Has a drawing that is ready and has no verdict yet. */
+const isWaiting = (m: StudioMove) => m.frames.some(f => tries.value.has(f.drawing) && !stateOf(f.drawing))
+const hasFeedback = (m: StudioMove) => Boolean(markOf(`move/${m.id}`).note.trim()) || m.frames.some(f => markOf(`drawing/${f.drawing}`).note.trim())
 
-// ---- Filter of the list. The open move stays in it, so marking its last
-// drawing doesn't make it vanish.
-const filter = ref<'all' | 'waiting' | 'rejected' | 'done'>('all')
-const filters = computed(() => {
-  const all = manifest.value.moves
-  return [
-    { value: 'all' as const, label: 'All', count: all.length },
-    { value: 'waiting' as const, label: 'To mark', count: all.filter(isWaiting).length },
-    { value: 'rejected' as const, label: 'Rejected', count: all.filter(hasRejected).length },
-    { value: 'done' as const, label: 'Marked', count: all.filter(isDone).length },
-  ]
-})
-const TESTS = { all: () => true, waiting: isWaiting, rejected: hasRejected, done: isDone }
-const matches = (m: StudioMove) => TESTS[filter.value](m)
+// ---- Filter of the list. A move with rejected drawings and others to mark
+// is in both. The open move stays, so marking its last drawing doesn't make
+// it vanish.
+const state = ref<StudioState>('all')
+const feedback = ref<StudioFeedback>('any')
+const TESTS = { all: () => true, waiting: isWaiting, accept: isAccepted, reject: hasRejected }
+const matches = (m: StudioMove, s = state.value, f = feedback.value) => TESTS[s](m) && fitsFeedback(f, hasFeedback(m))
+const countMoves = (s: StudioState, f: StudioFeedback) => manifest.value.moves.filter(m => matches(m, s, f)).length
 const listed = computed(() => manifest.value.moves.filter(m => m.id === moveId.value || matches(m)))
-function setFilter(value: typeof filter.value) {
-  filter.value = value
-  if (move.value && !matches(move.value)) moveId.value = manifest.value.moves.find(matches)?.id ?? moveId.value
+watch([state, feedback], () => {
+  if (move.value && !matches(move.value)) moveId.value = manifest.value.moves.find(m => matches(m))?.id ?? moveId.value
+})
+/** The sign beside a move in the list. */
+function signOf(m: StudioMove) {
+  if (hasRejected(m)) return { trailingIcon: 'i-lucide-x', ui: { trailingIcon: 'text-error' } }
+  return isAccepted(m) ? { trailingIcon: 'i-lucide-check', ui: { trailingIcon: 'text-success' } } : {}
 }
 
 // ---- Filter of the open move's drawings; the list's Rejected sets it too.
 // A drawing marked while it is on stays until the filter or the move changes.
-const only = ref<'all' | 'accept' | 'reject' | 'none'>('all')
-const isKind = (d: StudioDrawing, kind: typeof only.value) => kind === 'all' || (markOf(`drawing/${d.id}`).verdict ?? 'none') === kind
-const drawingFilters = computed(() => ([['all', 'All'], ['accept', 'Accepted'], ['reject', 'Rejected'], ['none', 'Not marked']] as const)
-  .map(([value, label]) => ({ value, label, count: used.value.filter(d => isKind(d, value)).length })))
-watch(filter, f => (only.value = f === 'rejected' ? 'reject' : 'all'))
+const only = ref<StudioState>('all')
+const isKind = (d: StudioDrawing, s: StudioState) => s === 'all' || (stateOf(d.id) ?? 'waiting') === s
+const countDrawings = (s: StudioState) => used.value.filter(d => isKind(d, s)).length
+watch(state, s => (only.value = s === 'reject' ? 'reject' : 'all'))
 const kept = ref(new Set<string>())
 watch([only, moveId], () => (kept.value = new Set(used.value.filter(d => isKind(d, only.value)).map(d => d.id))))
 const shown = computed(() => used.value.filter(d => kept.value.has(d.id) || isKind(d, only.value)))
@@ -149,25 +147,13 @@ function acceptAll() {
 
 <template>
   <div class="grid gap-6 lg:grid-cols-[14rem_minmax(0,1fr)]">
-    <div class="flex flex-col gap-2 lg:sticky lg:top-20 lg:max-h-[calc(100dvh-7rem)] lg:self-start">
-    <div role="group" aria-label="Filter moves" class="flex flex-wrap gap-1">
-      <UButton
-        v-for="f in filters"
-        :key="f.value"
-        :label="`${f.label} ${f.count}`"
-        size="xs"
-        color="neutral"
-        :variant="filter === f.value ? 'solid' : 'soft'"
-        :aria-pressed="filter === f.value"
-        @click="setFilter(f.value)"
-      />
-    </div>
-    <nav aria-label="Moves" class="border-default flex max-h-40 min-h-0 flex-col overflow-y-auto rounded border p-1 lg:max-h-none">
+    <StudioFilter v-model:state="state" v-model:feedback="feedback" label="Filter moves" :count="countMoves" class="lg:col-span-2" />
+    <nav aria-label="Moves" class="border-default flex max-h-40 min-h-0 flex-col overflow-y-auto rounded border p-1 lg:sticky lg:top-20 lg:max-h-[calc(100dvh-7rem)] lg:self-start">
       <UButton
         v-for="m in listed"
         :key="m.id"
         :label="m.title"
-        :trailing-icon="isDone(m) ? 'i-lucide-check' : undefined"
+        v-bind="signOf(m)"
         :variant="m.id === moveId ? 'soft' : 'ghost'"
         :color="m.id === moveId ? 'primary' : 'neutral'"
         :aria-current="m.id === moveId"
@@ -177,7 +163,6 @@ function acceptAll() {
         @click="moveId = m.id"
       />
     </nav>
-    </div>
 
     <main v-if="move" class="flex min-w-0 flex-col gap-6">
       <section class="flex flex-col gap-3">
@@ -231,18 +216,9 @@ function acceptAll() {
         />
       </section>
 
-      <div role="group" aria-label="Filter drawings" class="flex flex-wrap items-center gap-1">
-        <span class="mr-2 text-sm font-bold">Drawings</span>
-        <UButton
-          v-for="f in drawingFilters"
-          :key="f.value"
-          :label="`${f.label} ${f.count}`"
-          size="xs"
-          color="neutral"
-          :variant="only === f.value ? 'solid' : 'soft'"
-          :aria-pressed="only === f.value"
-          @click="only = f.value"
-        />
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="text-sm font-bold">Drawings</span>
+        <StudioFilter v-model:state="only" label="Filter drawings" :count="countDrawings" small />
       </div>
       <p v-if="!shown.length" class="text-muted text-sm">
         No drawings here.

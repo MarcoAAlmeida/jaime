@@ -22,10 +22,10 @@ const { markOf, failed, saving, retry } = marks
 const progress = computed(() => {
   if (manifest.value.kind === 'pictures') {
     const files = data.value!.tries
-    return `${files.length} pictures, ${files.filter(f => markOf(pictureItem(f)).verdict).length} marked`
+    return `${files.length} pictures, ${files.filter(f => !markOf(pictureItem(f)).verdict).length} to mark`
   }
   const all = manifest.value.drawings
-  return `${all.filter(d => tries.value.has(d.id)).length} of ${all.length} drawn, ${all.filter(d => markOf(`drawing/${d.id}`).verdict).length} marked`
+  return `${all.filter(d => tries.value.has(d.id)).length} of ${all.length} drawn, ${all.filter(d => tries.value.has(d.id) && !markOf(`drawing/${d.id}`).verdict).length} to mark`
 })
 </script>
 

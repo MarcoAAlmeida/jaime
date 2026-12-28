@@ -39,27 +39,16 @@ const sections = computed(() => {
 })
 const pictures = computed(() => sections.value.flatMap(s => s.pictures))
 
-// ---- Filter. A picture marked while the filter is on stays until the
+// ---- Filter. A picture marked or commented while the filter is on stays until the
 // filter or the group changes, so nothing jumps while marking.
-const filter = ref<'all' | 'waiting' | 'rejected' | 'done'>('all')
+const state = ref<StudioState>('all')
+const feedback = ref<StudioFeedback>('any')
 const kept = ref(new Set<string>())
-watch([filter, groupId], () => (kept.value = new Set()))
-const TESTS = {
-  all: () => true,
-  waiting: (p: Picture) => !verdictOf(p),
-  rejected: (p: Picture) => verdictOf(p) === 'reject',
-  done: (p: Picture) => Boolean(verdictOf(p)),
-}
-const filters = computed(() => {
-  const done = pictures.value.filter(verdictOf).length
-  return [
-    { value: 'all' as const, label: 'All', count: pictures.value.length },
-    { value: 'waiting' as const, label: 'To mark', count: pictures.value.length - done },
-    { value: 'rejected' as const, label: 'Rejected', count: pictures.value.filter(TESTS.rejected).length },
-    { value: 'done' as const, label: 'Marked', count: done },
-  ]
-})
-const isShown = (p: Picture) => kept.value.has(p.file) || TESTS[filter.value](p)
+watch([state, feedback, groupId], () => (kept.value = new Set()))
+const matches = (p: Picture, s: StudioState, f: StudioFeedback) =>
+  (s === 'all' || (verdictOf(p) ?? 'waiting') === s) && fitsFeedback(f, Boolean(markOf(p.item).note.trim()))
+const count = (s: StudioState, f: StudioFeedback) => pictures.value.filter(p => matches(p, s, f)).length
+const isShown = (p: Picture) => kept.value.has(p.file) || matches(p, state.value, feedback.value)
 const shownSections = computed(() => sections.value.map(s => ({ ...s, shown: s.pictures.filter(isShown) })))
 const shown = computed(() => shownSections.value.flatMap(s => s.shown))
 
@@ -67,7 +56,11 @@ function mark(p: Picture, verdict: 'accept' | 'reject') {
   kept.value.add(p.file)
   toggle(p.item, verdict)
 }
-const saveNote = (item: string, note: string) => setMark(item, { note })
+function saveNote(item: string, note: string) {
+  const p = pictures.value.find(x => x.item === item)
+  if (p) kept.value.add(p.file)
+  setMark(item, { note })
+}
 
 // ---- The large view
 const open = ref(false)
@@ -137,19 +130,8 @@ defineShortcuts({
           <h2 class="text-highlighted mr-2 text-xl font-bold">
             {{ group.title }}
           </h2>
-          <div role="group" aria-label="Filter pictures" class="flex flex-wrap gap-1">
-            <UButton
-              v-for="f in filters"
-              :key="f.value"
-              :label="`${f.label} ${f.count}`"
-              size="xs"
-              color="neutral"
-              :variant="filter === f.value ? 'solid' : 'soft'"
-              :aria-pressed="filter === f.value"
-              @click="filter = f.value"
-            />
-          </div>
         </div>
+        <StudioFilter v-model:state="state" v-model:feedback="feedback" label="Filter pictures" :count="count" />
         <p v-if="group.note" class="text-muted text-sm">
           {{ group.note }}
         </p>

@@ -21,7 +21,7 @@ const kinds = [{ value: 'all', label: 'All kinds' }, { value: 'moves', label: KI
 const reviews = [
   { value: 'all', label: 'Any review state' },
   { value: 'waiting', label: 'Something to mark' },
-  { value: 'done', label: 'All marked' },
+  { value: 'done', label: 'Nothing to mark' },
   { value: 'rejected', label: 'With rejections' },
 ]
 const TESTS: Record<typeof review.value, (r: StudioRunSummary) => boolean> = {
