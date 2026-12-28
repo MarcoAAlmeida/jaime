@@ -34,6 +34,6 @@ export default defineEventHandler(async (event) => {
 
   const bucket = useStudioBucket(event)
   await bucket.put(`runs/${run}/manifest.json`, JSON.stringify(m), { httpMetadata: { contentType: 'application/json' } })
-  await bucket.put(`index/${run}`, '', { customMetadata: { title: encodeURIComponent(m.title.slice(0, 200)), createdAt: m.createdAt } })
+  await bucket.put(`index/${run}`, '', { customMetadata: { title: encodeURIComponent(m.title.slice(0, 200)), createdAt: m.createdAt, kind: m.kind ?? 'moves' } })
   return { ok: true }
 })

@@ -73,7 +73,8 @@ what the app does today, and this section is orientation. What exists:
   a fighter's frames, where every move plays beside the originals and each
   drawing's tries are accepted or rejected (`Moves.vue`), or any other
   pictures in groups, such as portraits and scenes (`Pictures.vue`). Both
-  have notes and filters. Pictures are in the private R2 bucket
+  have notes and filters. The list of runs is a table with a preview, review
+  progress and size, to sort and filter. Pictures are in the private R2 bucket
   `jaime-studio-review` (binding `STUDIO`), marks in `PATTERNS_DB`
   (`studio_marks`). Rented machines send pictures to `/api/studio` with a
   token made from the `STUDIO_SECRET` Worker secret (`server/studio/tokens.ts`):

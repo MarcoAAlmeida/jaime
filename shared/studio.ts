@@ -56,7 +56,22 @@ export interface StudioMark {
   note: string
 }
 
-export interface StudioRunSummary { run: string, title: string, createdAt: string }
+export interface StudioRunSummary {
+  run: string
+  title: string
+  createdAt: string
+  kind: 'moves' | 'pictures'
+  /** Tries uploaded so far. */
+  pictures: number
+  /** What gets a mark: each drawing that has a try, or each picture. */
+  items: number
+  accepted: number
+  rejected: number
+  /** Everything stored for the run, in bytes. */
+  bytes: number
+  /** An accepted try, or else the first one. */
+  preview: string | null
+}
 
 export interface StudioRun {
   run: string

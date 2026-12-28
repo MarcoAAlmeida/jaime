@@ -83,6 +83,34 @@ test.describe('reviewing', () => {
     await expect(cards).toContainText('Hard · 1')
   })
 
+  test('the list: previews, filters and order', async ({ page }) => {
+    const pictures = (title: string, createdAt: string) => ({ kind: 'pictures', title, createdAt, drawings: [], moves: [], groups: [{ id: 'g', title: 'G' }] })
+    await openRun(page, 'e2e-list-old', pictures('Listed B', '2026-01-02T12:00:00Z'), ['tries/g/a-1.png', 'tries/g/a-2.png'])
+    await openRun(page, 'e2e-list-new', pictures('Listed A', '2026-01-03T12:00:00Z'), ['tries/g/a-1.png'])
+    await page.getByRole('button', { name: 'Accept' }).first().click()
+    await expect(page.getByTestId('studio-saved')).toHaveText('Saved')
+
+    await page.goto('/studio')
+    await page.waitForLoadState('networkidle')
+    const rows = page.getByTestId('studio-run')
+    await page.getByLabel('Search sessions').fill('listed')
+    await expect(rows).toHaveText([/Listed A/, /Listed B/]) // the latest first
+    await expect(page.getByTestId('studio-preview')).toHaveCount(2)
+    await expect.poll(() => page.getByTestId('studio-preview').first().evaluate((i: HTMLImageElement) => i.naturalWidth)).toBe(1)
+    await page.getByRole('button', { name: 'Date' }).click()
+    await expect(rows).toHaveText([/Listed B/, /Listed A/])
+    await page.getByRole('button', { name: 'Pictures', exact: true }).click()
+    await expect(rows).toHaveText([/Listed B/, /Listed A/])
+
+    await page.getByLabel('Review state').click()
+    await page.getByRole('option', { name: 'All marked' }).click()
+    await expect(rows).toHaveText([/Listed A/])
+    await page.getByLabel('Kind').click()
+    await page.getByRole('option', { name: 'Fighter frames' }).click()
+    await expect(rows).toHaveCount(0)
+    await expect(page.getByText('No session matches these filters.')).toBeVisible()
+  })
+
   test('moves: a move plays and its drawing is marked', async ({ page }) => {
     await openRun(page, 'e2e-moves', {
       title: 'Walk', createdAt: '2026-01-01T00:00:00Z',

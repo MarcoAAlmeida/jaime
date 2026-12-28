@@ -71,7 +71,11 @@ describe('reviewing a run', () => {
     expect((await create()).status).toBe(200)
     await upload()
     const cookie = await operator()
-    expect(await (await call('', { cookie })).json()).toEqual([{ run: RUN, title: MANIFEST.title, createdAt: MANIFEST.createdAt }])
+    const [listed] = await (await call('', { cookie })).json() as { bytes: number }[]
+    expect(listed).toEqual({
+      run: RUN, title: MANIFEST.title, createdAt: MANIFEST.createdAt, kind: 'moves',
+      pictures: 1, items: 1, accepted: 0, rejected: 0, bytes: png.length + new TextEncoder().encode(JSON.stringify(MANIFEST)).length, preview: FILE,
+    })
 
     const pic = await call(`/${RUN}/files/${FILE}`, { cookie })
     expect(pic.headers.get('content-type')).toBe('image/png')
@@ -124,6 +128,21 @@ describe('a run of pictures', () => {
     expect(await (await call(`/${RUN}`, { cookie })).json()).toMatchObject({ manifest: PICTURES, tries: ['tries/face.front/a-x_00001_.png'], marks })
     for (const item of ['picture/face.front', 'picture/../a.png', 'picture/a/b/c.png', 'picture/a/b.html'])
       expect((await save({ item, verdict: 'accept' })).status, item).toBe(400)
+  })
+
+  it('is listed with its marks and an accepted picture as its preview', async () => {
+    await put(PICTURES)
+    const files = ['a-1.png', 'a-2.png', 'a-3.png'].map(f => `tries/face.front/${f}`)
+    for (const f of files) await upload(f)
+    // A run from before the index kept the kind.
+    await env.STUDIO.put(`index/${RUN}`, '', { customMetadata: { title: 'Faces', createdAt: PICTURES.createdAt } })
+    const cookie = await operator()
+    const save = (item: string, verdict: string | null, note = '') => call(`/${RUN}/marks`, { cookie, 'content-type': 'application/json' }, 'PUT', JSON.stringify({ item, verdict, pick: null, note }))
+    await save('picture/face.front/a-1.png', 'reject')
+    await save('picture/face.front/a-2.png', 'accept')
+    await save('picture/face.front/a-3.png', null, 'only a note')
+    await save('group/face.front', 'accept')
+    expect(await (await call('', { cookie })).json()).toMatchObject([{ kind: 'pictures', pictures: 3, items: 3, accepted: 1, rejected: 1, preview: files[1] }])
   })
 
   it('refuses contents that do not fit the kind, and names that do not fit a path', async () => {
