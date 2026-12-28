@@ -74,7 +74,7 @@ describe('reviewing a run', () => {
     const [listed] = await (await call('', { cookie })).json() as { bytes: number }[]
     expect(listed).toEqual({
       run: RUN, title: MANIFEST.title, createdAt: MANIFEST.createdAt, kind: 'moves',
-      pictures: 1, items: 1, accepted: 0, rejected: 0, bytes: png.length + new TextEncoder().encode(JSON.stringify(MANIFEST)).length, preview: FILE,
+      pictures: 1, waiting: 1, accepted: 0, rejected: 0, bytes: png.length + new TextEncoder().encode(JSON.stringify(MANIFEST)).length, preview: FILE,
     })
 
     const pic = await call(`/${RUN}/files/${FILE}`, { cookie })
@@ -142,7 +142,7 @@ describe('a run of pictures', () => {
     await save('picture/face.front/a-2.png', 'accept')
     await save('picture/face.front/a-3.png', null, 'only a note')
     await save('group/face.front', 'accept')
-    expect(await (await call('', { cookie })).json()).toMatchObject([{ kind: 'pictures', pictures: 3, items: 3, accepted: 1, rejected: 1, preview: files[1] }])
+    expect(await (await call('', { cookie })).json()).toMatchObject([{ kind: 'pictures', pictures: 3, waiting: 1, accepted: 1, rejected: 1, preview: files[1] }])
   })
 
   it('refuses contents that do not fit the kind, and names that do not fit a path', async () => {
@@ -162,5 +162,84 @@ describe('a run of pictures', () => {
     expect(variantOf('tries/x/a-1.png', variants)?.id).toBe('a')
     expect(variantOf('tries/x/lora-030-front_00001_.png', variants)?.id).toBe('lora-030')
     expect(variantOf('tries/x/b-1.png', variants)).toBeUndefined()
+  })
+})
+
+describe('clearing a run', () => {
+  const A = 'tries/g/a-1.png', B = 'tries/g/a-2.png', C = 'tries/g/a-3.png'
+  const pictures = { kind: 'pictures', title: 'Faces', createdAt: '2026-12-27T19:00:00Z', drawings: [], moves: [], groups: [{ id: 'g', title: 'G' }] }
+  const json = { 'content-type': 'application/json' }
+  let cookie = ''
+  const mark = (item: string, verdict: string, pick: string | null = null) =>
+    call(`/${RUN}/marks`, { cookie, ...json }, 'PUT', JSON.stringify({ item, verdict, pick, note: 'why' }))
+  const plan = async () => await (await call(`/${RUN}/clearing`, { cookie })).json() as { all: { files: number }, rejected: { files: number, bytes: number }, unarchived: string[] }
+  const keys = async () => (await env.STUDIO.list()).objects.map(o => o.key).sort()
+
+  beforeEach(async () => {
+    cookie = await operator()
+    await call(`/${RUN}/manifest`, { ...await bearer('manage'), ...json }, 'PUT', JSON.stringify(pictures))
+    for (const f of [A, B, C, 'refs/r.png']) await upload(f)
+    await mark('picture/g/a-1.png', 'accept')
+    await mark('picture/g/a-2.png', 'reject')
+    // Another run, whose name starts the same, must never be touched.
+    await env.STUDIO.put(`runs/${RUN}-2/${B}`, png)
+  })
+
+  it('removes only the rejected pictures, and keeps the marks', async () => {
+    expect((await plan()).rejected).toEqual({ files: 1, bytes: png.length })
+    const before = await keys()
+    expect((await call(`/${RUN}/rejected?files=1`, { cookie }, 'DELETE')).status).toBe(200)
+    expect(await keys()).toEqual(before.filter(k => k !== `runs/${RUN}/${B}`))
+    const run = await (await call(`/${RUN}`, { cookie })).json() as { marks: unknown[] }
+    expect(run.marks).toHaveLength(2)
+    const list = await (await call('', { cookie })).json() as { run: string }[]
+    expect(list.find(r => r.run === RUN)).toMatchObject({ pictures: 2, waiting: 1, accepted: 1, rejected: 1, preview: A })
+  })
+
+  it('a rejected drawing loses its tries, except one that came later', async () => {
+    await call(`/${RUN}/manifest`, { ...await bearer('manage'), ...json }, 'PUT', JSON.stringify(MANIFEST))
+    await upload('tries/1/old.png')
+    await mark('drawing/1', 'reject')
+    await new Promise(r => setTimeout(r, 20))
+    await upload('tries/1/redrawn.png')
+    expect((await call(`/${RUN}/rejected?files=2`, { cookie }, 'DELETE')).status).toBe(200)
+    expect(await keys()).toContain(`runs/${RUN}/tries/1/redrawn.png`)
+    expect(await keys()).not.toContain(`runs/${RUN}/tries/1/old.png`)
+  })
+
+  it('deletes the whole run and nothing else', async () => {
+    const { all, unarchived } = await plan()
+    expect(unarchived).toEqual([A])
+    expect((await call(`/${RUN}?files=${all.files}&unarchived=1`, { cookie }, 'DELETE')).status).toBe(200)
+    expect(await keys()).toEqual([`runs/${RUN}-2/${B}`])
+    expect((await db.prepare('SELECT COUNT(*) AS n FROM studio_marks').first<{ n: number }>())!.n).toBe(0)
+    // Files without an index entry are still listed, so they can be cleared.
+    expect(await (await call('', { cookie })).json()).toMatchObject([{ run: `${RUN}-2`, title: `${RUN}-2`, pictures: 1 }])
+  })
+
+  it('refuses when the run changed since it was confirmed', async () => {
+    const before = await keys()
+    for (const p of [`/${RUN}/rejected`, `/${RUN}/rejected?files=2`, `/${RUN}`, `/${RUN}?files=5`, `/${RUN}?files=5&unarchived=0`, `/${RUN}?files=4&unarchived=1`])
+      expect((await call(p, { cookie }, 'DELETE')).status, p).toBe(409)
+    expect(await keys()).toEqual(before)
+  })
+
+  it('knows what the archive script has stored', async () => {
+    const put = async (body: object, scope: 'add' | 'manage' = 'manage') => (await call(`/${RUN}/archived`, { ...await bearer(scope), ...json }, 'PUT', JSON.stringify(body))).status
+    expect(await put({ files: [A], keys: ['images/studio/x.zip'] }, 'add')).toBe(404)
+    expect(await put({ files: ['manifest.json'], keys: [] })).toBe(400)
+    expect(await put({ files: [A], keys: ['images/studio/x.zip'] })).toBe(200)
+    expect((await plan()).unarchived).toEqual([])
+    await mark('picture/g/a-3.png', 'accept')
+    expect((await plan()).unarchived).toEqual([C])
+  })
+
+  it('is for the operator only, not for machines', async () => {
+    const before = await keys()
+    for (const h of [{}, { cookie: await signIn('nobody@example.com') }, await bearer('add'), await bearer('manage')] as Record<string, string>[]) {
+      expect((await call(`/${RUN}/rejected?files=1`, h, 'DELETE')).status).toBe(404)
+      expect((await call(`/${RUN}?files=5&unarchived=1`, h, 'DELETE')).status).toBe(404)
+    }
+    expect(await keys()).toEqual(before)
   })
 })

@@ -290,7 +290,7 @@ function acceptAll() {
           </figure>
         </div>
         <p v-if="!tries.has(d.id)" class="text-muted mt-2 text-sm">
-          Not drawn yet.
+          {{ isRejected(d.id) ? 'Its rejected tries were cleared.' : 'Not drawn yet.' }}
         </p>
         <UInput
           :model-value="markOf(`drawing/${d.id}`).note"

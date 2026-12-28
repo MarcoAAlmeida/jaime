@@ -112,6 +112,36 @@ test.describe('reviewing', () => {
     await expect(page.getByText('No session matches these filters.')).toBeVisible()
   })
 
+  test('clearing: rejected pictures, then the whole session', async ({ page }) => {
+    await openRun(page, 'e2e-clearing', { kind: 'pictures', title: 'Cleared soon', createdAt: '2026-01-04T12:00:00Z', drawings: [], moves: [], groups: [{ id: 'g', title: 'G' }] },
+      ['tries/g/a-1.png', 'tries/g/a-2.png'])
+    await page.getByTestId('studio-picture').nth(0).getByRole('button', { name: 'Accept' }).click()
+    await page.getByTestId('studio-picture').nth(1).getByRole('button', { name: 'Reject' }).click()
+    await expect(page.getByTestId('studio-progress')).toHaveText('2 pictures, 2 marked')
+    await expect(page.getByTestId('studio-saved')).toHaveText('Saved')
+
+    await page.goto('/studio')
+    await page.waitForLoadState('networkidle')
+    await page.getByLabel('Search sessions').fill('cleared soon')
+    const select = page.getByRole('checkbox', { name: 'Select Cleared soon' })
+    await select.click()
+    await expect(page.getByTestId('studio-selected')).toContainText('1 selected')
+    await page.getByRole('button', { name: 'Clear rejected pictures' }).click()
+    await page.getByRole('button', { name: /^Clear 1 picture,/ }).click()
+    await expect(page.getByTestId('studio-clearing')).toBeHidden()
+    await expect(page.getByTestId('studio-selected')).toBeHidden()
+    await expect(page.getByText('1 rejected')).toBeVisible() // the mark stays
+
+    await select.click()
+    await page.getByRole('button', { name: 'Delete sessions' }).click()
+    const confirm = page.getByRole('button', { name: /^Delete \d+ KB$/ })
+    await expect(page.getByText('1 accepted picture not known to be in the R2 archive')).toBeVisible()
+    await expect(confirm).toBeDisabled()
+    await page.getByRole('checkbox', { name: 'Delete them anyway' }).click()
+    await confirm.click()
+    await expect(page.getByTestId('studio-run')).toHaveCount(0)
+  })
+
   test('moves: a move plays and its drawing is marked', async ({ page }) => {
     await openRun(page, 'e2e-moves', {
       title: 'Walk', createdAt: '2026-01-01T00:00:00Z',

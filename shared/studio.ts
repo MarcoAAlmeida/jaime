@@ -63,14 +63,26 @@ export interface StudioRunSummary {
   kind: 'moves' | 'pictures'
   /** Tries uploaded so far. */
   pictures: number
-  /** What gets a mark: each drawing that has a try, or each picture. */
-  items: number
+  /** Drawings with a try, or pictures, that have no verdict yet. */
+  waiting: number
   accepted: number
   rejected: number
   /** Everything stored for the run, in bytes. */
   bytes: number
   /** An accepted try, or else the first one. */
   preview: string | null
+}
+
+export interface StudioAmount { files: number, bytes: number }
+
+/** What clearing a run would remove. */
+export interface StudioClearing {
+  /** Everything stored for the run. */
+  all: StudioAmount
+  /** Rejected pictures that were there when Marco rejected them. */
+  rejected: StudioAmount
+  /** Accepted pictures that aren't in boterie's R2 archive, as far as its script has told us. */
+  unarchived: string[]
 }
 
 export interface StudioRun {
@@ -96,6 +108,8 @@ export const isGroupId = (s: unknown): s is string => typeof s === 'string' && G
 export const drawingOf = (file: string): string => file.split('/')[1] ?? ''
 /** The mark of one picture: "picture/<group>/<file name>". */
 export const pictureItem = (file: string): string => file.replace(/^tries\//, 'picture/')
+/** The picture an accepted mark stands for. */
+export const acceptedFile = (m: { item: string, pick: string | null }): string => m.pick ?? m.item.replace(/^picture\//, 'tries/')
 /** The variant that made a picture. The longest id wins: "a-2-1.png" is a-2's, not a's. */
 export function variantOf<T extends { id: string }>(file: string, variants: T[]): T | undefined {
   const name = file.split('/').pop() ?? ''

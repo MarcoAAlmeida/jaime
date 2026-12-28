@@ -13,6 +13,18 @@ export function useStudioBucket(event: H3Event): R2Bucket {
   return bucket
 }
 
+/** Every object under a prefix. */
+export async function listStudio(bucket: R2Bucket, prefix: string, include?: 'customMetadata'[]): Promise<R2Object[]> {
+  const objects: R2Object[] = []
+  let cursor: string | undefined
+  do {
+    const page = await bucket.list({ prefix, cursor, include })
+    objects.push(...page.objects)
+    cursor = page.truncated ? page.cursor : undefined
+  } while (cursor)
+  return objects
+}
+
 /** The run in the URL, or a 404. */
 export function studioRun(event: H3Event): string {
   const run = getRouterParam(event, 'run')

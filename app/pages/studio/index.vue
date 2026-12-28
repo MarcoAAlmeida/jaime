@@ -8,9 +8,7 @@ useSeoMeta({ title: 'Studio — jaime', robots: 'noindex' })
 
 const { data: runs, error, status, refresh } = await useFetch<StudioRunSummary[]>('/api/studio/runs')
 
-const waiting = (r: StudioRunSummary) => Math.max(0, r.items - r.accepted - r.rejected)
 const KINDS = { moves: 'Fighter frames', pictures: 'Pictures' }
-const size = (bytes: number) => bytes < 1e6 ? `${Math.ceil(bytes / 1e3)} KB` : bytes < 1e9 ? `${(bytes / 1e6).toFixed(0)} MB` : `${(bytes / 1e9).toFixed(1)} GB`
 // The same on the server and in the browser, so the page doesn't jump.
 const day = new Intl.DateTimeFormat('en-CA', { dateStyle: 'short', timeStyle: 'short', hour12: false, timeZone: 'America/Sao_Paulo' })
 const when = (iso: string) => Number.isNaN(Date.parse(iso)) ? '' : day.format(new Date(iso)).replace(',', '')
@@ -28,8 +26,8 @@ const reviews = [
 ]
 const TESTS: Record<typeof review.value, (r: StudioRunSummary) => boolean> = {
   all: () => true,
-  waiting: r => waiting(r) > 0,
-  done: r => r.items > 0 && waiting(r) === 0,
+  waiting: r => r.waiting > 0,
+  done: r => r.accepted + r.rejected > 0 && !r.waiting,
   rejected: r => r.rejected > 0,
 }
 const shown = computed(() => {
@@ -37,20 +35,35 @@ const shown = computed(() => {
   return (runs.value ?? []).filter(r => (kind.value === 'all' || r.kind === kind.value) && TESTS[review.value](r)
     && words.every(w => `${r.title} ${r.run}`.toLowerCase().includes(w)))
 })
-const total = computed(() => size(shown.value.reduce((sum, r) => sum + r.bytes, 0)))
+const total = computed(() => fileSize(shown.value.reduce((sum, r) => sum + r.bytes, 0)))
+
+// ---- Clearing. Only rows that are shown count as selected, so a filter never hides one that would be removed.
+const selection = ref<Record<string, boolean>>({})
+const selected = computed(() => shown.value.filter(r => selection.value[r.run]))
+const clearing = ref(false)
+const action = ref<'rejected' | 'all'>('rejected')
+function clear(what: typeof action.value) {
+  action.value = what
+  clearing.value = true
+}
+async function cleared() {
+  await refresh()
+  if (!clearing.value) selection.value = {}
+}
 
 // ---- Table
 const sorting = ref([{ id: 'createdAt', desc: true }])
 const columns: TableColumn<StudioRunSummary>[] = [
+  { id: 'select', enableSorting: false },
   { id: 'preview', header: '', enableSorting: false },
   { accessorKey: 'title', header: 'Session' },
   { accessorKey: 'createdAt', header: 'Date', sortDescFirst: true },
   { accessorKey: 'kind', header: 'Kind' },
   { accessorKey: 'pictures', header: 'Pictures', sortDescFirst: true },
-  { id: 'waiting', accessorFn: waiting, header: 'Review', sortDescFirst: true },
+  { accessorKey: 'waiting', header: 'Review', sortDescFirst: true },
   { accessorKey: 'bytes', header: 'Size', sortDescFirst: true },
 ]
-const sortable = columns.flatMap(c => 'accessorKey' in c ? [String(c.accessorKey)] : c.id === 'waiting' ? ['waiting'] : [])
+const sortable = columns.flatMap(c => 'accessorKey' in c ? [String(c.accessorKey)] : [])
 const arrow = (sorted: false | 'asc' | 'desc') => sorted === 'asc' ? 'i-lucide-arrow-up' : sorted === 'desc' ? 'i-lucide-arrow-down' : 'i-lucide-arrow-up-down'
 </script>
 
@@ -70,7 +83,13 @@ const arrow = (sorted: false | 'asc' | 'desc') => sorted === 'asc' ? 'i-lucide-a
         <USelect v-model="kind" :items="kinds" aria-label="Kind" class="w-40" />
         <USelect v-model="review" :items="reviews" aria-label="Review state" class="w-48" />
       </div>
-      <UTable v-model:sorting="sorting" :data="shown" :columns="columns" :sorting-options="{ enableSortingRemoval: false }" :get-row-id="r => r.run">
+      <div v-if="selected.length" class="bg-elevated mb-4 flex flex-wrap items-center gap-2 rounded-md px-3 py-2" data-testid="studio-selected">
+        <span class="mr-auto text-sm">{{ selected.length }} selected, {{ fileSize(selected.reduce((sum, r) => sum + r.bytes, 0)) }}</span>
+        <UButton label="Clear rejected pictures" icon="i-lucide-eraser" color="neutral" variant="outline" size="sm" @click="clear('rejected')" />
+        <UButton label="Delete sessions" icon="i-lucide-trash-2" color="error" variant="soft" size="sm" @click="clear('all')" />
+      </div>
+      <StudioClearing v-model:open="clearing" :runs="selected" :action="action" @done="cleared" />
+      <UTable v-model:row-selection="selection" v-model:sorting="sorting" :data="shown" :columns="columns" :sorting-options="{ enableSortingRemoval: false }" :get-row-id="r => r.run">
         <template v-for="id in sortable" :key="id" #[`${id}-header`]="{ column }">
           <UButton
             :label="String(column.columnDef.header)"
@@ -81,6 +100,16 @@ const arrow = (sorted: false | 'asc' | 'desc') => sorted === 'asc' ? 'i-lucide-a
             class="-mx-2.5"
             @click="() => column.toggleSorting()"
           />
+        </template>
+        <template #select-header="{ table }">
+          <UCheckbox
+            :model-value="table.getIsSomeRowsSelected() ? 'indeterminate' : table.getIsAllRowsSelected()"
+            aria-label="Select all sessions"
+            @update:model-value="(v: boolean | 'indeterminate') => table.toggleAllRowsSelected(Boolean(v))"
+          />
+        </template>
+        <template #select-cell="{ row }">
+          <UCheckbox :model-value="row.getIsSelected()" :aria-label="`Select ${row.original.title}`" @update:model-value="(v: boolean | 'indeterminate') => row.toggleSelected(Boolean(v))" />
         </template>
         <template #preview-cell="{ row: { original: r } }">
           <NuxtLink :to="`/studio/${r.run}`" tabindex="-1" aria-hidden="true" class="bg-elevated flex size-24 items-center justify-center overflow-hidden rounded-md">
@@ -102,13 +131,13 @@ const arrow = (sorted: false | 'asc' | 'desc') => sorted === 'asc' ? 'i-lucide-a
         </template>
         <template #waiting-cell="{ row: { original: r } }">
           <div class="flex gap-1">
-            <UBadge v-if="waiting(r)" :label="`${waiting(r)} to mark`" color="warning" variant="subtle" />
+            <UBadge v-if="r.waiting" :label="`${r.waiting} to mark`" color="warning" variant="subtle" />
             <UBadge v-if="r.accepted" :label="`${r.accepted} accepted`" color="success" variant="subtle" />
             <UBadge v-if="r.rejected" :label="`${r.rejected} rejected`" color="error" variant="subtle" />
           </div>
         </template>
         <template #bytes-cell="{ row: { original: r } }">
-          {{ size(r.bytes) }}
+          {{ fileSize(r.bytes) }}
         </template>
         <template #empty>
           {{ runs?.length ? 'No session matches these filters.' : 'No sessions yet.' }}

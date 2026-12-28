@@ -74,7 +74,10 @@ what the app does today, and this section is orientation. What exists:
   drawing's tries are accepted or rejected (`Moves.vue`), or any other
   pictures in groups, such as portraits and scenes (`Pictures.vue`). Both
   have notes and filters. The list of runs is a table with a preview, review
-  progress and size, to sort and filter. Pictures are in the private R2 bucket
+  progress and size, to sort and filter. From it Marco clears the rejected
+  pictures of the runs he selects (marks stay) or deletes whole runs
+  (`server/studio/clearing.ts`, operator only); it warns about accepted
+  pictures that boterie's script hasn't reported as archived. Pictures are in the private R2 bucket
   `jaime-studio-review` (binding `STUDIO`), marks in `PATTERNS_DB`
   (`studio_marks`). Rented machines send pictures to `/api/studio` with a
   token made from the `STUDIO_SECRET` Worker secret (`server/studio/tokens.ts`):
