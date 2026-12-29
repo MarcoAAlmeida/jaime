@@ -4,7 +4,8 @@ import type RegionsPlugin from 'wavesurfer.js/plugins/regions'
 
 // A sound as a waveform to play and click through. `large` is the enlarged
 // view: zoom, speed, a spectrogram, and a part marked by dragging that repeats.
-const props = defineProps<{ src: string, label: string, large?: boolean }>()
+// `autoplay` is for a take that was just recorded.
+const props = defineProps<{ src: string, label: string, large?: boolean, autoplay?: boolean }>()
 
 const root = ref<HTMLElement>()
 const box = ref<HTMLElement>()
@@ -80,6 +81,7 @@ async function load() {
       for (const x of data.getChannelData(c)) top = Math.max(top, Math.abs(x))
     peak.value = top ? `peak ${(20 * Math.log10(top)).toFixed(1)} dB` : 'silent'
     state.value = 'ready'
+    if (props.autoplay) made.play().catch(() => {}) // a phone may refuse; the button still works
   }
   catch (e) {
     console.error('[Studio sound]', e)

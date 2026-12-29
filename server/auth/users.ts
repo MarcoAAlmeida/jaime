@@ -14,6 +14,7 @@ interface UserRow {
   github_login: string | null
   avatar_url: string | null
   ai_access: number
+  voice_access: number
 }
 
 // A new sign-in link may only be requested this often per account.
@@ -35,6 +36,7 @@ function toUser(row: UserRow): User {
     status: row.status === 'confirmed' ? 'confirmed' : 'pending',
     createdAt: row.created_at,
     aiAccess: row.ai_access === 1,
+    voiceAccess: row.voice_access === 1,
     ...(row.avatar_url ? { avatarUrl: row.avatar_url } : {}),
     ...(row.github_login ? { githubLogin: row.github_login } : {}),
   }
@@ -70,6 +72,12 @@ export async function setAiAccess(
   return getUser(db, id)
 }
 
+/** Let an account record on /voxscope/callouts, or stop it. */
+export async function setVoiceAccess(db: D1Database, id: string, voiceAccess: boolean): Promise<User | null> {
+  const res = await db.prepare('UPDATE users SET voice_access = ? WHERE id = ?').bind(voiceAccess ? 1 : 0, id).run()
+  return res.meta.changes ? getUser(db, id) : null
+}
+
 export async function findOrCreateUser(
   db: D1Database,
   email: string,
@@ -91,7 +99,7 @@ export async function findOrCreateUser(
     )
     .bind(id, normalized, name, 'pending', now)
     .run()
-  return { id, email: normalized, displayName: name, status: 'pending', createdAt: now, aiAccess: false }
+  return { id, email: normalized, displayName: name, status: 'pending', createdAt: now, aiAccess: false, voiceAccess: false }
 }
 
 export async function confirmUser(db: D1Database, id: string): Promise<void> {
@@ -177,6 +185,7 @@ export async function findOrCreateUserFromGitHub(
     status: 'confirmed',
     createdAt: now,
     aiAccess: false,
+    voiceAccess: false,
     ...(avatar ? { avatarUrl: avatar } : {}),
     githubLogin: profile.login,
   }

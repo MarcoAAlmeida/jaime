@@ -22,6 +22,7 @@ export default defineEventHandler(async (event): Promise<AdminUser[]> => {
     status: u.status,
     createdAt: u.createdAt,
     aiAccess: u.aiAccess,
+    voiceAccess: u.voiceAccess,
     effectiveAccess: effectiveAccess(u, allowlist),
   }))
 })

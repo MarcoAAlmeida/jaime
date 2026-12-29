@@ -130,7 +130,7 @@ describe('github sign-in', () => {
 describe('ai access resolution', () => {
   const u = (over: Partial<{ aiAccess: boolean, githubLogin?: string }> = {}) => ({
     id: 'x', email: 'x@example.com', displayName: 'X', status: 'confirmed' as const,
-    createdAt: '', aiAccess: false, ...over,
+    createdAt: '', aiAccess: false, voiceAccess: false, ...over,
   })
 
   it('parses the allowlist: trims, lowercases, drops blanks', () => {
