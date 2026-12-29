@@ -1,18 +1,19 @@
-import { isFilm, isRunFile } from '#shared/studio'
+import { isFilm, isRunFile, isSound } from '#shared/studio'
 
-// GET /api/studio/runs/:run/files/… — a picture or film, for Marco only.
-// A player asks for a film in parts (Range), and needs that to skip.
+// GET /api/studio/runs/:run/files/… — a picture, film or sound, for Marco only.
+// A player asks for a film or sound in parts (Range), and needs that to skip.
 export default defineEventHandler(async (event) => {
   const run = studioRun(event)
   await requireStudioReader(event, run)
   const path = getRouterParam(event, 'path')
   if (!isRunFile(path)) throw createError({ statusCode: 404, statusMessage: 'Not Found' })
+  const plays = isFilm(path) || isSound(path)
   const bucket = useStudioBucket(event)
   const key = `runs/${run}/${path}`
 
   let range: { offset: number, length: number } | undefined
   let size = 0
-  const asked = isFilm(path) ? /^bytes=(\d*)-(\d*)$/.exec(getRequestHeader(event, 'range') ?? '') : null
+  const asked = plays ? /^bytes=(\d*)-(\d*)$/.exec(getRequestHeader(event, 'range') ?? '') : null
   if (asked && (asked[1] || asked[2])) {
     size = (await bucket.head(key))?.size ?? 0
     // "bytes=-500" is the last 500 bytes.
@@ -31,7 +32,7 @@ export default defineEventHandler(async (event) => {
     'cache-control': 'private, max-age=31536000, immutable',
     'x-content-type-options': 'nosniff',
   })
-  if (isFilm(path)) setResponseHeader(event, 'accept-ranges', 'bytes')
+  if (plays) setResponseHeader(event, 'accept-ranges', 'bytes')
   if (range) {
     setResponseStatus(event, 206)
     setResponseHeader(event, 'content-range', `bytes ${range.offset}-${range.offset + range.length - 1}/${size}`)

@@ -26,7 +26,7 @@ export interface StudioMove {
   frames: { drawing: string, ticks: number, x?: number, y?: number, flip?: boolean }[]
 }
 
-/** Pictures of one subject: a face, a costume sheet, a cover. */
+/** Pictures or sounds of one subject: a face, a costume sheet, a cover, a fighter's voice. */
 export interface StudioGroup {
   id: string
   title: string
@@ -35,6 +35,8 @@ export interface StudioGroup {
   refs?: { label: string, file: string }[]
   /** The settings tried, by the start of the file name: "<id>-…". */
   variants?: { id: string, label: string }[]
+  /** What to call a file, by its name; the others are numbered. */
+  names?: Record<string, string>
 }
 
 export interface StudioManifest {
@@ -96,9 +98,9 @@ export interface StudioRun {
 }
 
 const RUN = /^[a-z0-9][a-z0-9-]{0,63}$/
-const FILE = /^(?:tries|refs)(?:\/[A-Za-z0-9_-][A-Za-z0-9._-]{0,99}){1,3}\.(?:png|jpg|webp|mp4|webm)$/
+const FILE = /^(?:tries|refs)(?:\/[A-Za-z0-9_-][A-Za-z0-9._-]{0,99}){1,3}\.(?:png|jpg|webp|mp4|webm|wav|mp3|ogg|flac|m4a)$/
 const ITEM = /^(?:drawing|move|group)\/[A-Za-z0-9._-]{1,64}$/
-const PICTURE = /^picture\/[A-Za-z0-9_-][A-Za-z0-9._-]{0,63}\/[A-Za-z0-9_-][A-Za-z0-9._-]{0,99}\.(?:png|jpg|webp|mp4|webm)$/
+const PICTURE = /^picture\/[A-Za-z0-9_-][A-Za-z0-9._-]{0,63}\/[A-Za-z0-9_-][A-Za-z0-9._-]{0,99}\.(?:png|jpg|webp|mp4|webm|wav|mp3|ogg|flac|m4a)$/
 const GROUP = /^[A-Za-z0-9_-][A-Za-z0-9._-]{0,63}$/
 
 export const isRunId = (s: unknown): s is string => typeof s === 'string' && RUN.test(s)
@@ -106,6 +108,10 @@ export const isRunFile = (s: unknown): s is string => typeof s === 'string' && F
 export const isMarkItem = (s: unknown): s is string => typeof s === 'string' && (ITEM.test(s) || PICTURE.test(s))
 /** A film is reviewed like a picture, with a player in its place. */
 export const isFilm = (file: string): boolean => /\.(?:mp4|webm)$/.test(file)
+/** A sound is reviewed like a picture too, as a waveform. */
+export const isSound = (file: string): boolean => /\.(?:wav|mp3|ogg|flac|m4a)$/.test(file)
+/** What a run's files are called: 'sound' when it has nothing else. */
+export const wordFor = (files: string[]): 'sound' | 'picture' => files.length && files.every(isSound) ? 'sound' : 'picture'
 /** A group's or a variant's id: it has to fit the path of an upload. */
 export const isGroupId = (s: unknown): s is string => typeof s === 'string' && GROUP.test(s)
 /** The drawing or group a try belongs to. */

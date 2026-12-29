@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { StudioRun } from '#shared/studio'
-import { drawingOf, pictureItem } from '#shared/studio'
+import { drawingOf, pictureItem, wordFor } from '#shared/studio'
 
 definePageMeta({ layout: 'landing', middleware: 'operator' })
 
@@ -10,6 +10,7 @@ if (error.value) throw createError({ statusCode: error.value.statusCode ?? 500, 
 useSeoMeta({ title: () => `${data.value?.manifest.title ?? 'Run'} — Studio`, robots: 'noindex' })
 
 const manifest = computed(() => data.value!.manifest)
+const word = computed(() => wordFor(data.value!.tries))
 const tries = computed(() => {
   const by = new Map<string, string[]>()
   for (const f of data.value!.tries) by.set(drawingOf(f), [...(by.get(drawingOf(f)) ?? []), f])
@@ -22,7 +23,7 @@ const { markOf, failed, saving, retry } = marks
 const progress = computed(() => {
   if (manifest.value.kind === 'pictures') {
     const files = data.value!.tries
-    return `${files.length} pictures, ${files.filter(f => !markOf(pictureItem(f)).verdict).length} to mark`
+    return `${files.length} ${word.value}s, ${files.filter(f => !markOf(pictureItem(f)).verdict).length} to mark`
   }
   const all = manifest.value.drawings
   return `${all.filter(d => tries.value.has(d.id)).length} of ${all.length} drawn, ${all.filter(d => tries.value.has(d.id) && !markOf(`drawing/${d.id}`).verdict).length} to mark`
@@ -38,7 +39,7 @@ const progress = computed(() => {
       <span class="text-muted text-sm" data-testid="studio-progress">
         {{ progress }}
       </span>
-      <UButton :label="manifest.kind === 'pictures' ? 'Check for new pictures' : 'Check for new drawings'" icon="i-lucide-refresh-cw" color="neutral" variant="soft" size="sm" @click="() => refresh()" />
+      <UButton :label="manifest.kind === 'pictures' ? `Check for new ${word}s` : 'Check for new drawings'" icon="i-lucide-refresh-cw" color="neutral" variant="soft" size="sm" @click="() => refresh()" />
       <span class="text-muted text-sm" data-testid="studio-saved">{{ saving ? 'Saving…' : failed.size ? '' : 'Saved' }}</span>
     </header>
     <UAlert

@@ -135,6 +135,67 @@ test.describe('reviewing', () => {
     await expect.poll(() => page.getByTestId('studio-large').evaluate((v: HTMLVideoElement) => v.videoWidth)).toBe(160)
   })
 
+  test('sounds: waveforms, one playing at a time, marked like pictures', async ({ page }) => {
+    // 2 s of a 440 Hz tone at half volume.
+    const n = 16000
+    const wav = Buffer.alloc(44 + n * 2)
+    wav.write('RIFF', 0)
+    wav.writeUInt32LE(36 + n * 2, 4)
+    wav.write('WAVEfmt ', 8)
+    wav.writeUInt32LE(16, 16)
+    wav.writeUInt16LE(1, 20)
+    wav.writeUInt16LE(1, 22)
+    wav.writeUInt32LE(8000, 24)
+    wav.writeUInt32LE(16000, 28)
+    wav.writeUInt16LE(2, 32)
+    wav.writeUInt16LE(16, 34)
+    wav.write('data', 36)
+    wav.writeUInt32LE(n * 2, 40)
+    for (let i = 0; i < n; i++) wav.writeInt16LE(Math.round(16384 * Math.sin(2 * Math.PI * 440 * i / 8000)), 44 + i * 2)
+    const auth = { 'authorization': `Bearer ${await studioToken(secret!, 'add', 'e2e-sounds')}`, 'content-type': 'audio/wav' }
+    for (const f of ['refs/king.wav', 'tries/voice/a-1.wav', 'tries/voice/a-2.wav'])
+      expect((await page.request.put(`/api/studio/runs/e2e-sounds/files/${f}`, { headers: auth, data: wav })).ok()).toBe(true)
+    await openRun(page, 'e2e-sounds', { kind: 'pictures', title: 'Shouts', createdAt: '2026-01-05T12:00:00Z', drawings: [], moves: [],
+      groups: [{ id: 'voice', title: 'Voice', refs: [{ label: 'King', file: 'refs/king.wav' }], names: { 'a-1.wav': 'Venom Strike' } }] }, [])
+    await expect(page.getByTestId('studio-progress')).toHaveText('2 sounds, 2 to mark')
+    const cards = page.getByTestId('studio-picture')
+    await expect(cards.nth(0)).toContainText('Venom Strike')
+    await expect(cards.nth(1)).toContainText('2')
+    const sounds = page.getByTestId('studio-sound')
+    await expect(sounds).toHaveCount(3) // the reference too
+    for (let i = 0; i < 3; i++) await expect(sounds.nth(i)).toHaveAttribute('data-state', 'ready')
+    await expect(cards.nth(0).getByTestId('studio-sound-info')).toContainText('2.00 s · peak -6.0 dB')
+
+    await page.getByRole('button', { name: 'Play King' }).click()
+    await expect(page.getByRole('button', { name: 'Pause King' })).toBeVisible()
+    await page.getByRole('button', { name: 'Play Venom Strike' }).click()
+    await expect(page.getByRole('button', { name: 'Pause Venom Strike' })).toBeVisible()
+    await expect(page.getByRole('button', { name: 'Play King' })).toBeVisible()
+    await expect(cards.nth(0).getByTestId('studio-sound-info')).not.toContainText('0.00 s /')
+
+    await cards.nth(0).getByRole('button', { name: 'Accept' }).click()
+    await page.getByRole('button', { name: 'Enlarge Venom Strike' }).click()
+    const large = page.getByTestId('studio-large').getByRole('group', { name: 'Venom Strike, enlarged' })
+    await expect(large).toHaveAttribute('data-state', 'ready')
+    await large.getByRole('button', { name: 'Spectrogram' }).click()
+    await expect(large.getByRole('button', { name: 'Spectrogram' })).toHaveAttribute('aria-pressed', 'true')
+    await large.getByRole('button', { name: 'Repeat Venom Strike, enlarged' }).click()
+    await large.getByRole('button', { name: 'Play Venom Strike, enlarged' }).click()
+    await page.waitForTimeout(2600) // longer than the sound: it repeats
+    await expect(large.getByRole('button', { name: 'Pause Venom Strike, enlarged' })).toBeVisible()
+    await page.getByRole('button', { name: 'Next sound' }).click()
+    await page.keyboard.press('r')
+    await page.keyboard.press('Escape')
+    await expect(page.getByTestId('studio-progress')).toHaveText('2 sounds, 0 to mark')
+    await expect(page.getByTestId('studio-saved')).toHaveText('Saved')
+
+    await page.goto('/studio')
+    await page.waitForLoadState('networkidle')
+    await page.getByLabel('Kind').click()
+    await page.getByRole('option', { name: 'Sounds' }).click()
+    await expect(page.getByTestId('studio-run').filter({ hasText: 'Shouts' })).toBeVisible()
+  })
+
   test('a picture can be downloaded and shared as a file', async ({ page }) => {
     // The share menu belongs to the system, so a stand-in notes what it is given. The first try comes too late after the click.
     await page.addInitScript(() => {
@@ -182,7 +243,7 @@ test.describe('reviewing', () => {
     await expect.poll(() => page.getByTestId('studio-preview').first().evaluate((i: HTMLImageElement) => i.naturalWidth)).toBe(1)
     await page.getByRole('button', { name: 'Date' }).click()
     await expect(rows).toHaveText([/Listed B/, /Listed A/])
-    await page.getByRole('button', { name: 'Pictures', exact: true }).click()
+    await page.getByRole('button', { name: 'Files', exact: true }).click()
     await expect(rows).toHaveText([/Listed B/, /Listed A/])
 
     await page.getByLabel('Review state').click()
@@ -208,8 +269,8 @@ test.describe('reviewing', () => {
     const select = page.getByRole('checkbox', { name: 'Select Cleared soon' })
     await select.click()
     await expect(page.getByTestId('studio-selected')).toContainText('1 selected')
-    await page.getByRole('button', { name: 'Clear rejected pictures' }).click()
-    await page.getByRole('button', { name: /^Clear 1 picture,/ }).click()
+    await page.getByRole('button', { name: 'Clear rejected files' }).click()
+    await page.getByRole('button', { name: /^Clear 1 file,/ }).click()
     await expect(page.getByTestId('studio-clearing')).toBeHidden()
     await expect(page.getByTestId('studio-selected')).toBeHidden()
     await expect(page.getByText('1 rejected')).toBeVisible() // the mark stays
@@ -217,7 +278,7 @@ test.describe('reviewing', () => {
     await select.click()
     await page.getByRole('button', { name: 'Delete sessions' }).click()
     const confirm = page.getByRole('button', { name: /^Delete \d+ KB$/ })
-    await expect(page.getByText('1 accepted picture not known to be in the R2 archive')).toBeVisible()
+    await expect(page.getByText('1 accepted file not known to be in the R2 archive')).toBeVisible()
     await expect(confirm).toBeDisabled()
     await page.getByRole('checkbox', { name: 'Delete them anyway' }).click()
     await confirm.click()
@@ -285,7 +346,7 @@ test.describe('reviewing', () => {
     await page.getByLabel('Search sessions').fill('e2e-moves')
     await page.getByRole('checkbox', { name: 'Select Walk' }).click()
     await page.getByRole('button', { name: 'Clear unchosen tries' }).click()
-    await page.getByRole('button', { name: /^Clear 1 picture,/ }).click()
+    await page.getByRole('button', { name: /^Clear 1 file,/ }).click()
     await expect(page.getByTestId('studio-clearing')).toBeHidden()
     await page.getByTestId('studio-run').click()
     await expect(cards.first().getByTestId('studio-accept')).toHaveCount(1)

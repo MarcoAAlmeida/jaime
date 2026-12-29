@@ -7,6 +7,7 @@ const isText = (s: unknown) => typeof s === 'string'
 const isGroup = (g: StudioGroup) => isGroupId(g?.id) && isText(g.title)
   && (g.refs === undefined || (Array.isArray(g.refs) && g.refs.every(r => isText(r?.label) && isRunFile(r.file))))
   && (g.variants === undefined || (Array.isArray(g.variants) && g.variants.every(v => isGroupId(v?.id) && isText(v.label))))
+  && (g.names === undefined || (typeof g.names === 'object' && g.names !== null && !Array.isArray(g.names) && Object.values(g.names).every(isText)))
 
 /** The kind says which contents the run has; the other kind's must be absent. */
 function fitsKind(m: StudioManifest): boolean {
