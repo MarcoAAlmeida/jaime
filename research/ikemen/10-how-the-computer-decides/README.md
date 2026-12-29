@@ -5,6 +5,7 @@ published: true
 publishedAt: "2026-12-29"
 chapter: 10
 coverImage: dice.webp
+tags: [fighting, pulp-fight, ikemen]
 ---
 
 # How the computer decides
