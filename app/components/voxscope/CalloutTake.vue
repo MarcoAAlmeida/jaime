@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import type { CalloutSound, CalloutTake, CalloutVoice } from '#shared/callouts'
+import type { CalloutMove, CalloutSound, CalloutTake, CalloutVoice } from '#shared/callouts'
 import { EXTRA_SECONDS } from '#shared/callouts'
 
 // One voice's slot for one sound: record, listen, undo, download. The count
 // and the clock fill the slot while recording.
-const props = defineProps<{ sound: CalloutSound, voice: CalloutVoice, take?: CalloutTake, count: boolean, busy: boolean }>()
+const props = defineProps<{ sound: CalloutSound, voice: CalloutVoice, take?: CalloutTake, move?: CalloutMove, count: boolean, busy: boolean }>()
 const emit = defineEmits<{ saved: [take: CalloutTake], busy: [on: boolean] }>()
 
 const path = computed(() => `/api/voxscope/callouts/takes/${props.sound.id}/${props.voice.id}`)
@@ -23,6 +23,11 @@ const left = computed(() => Math.max(0, length.value - elapsed.value))
 const ending = computed(() => phase.value === 'recording' && left.value <= EXTRA_SECONDS)
 const active = computed(() => phase.value !== 'idle')
 watch(active, on => emit('busy', on))
+
+// The fighter does the move from the moment the game starts this sound.
+const figure = useTemplateRef('figure')
+const cue = computed(() => props.sound.acts?.[props.voice.id]?.cue ?? 0)
+watch(phase, now => now === 'recording' ? figure.value?.play(cue.value) : figure.value?.reset())
 
 const { claim } = useOneSound()
 async function start() {
@@ -93,6 +98,7 @@ onBeforeUnmount(drop)
       </h3>
       <span v-if="take && kept" class="text-success flex" role="img" aria-label="Recorded"><UIcon name="i-lucide-circle-check" class="size-6" /></span>
     </header>
+    <VoxscopeCalloutMove v-if="move" ref="figure" :move="move" :label="`${voice.name}: ${sound.title}`" />
 
     <div v-if="active" class="flex min-h-32 flex-col items-center justify-center gap-3" aria-live="assertive">
       <p v-if="phase === 'asking'" class="text-muted">
@@ -112,7 +118,7 @@ onBeforeUnmount(drop)
       <UButton v-if="phase !== 'recording'" label="Cancel" color="neutral" variant="ghost" size="sm" @click="cancel" />
     </div>
     <template v-else>
-      <StudioSound v-if="src" :key="src" :src="src" :label="`${voice.name}: ${sound.title}`" :autoplay="fresh" />
+      <StudioSound v-if="src" :key="src" :src="src" :label="`${voice.name}: ${sound.title}`" :autoplay="fresh" @play="(at) => figure?.play(cue + at)" @pause="(ended) => ended ? figure?.finish() : figure?.stop()" />
       <p v-else class="text-muted flex min-h-32 items-center justify-center text-sm">
         Nothing recorded yet
       </p>

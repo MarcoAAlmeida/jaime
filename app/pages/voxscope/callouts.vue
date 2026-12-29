@@ -1,9 +1,10 @@
 <script setup lang="ts">
-import type { Callouts, CalloutTake } from '#shared/callouts'
+import type { Callouts, CalloutSound, CalloutTake } from '#shared/callouts'
 import { EXTRA_SECONDS } from '#shared/callouts'
+import { isOperator } from '#shared/operator'
 
-// Not listed for everybody: somebody signed in without access gets told so.
-definePageMeta({ layout: 'landing', middleware: 'auth' })
+// For accounts let in, and whoever opened the link Marco shares; others get told so.
+definePageMeta({ layout: 'landing' })
 useSeoMeta({ title: 'Callouts — Voxscope', robots: 'noindex' })
 
 const { user } = useAuth()
@@ -12,6 +13,9 @@ if (error.value && error.value.statusCode !== 404) throw createError({ statusCod
 
 const takes = ref<Record<string, CalloutTake>>({ ...data.value?.takes })
 const voiceOf = (id: string) => data.value!.voices.find(v => v.id === id)!
+const moveOf = (s: CalloutSound, voice: string) => data.value!.moves?.[s.acts?.[voice]?.move ?? '']
+// The original's figure, by sound.
+const figures: Record<string, { play: (at: number) => void, stop: () => void, finish: () => void } | null> = {}
 const progress = computed(() => (data.value?.voices ?? []).map((voice) => {
   const sounds = data.value!.sounds.filter(s => s.slots.includes(voice.id))
   return { voice, all: sounds.length, done: sounds.filter(s => takes.value[`${s.id}/${voice.id}`]).length }
@@ -30,10 +34,13 @@ watch(count, on => localStorage.setItem('callouts-count', on ? 'on' : 'off'))
 
 <template>
   <UContainer class="py-6">
-    <h1 class="font-display text-highlighted text-3xl font-bold">
-      Callouts
-    </h1>
-    <UAlert v-if="!data" class="mt-4" color="neutral" variant="subtle" title="This page is by invitation" :description="`You're signed in as ${user?.email}. Ask Marco to let this account in.`" data-testid="callouts-closed" />
+    <div class="flex items-center justify-between gap-4">
+      <h1 class="font-display text-highlighted text-3xl font-bold">
+        Callouts
+      </h1>
+      <VoxscopeCalloutShare v-if="isOperator(user)" />
+    </div>
+    <UAlert v-if="!data" class="mt-4" color="neutral" variant="subtle" title="This page is by invitation" :description="user ? `You're signed in as ${user.email}. Ask Marco for the link.` : 'The link may have been replaced. Ask Marco for the new one.'" :actions="user ? [] : [{ label: 'Sign in', to: '/signup?next=/voxscope/callouts', color: 'neutral' }]" data-testid="callouts-closed" />
     <p v-else-if="!data.sounds.length" class="text-muted mt-4">
       Nothing to record right now.
     </p>
@@ -53,22 +60,23 @@ watch(count, on => localStorage.setItem('callouts-count', on ? 'on' : 'off'))
 
       <ol class="mt-2 grid gap-6">
         <li v-for="s in sounds" :key="s.id" class="sticker bg-elevated/50 rounded-2xl p-4" data-testid="callout">
-          <div class="flex items-start gap-4">
+          <div class="flex flex-wrap items-start gap-4 sm:flex-nowrap">
             <img :src="`/api/voxscope/callouts/files/${voiceOf(s.from).face}`" :alt="voiceOf(s.from).name" class="size-16 shrink-0 rounded-lg object-cover object-top sm:size-24">
-            <div class="min-w-0 grow">
+            <div class="min-w-0 flex-1">
               <h2 class="text-highlighted font-bold">
                 {{ s.title }}
               </h2>
               <p class="text-muted text-sm">
                 The original, {{ voiceOf(s.from).name }}: {{ s.seconds.toFixed(1) }} s
               </p>
-              <StudioSound :src="`/api/voxscope/callouts/files/${s.ref}`" :label="`the original: ${s.title}`" class="mt-2 max-w-md" />
+              <StudioSound :src="`/api/voxscope/callouts/files/${s.ref}`" :label="`the original: ${s.title}`" class="mt-2 max-w-md" @play="(at) => figures[s.id]?.play((s.acts?.[s.from]?.cue ?? 0) + at)" @pause="(ended) => ended ? figures[s.id]?.finish() : figures[s.id]?.stop()" />
             </div>
+            <VoxscopeCalloutMove v-if="moveOf(s, s.from)" :ref="(el) => { figures[s.id] = el as never }" :move="moveOf(s, s.from)!" :label="`${voiceOf(s.from).name}: ${s.title}`" class="w-full sm:w-64" />
           </div>
           <div class="mt-4 grid gap-4" :class="{ 'md:grid-cols-2 lg:grid-cols-3': !only }">
             <VoxscopeCalloutTake
               v-for="v in slotsOf(s.slots)" :key="v"
-              :sound="s" :voice="voiceOf(v)" :take="takes[`${s.id}/${v}`]" :count="count" :busy="busy"
+              :sound="s" :voice="voiceOf(v)" :take="takes[`${s.id}/${v}`]" :move="moveOf(s, v)" :count="count" :busy="busy"
               @saved="(take) => { takes[`${s.id}/${v}`] = take }"
               @busy="(on) => { busy = on }"
             />

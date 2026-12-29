@@ -34,7 +34,7 @@ async function setUp(page: Page) {
   const voices = [['king', 'King'], ['dalva', 'Dalva'], ['bootleg', 'Bootleg']].map(([id, name]) => ({ id, name, face: 'e2e.webp' }))
   // A new sound each time, so there are no takes from the last run.
   const id = `e2e-${Date.now()}`
-  expect((await page.request.put('/api/voxscope/callouts', { headers, data: { voices, sounds: [{ id, title: 'Win pose', seconds: 1, from: 'king', ref: 'e2e-1.wav', slots: ['dalva', 'bootleg'] }] } })).ok()).toBe(true)
+  expect((await page.request.put('/api/voxscope/callouts', { headers, data: { voices, sounds: [{ id, title: 'Win pose', seconds: 1, from: 'king', ref: 'e2e-1.wav', slots: ['dalva', 'bootleg'], acts: { dalva: { move: 'win', cue: 0.2 } } }], moves: { win: { file: 'e2e.webp', width: 10, height: 10, columns: 2, ends: [0.1, 0.6, 1.2, 3] } } } })).ok()).toBe(true)
   return id
 }
 
@@ -44,7 +44,7 @@ test('callouts are not listed for others, and say so when opened', async ({ page
   await page.goto('/voxscope')
   await expect(page.getByRole('link', { name: /Callouts/ })).toHaveCount(0)
   await page.goto('/voxscope/callouts')
-  await expect(page).toHaveURL(/\/signup\?next=/)
+  await expect(page.getByTestId('callouts-closed')).toContainText('by invitation')
   await page.goto(signIn('somebody-else', 555077))
   await page.goto('/voxscope/callouts')
   await expect(page.getByTestId('callouts-closed')).toContainText('by invitation')
@@ -58,23 +58,28 @@ test('a line is counted in, recorded for the exact time, replaced and undone', a
   await page.getByRole('link', { name: /Callouts/ }).click()
   await page.waitForLoadState('networkidle')
   const slot = page.locator('[data-testid=callout-take][data-voice=dalva]')
-  await expect(slot.getByRole('img', { name: 'Dalva' })).toBeVisible()
+  await expect(slot.getByRole('img', { name: 'Dalva', exact: true })).toBeVisible()
   await expect(page.getByTestId('callouts-voice').first()).toHaveText(/Dalva 0\/1/)
 
   // Some of these last half a second, so the page itself notes what it shows.
   await page.evaluate(() => {
     const seen: string[] = []
-    Object.assign(window, { seen })
+    const drawings: string[] = []
+    Object.assign(window, { seen, drawings })
     new MutationObserver(() => {
       const clock = document.querySelector<HTMLElement>('[data-testid=callout-clock]')
       const now = clock ? `ending ${clock.dataset.ending}` : document.querySelector('[data-testid=callout-count]')?.textContent?.trim()
       if (now && seen.at(-1) !== now) seen.push(now)
+      const drawing = document.querySelector<HTMLElement>('[data-voice=dalva] [data-testid=callout-move]')?.dataset.drawing
+      if (clock && drawing && !drawings.includes(drawing)) drawings.push(drawing)
     }).observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true })
   })
   await slot.getByRole('button', { name: 'Record', exact: true }).click()
   await expect(page.locator('[data-voice=bootleg]').getByRole('button', { name: 'Record' })).toBeDisabled()
   await expect(slot.getByTestId('studio-sound')).toHaveAttribute('data-state', 'ready')
   expect(await page.evaluate(() => (window as unknown as { seen: string[] }).seen)).toEqual(['1', '2', '3', 'ending false', 'ending true'])
+  // The move starts where the game says the line: 0.2 s in, on its second drawing.
+  expect((await page.evaluate(() => (window as unknown as { drawings: string[] }).drawings)).filter(d => d !== '0')).toEqual(['1', '2', '3'])
   await expect(slot.getByTestId('studio-sound-info')).toContainText('/ 1.50 s')
   await expect(slot.getByTestId('studio-sound-info')).not.toContainText('silent')
   await expect(slot.getByRole('img', { name: 'Recorded' })).toBeVisible()
@@ -98,4 +103,29 @@ test('a line is counted in, recorded for the exact time, replaced and undone', a
   await slot.getByRole('button', { name: 'Undo' }).click()
   await expect(slot.getByRole('button', { name: 'Redo' })).toBeEnabled()
   expect(await version()).toBe(first)
+})
+
+test('the shared link opens the page without an account, until it is turned off', async ({ page, browser }) => {
+  test.skip(!secret, 'needs STUDIO_SECRET in .dev.vars')
+  await setUp(page)
+  await page.goto(signIn('MarcoAAlmeida', 555001))
+  await page.goto('/voxscope/callouts')
+  await page.waitForLoadState('networkidle')
+  await page.getByTestId('callouts-share').click()
+  await page.getByRole('button', { name: /^(?:Make a link|Replace with a new link)$/ }).click()
+  await expect(page.getByTestId('callouts-qr')).toBeVisible()
+  const link = page.getByTestId('callouts-link').and(page.locator('input')).or(page.getByTestId('callouts-link').locator('input'))
+  await expect(link).toHaveValue(/\/callouts\/[\w-]{20,}$/)
+
+  const guest = await (await browser.newContext()).newPage()
+  await guest.goto(await link.inputValue())
+  await expect(guest).toHaveURL(/\/voxscope\/callouts$/)
+  await expect(guest.getByTestId('callout-take')).toHaveCount(2)
+  await expect(guest.getByTestId('callouts-share')).toHaveCount(0)
+
+  await page.getByRole('button', { name: 'Turn it off' }).click()
+  await expect(page.getByRole('button', { name: 'Make a link' })).toBeVisible()
+  await guest.reload()
+  await expect(guest.getByTestId('callouts-closed')).toBeVisible()
+  await guest.context().close()
 })

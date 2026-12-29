@@ -72,8 +72,33 @@ describe('callouts', () => {
     expect((await call('/takes/181-0/king', { cookie }, 'PUT', wav(1))).status).toBe(404)
     expect((await call('/takes/999-0/dalva', { cookie }, 'PUT', wav(1))).status).toBe(404)
     expect((await call('/files/manifest.json', { cookie })).status).toBe(404)
-    for (const bad of [{}, { voices: [], sounds: MANIFEST.sounds }, { ...MANIFEST, sounds: [{ ...MANIFEST.sounds[0], ref: '../x.wav' }] }])
+    for (const bad of [{}, { voices: [], sounds: MANIFEST.sounds }, { ...MANIFEST, sounds: [{ ...MANIFEST.sounds[0], ref: '../x.wav' }] }, { ...MANIFEST, sounds: [{ ...MANIFEST.sounds[0], acts: { dalva: { move: 'none', cue: 0 } } }] }, { ...MANIFEST, moves: { a: { file: 'a.webp', width: 10, height: 10, columns: 1, ends: [0.2, 0.1] } } }])
       expect((await setUp(bad)).status).toBe(400)
+  })
+
+  it('the shared link lets anyone record, until it is replaced or turned off', async () => {
+    await setUp()
+    const operator = { cookie: await signIn('operator') }
+    const voice = { cookie: await signIn('voice') }
+    for (const headers of [{}, voice]) for (const method of ['GET', 'POST', 'DELETE']) expect((await call('/link', headers, method)).status).toBe(404)
+    expect(await (await call('/link', operator)).json()).toEqual({ key: null })
+    const make = async () => (await (await call('/link', operator, 'POST')).json() as { key: string }).key
+    const open = async (key: string) => {
+      const res = await SELF.fetch(`https://jaime.stream/callouts/${key}`, { redirect: 'manual' })
+      expect([res.status, res.headers.get('location')]).toEqual([302, '/voxscope/callouts'])
+      return (res.headers.get('set-cookie') ?? '').split(';')[0]!
+    }
+    expect(await open('guess')).toBe('')
+    const guest = { cookie: await open(await make()) }
+    expect((await call('', guest)).status).toBe(200)
+    expect((await call('/takes/181-0/dalva', guest, 'PUT', wav(1))).status).toBe(200)
+    expect((await call('/link', guest)).status).toBe(404)
+    expect((await call('', guest, 'PUT', JSON.stringify(MANIFEST))).status).toBe(404)
+    const next = { cookie: await open(await make()) }
+    expect((await call('', guest)).status).toBe(404)
+    expect((await call('', next)).status).toBe(200)
+    await call('/link', operator, 'DELETE')
+    expect((await call('', next)).status).toBe(404)
   })
 
   it('the operator lets an account in on /admin', async () => {

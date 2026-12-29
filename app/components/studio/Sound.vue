@@ -6,6 +6,7 @@ import type RegionsPlugin from 'wavesurfer.js/plugins/regions'
 // view: zoom, speed, a spectrogram, and a part marked by dragging that repeats.
 // `autoplay` is for a take that was just recorded.
 const props = defineProps<{ src: string, label: string, large?: boolean, autoplay?: boolean }>()
+const emit = defineEmits<{ play: [at: number], pause: [ended: boolean] }>()
 
 const root = ref<HTMLElement>()
 const box = ref<HTMLElement>()
@@ -58,8 +59,8 @@ async function load() {
       sampleRate: props.large ? 44100 : 16000,
       ...look(),
     })
-    made.on('play', () => { playing.value = true; claim(stop) })
-    made.on('pause', () => { playing.value = false })
+    made.on('play', () => { playing.value = true; claim(stop); emit('play', made.getCurrentTime()) })
+    made.on('pause', () => { playing.value = false; emit('pause', made.getCurrentTime() >= made.getDuration() - 0.02) })
     made.on('timeupdate', (t) => { time.value = t })
     made.on('finish', () => { if (loop.value) void made.play() })
     if (props.large) {
