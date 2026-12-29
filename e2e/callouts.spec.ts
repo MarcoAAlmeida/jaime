@@ -86,6 +86,24 @@ test('a line is counted in, recorded for the exact time, replaced and undone', a
   await expect(page.getByTestId('callouts-voice').first()).toHaveText(/Dalva 1\/1/)
   await expect(slot.getByRole('button', { name: 'Undo' })).toHaveCount(0)
 
+  // The filters: a line just recorded stays until the filter is tapped again.
+  const slots = page.getByTestId('callout-take')
+  await expect(page.getByTestId('callouts-todo')).toHaveText('To record 1')
+  await page.getByTestId('callouts-done').click()
+  await expect(slots).toHaveCount(1)
+  await expect(slots).toHaveAttribute('data-voice', 'dalva')
+  await page.getByTestId('callouts-todo').click()
+  await expect(slots).toHaveCount(1)
+  await expect(slots).toHaveAttribute('data-voice', 'bootleg')
+  await slots.getByRole('button', { name: 'Record', exact: true }).click()
+  await expect(slots.getByRole('button', { name: 'Record again' })).toBeEnabled({ timeout: 10_000 })
+  await expect(page.getByTestId('callouts-todo')).toHaveText('To record 0')
+  await expect(slots).toHaveCount(1)
+  await page.getByTestId('callouts-todo').click()
+  await expect(page.getByTestId('callouts-none')).toHaveText('Everything here is recorded.')
+  await page.getByTestId('callouts-all').click()
+  await expect(slots).toHaveCount(2)
+
   // Without the count: remembered after a reload, as is the take.
   await page.getByTestId('callouts-count').click()
   await page.reload()
