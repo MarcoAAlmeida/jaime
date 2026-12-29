@@ -5,6 +5,7 @@ published: true
 publishedAt: "2026-12-20"
 chapter: 0
 coverImage: lora-v1.webp
+tags: [characters, jah, lora]
 ---
 
 # What is a LoRA?

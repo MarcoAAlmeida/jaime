@@ -5,6 +5,7 @@ published: true
 publishedAt: "2026-12-19"
 chapter: 1
 coverImage: hits.png
+tags: [rhythm, audio-analysis]
 ---
 
 # When does something strike?

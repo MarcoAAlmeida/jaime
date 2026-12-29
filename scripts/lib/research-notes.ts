@@ -1,6 +1,7 @@
 import { cpSync, existsSync, globSync, mkdirSync, readFileSync, rmSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { tagProblems } from '../../shared/tags'
 
 // Notes are written where the research happens: one folder per topic,
 // research/<topic>/<note>/README.md, next to its scripts, data and images.
@@ -25,9 +26,24 @@ export function publishedNotes(): string[] {
     .sort()
 }
 
+/** Stops the build when a published note has no tags, or one that isn't in shared/tags.ts. */
+function checkTags(notes: string[]) {
+  const problems = notes.flatMap((note) => {
+    const text = readFileSync(join(RESEARCH, note, 'README.md'), 'utf8')
+    const frontMatter = /^---\r?\n([\s\S]*?)\r?\n---/.exec(text)?.[1] ?? ''
+    const list = /^tags: *\[([^\]]*)\]\s*(?:#.*)?$/m.exec(frontMatter)?.[1] ?? ''
+    const tags = list.split(',').map(tag => tag.trim().replace(/^(["'])(.*)\1$/, '$2')).filter(Boolean)
+    return tagProblems(tags).map(problem => `research/${note}/README.md: ${problem}`)
+  })
+  if (problems.length)
+    throw new Error(`Bad tags. Write them as "tags: [rhythm, strudel]", from the list in shared/tags.ts:\n- ${problems.join('\n- ')}`)
+}
+
 /** Content sources: one per published note, so drafts are never bundled. */
 export function noteSources() {
-  return publishedNotes().map(note => ({ cwd: RESEARCH, include: `${note}/README.md`, prefix: '/notes' }))
+  const notes = publishedNotes()
+  checkTags(notes)
+  return notes.map(note => ({ cwd: RESEARCH, include: `${note}/README.md`, prefix: '/notes' }))
 }
 
 /** Copies the files the published notes use, and only those, for serving. */

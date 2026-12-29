@@ -5,6 +5,7 @@ published: true
 publishedAt: "2026-12-26"
 chapter: 5
 coverImage: hadouken.webp
+tags: [fighting, animation, pulp-fight, ikemen]
 ---
 
 # How a special move is made

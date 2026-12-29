@@ -5,6 +5,7 @@ published: true
 publishedAt: "2026-12-26"
 chapter: 4
 coverImage: cover.webp
+tags: [animation, pulp-fight, image-editing, video]
 ---
 
 # A fighter in one night

@@ -5,6 +5,7 @@ published: true
 publishedAt: "2026-12-19"
 chapter: 4
 coverImage: notes.png
+tags: [bass, audio-analysis]
 ---
 
 # What is the bass playing?

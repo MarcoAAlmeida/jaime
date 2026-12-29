@@ -5,6 +5,7 @@ published: true
 publishedAt: "2026-12-20"
 chapter: 9
 coverImage: voice.png
+tags: [voices, audio-analysis]
 ---
 
 # How does a voice work?

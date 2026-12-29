@@ -5,6 +5,7 @@ published: true
 publishedAt: "2026-12-21"
 chapter: 4
 coverImage: compare.webp
+tags: [characters, jah, lora, image-editing]
 ---
 
 # Does it still look like jah?

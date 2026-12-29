@@ -5,6 +5,7 @@ published: true
 publishedAt: "2026-12-19"
 chapter: 0
 coverImage: spectrogram.png
+tags: [audio-analysis]
 ---
 
 # From sound to numbers

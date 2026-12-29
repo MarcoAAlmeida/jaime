@@ -5,6 +5,7 @@ published: true
 publishedAt: "2026-12-20"
 chapter: 1
 coverImage: sheet-poses.webp
+tags: [characters, jah, image-editing]
 ---
 
 # Choosing one jah

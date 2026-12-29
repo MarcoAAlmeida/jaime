@@ -5,6 +5,7 @@ published: true
 publishedAt: "2026-12-26"
 chapter: 6
 coverImage: cover.webp
+tags: [animation, pulp-fight, image-editing, video]
 ---
 
 # Dalva learns the Hadouken

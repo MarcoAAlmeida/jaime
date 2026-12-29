@@ -5,6 +5,7 @@ published: true
 publishedAt: "2026-12-20"
 chapter: 10
 coverImage: voices.png
+tags: [voices, stem-separation]
 ---
 
 # Can we switch one voice for another?

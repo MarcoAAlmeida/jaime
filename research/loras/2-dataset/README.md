@@ -5,6 +5,7 @@ published: true
 publishedAt: "2026-12-21"
 chapter: 2
 coverImage: dataset.webp
+tags: [characters, jah, lora]
 ---
 
 # The dataset

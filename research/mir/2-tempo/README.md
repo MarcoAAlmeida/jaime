@@ -5,6 +5,7 @@ published: true
 publishedAt: "2026-12-19"
 chapter: 2
 coverImage: tempo.png
+tags: [rhythm, audio-analysis]
 ---
 
 # How fast is it, and where does the bar start?

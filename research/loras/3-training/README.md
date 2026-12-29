@@ -5,6 +5,7 @@ published: true
 publishedAt: "2026-12-21"
 chapter: 3
 coverImage: samples.webp
+tags: [characters, jah, lora]
 ---
 
 # Training on a rented GPU

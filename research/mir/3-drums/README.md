@@ -5,6 +5,7 @@ published: true
 publishedAt: "2026-12-19"
 chapter: 3
 coverImage: bars.png
+tags: [rhythm, audio-analysis]
 ---
 
 # Kick, snare or hi-hat?

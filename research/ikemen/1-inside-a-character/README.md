@@ -5,6 +5,7 @@ published: true
 publishedAt: "2026-12-25"
 chapter: 1
 coverImage: cast.webp
+tags: [characters, animation, fighting, ikemen]
 ---
 
 # Inside a fighting game character

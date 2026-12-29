@@ -4,6 +4,7 @@ description: "How a language sounds to someone who doesn't speak it: made-up wor
 published: true
 publishedAt: "2026-12-25"
 chapter: 11
+tags: [voices]
 ---
 
 # Gibberish

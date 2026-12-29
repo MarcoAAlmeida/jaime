@@ -5,6 +5,7 @@ published: true
 publishedAt: "2026-12-19"
 chapter: 7
 coverImage: melody.png
+tags: [melody, voices, audio-analysis, strudel]
 ---
 
 # Can Strudel sing it?

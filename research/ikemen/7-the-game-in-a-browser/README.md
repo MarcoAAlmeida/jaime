@@ -5,6 +5,7 @@ published: true
 publishedAt: "2026-12-26"
 chapter: 7
 coverImage: fight.webp
+tags: [fighting, pulp-fight, ikemen]
 ---
 
 # The game in a browser

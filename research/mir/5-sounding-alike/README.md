@@ -5,6 +5,7 @@ published: true
 publishedAt: "2026-12-19"
 chapter: 5
 coverImage: versions.png
+tags: [audio-analysis, strudel]
 ---
 
 # Why doesn't it sound alike?

@@ -35,6 +35,7 @@ published: true
 publishedAt: "2026-12-19"
 chapter: 1                    # place in the topic's reading order, 0 for the introduction
 coverImage: spectrogram.png   # optional
+tags: [rhythm, audio-analysis] # at least one, on one line, from shared/tags.ts
 ---
 ```
 
@@ -42,6 +43,8 @@ coverImage: spectrogram.png   # optional
   Those files must be in the note's own folder.
 - `/notes` lists the topics, and each topic's page lists its notes by `chapter`.
   Add a new topic, or a placeholder for a planned note, in `app/utils/topics.ts`.
+- `shared/tags.ts` is the one list of tags for the whole site. The build fails
+  on a published note with no tags, or with one that isn't on the list.
 - Restart the dev server after publishing or unpublishing a note.
 - The repo is public: a draft in git can be read on GitHub, even though the
   site doesn't show it.

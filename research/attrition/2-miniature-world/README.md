@@ -5,6 +5,7 @@ published: true
 publishedAt: "2026-12-25"
 chapter: 2
 coverImage: 3d-dusk.webp
+tags: [strategy, attrition, 3d]
 ---
 
 # A miniature world

@@ -5,6 +5,7 @@ published: true
 publishedAt: "2026-12-20"
 chapter: 8
 coverImage: cover.png
+tags: [stem-separation]
 ---
 
 # Which model unmixes best?

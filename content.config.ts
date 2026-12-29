@@ -18,7 +18,9 @@ export default defineContentConfig({
         // Drives sort order, newest first.
         publishedAt: z.string(),
         // Place in its topic's reading order; 0 is the introduction.
-        chapter: z.number().optional()
+        chapter: z.number().optional(),
+        // From the site's one list, shared/tags.ts; the build checks them.
+        tags: z.array(z.string())
       })
     })
   }

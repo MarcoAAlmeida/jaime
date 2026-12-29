@@ -5,6 +5,7 @@ published: true
 publishedAt: "2026-12-26"
 chapter: 3
 coverImage: kept.webp
+tags: [characters, animation, pulp-fight, image-editing]
 ---
 
 # From one fighter to another
