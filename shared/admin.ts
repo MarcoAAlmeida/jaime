@@ -10,6 +10,8 @@ export interface AdminUser {
   createdAt: string
   /** The per-user grant. */
   aiAccess: boolean
+  /** May record on /voxscope/callouts. */
+  voiceAccess: boolean
   /** Why the account has (or hasn't) `@jah` access. */
   effectiveAccess: 'flag' | 'allowlist' | 'none'
 }

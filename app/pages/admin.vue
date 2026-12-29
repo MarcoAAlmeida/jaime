@@ -17,12 +17,12 @@ watch(fetchedUsers, v => (users.value = v ?? []))
 
 const toggleError = ref('')
 
-async function setAccess(u: AdminUser, next: boolean) {
+async function setAccess(u: AdminUser, grant: Partial<Pick<AdminUser, 'aiAccess' | 'voiceAccess'>>) {
   toggleError.value = ''
   try {
     const updated = await $fetch<AdminUser>(`/api/admin/users/${u.id}`, {
       method: 'PATCH',
-      body: { aiAccess: next },
+      body: grant,
     })
     const i = users.value.findIndex(r => r.id === u.id)
     if (i !== -1) users.value[i] = updated
@@ -66,6 +66,7 @@ function fmtWhen(iso: string) {
                 <th class="py-2 pr-3 font-medium">Status</th>
                 <th class="py-2 pr-3 font-medium">Joined</th>
                 <th class="py-2 pr-3 font-medium">@jah access</th>
+                <th class="py-2 pr-3 font-medium">Records callouts</th>
               </tr>
             </thead>
             <tbody>
@@ -94,13 +95,21 @@ function fmtWhen(iso: string) {
                     <USwitch
                       :model-value="u.aiAccess"
                       data-testid="admin-access-switch"
-                      @update:model-value="setAccess(u, $event)"
+                      @update:model-value="setAccess(u, { aiAccess: $event })"
                     />
                     <span
                       v-if="u.effectiveAccess === 'allowlist'"
                       class="text-muted text-xs"
                     >on via allowlist</span>
                   </div>
+                </td>
+                <td class="py-2 pr-3">
+                  <USwitch
+                    :model-value="u.voiceAccess"
+                    :aria-label="`${u.displayName} may record callouts`"
+                    data-testid="admin-voice-switch"
+                    @update:model-value="setAccess(u, { voiceAccess: $event })"
+                  />
                 </td>
               </tr>
             </tbody>

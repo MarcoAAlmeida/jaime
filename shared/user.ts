@@ -16,4 +16,6 @@ export interface User {
    * use `hasAiAccess()` (server/auth/aiAccess.ts), never this alone.
    */
   aiAccess: boolean
+  /** May record on /voxscope/callouts (the operator always may): `canRecord()`. */
+  voiceAccess: boolean
 }

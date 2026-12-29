@@ -33,6 +33,7 @@ interface SessionUserRow {
   avatar_url: string | null
   github_login: string | null
   ai_access: number
+  voice_access: number
 }
 
 /**
@@ -49,7 +50,7 @@ export async function lookupSessionUser(
   const row = await db
     .prepare(
       `SELECT s.last_seen_at, u.id, u.email, u.display_name, u.status, u.created_at,
-              u.avatar_url, u.github_login, u.ai_access
+              u.avatar_url, u.github_login, u.ai_access, u.voice_access
        FROM sessions s JOIN users u ON u.id = s.user_id
        WHERE s.id = ? AND s.expires_at > ?`,
     )
@@ -66,6 +67,7 @@ export async function lookupSessionUser(
       status: row.status === 'confirmed' ? 'confirmed' : 'pending',
       createdAt: row.created_at,
       aiAccess: row.ai_access === 1,
+      voiceAccess: row.voice_access === 1,
       ...(row.avatar_url ? { avatarUrl: row.avatar_url } : {}),
       ...(row.github_login ? { githubLogin: row.github_login } : {}),
     },

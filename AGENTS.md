@@ -68,6 +68,14 @@ what the app does today, and this section is orientation. What exists:
   menu with flags (its `circle-flags` icons are bundled in
   `nuxt.config.ts`). Its files in `public/voxscope/gibberish/` come from
   `research/mir/playground/gibberish.py`. `/voxscope` lists the demos.
+  The third, **Callouts** (`/voxscope/callouts`), records new voice lines for Pulp
+  Fight's fighters: the original to listen to, and a slot per voice with a count
+  of three and a clock (`app/composables/useVoiceRecorder.ts`). The fighter does the
+  move in step with the sound, from a sheet of the game's drawings (`CalloutMove.vue`). It is only for the
+  operator, accounts with "Records callouts" on `/admin` (`canRecord`), and whoever
+  opens the link the operator shares there (`/callouts/<key>`, one at a time, kept in
+  a cookie). It is listed only for the first two. Originals and takes are in the private bucket
+  `STUDIO`, under `callouts/`; the script is boterie's `studio/scripts/callouts.py`.
 - **Studio** (`/studio`) — the art studio's review tool, for the operator
   only (404 for anyone else). A run is one batch from boterie, of two kinds:
   a fighter's frames, where every move plays beside the originals and each
