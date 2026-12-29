@@ -34,9 +34,9 @@ watch(open, (now) => {
 })
 
 const TEXTS: Record<StudioClearingAction, { title: string, about: string }> = {
-  rejected: { title: 'Clear rejected pictures?', about: 'This removes the pictures you rejected from the studio for good. Accepted and unmarked pictures, marks and notes stay.' },
+  rejected: { title: 'Clear rejected files?', about: 'This removes the pictures, films and sounds you rejected from the studio for good. Accepted and unmarked ones, marks and notes stay.' },
   unchosen: { title: 'Clear unchosen tries?', about: 'Where you accepted one try of a fighter\'s drawing, this removes its other tries from the studio for good. The accepted try, marks and notes stay, and so does every drawing without an accepted try.' },
-  all: { title: '', about: 'This removes their pictures, marks and notes from the studio for good. The R2 archive and the files on your computer stay.' },
+  all: { title: '', about: 'This removes their files, marks and notes from the studio for good. The R2 archive and the files on your computer stay.' },
 }
 const amountOf = (p: Plan) => p.clearing[props.action]
 const total = computed(() => plans.value.reduce((t, p) => ({ files: t.files + amountOf(p).files, bytes: t.bytes + amountOf(p).bytes }), { files: 0, bytes: 0 }))
@@ -89,7 +89,7 @@ async function confirm() {
           color="warning"
           variant="subtle"
           icon="i-lucide-triangle-alert"
-          :title="`${count(unarchived, 'accepted picture')} not known to be in the R2 archive`"
+          :title="`${count(unarchived, 'accepted file')} not known to be in the R2 archive`"
           description="Archive them first with studio-run.py archive, or make sure you have them somewhere else."
         />
         <UCheckbox v-if="unarchived" v-model="anyway" label="Delete them anyway" />
@@ -100,7 +100,7 @@ async function confirm() {
       <div class="flex w-full justify-end gap-2">
         <UButton label="Cancel" color="neutral" variant="soft" :disabled="working" @click="() => { open = false }" />
         <UButton
-          :label="whole ? `Delete ${fileSize(total.bytes)}` : total.files ? `Clear ${count(total.files, 'picture')}, ${fileSize(total.bytes)}` : 'Nothing to clear'"
+          :label="whole ? `Delete ${fileSize(total.bytes)}` : total.files ? `Clear ${count(total.files, 'file')}, ${fileSize(total.bytes)}` : 'Nothing to clear'"
           color="error"
           icon="i-lucide-trash-2"
           :disabled="!ready"

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { TableColumn } from '@nuxt/ui'
 import type { StudioRunSummary } from '#shared/studio'
-import { isFilm } from '#shared/studio'
+import { isFilm, isSound } from '#shared/studio'
 
 // The studio's review tool. Not-found for anyone but Marco, like /admin.
 definePageMeta({ layout: 'landing', middleware: 'operator' })
@@ -9,16 +9,18 @@ useSeoMeta({ title: 'Studio — jaime', robots: 'noindex' })
 
 const { data: runs, error, status, refresh } = await useFetch<StudioRunSummary[]>('/api/studio/runs')
 
-const KINDS = { moves: 'Fighter frames', pictures: 'Pictures' }
+const KINDS = { moves: 'Fighter frames', pictures: 'Pictures', sounds: 'Sounds' }
+/** A run of sounds is stored as one of pictures; its preview tells them apart. */
+const kindOf = (r: StudioRunSummary): keyof typeof KINDS => r.preview && isSound(r.preview) ? 'sounds' : r.kind
 // The same on the server and in the browser, so the page doesn't jump.
 const day = new Intl.DateTimeFormat('en-CA', { dateStyle: 'short', timeStyle: 'short', hour12: false, timeZone: 'America/Sao_Paulo' })
 const when = (iso: string) => Number.isNaN(Date.parse(iso)) ? '' : day.format(new Date(iso)).replace(',', '')
 
 // ---- Filters
 const search = ref('')
-const kind = ref<'all' | StudioRunSummary['kind']>('all')
+const kind = ref<'all' | keyof typeof KINDS>('all')
 const review = ref<'all' | 'waiting' | 'done' | 'rejected'>('all')
-const kinds = [{ value: 'all', label: 'All kinds' }, { value: 'moves', label: KINDS.moves }, { value: 'pictures', label: KINDS.pictures }]
+const kinds = [{ value: 'all', label: 'All kinds' }, { value: 'moves', label: KINDS.moves }, { value: 'pictures', label: KINDS.pictures }, { value: 'sounds', label: KINDS.sounds }]
 const reviews = [
   { value: 'all', label: 'Any review state' },
   { value: 'waiting', label: 'Something to mark' },
@@ -33,7 +35,7 @@ const TESTS: Record<typeof review.value, (r: StudioRunSummary) => boolean> = {
 }
 const shown = computed(() => {
   const words = search.value.toLowerCase().split(/\s+/).filter(Boolean)
-  return (runs.value ?? []).filter(r => (kind.value === 'all' || r.kind === kind.value) && TESTS[review.value](r)
+  return (runs.value ?? []).filter(r => (kind.value === 'all' || kindOf(r) === kind.value) && TESTS[review.value](r)
     && words.every(w => `${r.title} ${r.run}`.toLowerCase().includes(w)))
 })
 const total = computed(() => fileSize(shown.value.reduce((sum, r) => sum + r.bytes, 0)))
@@ -59,12 +61,12 @@ const columns: TableColumn<StudioRunSummary>[] = [
   { id: 'preview', header: '', enableSorting: false },
   { accessorKey: 'title', header: 'Session' },
   { accessorKey: 'createdAt', header: 'Date', sortDescFirst: true },
-  { accessorKey: 'kind', header: 'Kind' },
-  { accessorKey: 'pictures', header: 'Pictures', sortDescFirst: true },
+  { id: 'kind', accessorFn: kindOf, header: 'Kind' },
+  { accessorKey: 'pictures', header: 'Files', sortDescFirst: true },
   { accessorKey: 'waiting', header: 'Review', sortDescFirst: true },
   { accessorKey: 'bytes', header: 'Size', sortDescFirst: true },
 ]
-const sortable = columns.flatMap(c => 'accessorKey' in c ? [String(c.accessorKey)] : [])
+const sortable = columns.flatMap(c => 'accessorKey' in c ? [String(c.accessorKey)] : 'accessorFn' in c ? [c.id!] : [])
 const arrow = (sorted: false | 'asc' | 'desc') => sorted === 'asc' ? 'i-lucide-arrow-up' : sorted === 'desc' ? 'i-lucide-arrow-down' : 'i-lucide-arrow-up-down'
 </script>
 
@@ -86,7 +88,7 @@ const arrow = (sorted: false | 'asc' | 'desc') => sorted === 'asc' ? 'i-lucide-a
       </div>
       <div v-if="selected.length" class="bg-elevated mb-4 flex flex-wrap items-center gap-2 rounded-md px-3 py-2" data-testid="studio-selected">
         <span class="mr-auto text-sm">{{ selected.length }} selected, {{ fileSize(selected.reduce((sum, r) => sum + r.bytes, 0)) }}</span>
-        <UButton label="Clear rejected pictures" icon="i-lucide-eraser" color="neutral" variant="outline" size="sm" @click="clear('rejected')" />
+        <UButton label="Clear rejected files" icon="i-lucide-eraser" color="neutral" variant="outline" size="sm" @click="clear('rejected')" />
         <UButton label="Clear unchosen tries" icon="i-lucide-copy-x" color="neutral" variant="outline" size="sm" @click="clear('unchosen')" />
         <UButton label="Delete sessions" icon="i-lucide-trash-2" color="error" variant="soft" size="sm" @click="clear('all')" />
       </div>
@@ -116,6 +118,7 @@ const arrow = (sorted: false | 'asc' | 'desc') => sorted === 'asc' ? 'i-lucide-a
         <template #preview-cell="{ row: { original: r } }">
           <NuxtLink :to="`/studio/${r.run}`" tabindex="-1" aria-hidden="true" class="bg-elevated flex size-24 items-center justify-center overflow-hidden rounded-md">
             <video v-if="r.preview && isFilm(r.preview)" :src="`/api/studio/runs/${r.run}/files/${r.preview}#t=0.1`" muted playsinline preload="metadata" class="size-full object-contain" data-testid="studio-preview" />
+            <UIcon v-else-if="r.preview && isSound(r.preview)" name="i-lucide-audio-lines" class="size-10 text-(--accent-text)" data-testid="studio-preview" />
             <img v-else-if="r.preview" :src="`/api/studio/runs/${r.run}/files/${r.preview}`" alt="" loading="lazy" decoding="async" class="size-full object-contain" data-testid="studio-preview">
             <UIcon v-else name="i-lucide-image" class="text-dimmed size-6" />
           </NuxtLink>
@@ -130,7 +133,7 @@ const arrow = (sorted: false | 'asc' | 'desc') => sorted === 'asc' ? 'i-lucide-a
           {{ when(r.createdAt) }}
         </template>
         <template #kind-cell="{ row: { original: r } }">
-          <UBadge :label="KINDS[r.kind]" color="neutral" variant="subtle" />
+          <UBadge :label="KINDS[kindOf(r)]" color="neutral" variant="subtle" />
         </template>
         <template #waiting-cell="{ row: { original: r } }">
           <div class="flex gap-1">

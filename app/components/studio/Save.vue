@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { pictureName } from '#shared/studio'
 
-// Takes a picture or film out of the studio: a download, or the device's own
+// Takes a picture, film or sound out of the studio: a download, or the device's own
 // share menu, which sends the file itself, so nothing here becomes public.
 const props = defineProps<{ run: string, file: string, label: string }>()
 const url = computed(() => `/api/studio/runs/${props.run}/files/${props.file}`)

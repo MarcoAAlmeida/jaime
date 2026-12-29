@@ -75,7 +75,11 @@ what the app does today, and this section is orientation. What exists:
   pictures in groups, such as portraits and scenes (`Pictures.vue`). Both
   have notes, the states To mark, Accepted and Rejected as tabs, and a
   feedback filter apart from them. A picture can be a film (mp4 or webm, up
-  to 40 MB), served in parts so the player can skip. Each one can be
+  to 40 MB) or a sound (wav, mp3, ogg, flac or m4a, up to 40 MB), served in
+  parts so the player can skip. A sound is a waveform (`Sound.vue`, with
+  wavesurfer.js); one plays at a time, and enlarged it has zoom, speed, a
+  spectrogram and a part to repeat. A group can name its files (`names`).
+  Each one can be
   downloaded or sent with the device's share menu, as a file: there are no
   public links (`Save.vue`). The list of runs is a table with a preview, review
   progress and size, to sort and filter. From it Marco clears the rejected

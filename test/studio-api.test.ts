@@ -129,8 +129,23 @@ describe('reviewing a run', () => {
   })
 })
 
+describe('sounds', () => {
+  it('are stored with their type, served in parts and marked like pictures', async () => {
+    const cookie = await operator()
+    for (const [ext, type] of [['wav', 'audio/wav'], ['mp3', 'audio/mpeg'], ['ogg', 'audio/ogg'], ['flac', 'audio/flac'], ['m4a', 'audio/mp4']]) {
+      const file = `tries/voice/a.${ext}`
+      expect((await upload(file, undefined, new Uint8Array([0, 1, 2, 3]))).status, ext).toBe(201)
+      const part = await call(`/${RUN}/files/${file}`, { cookie, range: 'bytes=1-2' })
+      expect([part.status, part.headers.get('content-type'), part.headers.get('content-range')]).toEqual([206, type, 'bytes 1-2/4'])
+      const mark = { item: `picture/voice/a.${ext}`, verdict: 'accept', pick: null, note: '' }
+      expect((await call(`/${RUN}/marks`, { cookie, 'content-type': 'application/json' }, 'PUT', JSON.stringify(mark))).status, ext).toBe(200)
+    }
+    expect((await upload('tries/voice/a.exe')).status).toBe(400)
+  })
+})
+
 describe('a run of pictures', () => {
-  const GROUP = { id: 'face.front', title: 'Face', refs: [{ label: 'Reference', file: 'refs/a.png' }], variants: [{ id: 'a', label: 'LoRA 0.30' }] }
+  const GROUP = { id: 'face.front', title: 'Face', refs: [{ label: 'Reference', file: 'refs/a.png' }], variants: [{ id: 'a', label: 'LoRA 0.30' }], names: { 'a-1.png': 'Front' } }
   const PICTURES = { kind: 'pictures', title: 'Faces', createdAt: '2026-12-27T19:00:00Z', drawings: [], moves: [], groups: [GROUP] }
   const put = async (m: object) => call(`/${RUN}/manifest`, { ...await bearer('manage'), 'content-type': 'application/json' }, 'PUT', JSON.stringify(m))
 
@@ -171,6 +186,7 @@ describe('a run of pictures', () => {
       { ...PICTURES, groups: [GROUP, GROUP] }, { ...PICTURES, drawings: MANIFEST.drawings, moves: MANIFEST.moves }, { ...MANIFEST, kind: 'pictures' },
       { ...PICTURES, groups: [{ ...GROUP, id: '.hidden' }] }, { ...PICTURES, groups: [{ ...GROUP, id: 'a/b' }] },
       { ...PICTURES, groups: [{ ...GROUP, refs: [{ label: 'x', file: '../secret' }] }] }, { ...PICTURES, groups: [{ ...GROUP, variants: [{ id: 'a b', label: 'x' }] }] },
+      { ...PICTURES, groups: [{ ...GROUP, names: ['x'] }] }, { ...PICTURES, groups: [{ ...GROUP, names: { 'a-1.png': 1 } }] },
     ]
     for (const m of bad) expect((await put(m)).status, JSON.stringify(m)).toBe(400)
     expect((await put({ ...MANIFEST, kind: 'moves' })).status).toBe(200)

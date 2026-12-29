@@ -1,15 +1,17 @@
 <script setup lang="ts">
 import type { StudioRun } from '#shared/studio'
 import type { StudioMarks } from '~/composables/useStudioMarks'
-import { isFilm, pictureItem, variantOf } from '#shared/studio'
+import { isFilm, isSound, pictureItem, variantOf, wordFor } from '#shared/studio'
 
-// A run of still pictures (faces, costume sheets, covers): each one is
+// A run of pictures, films or sounds (faces, covers, voices): each one is
 // accepted or rejected on its own, beside the group's references.
 const props = defineProps<{ run: StudioRun, marks: StudioMarks, tries: Map<string, string[]> }>()
 const { markOf, setMark, toggle } = props.marks
 const url = (file: string) => `/api/studio/runs/${props.run.run}/files/${file}`
 
 interface Picture { file: string, item: string, label: string }
+
+const word = computed(() => wordFor(props.run.tries))
 
 // ---- Which group is open
 const groups = computed(() => props.run.manifest.groups ?? [])
@@ -34,7 +36,7 @@ const sections = computed(() => {
   return known.filter(v => v.id || by.has('')).map(v => ({
     ...v,
     pictures: [...(by.get(v.id) ?? [])].sort().map((file, i): Picture =>
-      ({ file, item: pictureItem(file), label: v.label ? `${v.label} · ${i + 1}` : String(i + 1) })),
+      ({ file, item: pictureItem(file), label: group.value?.names?.[file.split('/').pop()!] ?? (v.label ? `${v.label} · ${i + 1}` : String(i + 1)) })),
   }))
 })
 const pictures = computed(() => sections.value.flatMap(s => s.pictures))
@@ -114,7 +116,8 @@ defineShortcuts({
       </nav>
       <div v-if="group?.refs?.length" class="flex gap-3 overflow-x-auto lg:flex-col">
         <figure v-for="r in group.refs" :key="r.file" class="w-32 shrink-0 lg:w-full">
-          <button type="button" class="block w-full cursor-zoom-in" :aria-label="`Enlarge ${r.label}`" @click="enlargeRef(r)">
+          <StudioSound v-if="isSound(r.file)" :src="url(r.file)" :label="r.label" />
+          <button v-else type="button" class="block w-full cursor-zoom-in" :aria-label="`Enlarge ${r.label}`" @click="enlargeRef(r)">
             <img :src="url(r.file)" :alt="r.label" class="w-full rounded" data-testid="studio-reference">
           </button>
           <figcaption class="text-muted mt-1 text-sm">
@@ -131,7 +134,7 @@ defineShortcuts({
             {{ group.title }}
           </h2>
         </div>
-        <StudioFilter v-model:state="state" v-model:feedback="feedback" label="Filter pictures" :count="count" />
+        <StudioFilter v-model:state="state" v-model:feedback="feedback" :label="`Filter ${word}s`" :count="count" />
         <p v-if="group.note" class="text-muted text-sm">
           {{ group.note }}
         </p>
@@ -147,7 +150,7 @@ defineShortcuts({
 
       <section v-for="s in shownSections" :key="s.id" data-testid="studio-variant">
         <h3 v-if="s.label" class="mb-2 font-bold">
-          {{ s.label }} <span class="text-muted text-sm font-normal">{{ s.pictures.length ? `${s.shown.length} of ${s.pictures.length}` : 'Not drawn yet.' }}</span>
+          {{ s.label }} <span class="text-muted text-sm font-normal">{{ s.pictures.length ? `${s.shown.length} of ${s.pictures.length}` : word === 'sound' ? 'Not made yet.' : 'Not drawn yet.' }}</span>
         </h3>
         <div class="grid gap-4 sm:grid-cols-2 2xl:grid-cols-3">
           <article
@@ -158,13 +161,14 @@ defineShortcuts({
             data-testid="studio-picture"
           >
             <video v-if="isFilm(p.file)" :src="url(p.file)" :aria-label="p.label" controls loop playsinline preload="metadata" class="w-full rounded" data-testid="studio-film" />
+            <StudioSound v-else-if="isSound(p.file)" :src="url(p.file)" :label="p.label" />
             <button v-else type="button" class="block w-full cursor-zoom-in" :aria-label="`Enlarge ${p.label}`" @click="enlarge(p)">
               <img :src="url(p.file)" :alt="p.label" loading="lazy" decoding="async" class="min-h-40 w-full rounded object-contain">
             </button>
             <div class="flex flex-wrap items-center gap-2">
-              <span class="mr-auto text-sm font-bold">{{ p.label }}</span>
+              <span class="mr-auto text-sm font-bold" :class="{ 'w-full': isSound(p.file) }">{{ p.label }}</span>
               <StudioSave :run="run.run" :file="p.file" :label="p.label" />
-              <UButton v-if="isFilm(p.file)" icon="i-lucide-maximize-2" :aria-label="`Enlarge ${p.label}`" size="xs" color="neutral" variant="ghost" @click="enlarge(p)" />
+              <UButton v-if="isFilm(p.file) || isSound(p.file)" icon="i-lucide-maximize-2" :aria-label="`Enlarge ${p.label}`" size="xs" color="neutral" variant="ghost" @click="enlarge(p)" />
               <UButton label="Accept" size="xs" color="success" :variant="verdictOf(p) === 'accept' ? 'solid' : 'soft'" :aria-pressed="verdictOf(p) === 'accept'" @click="mark(p, 'accept')" />
               <UButton label="Reject" size="xs" color="error" :variant="verdictOf(p) === 'reject' ? 'solid' : 'soft'" :aria-pressed="verdictOf(p) === 'reject'" @click="mark(p, 'reject')" />
             </div>
@@ -173,23 +177,34 @@ defineShortcuts({
         </div>
       </section>
       <p v-if="!shown.length" class="text-muted">
-        No pictures here.
+        No {{ word }}s here.
       </p>
     </main>
 
-    <UModal v-model:open="open" fullscreen :title="refLarge?.label ?? large?.label ?? 'Picture'" :ui="{ body: 'flex min-h-0 flex-1 flex-col gap-3 p-3 sm:p-3' }">
+    <UModal v-model:open="open" fullscreen :title="refLarge?.label ?? large?.label ?? 'Enlarged'" :ui="{ body: 'flex min-h-0 flex-1 flex-col gap-3 p-3 sm:p-3' }">
       <template #body>
         <img v-if="refLarge" :src="url(refLarge.file)" :alt="refLarge.label" class="min-h-0 flex-1 object-contain">
         <template v-else-if="large">
-          <div class="flex min-h-0 flex-1 gap-3">
-            <img v-if="withRefs && group?.refs?.[0]" :src="url(group.refs[0].file)" :alt="group.refs[0].label" class="hidden min-w-0 max-w-[28%] object-contain md:block">
+          <div v-if="isSound(large.file)" class="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto" data-testid="studio-large">
+            <template v-if="withRefs">
+              <div v-for="r in group?.refs?.filter(x => isSound(x.file))" :key="r.file">
+                <p class="text-muted mb-1 text-sm">
+                  {{ r.label }}
+                </p>
+                <StudioSound :src="url(r.file)" :label="r.label" />
+              </div>
+            </template>
+            <StudioSound :key="large.file" :src="url(large.file)" :label="`${large.label}, enlarged`" large />
+          </div>
+          <div v-else class="flex min-h-0 flex-1 gap-3">
+            <img v-if="withRefs && group?.refs?.[0] && !isSound(group.refs[0].file)" :src="url(group.refs[0].file)" :alt="group.refs[0].label" class="hidden min-w-0 max-w-[28%] object-contain md:block">
             <video v-if="isFilm(large.file)" :key="large.file" :src="url(large.file)" :aria-label="large.label" controls autoplay loop playsinline class="min-w-0 flex-1 object-contain" data-testid="studio-large" />
             <img v-else :key="large.file" :src="url(large.file)" :alt="large.label" class="min-w-0 flex-1 object-contain" data-testid="studio-large">
           </div>
           <div class="flex flex-wrap items-center gap-2">
-            <UButton icon="i-lucide-chevron-left" aria-label="Previous picture" color="neutral" variant="soft" @click="step(-1)" />
+            <UButton icon="i-lucide-chevron-left" :aria-label="`Previous ${word}`" color="neutral" variant="soft" @click="step(-1)" />
             <span class="text-muted text-sm">{{ at + 1 }} of {{ shown.length }}</span>
-            <UButton icon="i-lucide-chevron-right" aria-label="Next picture" color="neutral" variant="soft" @click="step(1)" />
+            <UButton icon="i-lucide-chevron-right" :aria-label="`Next ${word}`" color="neutral" variant="soft" @click="step(1)" />
             <UButton label="Accept (A)" color="success" :variant="verdictOf(large) === 'accept' ? 'solid' : 'soft'" @click="markLarge('accept')" />
             <UButton label="Reject (R)" color="error" :variant="verdictOf(large) === 'reject' ? 'solid' : 'soft'" @click="markLarge('reject')" />
             <StudioSave :run="run.run" :file="large.file" :label="`${large.label}, enlarged`" />
