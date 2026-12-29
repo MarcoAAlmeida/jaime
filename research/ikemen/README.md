@@ -30,6 +30,7 @@ hold. What we learn here applies to him too.
 | 7 | [The game in a browser](7-the-game-in-a-browser/README.md) | Can it run on a web page, and load fast enough? | written |
 | 8 | [From concept to sprites](8-from-concept-to-sprites/README.md) | How do we make the next fighter without the rework of the first two? | proposal (2026-12-27) |
 | 9 | [A roster of painters](9-a-roster-of-painters/README.md) | Which pulp artist paints each issue, and who fights in it? | research (2026-12-27) |
+| 10 | [How the computer decides](10-how-the-computer-decides/README.md) | How does the computer opponent choose its moves? | written |
 
 ## Decided (2026-12-25)
 
@@ -50,6 +51,7 @@ hold. What we learn here applies to him too.
   game's timing. `evening_figures.py` uses it for note 4, which also needs
   boterie's outputs, and `special_figures.py` for note 5.
 - `throw_figures.py` draws the figures of note 6, from boterie's outputs.
+- `ai_figures.py` rolls the engine's dice for the figure of note 10.
 
 The characters are other people's work and are not in this repo. The scripts
 take the path to an installed `chars` folder.
