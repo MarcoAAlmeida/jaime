@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import type { StudioClearing, StudioRunSummary } from '#shared/studio'
+import type { StudioClearing, StudioRunEntry } from '#shared/studio'
 import type { StudioClearingAction } from '~/utils/studioFilter'
 
 // Asks before removing pictures or whole sessions, with what each would lose.
-const props = defineProps<{ runs: StudioRunSummary[], action: StudioClearingAction }>()
+const props = defineProps<{ runs: StudioRunEntry[], action: StudioClearingAction }>()
 const emit = defineEmits<{ done: [] }>()
 const open = defineModel<boolean>('open', { required: true })
 

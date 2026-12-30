@@ -25,6 +25,18 @@ export async function listStudio(bucket: R2Bucket, prefix: string, include?: 'cu
   return objects
 }
 
+/** The runs that have files, without reading the files. */
+export async function listStudioRuns(bucket: R2Bucket): Promise<string[]> {
+  const runs: string[] = []
+  let cursor: string | undefined
+  do {
+    const page = await bucket.list({ prefix: 'runs/', delimiter: '/', cursor })
+    runs.push(...page.delimitedPrefixes.map(p => p.slice('runs/'.length, -1)))
+    cursor = page.truncated ? page.cursor : undefined
+  } while (cursor)
+  return runs
+}
+
 /** The run in the URL, or a 404. */
 export function studioRun(event: H3Event): string {
   const run = getRouterParam(event, 'run')

@@ -31,6 +31,8 @@ const operator = () => signIn('marcoalmeida.dev.br@gmail.com')
 function call(path: string, headers: Record<string, string> = {}, method = 'GET', body?: BodyInit) {
   return SELF.fetch(`https://jaime.stream/api/studio/runs${path}`, { method, headers, body })
 }
+const details = async (cookie: string, ...runs: string[]) =>
+  await (await SELF.fetch(`https://jaime.stream/api/studio/details?runs=${runs}`, { headers: { cookie } })).json()
 async function bearer(scope: 'add' | 'manage', run = RUN) {
   return { authorization: `Bearer ${await studioToken('test-studio-secret', scope, run)}` }
 }
@@ -91,11 +93,12 @@ describe('reviewing a run', () => {
     expect((await create()).status).toBe(200)
     await upload()
     const cookie = await operator()
-    const [listed] = await (await call('', { cookie })).json() as { bytes: number }[]
-    expect(listed).toEqual({
-      run: RUN, title: MANIFEST.title, createdAt: MANIFEST.createdAt, kind: 'moves',
+    const entry = { run: RUN, title: MANIFEST.title, createdAt: MANIFEST.createdAt, kind: 'moves' }
+    expect(await (await call('', { cookie })).json()).toEqual([entry])
+    expect(await details(cookie, RUN, 'not-there')).toEqual([{
+      ...entry,
       pictures: 1, waiting: 1, accepted: 0, rejected: 0, bytes: png.length + new TextEncoder().encode(JSON.stringify(MANIFEST)).length, preview: FILE,
-    })
+    }])
 
     const pic = await call(`/${RUN}/files/${FILE}`, { cookie })
     expect(pic.headers.get('content-type')).toBe('image/png')
@@ -120,6 +123,14 @@ describe('reviewing a run', () => {
       for (const p of ['', `/${RUN}`, `/${RUN}/files/${FILE}`]) expect((await call(p, headers)).status, p).toBe(404)
       expect((await call(`/${RUN}/marks`, { ...headers, 'content-type': 'application/json' }, 'PUT', '{"item":"drawing/1"}')).status).toBe(404)
     }
+  })
+
+  it('gives the details of a few runs at a time, to the operator only', async () => {
+    const get = (runs: string, cookie = '') => SELF.fetch(`https://jaime.stream/api/studio/details?runs=${runs}`, { headers: { cookie } })
+    expect((await get(RUN)).status).toBe(404)
+    expect((await get(RUN, await signIn('nobody@example.com'))).status).toBe(404)
+    const cookie = await operator()
+    for (const bad of ['', '../x', 'a,b,c,d,e,f']) expect((await get(bad, cookie)).status, bad).toBe(400)
   })
 
   it('refuses a manifest whose move uses an unknown drawing', async () => {
@@ -177,7 +188,8 @@ describe('a run of pictures', () => {
     await save('picture/face.front/a-2.png', 'accept')
     await save('picture/face.front/a-3.png', null, 'only a note')
     await save('group/face.front', 'accept')
-    expect(await (await call('', { cookie })).json()).toMatchObject([{ kind: 'pictures', pictures: 3, waiting: 1, accepted: 1, rejected: 1, preview: files[1] }])
+    expect(await (await call('', { cookie })).json()).toMatchObject([{ kind: 'pictures' }])
+    expect(await details(cookie, RUN)).toMatchObject([{ kind: 'pictures', pictures: 3, waiting: 1, accepted: 1, rejected: 1, preview: files[1] }])
   })
 
   it('refuses contents that do not fit the kind, and names that do not fit a path', async () => {
@@ -228,8 +240,7 @@ describe('clearing a run', () => {
     expect(await keys()).toEqual(before.filter(k => k !== `runs/${RUN}/${B}`))
     const run = await (await call(`/${RUN}`, { cookie })).json() as { marks: unknown[] }
     expect(run.marks).toHaveLength(2)
-    const list = await (await call('', { cookie })).json() as { run: string }[]
-    expect(list.find(r => r.run === RUN)).toMatchObject({ pictures: 2, waiting: 1, accepted: 1, rejected: 1, preview: A })
+    expect(await details(cookie, RUN)).toMatchObject([{ pictures: 2, waiting: 1, accepted: 1, rejected: 1, preview: A }])
   })
 
   it('a rejected drawing loses its tries, except one that came later', async () => {
@@ -269,7 +280,8 @@ describe('clearing a run', () => {
     expect(await keys()).toEqual([`runs/${RUN}-2/${B}`])
     expect((await db.prepare('SELECT COUNT(*) AS n FROM studio_marks').first<{ n: number }>())!.n).toBe(0)
     // Files without an index entry are still listed, so they can be cleared.
-    expect(await (await call('', { cookie })).json()).toMatchObject([{ run: `${RUN}-2`, title: `${RUN}-2`, pictures: 1 }])
+    expect(await (await call('', { cookie })).json()).toMatchObject([{ run: `${RUN}-2`, title: `${RUN}-2`, createdAt: '' }])
+    expect(await details(cookie, `${RUN}-2`)).toMatchObject([{ pictures: 1, createdAt: expect.stringMatching(/^\d{4}-/) }])
   })
 
   it('refuses when the run changed since it was confirmed', async () => {

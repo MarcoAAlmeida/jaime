@@ -58,11 +58,16 @@ export interface StudioMark {
   note: string
 }
 
-export interface StudioRunSummary {
+/** What the list knows of a run without looking at its files. */
+export interface StudioRunEntry {
   run: string
   title: string
+  /** Empty for files without an index entry, until they are read. */
   createdAt: string
   kind: 'moves' | 'pictures'
+}
+
+export interface StudioRunSummary extends StudioRunEntry {
   /** Tries uploaded so far. */
   pictures: number
   /** Drawings with a try, or pictures, that have no verdict yet. */
@@ -96,6 +101,9 @@ export interface StudioRun {
   tries: string[]
   marks: StudioMark[]
 }
+
+/** The most runs one request may ask details of: each one means listing all its files. */
+export const MAX_DETAILS = 5
 
 const RUN = /^[a-z0-9][a-z0-9-]{0,63}$/
 const FILE = /^(?:tries|refs)(?:\/[A-Za-z0-9_-][A-Za-z0-9._-]{0,99}){1,3}\.(?:png|jpg|webp|mp4|webm|wav|mp3|ogg|flac|m4a)$/

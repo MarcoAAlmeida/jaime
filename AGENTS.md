@@ -90,7 +90,9 @@ what the app does today, and this section is orientation. What exists:
   Each one can be
   downloaded or sent with the device's share menu, as a file: there are no
   public links (`Save.vue`). The list of runs is a table with a preview, review
-  progress and size, to sort and filter. From it Marco clears the rejected
+  progress and size, to sort and filter. It shows five a page and reads
+  the files of those only (`/api/studio/details`); a filter or an order that needs
+  every run reads the rest then. From it Marco clears the rejected
   pictures or the unchosen tries of accepted drawings (marks stay) in the runs he selects, or deletes whole runs
   (`server/studio/clearing.ts`, operator only); it warns about accepted
   pictures that boterie's script hasn't reported as archived. Pictures are in the private R2 bucket

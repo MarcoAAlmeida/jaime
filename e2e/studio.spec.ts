@@ -255,6 +255,37 @@ test.describe('reviewing', () => {
     await expect(page.getByText('No session matches these filters.')).toBeVisible()
   })
 
+  test('the list: five sessions a page, reading only those', async ({ page }) => {
+    for (let i = 1; i <= 6; i++)
+      await openRun(page, `e2e-paged-${i}`, { kind: 'pictures', title: `Paged ${i}`, createdAt: `2030-01-0${i}T12:00:00Z`, drawings: [], moves: [], groups: [{ id: 'g', title: 'G' }] }, ['tries/g/a-1.png'])
+    const asked: string[] = []
+    page.on('request', (r) => {
+      const url = new URL(r.url())
+      if (url.pathname === '/api/studio/details') asked.push(...url.searchParams.get('runs')!.split(','))
+    })
+    await page.goto('/studio')
+    const rows = page.getByTestId('studio-run')
+    await expect(rows).toHaveText([/Paged 6/, /Paged 5/, /Paged 4/, /Paged 3/, /Paged 2/])
+    await expect(page.getByText('1 to mark')).toHaveCount(5)
+    expect(asked).toEqual([6, 5, 4, 3, 2].map(i => `e2e-paged-${i}`))
+
+    await page.getByRole('button', { name: 'Page 2', exact: true }).click()
+    await expect(page).toHaveURL(/\?page=2$/)
+    await expect(rows.first()).toHaveText(/Paged 1/)
+    await rows.first().click()
+    await expect(page).toHaveURL(/e2e-paged-1$/)
+    await page.goBack()
+    await expect(rows.first()).toHaveText(/Paged 1/)
+
+    // A search looks at every session, and starts again at the first page.
+    await page.getByLabel('Search sessions').fill('paged')
+    await expect(rows).toHaveCount(5)
+    await expect(page.getByTestId('studio-total')).toContainText('6 of')
+    // An order by size needs them all, and then the total is known.
+    await page.getByRole('button', { name: 'Size', exact: true }).click()
+    await expect(page.getByTestId('studio-total')).toHaveText(/^6 of \d+ sessions, \d+ KB$/)
+  })
+
   test('clearing: rejected pictures, then the whole session', async ({ page }) => {
     await openRun(page, 'e2e-clearing', { kind: 'pictures', title: 'Cleared soon', createdAt: '2026-01-04T12:00:00Z', drawings: [], moves: [], groups: [{ id: 'g', title: 'G' }] },
       ['tries/g/a-1.png', 'tries/g/a-2.png'])
