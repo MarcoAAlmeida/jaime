@@ -21,6 +21,12 @@ const SHORTCUTS: Shortcut[] = [
     logo: 'claude',
   },
   {
+    label: 'YouTube Studio',
+    description: 'The Pulp Fighter channel',
+    url: 'https://studio.youtube.com/channel/UC8ecDcclI4kh3llwykyqTMA/videos/upload?filter=%5B%5D&sort=%7B%22columnType%22%3A%22date%22%2C%22sortOrder%22%3A%22DESCENDING%22%7D',
+    logo: 'youtube',
+  },
+  {
     label: 'jaime',
     description: 'The site and the research notes',
     url: 'https://github.com/MarcoAAlmeida/jaime',
