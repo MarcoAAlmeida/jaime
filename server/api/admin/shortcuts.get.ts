@@ -27,6 +27,12 @@ const SHORTCUTS: Shortcut[] = [
     logo: 'youtube',
   },
   {
+    label: 'Canva',
+    description: 'The Pulp Fight folder',
+    url: 'https://www.canva.com/folder/FAHfKcoHsqk',
+    logo: 'canva',
+  },
+  {
     label: 'jaime',
     description: 'The site and the research notes',
     url: 'https://github.com/MarcoAAlmeida/jaime',
