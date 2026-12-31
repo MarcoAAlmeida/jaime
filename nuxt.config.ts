@@ -27,6 +27,13 @@ const gameIconsSubset = GAME_ICONS_IN_USE.length > 0
     )
   : null
 
+// The logos on the studio's markers. Only these: the whole set is ~10 MB.
+const LOGOS_IN_USE = ['youtube', 'tiktok-light', 'tiktok-dark', 'canva']
+const logosSubset = getIcons(
+  JSON.parse(readFileSync(require.resolve('@iconify-json/thesvg-color/icons.json'), 'utf8')),
+  LOGOS_IN_USE
+)!
+
 // Folders the site never serves, kept out of dev file watching.
 // A regular expression, because chokidar 4 takes no glob patterns.
 const WATCH_IGNORED = /[\\/](?:refers_to|research[\\/]mir[\\/](?:audio|listen|clips)|research[\\/]loras|tmp)(?:[\\/]|$)/
@@ -106,12 +113,12 @@ export default defineNuxtConfig({
   // NOT bundle it until it is listed here.
   icon: {
     serverBundle: {
-      collections: ['lucide', ...(gameIconsSubset ? [gameIconsSubset] : [])]
+      collections: ['lucide', logosSubset, ...(gameIconsSubset ? [gameIconsSubset] : [])]
     },
     clientBundle: {
       scan: true,
       // the flags of Voxscope's Gibberish languages: 14 icons, not the whole set
-      icons: [...GAME_ICONS_IN_USE.map(name => `game-icons:${name}`), ...['br', 'es', 'fr', 'it', 'us', 'gb', 'cn', 'jp', 'jo', 'ir', 'ru', 'am', 'gr', 'ke'].map(flag => `circle-flags:${flag}`)],
+      icons: [...LOGOS_IN_USE.map(name => `thesvg-color:${name}`), ...GAME_ICONS_IN_USE.map(name => `game-icons:${name}`), ...['br', 'es', 'fr', 'it', 'us', 'gb', 'cn', 'jp', 'jo', 'ir', 'ru', 'am', 'gr', 'ke'].map(flag => `circle-flags:${flag}`)],
       includeCustomCollections: true
     },
     fallbackToApi: false

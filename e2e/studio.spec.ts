@@ -19,7 +19,7 @@ async function openRun(page: Page, run: string, manifest: object, files: string[
   await page.evaluate(async (base) => {
     const { marks } = await (await fetch(base)).json() as { marks: { item: string }[] }
     for (const { item } of marks)
-      await fetch(`${base}/marks`, { method: 'PUT', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ item, verdict: null, pick: null, note: '', youtube: false, tiktok: false }) })
+      await fetch(`${base}/marks`, { method: 'PUT', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ item, verdict: null, pick: null, note: '', youtube: false, tiktok: false, bible: false }) })
   }, `/api/studio/runs/${run}`)
   await page.goto(`/studio/${run}`)
   await page.waitForLoadState('networkidle')
@@ -135,7 +135,7 @@ test.describe('reviewing', () => {
     await expect.poll(() => page.getByTestId('studio-large').evaluate((v: HTMLVideoElement) => v.videoWidth)).toBe(160)
   })
 
-  test('the small icons: how it was made, a link to exactly one, and the channels', async ({ page, context }) => {
+  test('the small icons: how it was made, a link to exactly one, and the channels and the bible', async ({ page, context }) => {
     await context.grantPermissions(['clipboard-read', 'clipboard-write'])
     const many = Array.from({ length: 14 }, (_, i) => `tries/shoe/a-${String(i).padStart(2, '0')}.png`)
     const film = 'tries/hat/film.mp4'
@@ -160,8 +160,13 @@ test.describe('reviewing', () => {
     await card.getByTestId('studio-youtube').click()
     await card.getByTestId('studio-tiktok').click()
     await card.getByTestId('studio-tiktok').click()
+    // The bible: pictures only.
+    const plain = page.locator('[data-file="tries/hat/plain.png"]')
+    await expect(card.getByTestId('studio-bible')).toHaveCount(0)
+    await plain.getByTestId('studio-bible').click()
     await expect(page.getByTestId('studio-saved')).toHaveText('Saved')
     await page.reload()
+    await expect(plain.getByTestId('studio-bible')).toHaveAttribute('aria-pressed', 'true')
     await expect(card.getByTestId('studio-youtube')).toHaveAttribute('aria-pressed', 'true')
     await expect(card.getByTestId('studio-tiktok')).toHaveAttribute('aria-pressed', 'false')
     await expect(page.getByTestId('studio-progress')).toHaveText('16 pictures, 16 to mark')

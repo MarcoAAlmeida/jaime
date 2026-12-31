@@ -1,23 +1,17 @@
 <script setup lang="ts">
 import type { StudioChannel } from '#shared/studio'
 
-// Marco's wish list for a channel. It uploads nothing.
+// Marco's marker: wanted on a channel, or in the art bible. It does nothing by itself.
 const props = defineProps<{ channel: StudioChannel, on: boolean, label: string }>()
 defineEmits<{ toggle: [] }>()
 
-// The channels' own logos and colours.
-const CHANNELS = {
-  youtube: {
-    name: 'YouTube',
-    color: '#FF0000',
-    path: 'M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z',
-  },
-  tiktok: {
-    name: 'TikTok',
-    color: '#FE2C55',
-    path: 'M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z',
-  },
-} as const
+// Their own logos, from theSVG Color. TikTok's note is black or white, to suit the theme.
+// `grey`: YouTube's red turns into a grey too dark to see on the dark theme.
+const CHANNELS: Record<StudioChannel, { name: string, off: string, on: string, grey?: string, icons: [string] | [string, string] }> = {
+  youtube: { name: 'YouTube', off: 'Want it on YouTube', on: 'Wanted on YouTube', grey: 'dark:[filter:grayscale(1)_brightness(2.2)]', icons: ['i-thesvg-color-youtube'] },
+  tiktok: { name: 'TikTok', off: 'Want it on TikTok', on: 'Wanted on TikTok', icons: ['i-thesvg-color-tiktok-light', 'i-thesvg-color-tiktok-dark'] },
+  bible: { name: 'For the bible', off: 'Mark for the bible', on: 'Marked for the bible', icons: ['i-thesvg-color-canva'] },
+}
 const about = computed(() => CHANNELS[props.channel])
 </script>
 
@@ -28,12 +22,13 @@ const about = computed(() => CHANNELS[props.channel])
     :variant="on ? 'soft' : 'ghost'"
     :aria-label="`${about.name}: ${label}`"
     :aria-pressed="on"
-    :title="on ? `Wanted on ${about.name}` : `Want it on ${about.name}`"
+    :title="on ? about.on : about.off"
     :data-testid="`studio-${channel}`"
     @click="$emit('toggle')"
   >
-    <svg viewBox="0 0 24 24" class="size-4" :class="{ 'text-dimmed': !on }" :style="on ? { color: about.color } : undefined" fill="currentColor" aria-hidden="true">
-      <path :d="about.path" />
-    </svg>
+    <span class="inline-flex" :class="on ? '' : ['opacity-50 grayscale', about.grey]">
+      <UIcon :name="about.icons[0]" class="size-4" :class="{ 'dark:hidden': about.icons[1] }" />
+      <UIcon v-if="about.icons[1]" :name="about.icons[1]" class="hidden size-4 dark:block" />
+    </span>
   </UButton>
 </template>

@@ -19,7 +19,7 @@ export default defineEventHandler(async (event): Promise<StudioRun> => {
   } while (cursor)
 
   const marks = await usePatternsDb(event)
-    .prepare('SELECT item, verdict, pick, note, youtube, tiktok FROM studio_marks WHERE run = ? ORDER BY item')
+    .prepare('SELECT item, verdict, pick, note, youtube, tiktok, bible FROM studio_marks WHERE run = ? ORDER BY item')
     .bind(run).all<Omit<StudioMark, StudioChannel> & Record<StudioChannel, number>>()
-  return { run, manifest: await manifest.json<StudioManifest>(), tries, marks: marks.results.map(m => ({ ...m, youtube: Boolean(m.youtube), tiktok: Boolean(m.tiktok) })) }
+  return { run, manifest: await manifest.json<StudioManifest>(), tries, marks: marks.results.map(m => ({ ...m, youtube: Boolean(m.youtube), tiktok: Boolean(m.tiktok), bible: Boolean(m.bible) })) }
 })

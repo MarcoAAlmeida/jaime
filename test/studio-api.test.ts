@@ -333,7 +333,19 @@ describe('the wish list for the channels', () => {
     expect((await db.prepare('SELECT * FROM studio_marks').all()).results).toEqual([])
   })
 
-  it('takes films only, and is private', async () => {
+  it('marks pictures for the bible, and nothing else', async () => {
+    const cookie = await operator()
+    const picture = 'picture/scene/a.png'
+    expect(await save(cookie, { item: picture, bible: true })).toBe(200)
+    expect(await save(cookie, { item: picture, verdict: 'accept' })).toBe(200)
+    expect(await (await wishes(await bearer('manage', '*'))).json()).toMatchObject([{ run: RUN, file: 'tries/scene/a.png', verdict: 'accept', youtube: false, tiktok: false, bible: true }])
+    await save(cookie, { item: picture, bible: false })
+    expect(await (await wishes({ cookie })).json()).toEqual([])
+    for (const other of [item, 'picture/scene/a.wav', 'group/scene', 'drawing/1'])
+      expect(await save(cookie, { item: other, bible: true }), other).toBe(400)
+  })
+
+  it('takes films only for the channels, and is private', async () => {
     const cookie = await operator()
     expect(await save(cookie, { item: 'picture/scene/a.png', youtube: true })).toBe(400)
     expect(await save(cookie, { item, tiktok: 1 })).toBe(400)

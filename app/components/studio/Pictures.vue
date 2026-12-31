@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { StudioChannel, StudioRun } from '#shared/studio'
 import type { StudioMarks } from '~/composables/useStudioMarks'
-import { drawingOf, isFilm, isSound, pictureItem, variantOf, wordFor } from '#shared/studio'
+import { channelsFor, drawingOf, isFilm, isSound, pictureItem, variantOf, wordFor } from '#shared/studio'
 
 // A run of pictures, films or sounds (faces, covers, voices): each one is
 // accepted or rejected on its own, beside the group's references.
@@ -58,7 +58,6 @@ function mark(p: Picture, verdict: 'accept' | 'reject') {
   kept.value.add(p.file)
   toggle(p.item, verdict)
 }
-const CHANNELS: StudioChannel[] = ['youtube', 'tiktok']
 function want(p: Picture, channel: StudioChannel) {
   setMark(p.item, { [channel]: !markOf(p.item)[channel] })
 }
@@ -183,9 +182,7 @@ defineShortcuts({
               <span class="inline-flex flex-wrap items-center gap-1">
                 <StudioTools :run="run.run" :file="p.file" :label="p.label" />
                 <UButton v-if="isFilm(p.file) || isSound(p.file)" icon="i-lucide-maximize-2" :aria-label="`Enlarge ${p.label}`" title="Enlarge" size="xs" color="neutral" variant="ghost" @click="enlarge(p)" />
-                <template v-if="isFilm(p.file)">
-                  <StudioChannel v-for="c in CHANNELS" :key="c" :channel="c" :on="Boolean(markOf(p.item)[c])" :label="p.label" @toggle="want(p, c)" />
-                </template>
+                <StudioChannel v-for="c in channelsFor(p.file)" :key="c" :channel="c" :on="Boolean(markOf(p.item)[c])" :label="p.label" @toggle="want(p, c)" />
               </span>
             </div>
             <div class="flex items-center gap-2">
@@ -228,9 +225,7 @@ defineShortcuts({
             <UButton label="Accept (A)" color="success" :variant="verdictOf(large) === 'accept' ? 'solid' : 'soft'" @click="markLarge('accept')" />
             <UButton label="Reject (R)" color="error" :variant="verdictOf(large) === 'reject' ? 'solid' : 'soft'" @click="markLarge('reject')" />
             <StudioTools :run="run.run" :file="large.file" :label="`${large.label}, enlarged`" />
-            <template v-if="isFilm(large.file)">
-              <StudioChannel v-for="c in CHANNELS" :key="c" :channel="c" :on="Boolean(markOf(large.item)[c])" :label="`${large.label}, enlarged`" @toggle="want(large, c)" />
-            </template>
+            <StudioChannel v-for="c in channelsFor(large.file)" :key="c" :channel="c" :on="Boolean(markOf(large.item)[c])" :label="`${large.label}, enlarged`" @toggle="want(large, c)" />
             <UButton v-if="group?.refs?.length" class="hidden md:inline-flex" :label="withRefs ? 'Hide reference' : 'Show reference'" color="neutral" variant="ghost" @click="withRefs = !withRefs" />
           </div>
           <StudioNote :key="large.item" :item="large.item" :value="markOf(large.item).note" :label="`Feedback on ${large.label}, enlarged`" placeholder="Feedback" @save="saveNote" />

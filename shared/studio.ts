@@ -59,9 +59,12 @@ export interface StudioMark {
   /** Films only: Marco wants it on that channel. A wish list: nothing is uploaded by it. */
   youtube?: boolean
   tiktok?: boolean
+  /** Pictures only: Marco marked it "for the bible", the art bible in Canva. Nothing happens to it. */
+  bible?: boolean
 }
 
-export type StudioChannel = 'youtube' | 'tiktok'
+/** What a file can be marked for, beside its verdict. */
+export type StudioChannel = 'youtube' | 'tiktok' | 'bible'
 
 /** How a picture, film or sound was made, told by boterie's script. */
 export interface StudioInfo {
@@ -80,12 +83,13 @@ export interface StudioInfo {
   source?: { path: string, commit?: string, text?: string }
 }
 
-/** A film that Marco wants on a channel. */
+/** A film that Marco wants on a channel, or a picture he marked for the bible. */
 export interface StudioWish extends Pick<StudioMark, 'verdict' | 'note'> {
   run: string
   file: string
   youtube: boolean
   tiktok: boolean
+  bible: boolean
   updatedAt: string
 }
 
@@ -149,6 +153,8 @@ export const isMarkItem = (s: unknown): s is string => typeof s === 'string' && 
 export const isFilm = (file: string): boolean => /\.(?:mp4|webm)$/.test(file)
 /** A sound is reviewed like a picture too, as a waveform. */
 export const isSound = (file: string): boolean => /\.(?:wav|mp3|ogg|flac|m4a)$/.test(file)
+/** What a file, or its mark, can be marked for: films for the channels, pictures for the bible. */
+export const channelsFor = (file: string): StudioChannel[] => isFilm(file) ? ['youtube', 'tiktok'] : /\.(?:png|jpg|webp)$/.test(file) ? ['bible'] : []
 /** What a run's files are called: 'sound' when it has nothing else. */
 export const wordFor = (files: string[]): 'sound' | 'picture' => files.length && files.every(isSound) ? 'sound' : 'picture'
 /** A group's or a variant's id: it has to fit the path of an upload. */
