@@ -144,7 +144,7 @@ round, for the last round, when a fighter is low on life, and for the victory.
 1. **One wide painting**, seen straight on, at eye level. Ours are 1600 pixels across.
 2. **An open floor.** The feet are 60 pixels above the bottom edge, and the lower part of the
    picture must be ground for the whole width.
-3. **A quiet middle.** The fighters are about 424 pixels tall. Behind them, keep detail and
+3. **A quiet middle.** The fighters are about 450 pixels tall. Behind them, keep detail and
    contrast low, and stay away from the colours they wear. We darkened Estela's sky so that her blue
    dress stands out.
 4. **Nothing important at the top**, where the life bars are.
