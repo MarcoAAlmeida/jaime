@@ -27,77 +27,66 @@ gets built.
 - **Research lives in `jaime/research/<topic>/`** and is published as notes.
   **Games live in `jaime-games/games/<id>/`**, one manifest each, and its
   `catalog.json` is the one list of games.
-- **English and Portuguese.** Titles, summaries and addresses exist per
-  language from the catalogue on.
-- **Order, not dates.** Each workstream below says what it waits on, never
-  how long it takes.
+- **Order, not dates.** What is under "Now" is done from the top, and cut
+  from the bottom if time runs short.
 
-## Workstreams
+## Now: describe what we made, and show it well
 
-In order of priority.
+Nothing new gets built except what presents the work that already exists.
 
-### 1. Pulp Fight, the first production
+### 1. Attrition, told properly
 
-A visual novel whose chapters open as the player wins stages of a fighting
-game, made with IKEMEN GO and played at games.jaime.stream. Its films go on
-the Pulp Fighter channel on YouTube.
+[Attrition](https://games.jaime.stream/attrition/) went from an empty folder
+to two people playing on two phones in a few days, and the site barely says
+so: two notes, on terrain and on the look. It gets a full series, its own
+place on the homepage, and pictures that show the 3D world.
 
-- **Chapters that open with the fights.** Winning a stage releases the next
-  part of the story.
-- **Story progress lives outside IKEMEN**, so that a later game in the same
-  universe can read it and open chapters too.
-- **Then a second, small game in the same universe** that reuses the cast's
-  sprites or artwork. It is the first test of the method: how much of a
-  production carries over to the next.
-- **What we learn is written up** in `research/ikemen/` and
-  `research/local-models/`, and published as notes.
+| Note | What it tells |
+| --- | --- |
+| Introduction | How the game was made in a few days, slice by slice, and what AI did in it |
+| Your staff is the interface | Two invented nations and a cast of advisors in place of dials: portraits, dossiers, and gibberish voices over the radio |
+| A front that fights by itself | Rules rewritten six times in play: a crew that aims for you, drones as the only way to see, and why matches needed a stalemate |
+| Two phones, one war | The match room on Cloudflare: hidden orders, one clock, pauses, and what happens when someone drops |
 
-### 2. The site and its editing
+They join "How games handle terrain" and "A miniature world", which stay.
+The plan is in `research/attrition/README.md`.
 
-The notes are the heart of the site, so they get edited like a publication,
-not dumped from the research folders. In this order:
+### 2. An editorial pass over the rest
 
-1. **The homepage mock**, revised: a method story as the lead, highlights
-   from MIR, and both languages.
-2. **The editorial round:** clear out content, choose what to feature, and
-   agree how later rounds run. An assistant proposes; nothing is published
-   without Marco's yes.
-3. **An editorial pass over the published notes**: consistent titles,
-   descriptions and covers; each note says what question it answers and
-   links to the next.
-4. **The catalogue and a page per tag.** One list of everything public,
-   tagged from `shared/tags.ts`. A World tag's page is that initiative's
-   page: its goal, what it has shown so far, where it is going, and its notes
-   in reading order.
-5. **The new homepage**, fed by the catalogue. The remaining pages (Pattern
-   Library, account) are restyled along the way.
-6. **Search**, including finding something quickly on a phone and sharing it
-   as a QR code.
+- **Pulp Fight and IKEMEN, MIR, jah and the LoRAs, local models:** clear
+  titles, summaries that say what question each note answers, good covers,
+  and a link to the next note.
+- **Choose the highlights** of each line, and take out what doesn't hold up.
+- **Marco approves** the choices and the texts.
 
-### 3. Research lines
+### 3. The new homepage
 
-- **MIR: from a recording to a Strudel pattern** (`research/mir/`). Next are
-  chapters 8 to 10: comparing separation models, then voices and switching
-  voices.
-- **Attrition, described in notes** (`research/attrition/`). The game is on
-  hold, but it is worth telling on its own: what it is, how its rules and its
-  AI work, and what we tried. Chapters 1 (terrain) and 2 (a miniature world)
-  are published.
+- **The method leads**, with highlights from Attrition, MIR and Pulp Fight
+  side by side.
+- **Play, Watch, Listen, Read**, with the films and demos listed.
+- **English and Portuguese** for menus, titles and summaries. The notes
+  themselves stay in English.
 
-### On hold
+### 4. A page per tag
 
-- **Attrition, the game** (jaime-games). A turn-based artillery game of
-  strategic decisions: two invented nations on a desert front, against the AI
-  or a friend. It stays playable as it is. Concept and plan, for when it
-  resumes: `jaime-games/concepts/attrition/README.md`.
-- **LinkedIn articles**, at least until the editorial round is done.
+Everything about one subject on one page. First to be cut if time runs short.
 
-### Backlog
+## Later
 
-- **Sprite Dojo** (jaime-games): small sandboxes to try out characters and
-  level building, one mechanic at a time.
-- **jah as an IKEMEN GO fighter**, and the rest of his sprites (LoRA chapters
-  5 to 7).
+Nothing here starts before "Now" is done.
+
+- **Pulp Fight, the next steps:** chapters that open with the fights, story
+  progress kept outside IKEMEN, and more games in the same universe.
+- **MIR, the next chapters:** a third attempt at the melody, comparing
+  separation models, and switching voices.
+- **Attrition, the game:** next are its AI and its strategy. It stays
+  playable as it is. Concept: `jaime-games/concepts/attrition/README.md`.
+- **The site:** search, sharing by QR code, regular editorial rounds, and
+  the remaining pages (Pattern Library, account) restyled.
+- **Reach:** LinkedIn articles, Telegram, Patreon.
+- **Sprite Dojo**, and **jah as an IKEMEN GO fighter** with the rest of his
+  sprites.
+- **Housekeeping** in the repos.
 
 ## Where concepts live
 
@@ -111,14 +100,6 @@ the one that counts:
   When the game starts, its manifest links back to the concept.
 - **Research concepts:** the topic's plan, `jaime/research/<topic>/README.md`.
 - **Site features:** `jaime/docs/03-knowledge/`.
-
-## Open questions
-
-1. What the second game in Pulp Fight's universe is: a puzzle game with the
-   artwork, or a platformer with the sprites.
-2. Whether the notes themselves are translated, or only menus, titles and
-   summaries at first.
-3. The roles of Telegram and Patreon (to discuss before either is set up).
 
 ## Tracking
 
