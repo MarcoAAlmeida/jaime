@@ -11,7 +11,8 @@ export default defineEventHandler(async (event): Promise<StudioAmount> => {
   requireConfirmed(event, 'files', clearing.all.files)
   requireConfirmed(event, 'unarchived', clearing.unarchived.length)
   await deleteRunFiles(event, run, files.map(f => f.file))
-  await usePatternsDb(event).prepare('DELETE FROM studio_marks WHERE run = ?').bind(run).run()
+  const db = usePatternsDb(event)
+  await db.batch(['studio_marks', 'studio_groups', 'studio_assets'].map(t => db.prepare(`DELETE FROM ${t} WHERE run = ?`).bind(run)))
   // Last, so that a run that was only half removed is still in the list.
   await useStudioBucket(event).delete(`index/${run}`)
   return clearing.all

@@ -1,5 +1,6 @@
 import type { StudioInfo } from '#shared/studio'
 import { isRunFile, isRunId } from '#shared/studio'
+import { indexAssets } from '../../../../../studio/assets'
 
 const MAX = 256 * 1024
 const isText = (s: unknown) => typeof s === 'string'
@@ -30,6 +31,9 @@ export default defineEventHandler(async (event) => {
   try { info = JSON.parse(raw) }
   catch { /* refused below */ }
   if (!isRunFile(path) || !isInfo(info)) throw createError({ statusCode: 400, statusMessage: 'Not a file\'s information' })
-  await useStudioBucket(event).put(infoKey(run, path), JSON.stringify(info), { httpMetadata: { contentType: 'application/json' } })
+  // Only for a file that is there: a cleared one must not come back to the search.
+  const stored = path.startsWith('tries/') ? await useStudioBucket(event).head(`runs/${run}/${path}`) : null
+  if (!stored) throw createError({ statusCode: 404, statusMessage: 'That file isn\'t in the run' })
+  await indexAssets(usePatternsDb(event), run, [{ file: path, uploaded: stored.uploaded, recipe: info }])
   return { ok: true }
 })

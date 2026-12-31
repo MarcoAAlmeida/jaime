@@ -1,3 +1,4 @@
+import type { StudioFound } from '../shared/studio'
 import { SELF, env } from 'cloudflare:test'
 import { beforeEach, describe, expect, it } from 'vitest'
 import { issueToken } from '../server/auth/tokens'
@@ -15,7 +16,7 @@ const MANIFEST = {
 }
 
 beforeEach(async () => {
-  await db.batch(['sessions', 'auth_tokens', 'users', 'studio_marks'].map(t => db.prepare(`DELETE FROM ${t}`)))
+  await db.batch(['sessions', 'auth_tokens', 'users', 'studio_marks', 'studio_assets', 'studio_groups'].map(t => db.prepare(`DELETE FROM ${t}`)))
   const { objects } = await env.STUDIO.list()
   if (objects.length) await env.STUDIO.delete(objects.map(o => o.key))
 })
@@ -421,5 +422,114 @@ describe('how a file was made', () => {
     expect(pictureLink(RUN, FILE)).toBe('/studio/dalva-test?show=1/a.png')
     expect(shownFile('1/a.png')).toBe(FILE)
     for (const bad of [undefined, '', '../a.png', '1/a.html', ['1/a.png', '2/b.png']]) expect(shownFile(bad), String(bad)).toBeUndefined()
+  })
+})
+
+describe('the search', () => {
+  const found = async (cookie: string, query: string) =>
+    await (await SELF.fetch(`https://jaime.stream/api/studio/search?${query}`, { headers: { cookie } })).json<{ total: number, files: StudioFound[] }>()
+  const files = async (cookie: string, query: string) => (await found(cookie, query)).files.map(f => f.file)
+  const json = async () => ({ ...await bearer('manage'), 'content-type': 'application/json' })
+  const manifest = async (m: object) => call(`/${RUN}/manifest`, await json(), 'PUT', JSON.stringify({ drawings: [], moves: [], createdAt: MANIFEST.createdAt, ...m }))
+  const pictures = {
+    kind: 'pictures', title: 'The bible', tags: ['pulp-fight'],
+    groups: [
+      { id: 'oscar', title: 'Óscar', tags: ['pulp-fight', 'characters'], characters: ['oscar'], names: { '1-kick.png': '116 · He kicks' } },
+      { id: 'places', title: 'Places' },
+    ],
+  }
+  const tell = async (file: string, info: object) => call(`/${RUN}/info/${file}`, await json(), 'PUT', JSON.stringify(info))
+  const mark = async (cookie: string, m: object) =>
+    expect((await call(`/${RUN}/marks`, { cookie, 'content-type': 'application/json' }, 'PUT', JSON.stringify({ verdict: null, pick: null, note: '', ...m }))).status).toBe(200)
+  const KICK = 'tries/oscar/1-kick.png'
+  const DOCK = 'tries/places/dock.png'
+
+  it('finds files by name, tag, character and prompt, best matches first', async () => {
+    // The files may arrive before the manifest or after it.
+    await upload(KICK)
+    expect((await manifest(pictures)).status).toBe(200)
+    await upload(DOCK)
+    await upload('tries/places/theme.mp3')
+    await upload('refs/a.png')
+    await tell(DOCK, { prompt: 'A dock at night, that Óscar left', resources: [{ name: 'MiniMax H3', type: 'checkpoint' }] })
+    const cookie = await operator()
+    expect(await files(cookie, 'q=oscar')).toEqual([KICK, DOCK]) // named first, then only in the prompt
+    expect(await files(cookie, 'q=ÓSCAR kicks')).toEqual([KICK])
+    expect(await files(cookie, 'q=oscar characters')).toEqual([KICK])
+    expect(await files(cookie, 'q=fight')).toEqual([]) // a tag is found whole, not by a part of it
+    expect(await files(cookie, 'q=pulp fight kick')).toEqual([KICK])
+    expect(await files(cookie, 'q=minimax')).toEqual([DOCK])
+    expect(await files(cookie, 'q=hat')).toEqual([]) // "that" doesn't start with it
+    expect(await files(cookie, 'q=pulp-fight&kind=sound')).toEqual(['tries/places/theme.mp3'])
+    expect((await found(cookie, 'q=pulp-fight&limit=1&offset=1'))).toMatchObject({ total: 3, files: [{}] })
+    expect((await found(cookie, 'q=kick')).files[0]).toMatchObject({
+      run: RUN, runTitle: 'The bible', kind: 'picture', name: '116 · He kicks', tags: ['pulp-fight', 'characters'], characters: ['oscar'], state: 'undecided', bible: false, prompt: null,
+    })
+    // New tags count for the files that are there already.
+    await manifest({ ...pictures, tags: ['tia'] })
+    expect(await files(cookie, 'q=tia')).toHaveLength(2)
+  })
+
+  it('leaves out rejected files, except those for the bible', async () => {
+    await manifest(pictures)
+    for (const f of [KICK, DOCK]) await upload(f)
+    const cookie = await operator()
+    await mark(cookie, { item: 'picture/oscar/1-kick.png', verdict: 'reject', bible: true })
+    await mark(cookie, { item: 'picture/places/dock.png', verdict: 'reject' })
+    expect((await found(cookie, 'q=')).files).toMatchObject([{ file: KICK, state: 'rejected', bible: true }])
+    await mark(cookie, { item: 'picture/places/dock.png', verdict: 'accept' })
+    expect((await found(cookie, 'state=accepted')).files).toMatchObject([{ file: DOCK, state: 'accepted' }])
+  })
+
+  it('finds a fighter\'s drawings by the move, and only the chosen try', async () => {
+    await manifest({ ...MANIFEST, tags: ['fighting'], characters: ['dalva'] })
+    for (const f of ['tries/1/a.png', 'tries/1/b.png']) await upload(f)
+    const cookie = await operator()
+    expect(await files(cookie, 'q=dalva stance')).toHaveLength(2)
+    await mark(cookie, { item: 'drawing/1', verdict: 'accept', pick: 'tries/1/b.png' })
+    expect(await files(cookie, 'q=dalva stance')).toEqual(['tries/1/b.png'])
+    await db.prepare('UPDATE studio_assets SET created_at = \'2999\' WHERE file = ?').bind(FILE).run() // a try from after the choice
+    expect(await files(cookie, 'q=dalva stance')).toEqual(['tries/1/b.png', FILE])
+  })
+
+  it('forgets a file, with its recipe, when it is cleared or its run is deleted', async () => {
+    await manifest(pictures)
+    for (const f of [KICK, DOCK]) await upload(f)
+    await tell(DOCK, { prompt: 'x' })
+    const cookie = await operator()
+    await mark(cookie, { item: 'picture/places/dock.png', verdict: 'reject' })
+    expect((await call(`/${RUN}/rejected?files=1`, { cookie }, 'DELETE')).status).toBe(200)
+    const rows = async (t: string) => (await db.prepare(`SELECT * FROM ${t}`).all()).results.length
+    expect(await rows('studio_assets')).toBe(1)
+    expect((await tell(DOCK, { prompt: 'x' })).status).toBe(404) // it can't come back
+    expect((await call(`/${RUN}?files=2&unarchived=0`, { cookie }, 'DELETE')).status).toBe(200)
+    expect([await rows('studio_assets'), await rows('studio_groups')]).toEqual([0, 0])
+  })
+
+  it('can be written again from what is stored, taking in the recipes kept as files', async () => {
+    await manifest(pictures)
+    for (const f of [KICK, DOCK]) await upload(f)
+    await db.batch(['studio_assets', 'studio_groups'].map(t => db.prepare(`DELETE FROM ${t}`)))
+    await env.STUDIO.put(`runs/${RUN}/info/${DOCK}.json`, JSON.stringify({ prompt: 'fog' }))
+    await env.STUDIO.put(`runs/${RUN}/info/tries/places/gone.png.json`, JSON.stringify({ prompt: 'fog' }))
+    const again = async (h: Record<string, string>) => call(`/${RUN}`, h, 'PUT')
+    expect((await again(await bearer('add'))).status).toBe(404)
+    for (let i = 0; i < 2; i++) expect((await again(await bearer('manage'))).status).toBe(200)
+    const cookie = await operator()
+    expect(await files(cookie, 'q=fog')).toEqual([DOCK])
+    expect(await files(cookie, 'q=oscar')).toEqual([KICK])
+    expect(await (await call(`/${RUN}/info/${DOCK}`, { cookie })).json()).toEqual({ prompt: 'fog' })
+    expect((await env.STUDIO.list({ prefix: `runs/${RUN}/info/` })).objects).toEqual([])
+  })
+
+  it('refuses unknown tags, and anybody else', async () => {
+    for (const bad of [{ tags: ['pulpfight'] }, { tags: 'jah' }, { tags: ['jah', 'jah'] }, { characters: ['Óscar'] }, { groups: [{ id: 'a', title: 'A', tags: ['nope'] }] }])
+      expect((await manifest({ ...pictures, ...bad })).status, JSON.stringify(bad)).toBe(400)
+    const cookie = await operator()
+    for (const bad of ['kind=x', 'state=unchosen', 'limit=1000', 'offset=-1'])
+      expect((await SELF.fetch(`https://jaime.stream/api/studio/search?${bad}`, { headers: { cookie } })).status, bad).toBe(400)
+    const status = async (headers: Record<string, string>) => (await SELF.fetch('https://jaime.stream/api/studio/search?q=a', { headers })).status
+    expect(await status(await bearer('manage', '*'))).toBe(200)
+    for (const h of [{}, await bearer('manage'), { cookie: await signIn('nobody@example.com') }] as Record<string, string>[]) expect(await status(h)).toBe(404)
   })
 })

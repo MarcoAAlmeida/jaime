@@ -124,6 +124,13 @@ async function reload() {
   await read(wanted.value)
 }
 
+// ---- Tabs: the sessions, or a search of single files in all of them.
+const tabs = [{ value: 'sessions', label: 'Sessions', icon: 'i-lucide-layers' }, { value: 'files', label: 'Search files', icon: 'i-lucide-search' }]
+const tab = computed({
+  get: () => route.query.tab === 'files' ? 'files' : 'sessions',
+  set: t => router.replace({ query: t === 'files' ? { tab: t } : {} }),
+})
+
 // ---- Clearing. Only rows on the page count as selected, so nothing out of sight is ever removed.
 const selection = ref<Record<string, boolean>>({})
 const selected = computed(() => visible.value.filter(r => selection.value[r.run]))
@@ -159,10 +166,12 @@ const arrow = (sorted: false | 'asc' | 'desc') => sorted === 'asc' ? 'i-lucide-a
       <h1 class="font-display text-highlighted text-3xl font-bold">
         Studio
       </h1>
-      <span class="text-muted text-sm" data-testid="studio-total">{{ reading ? 'Reading every session…' : `${shown.length} of ${rows.length} sessions${allRead ? `, ${size(shown)}` : ''}` }}</span>
-      <UButton label="Refresh" icon="i-lucide-refresh-cw" color="neutral" variant="soft" size="sm" :loading="status === 'pending'" class="ms-auto" @click="() => reload()" />
+      <UTabs v-model="tab" :items="tabs" :content="false" size="sm" />
+      <span v-if="tab === 'sessions'" class="text-muted text-sm" data-testid="studio-total">{{ reading ? 'Reading every session…' : `${shown.length} of ${rows.length} sessions${allRead ? `, ${size(shown)}` : ''}` }}</span>
+      <UButton v-if="tab === 'sessions'" label="Refresh" icon="i-lucide-refresh-cw" color="neutral" variant="soft" size="sm" :loading="status === 'pending'" class="ms-auto" @click="() => reload()" />
     </header>
-    <UAlert v-if="error" color="error" title="Couldn't load the sessions" :description="error.message" />
+    <StudioSearch v-if="tab === 'files'" />
+    <UAlert v-else-if="error" color="error" title="Couldn't load the sessions" :description="error.message" />
     <template v-else>
       <div class="mb-4 flex flex-wrap gap-2">
         <UInput v-model="search" icon="i-lucide-search" placeholder="Search sessions" aria-label="Search sessions" class="w-full sm:w-64" />

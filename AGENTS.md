@@ -95,14 +95,17 @@ what the app does today, and this section is orientation. What exists:
   every run reads the rest then. Every picture, film and sound has small icons
   (`Tools.vue`): how it was made (`Info.vue`: models, references, prompt,
   settings, the parts of a joined film as links, a montage's script), told by
-  boterie's script and kept beside the file as `info/<file>.json`; and a link
+  boterie's script and kept in the file's row in D1; and a link
   to exactly that one, `/studio/<run>?show=<group>/<file>`, which only works
   signed in. A film also has a YouTube and a TikTok toggle (`Channel.vue`):
   Marco's wish list, two columns of its mark. They upload nothing;
   `/api/studio/wishes` lists them. A picture has Canva's logo instead: Marco's
   marker "for the bible" (Pulp Fight's art bible), listed there too. It does
   nothing to the picture, but clearing never removes a marked one, nor a run that has any. Logos come from `@iconify-json/thesvg-color`: a new one goes in
-  `LOGOS_IN_USE` in `nuxt.config.ts`. From the list of runs Marco clears the rejected
+  `LOGOS_IN_USE` in `nuxt.config.ts`. "Search files" on the list of runs finds single files by name, tag, character
+  or prompt (`Search.vue`, `/api/studio/search`, `server/studio/assets.ts`): one row per file in `studio_assets`, one per group in
+  `studio_groups`. Tags and characters are in the manifest, for the run or a group, and its files inherit them. Rejected files are left out, except those for the
+  bible. Clearing deletes a file's row, then the file. Runs from before the search have no rows: `PUT /api/studio/runs/<run>` writes them from what is stored. From the list of runs Marco clears the rejected
   pictures or the unchosen tries of accepted drawings (marks stay) in the runs he selects, or deletes whole runs
   (`server/studio/clearing.ts`, operator only); it warns about accepted
   pictures that boterie's script hasn't reported as archived. Pictures are in the private R2 bucket

@@ -1,4 +1,5 @@
 import { isFilm, isRunFile, isSound } from '#shared/studio'
+import { indexAssets } from '../../../../../studio/assets'
 
 const MB = 1024 * 1024
 const TYPES: Record<string, string> = {
@@ -21,10 +22,14 @@ export default defineEventHandler(async (event) => {
   if (!body?.length) throw createError({ statusCode: 400, statusMessage: 'Empty picture' })
   if (body.length > MAX) throw createError({ statusCode: 413, statusMessage: 'Picture too large' })
 
-  const saved = await useStudioBucket(event).put(`runs/${run}/${path}`, body, {
+  const bucket = useStudioBucket(event)
+  const saved = await bucket.put(`runs/${run}/${path}`, body, {
     onlyIf: { etagDoesNotMatch: '*' },
     httpMetadata: { contentType: TYPES[path.split('.').pop()!] },
   })
+  // On a retry too, in case the first time stopped between the two.
+  const stored = path.startsWith('tries/') ? saved ?? await bucket.head(`runs/${run}/${path}`) : null
+  if (stored) await indexAssets(usePatternsDb(event), run, [{ file: path, uploaded: stored.uploaded }])
   setResponseStatus(event, saved ? 201 : 200)
   return { saved: Boolean(saved) }
 })

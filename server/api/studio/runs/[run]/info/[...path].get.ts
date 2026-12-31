@@ -8,5 +8,6 @@ export default defineEventHandler(async (event): Promise<StudioInfo | null> => {
   await requireStudioReader(event, run)
   const path = getRouterParam(event, 'path')
   if (!isRunFile(path)) throw createError({ statusCode: 404, statusMessage: 'Not Found' })
-  return await (await useStudioBucket(event).get(infoKey(run, path)))?.json<StudioInfo>() ?? null
+  const recipe = await usePatternsDb(event).prepare('SELECT recipe FROM studio_assets WHERE run = ? AND file = ?').bind(run, path).first<string | null>('recipe')
+  return recipe ? JSON.parse(recipe) : null
 })

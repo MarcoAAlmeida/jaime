@@ -37,6 +37,9 @@ export interface StudioGroup {
   variants?: { id: string, label: string }[]
   /** What to call a file, by its name; the others are numbered. */
   names?: Record<string, string>
+  /** In place of the run's own. */
+  tags?: string[]
+  characters?: string[]
 }
 
 export interface StudioManifest {
@@ -47,6 +50,10 @@ export interface StudioManifest {
   /** For 'moves'; empty for 'pictures'. */
   drawings: StudioDrawing[]
   moves: StudioMove[]
+  /** From shared/tags.ts, for the search. Every file has its run's, or its group's. */
+  tags?: string[]
+  /** Who is in it: "ryo", "estela". */
+  characters?: string[]
   /** For 'pictures' only. */
   groups?: StudioGroup[]
 }
@@ -81,6 +88,25 @@ export interface StudioInfo {
   parts?: { label: string, note?: string, run?: string, file?: string }[]
   /** The script that made a montage. */
   source?: { path: string, commit?: string, text?: string }
+}
+
+export type StudioKind = 'picture' | 'film' | 'sound'
+/** A rejected file is only found if it is for the bible. */
+export type StudioFoundState = 'accepted' | 'undecided' | 'rejected'
+
+/** A file that the search found. */
+export interface StudioFound {
+  run: string
+  runTitle: string
+  file: string
+  kind: StudioKind
+  name: string
+  tags: string[]
+  characters: string[]
+  state: StudioFoundState
+  bible: boolean
+  createdAt: string
+  prompt: string | null
 }
 
 /** A film that Marco wants on a channel, or a picture he marked for the bible. */
@@ -155,6 +181,8 @@ export const isMarkItem = (s: unknown): s is string => typeof s === 'string' && 
 export const isFilm = (file: string): boolean => /\.(?:mp4|webm)$/.test(file)
 /** A sound is reviewed like a picture too, as a waveform. */
 export const isSound = (file: string): boolean => /\.(?:wav|mp3|ogg|flac|m4a)$/.test(file)
+export const kindOfFile = (file: string): StudioKind => isFilm(file) ? 'film' : isSound(file) ? 'sound' : 'picture'
+export const isCharacter = (s: string): boolean => /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(s)
 /** What a file, or its mark, can be marked for: films for the channels, pictures for the bible. */
 export const channelsFor = (file: string): StudioChannel[] => isFilm(file) ? ['youtube', 'tiktok'] : /\.(?:png|jpg|webp)$/.test(file) ? ['bible'] : []
 /** What a run's files are called: 'sound' when it has nothing else. */

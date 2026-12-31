@@ -209,6 +209,29 @@ test.describe('reviewing', () => {
     await expect(page.getByText('The file in this link isn\'t here')).toBeVisible()
   })
 
+  test('the search finds single files, and going back returns to it', async ({ page }) => {
+    const word = `kick${Date.now()}`
+    await openRun(page, 'e2e-search', {
+      kind: 'pictures', title: 'Findable', createdAt: '2026-01-01T00:00:00Z', drawings: [], moves: [], tags: ['pulp-fight'],
+      groups: [{ id: 'ryo', title: 'Ryo', characters: ['ryo'], names: { 'one.png': `1 · ${word}` } }],
+    }, ['tries/ryo/one.png', 'tries/ryo/two.png'])
+    await page.goto('/studio')
+    await page.waitForLoadState('networkidle')
+    await page.getByRole('tab', { name: 'Search files' }).click()
+    await page.getByLabel('Search files', { exact: true }).last().fill(`ryo ${word}`)
+    const found = page.getByTestId('studio-found-file')
+    await expect(found).toHaveCount(1)
+    await expect(found).toContainText('undecided')
+    await found.getByRole('link').click()
+    await expect(page.locator('[data-file="tries/ryo/one.png"]')).toHaveAttribute('aria-current', 'true')
+    await page.goBack()
+    await expect(found).toHaveCount(1)
+    await page.setViewportSize({ width: 390, height: 844 })
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0)
+    await found.getByRole('button', { name: 'Search pulp-fight' }).click()
+    await expect(found.nth(1)).toBeVisible()
+  })
+
   test('sounds: waveforms, one playing at a time, marked like pictures', async ({ page }) => {
     // 2 s of a 440 Hz tone at half volume.
     const n = 16000

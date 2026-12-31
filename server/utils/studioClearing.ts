@@ -1,5 +1,6 @@
 import type { H3Event } from 'h3'
 import type { DatedMark, StoredFile } from '../studio/clearing'
+import { forgetAssets } from '../studio/assets'
 import { clearingOf } from '../studio/clearing'
 
 /** What is stored for a run, its marks, and what clearing it would remove. */
@@ -22,9 +23,16 @@ export function requireConfirmed(event: H3Event, name: string, now: number): voi
     throw createError({ statusCode: 409, statusMessage: 'The session has changed since you confirmed' })
 }
 
-/** Deletes files of one run, never anything outside it. */
+/**
+ * Deletes files of one run, never anything outside it. Their rows go first, so
+ * that the search never finds a file that is gone; if R2 then fails, the files
+ * are still listed and can be cleared again.
+ */
 export async function deleteRunFiles(event: H3Event, run: string, files: string[]): Promise<void> {
   const bucket = useStudioBucket(event)
-  for (let i = 0; i < files.length; i += 1000)
-    await bucket.delete(files.slice(i, i + 1000).map(f => `runs/${run}/${f}`))
+  for (let i = 0; i < files.length; i += 1000) {
+    const part = files.slice(i, i + 1000)
+    await forgetAssets(usePatternsDb(event), run, part)
+    await bucket.delete(part.map(f => `runs/${run}/${f}`))
+  }
 }
