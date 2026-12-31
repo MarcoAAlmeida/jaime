@@ -1,4 +1,4 @@
-import type { StudioManifest, StudioMark, StudioRun } from '#shared/studio'
+import type { StudioChannel, StudioManifest, StudioMark, StudioRun } from '#shared/studio'
 
 // GET /api/studio/runs/:run — the manifest, the tries uploaded so far and
 // Marco's marks.
@@ -19,7 +19,7 @@ export default defineEventHandler(async (event): Promise<StudioRun> => {
   } while (cursor)
 
   const marks = await usePatternsDb(event)
-    .prepare('SELECT item, verdict, pick, note FROM studio_marks WHERE run = ? ORDER BY item')
-    .bind(run).all<StudioMark>()
-  return { run, manifest: await manifest.json<StudioManifest>(), tries, marks: marks.results }
+    .prepare('SELECT item, verdict, pick, note, youtube, tiktok FROM studio_marks WHERE run = ? ORDER BY item')
+    .bind(run).all<Omit<StudioMark, StudioChannel> & Record<StudioChannel, number>>()
+  return { run, manifest: await manifest.json<StudioManifest>(), tries, marks: marks.results.map(m => ({ ...m, youtube: Boolean(m.youtube), tiktok: Boolean(m.tiktok) })) }
 })

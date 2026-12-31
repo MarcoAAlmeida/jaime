@@ -3,7 +3,7 @@ import type { StudioRunEntry } from '#shared/studio'
 // GET /api/studio/runs — every run by name, newest first. It doesn't look at
 // their files, so it stays quick; /api/studio/details has the figures.
 export default defineEventHandler(async (event): Promise<StudioRunEntry[]> => {
-  await requireOperator(event)
+  await requireStudioReader(event, EVERY_RUN)
   const bucket = useStudioBucket(event)
   const [index, folders] = await Promise.all([
     // One small object per run holds its title, date and kind.

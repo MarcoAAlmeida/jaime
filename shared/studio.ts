@@ -56,6 +56,37 @@ export interface StudioMark {
   verdict: 'accept' | 'reject' | null
   pick: string | null
   note: string
+  /** Films only: Marco wants it on that channel. A wish list: nothing is uploaded by it. */
+  youtube?: boolean
+  tiktok?: boolean
+}
+
+export type StudioChannel = 'youtube' | 'tiktok'
+
+/** How a picture, film or sound was made, told by boterie's script. */
+export interface StudioInfo {
+  /** The models and LoRAs. */
+  resources?: { name: string, type: string, version?: string, strength?: number }[]
+  /** The pictures given to the model; `file` is one of the same run. */
+  refs?: { label: string, file?: string }[]
+  /** What it did: "text to image". */
+  workflow?: string
+  prompt?: string
+  negative?: string
+  meta?: { label: string, value: string }[]
+  /** What a joined film is made of, in order; `run` and `file` link to it in the studio. */
+  parts?: { label: string, note?: string, run?: string, file?: string }[]
+  /** The script that made a montage. */
+  source?: { path: string, commit?: string, text?: string }
+}
+
+/** A film that Marco wants on a channel. */
+export interface StudioWish extends Pick<StudioMark, 'verdict' | 'note'> {
+  run: string
+  file: string
+  youtube: boolean
+  tiktok: boolean
+  updatedAt: string
 }
 
 /** What the list knows of a run without looking at its files. */
@@ -128,6 +159,13 @@ export const drawingOf = (file: string): string => file.split('/')[1] ?? ''
 export const pictureItem = (file: string): string => file.replace(/^tries\//, 'picture/')
 /** The name a picture gets outside the studio: "<run>-<group>-<file name>". */
 export const pictureName = (run: string, file: string): string => [run, ...file.split('/').slice(1)].join('-')
+/** The page's address for one picture, film or sound: "/studio/<run>?show=<group>/<file name>". */
+export const pictureLink = (run: string, file: string): string => `/studio/${run}?show=${file.replace(/^tries\//, '')}`
+/** The file an address asks for, or undefined. */
+export function shownFile(show: unknown): string | undefined {
+  const file = `tries/${String(show ?? '')}`
+  return isRunFile(file) ? file : undefined
+}
 /** The picture an accepted mark stands for. */
 export const acceptedFile = (m: { item: string, pick: string | null }): string => m.pick ?? m.item.replace(/^picture\//, 'tries/')
 /** The variant that made a picture. The longest id wins: "a-2-1.png" is a-2's, not a's. */

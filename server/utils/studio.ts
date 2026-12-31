@@ -55,3 +55,9 @@ export async function requireStudioReader(event: H3Event, run: string): Promise<
   if (getRequestHeader(event, 'authorization')) await requireStudioToken(event, 'manage', run)
   else await requireOperator(event)
 }
+
+/** For requests about all the runs: the token `manage` for "*", which no run can be called. */
+export const EVERY_RUN = '*'
+
+/** Where the information about a run's file is kept. */
+export const infoKey = (run: string, file: string): string => `runs/${run}/info/${file}.json`

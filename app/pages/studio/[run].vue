@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import type { StudioRun } from '#shared/studio'
-import { drawingOf, pictureItem, wordFor } from '#shared/studio'
+import { drawingOf, pictureItem, shownFile, wordFor } from '#shared/studio'
 
 definePageMeta({ layout: 'landing', middleware: 'operator' })
 
-const id = useRoute().params.run as string
+const route = useRoute()
+const id = route.params.run as string
 const { data, error, refresh } = await useFetch<StudioRun>(`/api/studio/runs/${id}`)
 if (error.value) throw createError({ statusCode: error.value.statusCode ?? 500, fatal: true })
 useSeoMeta({ title: () => `${data.value?.manifest.title ?? 'Run'} — Studio`, robots: 'noindex' })
@@ -15,6 +16,11 @@ const tries = computed(() => {
   const by = new Map<string, string[]>()
   for (const f of data.value!.tries) by.set(drawingOf(f), [...(by.get(drawingOf(f)) ?? []), f])
   return by
+})
+/** A link to something that has been cleared, or hasn't arrived. */
+const isGone = computed(() => {
+  const file = shownFile(route.query.show)
+  return Boolean(file) && !data.value!.tries.includes(file!)
 })
 const marks = useStudioMarks(id, data.value!.marks)
 const { markOf, failed, saving, retry } = marks
@@ -49,6 +55,8 @@ const progress = computed(() => {
       :actions="[{ label: 'Try again', onClick: retry }]"
       class="mb-4"
     />
+
+    <UAlert v-if="isGone" color="warning" title="The file in this link isn't here" description="It may have been cleared, or not sent yet." class="mb-4" />
 
     <StudioPictures v-if="manifest.kind === 'pictures'" :run="data!" :marks="marks" :tries="tries" />
     <StudioMoves v-else :run="data!" :marks="marks" :tries="tries" />

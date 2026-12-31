@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { StudioDrawing, StudioMove, StudioPicture, StudioRun } from '#shared/studio'
 import type { StudioMarks } from '~/composables/useStudioMarks'
+import { drawingOf } from '#shared/studio'
 
 // A fighter's run: every move plays beside the originals, and each drawing's
 // tries are accepted or rejected.
@@ -137,6 +138,14 @@ watch(state, s => (only.value = s === 'reject' ? 'reject' : 'all'))
 const kept = ref(new Set<string>())
 watch([only, moveId], () => (kept.value = new Set(used.value.filter(d => isKind(d, only.value)).map(d => d.id))))
 const shown = computed(() => used.value.filter(d => kept.value.has(d.id) || isKind(d, only.value)))
+// A link to one try: the first move that uses its drawing opens.
+const linked = useShownFile((file) => {
+  const m = manifest.value.moves.find(m => m.frames.some(f => f.drawing === drawingOf(file)))
+  if (m) moveId.value = m.id
+  state.value = 'all'
+  feedback.value = 'any'
+  only.value = 'all'
+})
 function acceptAll() {
   for (const d of used.value) {
     const p = chosen(d)
@@ -251,7 +260,7 @@ function acceptAll() {
               {{ name }}
             </figcaption>
           </figure>
-          <figure v-for="(file, i) in tries.get(d.id) ?? []" :key="file">
+          <figure v-for="(file, i) in tries.get(d.id) ?? []" :key="file" :data-file="file" :aria-current="file === linked || undefined" class="rounded" :class="{ 'ring-inverted ring-3 ring-offset-2 ring-offset-(--ui-bg)': file === linked }">
             <StudioSprite :picture="asTry(d, file)" :image="images.get(file)" :box="box" :zoom="1.5" />
             <figcaption class="mt-1 flex flex-wrap items-center gap-1">
               <UButton
@@ -262,7 +271,7 @@ function acceptAll() {
                 data-testid="studio-accept"
                 @click="toggle(`drawing/${d.id}`, 'accept', file)"
               />
-              <StudioSave :run="id" :file="file" :label="`try ${i + 1} of sprite ${d.label}`" />
+              <StudioTools :run="id" :file="file" :label="`try ${i + 1} of sprite ${d.label}`" />
             </figcaption>
           </figure>
         </div>

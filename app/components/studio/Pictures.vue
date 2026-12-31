@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import type { StudioRun } from '#shared/studio'
+import type { StudioChannel, StudioRun } from '#shared/studio'
 import type { StudioMarks } from '~/composables/useStudioMarks'
-import { isFilm, isSound, pictureItem, variantOf, wordFor } from '#shared/studio'
+import { drawingOf, isFilm, isSound, pictureItem, variantOf, wordFor } from '#shared/studio'
 
 // A run of pictures, films or sounds (faces, covers, voices): each one is
 // accepted or rejected on its own, beside the group's references.
@@ -58,6 +58,10 @@ function mark(p: Picture, verdict: 'accept' | 'reject') {
   kept.value.add(p.file)
   toggle(p.item, verdict)
 }
+const CHANNELS: StudioChannel[] = ['youtube', 'tiktok']
+function want(p: Picture, channel: StudioChannel) {
+  setMark(p.item, { [channel]: !markOf(p.item)[channel] })
+}
 function saveNote(item: string, note: string) {
   const p = pictures.value.find(x => x.item === item)
   if (p) kept.value.add(p.file)
@@ -66,6 +70,13 @@ function saveNote(item: string, note: string) {
 
 // ---- The large view
 const open = ref(false)
+// A link to one of them: its group opens, with nothing filtered out.
+const linked = useShownFile((file) => {
+  open.value = false
+  state.value = 'all'
+  feedback.value = 'any'
+  if (groups.value.some(g => g.id === drawingOf(file))) groupId.value = drawingOf(file)
+})
 const file = ref('')
 const withRefs = ref(true)
 const at = computed(() => shown.value.findIndex(p => p.file === file.value))
@@ -157,7 +168,9 @@ defineShortcuts({
             v-for="p in s.shown"
             :key="p.file"
             class="border-default flex flex-col gap-2 rounded-lg border-2 p-2"
-            :class="{ 'border-success': verdictOf(p) === 'accept', 'border-error': verdictOf(p) === 'reject' }"
+            :class="{ 'border-success': verdictOf(p) === 'accept', 'border-error': verdictOf(p) === 'reject', 'ring-inverted ring-3 ring-offset-2 ring-offset-(--ui-bg)': p.file === linked }"
+            :data-file="p.file"
+            :aria-current="p.file === linked || undefined"
             data-testid="studio-picture"
           >
             <video v-if="isFilm(p.file)" :src="url(p.file)" :aria-label="p.label" controls loop playsinline preload="metadata" class="w-full rounded" data-testid="studio-film" />
@@ -166,9 +179,16 @@ defineShortcuts({
               <img :src="url(p.file)" :alt="p.label" loading="lazy" decoding="async" class="min-h-40 w-full rounded object-contain">
             </button>
             <div class="flex flex-wrap items-center gap-2">
-              <span class="mr-auto text-sm font-bold" :class="{ 'w-full': isSound(p.file) }">{{ p.label }}</span>
-              <StudioSave :run="run.run" :file="p.file" :label="p.label" />
-              <UButton v-if="isFilm(p.file) || isSound(p.file)" icon="i-lucide-maximize-2" :aria-label="`Enlarge ${p.label}`" size="xs" color="neutral" variant="ghost" @click="enlarge(p)" />
+              <span class="mr-auto text-sm font-bold">{{ p.label }}</span>
+              <span class="inline-flex flex-wrap items-center gap-1">
+                <StudioTools :run="run.run" :file="p.file" :label="p.label" />
+                <UButton v-if="isFilm(p.file) || isSound(p.file)" icon="i-lucide-maximize-2" :aria-label="`Enlarge ${p.label}`" title="Enlarge" size="xs" color="neutral" variant="ghost" @click="enlarge(p)" />
+                <template v-if="isFilm(p.file)">
+                  <StudioChannel v-for="c in CHANNELS" :key="c" :channel="c" :on="Boolean(markOf(p.item)[c])" :label="p.label" @toggle="want(p, c)" />
+                </template>
+              </span>
+            </div>
+            <div class="flex items-center gap-2">
               <UButton label="Accept" size="xs" color="success" :variant="verdictOf(p) === 'accept' ? 'solid' : 'soft'" :aria-pressed="verdictOf(p) === 'accept'" @click="mark(p, 'accept')" />
               <UButton label="Reject" size="xs" color="error" :variant="verdictOf(p) === 'reject' ? 'solid' : 'soft'" :aria-pressed="verdictOf(p) === 'reject'" @click="mark(p, 'reject')" />
             </div>
@@ -207,7 +227,10 @@ defineShortcuts({
             <UButton icon="i-lucide-chevron-right" :aria-label="`Next ${word}`" color="neutral" variant="soft" @click="step(1)" />
             <UButton label="Accept (A)" color="success" :variant="verdictOf(large) === 'accept' ? 'solid' : 'soft'" @click="markLarge('accept')" />
             <UButton label="Reject (R)" color="error" :variant="verdictOf(large) === 'reject' ? 'solid' : 'soft'" @click="markLarge('reject')" />
-            <StudioSave :run="run.run" :file="large.file" :label="`${large.label}, enlarged`" />
+            <StudioTools :run="run.run" :file="large.file" :label="`${large.label}, enlarged`" />
+            <template v-if="isFilm(large.file)">
+              <StudioChannel v-for="c in CHANNELS" :key="c" :channel="c" :on="Boolean(markOf(large.item)[c])" :label="`${large.label}, enlarged`" @toggle="want(large, c)" />
+            </template>
             <UButton v-if="group?.refs?.length" class="hidden md:inline-flex" :label="withRefs ? 'Hide reference' : 'Show reference'" color="neutral" variant="ghost" @click="withRefs = !withRefs" />
           </div>
           <StudioNote :key="large.item" :item="large.item" :value="markOf(large.item).note" :label="`Feedback on ${large.label}, enlarged`" placeholder="Feedback" @save="saveNote" />

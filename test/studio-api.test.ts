@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it } from 'vitest'
 import { issueToken } from '../server/auth/tokens'
 import { findOrCreateUser } from '../server/auth/users'
 import { studioToken } from '../server/studio/tokens'
-import { variantOf } from '../shared/studio'
+import { pictureLink, shownFile, variantOf } from '../shared/studio'
 
 const db = env.PATTERNS_DB
 const RUN = 'dalva-test'
@@ -308,5 +308,81 @@ describe('clearing a run', () => {
       expect((await call(`/${RUN}?files=5&unarchived=1`, h, 'DELETE')).status).toBe(404)
     }
     expect(await keys()).toEqual(before)
+  })
+})
+
+describe('the wish list for the channels', () => {
+  const FILM = 'tries/scene/a.mp4'
+  const item = 'picture/scene/a.mp4'
+  const save = async (cookie: string, m: object) => (await call(`/${RUN}/marks`, { cookie, 'content-type': 'application/json' }, 'PUT', JSON.stringify(m))).status
+  const wishes = async (headers: Record<string, string>) => SELF.fetch('https://jaime.stream/api/studio/wishes', { headers })
+
+  it('keeps each channel apart from the verdict, and the script reads it', async () => {
+    await create()
+    await upload(FILM)
+    const cookie = await operator()
+    expect(await save(cookie, { item, verdict: null, pick: null, note: '', youtube: true })).toBe(200)
+    expect(await save(cookie, { item, verdict: 'accept', pick: null, note: 'the best one' })).toBe(200) // an older page doesn't know the channels
+    const all = [{ run: RUN, file: FILM, verdict: 'accept', note: 'the best one', youtube: true, tiktok: false }]
+    for (const h of [{ cookie }, await bearer('manage', '*')]) expect(await (await wishes(h)).json()).toMatchObject(all)
+    expect(await (await call(`/${RUN}`, { cookie })).json()).toMatchObject({ marks: [{ item, youtube: true, tiktok: false }] })
+
+    await save(cookie, { item, verdict: null, pick: null, note: ' ', youtube: false, tiktok: true })
+    expect(await (await wishes({ cookie })).json()).toMatchObject([{ youtube: false, tiktok: true }])
+    await save(cookie, { item, verdict: null, pick: null, note: '', youtube: false, tiktok: false })
+    expect((await db.prepare('SELECT * FROM studio_marks').all()).results).toEqual([])
+  })
+
+  it('takes films only, and is private', async () => {
+    const cookie = await operator()
+    expect(await save(cookie, { item: 'picture/scene/a.png', youtube: true })).toBe(400)
+    expect(await save(cookie, { item, tiktok: 1 })).toBe(400)
+    for (const h of [{}, await bearer('manage'), await bearer('add', '*'), { cookie: await signIn('nobody@example.com') }] as Record<string, string>[])
+      expect((await wishes(h)).status).toBe(404)
+  })
+})
+
+describe('how a file was made', () => {
+  const INFO = {
+    resources: [{ name: 'MiniMax H3 Image', type: 'checkpoint' }, { name: 'Pulp', type: 'lora', strength: 0.8 }],
+    refs: [{ label: 'Reference', file: 'refs/a.png' }], prompt: 'a lion', meta: [{ label: 'Seed', value: '7' }],
+    parts: [{ label: 'Take 1', run: 'other-run', file: 'tries/scene/a.mp4' }, { label: 'Take 2' }],
+    source: { path: 'studio/scripts/fight-wong.py', commit: '9b6e876', text: 'print(1)' },
+  }
+  const put = async (info: unknown, headers?: Record<string, string>, file = FILE) =>
+    (await call(`/${RUN}/info/${file}`, headers ?? await bearer('manage'), 'PUT', JSON.stringify(info))).status
+
+  it('is told by the script, can be corrected, and is read by the operator', async () => {
+    await create()
+    await upload()
+    const cookie = await operator()
+    const get = async () => (await call(`/${RUN}/info/${FILE}`, { cookie })).json()
+    expect((await call(`/${RUN}/info/${FILE}`, { cookie })).status).toBe(204) // nobody has told yet
+    expect(await put({ prompt: 'wrong' })).toBe(200)
+    expect(await put(INFO)).toBe(200)
+    expect(await get()).toEqual(INFO)
+    expect(await details(cookie, RUN)).toMatchObject([{ pictures: 1 }]) // it isn't counted as a picture
+  })
+
+  it('refuses anything else, and anybody else', async () => {
+    for (const bad of [null, [], 'text', { prompt: 1 }, { refs: [{ label: 'x', file: '../a.png' }] }, { parts: [{ label: 'x', file: FILE }] }, { source: {} }, { prompt: 'x'.repeat(300_000) }])
+      expect(await put(bad), JSON.stringify(bad)?.slice(0, 40)).toBeGreaterThanOrEqual(400)
+    for (const h of [{}, await bearer('add'), await bearer('manage', 'other')] as Record<string, string>[]) {
+      expect(await put(INFO, h)).toBe(404)
+      expect((await call(`/${RUN}/info/${FILE}`, h)).status).toBe(404)
+    }
+  })
+
+  it('gives the script the hash of every file', async () => {
+    await upload()
+    const res = await call(`/${RUN}/hashes`, await bearer('manage'))
+    expect(await res.json()).toEqual({ [FILE]: '3bdaf5969285188ac756c339f69f5c79' })
+    expect((await call(`/${RUN}/hashes`, { cookie: await signIn('nobody@example.com') })).status).toBe(404)
+  })
+
+  it('has an address of its own', () => {
+    expect(pictureLink(RUN, FILE)).toBe('/studio/dalva-test?show=1/a.png')
+    expect(shownFile('1/a.png')).toBe(FILE)
+    for (const bad of [undefined, '', '../a.png', '1/a.html', ['1/a.png', '2/b.png']]) expect(shownFile(bad), String(bad)).toBeUndefined()
   })
 })

@@ -19,7 +19,7 @@ async function openRun(page: Page, run: string, manifest: object, files: string[
   await page.evaluate(async (base) => {
     const { marks } = await (await fetch(base)).json() as { marks: { item: string }[] }
     for (const { item } of marks)
-      await fetch(`${base}/marks`, { method: 'PUT', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ item, verdict: null, pick: null, note: '' }) })
+      await fetch(`${base}/marks`, { method: 'PUT', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ item, verdict: null, pick: null, note: '', youtube: false, tiktok: false }) })
   }, `/api/studio/runs/${run}`)
   await page.goto(`/studio/${run}`)
   await page.waitForLoadState('networkidle')
@@ -133,6 +133,75 @@ test.describe('reviewing', () => {
     await expect(card.getByRole('button', { name: 'Accept' })).toHaveAttribute('aria-pressed', 'true')
     await card.getByRole('button', { name: /^Enlarge/ }).click()
     await expect.poll(() => page.getByTestId('studio-large').evaluate((v: HTMLVideoElement) => v.videoWidth)).toBe(160)
+  })
+
+  test('the small icons: how it was made, a link to exactly one, and the channels', async ({ page, context }) => {
+    await context.grantPermissions(['clipboard-read', 'clipboard-write'])
+    const many = Array.from({ length: 14 }, (_, i) => `tries/shoe/a-${String(i).padStart(2, '0')}.png`)
+    const film = 'tries/hat/film.mp4'
+    const run = 'e2e-icons'
+    const manage = { authorization: `Bearer ${await studioToken(secret!, 'manage', run)}` }
+    const info = {
+      resources: [{ name: 'MiniMax H3 Image', type: 'checkpoint', version: 'int8' }, { name: 'Pulp Cover Art', type: 'lora', strength: 0.8 }],
+      refs: [{ label: 'Estela', file: 'refs/hat.png' }], workflow: 'image to image', prompt: `A dock at night. ${'Fog and rain. '.repeat(40)}`,
+      meta: [{ label: 'Seed', value: '20261733' }, { label: 'Steps', value: '6' }],
+    }
+    const montage = { parts: [{ label: 'Shot 1', note: '5.0 s', run, file: many[12] }, { label: 'Titles' }], source: { path: 'studio/scripts/film.py', commit: 'abc1234', text: 'print(1)' } }
+    await openRun(page, run, {
+      kind: 'pictures', title: 'Icons', createdAt: '2026-01-01T00:00:00Z', drawings: [], moves: [],
+      groups: [{ id: 'hat', title: 'Hat' }, { id: 'shoe', title: 'Shoe', variants: [{ id: 'a', label: 'Soft' }] }],
+    }, ['refs/hat.png', film, 'tries/hat/plain.png', ...many])
+    for (const [file, i] of [[many[12], info], [film, montage]] as const)
+      expect((await page.request.put(`/api/studio/runs/${run}/info/${file}`, { headers: manage, data: i })).ok()).toBe(true)
+
+    // The channels: films only, apart from the verdict, and saved.
+    const card = page.locator(`[data-file="${film}"]`)
+    await expect(page.getByTestId('studio-youtube')).toHaveCount(1)
+    await card.getByTestId('studio-youtube').click()
+    await card.getByTestId('studio-tiktok').click()
+    await card.getByTestId('studio-tiktok').click()
+    await expect(page.getByTestId('studio-saved')).toHaveText('Saved')
+    await page.reload()
+    await expect(card.getByTestId('studio-youtube')).toHaveAttribute('aria-pressed', 'true')
+    await expect(card.getByTestId('studio-tiktok')).toHaveAttribute('aria-pressed', 'false')
+    await expect(page.getByTestId('studio-progress')).toHaveText('16 pictures, 16 to mark')
+    await page.waitForLoadState('networkidle')
+
+    await page.locator('[data-file="tries/hat/plain.png"]').getByTestId('studio-info').click()
+    await expect(page.getByTestId('studio-info-none')).toBeVisible()
+    await page.keyboard.press('Escape')
+
+    // A montage shows its script, and its parts lead to the clips, in another group.
+    await card.getByTestId('studio-info').click()
+    await expect(page.getByRole('dialog')).toContainText('studio/scripts/film.py')
+    await page.getByRole('button', { name: 'Show the script' }).click()
+    await expect(page.getByRole('dialog').locator('pre')).toHaveText('print(1)')
+    await page.getByTestId('studio-parts').getByRole('link', { name: 'Shot 1' }).click()
+    const linked = page.locator(`[data-file="${many[12]}"]`)
+    await expect(page.getByRole('dialog')).toBeHidden()
+    await expect(linked).toBeInViewport()
+    await expect(linked).toHaveAttribute('aria-current', 'true')
+
+    await linked.getByTestId('studio-info').click()
+    const dialog = page.getByRole('dialog')
+    for (const t of ['Resources used', 'MiniMax H3 Image', '0.8', 'Estela', 'Seed: 20261733']) await expect(dialog).toContainText(t)
+    await dialog.getByRole('button', { name: 'Show more' }).click()
+    await expect(dialog.getByRole('button', { name: 'Show less' })).toBeVisible()
+    await dialog.getByRole('button', { name: 'Copy all' }).click()
+    await expect(dialog.getByRole('button', { name: 'Copied' })).toBeVisible()
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toContain('MiniMax H3 Image int8')
+    await page.keyboard.press('Escape')
+
+    // The copied link opens at the same one, on a phone too.
+    await linked.getByTestId('studio-link').click()
+    const link = await page.evaluate(() => navigator.clipboard.readText())
+    expect(link).toMatch(/\/studio\/e2e-icons\?show=shoe\/a-12\.png$/)
+    await page.setViewportSize({ width: 390, height: 844 })
+    await page.goto(link)
+    await expect(linked).toBeInViewport()
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0)
+    await page.goto(`/studio/${run}?show=shoe/gone.png`)
+    await expect(page.getByText('The file in this link isn\'t here')).toBeVisible()
   })
 
   test('sounds: waveforms, one playing at a time, marked like pictures', async ({ page }) => {

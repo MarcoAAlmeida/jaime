@@ -92,7 +92,14 @@ what the app does today, and this section is orientation. What exists:
   public links (`Save.vue`). The list of runs is a table with a preview, review
   progress and size, to sort and filter. It shows five a page and reads
   the files of those only (`/api/studio/details`); a filter or an order that needs
-  every run reads the rest then. From it Marco clears the rejected
+  every run reads the rest then. Every picture, film and sound has small icons
+  (`Tools.vue`): how it was made (`Info.vue`: models, references, prompt,
+  settings, the parts of a joined film as links, a montage's script), told by
+  boterie's script and kept beside the file as `info/<file>.json`; and a link
+  to exactly that one, `/studio/<run>?show=<group>/<file>`, which only works
+  signed in. A film also has a YouTube and a TikTok toggle (`Channel.vue`):
+  Marco's wish list, two columns of its mark. They upload nothing;
+  `/api/studio/wishes` lists them. From the list of runs Marco clears the rejected
   pictures or the unchosen tries of accepted drawings (marks stay) in the runs he selects, or deletes whole runs
   (`server/studio/clearing.ts`, operator only); it warns about accepted
   pictures that boterie's script hasn't reported as archived. Pictures are in the private R2 bucket
