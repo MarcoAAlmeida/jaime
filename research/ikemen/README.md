@@ -31,7 +31,7 @@ hold. What we learn here applies to him too.
 | 8 | [From concept to sprites](8-from-concept-to-sprites/README.md) | How do we make the next fighter without the rework of the first two? | proposal (2026-12-27) |
 | 9 | [A roster of painters](9-a-roster-of-painters/README.md) | Which pulp artist paints each issue, and who fights in it? | research (2026-12-27) |
 | 10 | [How the computer decides](10-how-the-computer-decides/README.md) | How does the computer opponent choose its moves? | written |
-| 11 | [How a stage works](11-how-a-stage-works/README.md) | What is a stage made of, and what in it can move? | draft (2026-12-30) |
+| 11 | [How a stage works](11-how-a-stage-works/README.md) | What is a stage made of, and what in it can move? | written |
 
 ## Decided (2026-12-25)
 

@@ -1,7 +1,7 @@
 ---
 title: How a stage works
 description: A stage is a few pictures and a page of text. How the layers, the camera and the floor fit together, what can move, and what to draw for a new one, using Estela's roof as the example.
-published: false
+published: true
 publishedAt: "2026-12-30"
 chapter: 11
 coverImage: roof.webp
