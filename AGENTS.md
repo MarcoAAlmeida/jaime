@@ -100,8 +100,8 @@ what the app does today, and this section is orientation. What exists:
   signed in. A film also has a YouTube and a TikTok toggle (`Channel.vue`):
   Marco's wish list, two columns of its mark. They upload nothing;
   `/api/studio/wishes` lists them. A picture has Canva's logo instead: Marco's
-  marker "for the bible" (Pulp Fight's art bible), listed there too. It only
-  marks. Logos come from `@iconify-json/thesvg-color`: a new one goes in
+  marker "for the bible" (Pulp Fight's art bible), listed there too. It does
+  nothing to the picture, but clearing never removes a marked one, nor a run that has any. Logos come from `@iconify-json/thesvg-color`: a new one goes in
   `LOGOS_IN_USE` in `nuxt.config.ts`. From the list of runs Marco clears the rejected
   pictures or the unchosen tries of accepted drawings (marks stay) in the runs he selects, or deletes whole runs
   (`server/studio/clearing.ts`, operator only); it warns about accepted

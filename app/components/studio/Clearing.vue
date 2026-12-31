@@ -34,22 +34,26 @@ watch(open, (now) => {
 })
 
 const TEXTS: Record<StudioClearingAction, { title: string, about: string }> = {
-  rejected: { title: 'Clear rejected files?', about: 'This removes the pictures, films and sounds you rejected from the studio for good. Accepted and unmarked ones, marks and notes stay.' },
-  unchosen: { title: 'Clear unchosen tries?', about: 'Where you accepted one try of a fighter\'s drawing, this removes its other tries from the studio for good. The accepted try, marks and notes stay, and so does every drawing without an accepted try.' },
+  rejected: { title: 'Clear rejected files?', about: 'This removes the pictures, films and sounds you rejected from the studio for good. Accepted and unmarked ones, marks and notes stay, and so does anything marked for the bible.' },
+  unchosen: { title: 'Clear unchosen tries?', about: 'Where you accepted one try of a fighter\'s drawing, this removes its other tries from the studio for good. The accepted try, marks and notes stay, and so does every drawing without an accepted try, and anything marked for the bible.' },
   all: { title: '', about: 'This removes their files, marks and notes from the studio for good. The R2 archive and the files on your computer stay.' },
 }
+/** A session with pictures for the bible is never deleted. */
+const isKept = (p: Plan) => whole.value && p.clearing.bible > 0
+const going = computed(() => plans.value.filter(p => !isKept(p)))
 const amountOf = (p: Plan) => p.clearing[props.action]
-const total = computed(() => plans.value.reduce((t, p) => ({ files: t.files + amountOf(p).files, bytes: t.bytes + amountOf(p).bytes }), { files: 0, bytes: 0 }))
-const unarchived = computed(() => whole.value ? plans.value.reduce((n, p) => n + p.clearing.unarchived.length, 0) : 0)
+const total = computed(() => going.value.reduce((t, p) => ({ files: t.files + amountOf(p).files, bytes: t.bytes + amountOf(p).bytes }), { files: 0, bytes: 0 }))
+const unarchived = computed(() => whole.value ? going.value.reduce((n, p) => n + p.clearing.unarchived.length, 0) : 0)
 const count = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`
-const title = computed(() => whole.value ? `Delete ${count(props.runs.length, 'session')}?` : TEXTS[props.action].title)
-const ready = computed(() => !loading.value && plans.value.length > 0 && (whole.value || total.value.files > 0) && (!unarchived.value || anyway.value))
+const nothing = computed(() => whole.value && plans.value.length > 0 && !going.value.length)
+const title = computed(() => nothing.value ? 'Nothing to delete' : whole.value ? `Delete ${count(plans.value.length ? going.value.length : props.runs.length, 'session')}?` : TEXTS[props.action].title)
+const ready = computed(() => !loading.value && going.value.length > 0 && (whole.value || total.value.files > 0) && (!unarchived.value || anyway.value))
 
 async function confirm() {
   working.value = true
   problem.value = ''
   try {
-    for (const p of plans.value) {
+    for (const p of going.value) {
       if (whole.value) await $fetch(`/api/studio/runs/${p.run}`, { method: 'DELETE', query: { files: p.clearing.all.files, unarchived: p.clearing.unarchived.length } })
       else if (amountOf(p).files) await $fetch(`/api/studio/runs/${p.run}/${props.action}`, { method: 'DELETE', query: { files: amountOf(p).files } })
     }
@@ -72,8 +76,11 @@ async function confirm() {
   <UModal v-model:open="open" :title="title" :dismissible="!working" :close="!working">
     <template #body>
       <div class="flex flex-col gap-4" data-testid="studio-clearing">
-        <p>
+        <p v-if="!nothing">
           {{ TEXTS[action].about }}
+        </p>
+        <p v-if="plans.some(isKept)">
+          A session with pictures for the bible stays whole. To delete it, turn off their Canva icon first.
         </p>
         <p v-if="loading" class="text-muted">
           Counting…
@@ -81,7 +88,8 @@ async function confirm() {
         <ul v-else class="divide-default max-h-60 divide-y overflow-y-auto">
           <li v-for="p in plans" :key="p.run" class="flex justify-between gap-4 py-2">
             <span class="text-highlighted">{{ p.title }}</span>
-            <span class="text-muted shrink-0">{{ count(amountOf(p).files, 'file') }}, {{ fileSize(amountOf(p).bytes) }}</span>
+            <span v-if="isKept(p)" class="shrink-0" data-testid="studio-kept">Stays: {{ p.clearing.bible }} for the bible</span>
+            <span v-else class="text-muted shrink-0">{{ count(amountOf(p).files, 'file') }}, {{ fileSize(amountOf(p).bytes) }}</span>
           </li>
         </ul>
         <UAlert
@@ -100,7 +108,7 @@ async function confirm() {
       <div class="flex w-full justify-end gap-2">
         <UButton label="Cancel" color="neutral" variant="soft" :disabled="working" @click="() => { open = false }" />
         <UButton
-          :label="whole ? `Delete ${fileSize(total.bytes)}` : total.files ? `Clear ${count(total.files, 'file')}, ${fileSize(total.bytes)}` : 'Nothing to clear'"
+          :label="nothing ? 'Nothing to delete' : whole ? `Delete ${fileSize(total.bytes)}` : total.files ? `Clear ${count(total.files, 'file')}, ${fileSize(total.bytes)}` : 'Nothing to clear'"
           color="error"
           icon="i-lucide-trash-2"
           :disabled="!ready"

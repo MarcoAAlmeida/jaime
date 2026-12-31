@@ -284,6 +284,31 @@ describe('clearing a run', () => {
     expect(await details(cookie, `${RUN}-2`)).toMatchObject([{ pictures: 1, createdAt: expect.stringMatching(/^\d{4}-/) }])
   })
 
+  it('never clears what is marked for the bible', async () => {
+    const bible = (item: string, on: boolean) => call(`/${RUN}/marks`, { cookie, ...json }, 'PUT', JSON.stringify({ item, verdict: 'reject', bible: on }))
+    await bible('picture/g/a-2.png', true)
+    await mark('picture/g/a-3.png', 'reject')
+    const before = await keys()
+    expect(await plan()).toMatchObject({ rejected: { files: 1 }, bible: 1 })
+    expect((await call(`/${RUN}/rejected?files=2`, { cookie }, 'DELETE')).status).toBe(409)
+    expect((await call(`/${RUN}/rejected?files=1`, { cookie }, 'DELETE')).status).toBe(200)
+    expect(await keys()).toEqual(before.filter(k => k !== `runs/${RUN}/${C}`))
+    // The whole run stays too, until the marker is off.
+    expect((await call(`/${RUN}?files=4&unarchived=1`, { cookie }, 'DELETE')).status).toBe(409)
+    await bible('picture/g/a-2.png', false)
+    expect((await call(`/${RUN}?files=4&unarchived=1`, { cookie }, 'DELETE')).status).toBe(200)
+  })
+
+  it('never clears a passed-over try marked for the bible', async () => {
+    await call(`/${RUN}/manifest`, { ...await bearer('manage'), ...json }, 'PUT', JSON.stringify(MANIFEST))
+    for (const t of ['a', 'b', 'c']) await upload(`tries/1/${t}.png`)
+    await mark('drawing/1', 'accept', 'tries/1/b.png')
+    await call(`/${RUN}/marks`, { cookie, ...json }, 'PUT', JSON.stringify({ item: 'picture/1/a.png', bible: true }))
+    expect((await call(`/${RUN}/unchosen?files=1`, { cookie }, 'DELETE')).status).toBe(200)
+    expect(await keys()).toContain(`runs/${RUN}/tries/1/a.png`)
+    expect(await keys()).not.toContain(`runs/${RUN}/tries/1/c.png`)
+  })
+
   it('refuses when the run changed since it was confirmed', async () => {
     const before = await keys()
     for (const p of [`/${RUN}/rejected`, `/${RUN}/rejected?files=2`, `/${RUN}`, `/${RUN}?files=5`, `/${RUN}?files=5&unarchived=0`, `/${RUN}?files=4&unarchived=1`])

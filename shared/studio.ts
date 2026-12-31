@@ -127,6 +127,8 @@ export interface StudioClearing {
   unchosen: StudioAmount
   /** Accepted pictures that aren't in boterie's R2 archive, as far as its script has told us. */
   unarchived: string[]
+  /** How many of its files are marked for the bible. They are never cleared, so a run with any can't be deleted. */
+  bible: number
 }
 
 export interface StudioRun {

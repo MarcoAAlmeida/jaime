@@ -8,7 +8,7 @@ export async function readClearing(event: H3Event, run: string) {
   const base = `runs/${run}/`
   const [objects, marks, archive] = await Promise.all([
     listStudio(bucket, base),
-    usePatternsDb(event).prepare('SELECT item, verdict, pick, updated_at FROM studio_marks WHERE run = ?').bind(run).all<DatedMark>(),
+    usePatternsDb(event).prepare('SELECT item, verdict, pick, updated_at, bible FROM studio_marks WHERE run = ?').bind(run).all<DatedMark>(),
     bucket.get(`${base}archive.json`),
   ])
   const files = objects.map((o): StoredFile => ({ file: o.key.slice(base.length), size: o.size, uploaded: o.uploaded }))
