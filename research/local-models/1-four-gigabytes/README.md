@@ -1,7 +1,7 @@
 ---
 title: Four gigabytes
 description: Can a laptop with a small graphics card draw scenes for Pulp Fight? Two image models, the same three scenes, and a stopwatch.
-published: false
+published: true
 publishedAt: "2026-12-30"
 chapter: 1
 coverImage: street.webp
@@ -100,14 +100,17 @@ Neither can spell. The signs are mostly nonsense.
 | --- | --- |
 | Moods, city views and trying out a scene | Pictures of Dalva, Estela and Ryo that must match |
 | Testing a description before paying for a big batch | Hundreds of drawings for a fighter |
-| | Editing pictures, training LoRAs, video |
+| | Training LoRAs, and films |
+
+We have since gone further than this table: [chapter 2](../2-the-same-clip-at-home/README.md)
+makes a film clip on the same laptop, and draws Ryo from his character sheet.
 
 ## What this doesn't show
 
 - It is twelve pictures on one laptop, judged by eye.
 - The description was written for SDXL. Z-Image Turbo might do better with one
   of its own.
-- We didn't try any way of keeping a character the same.
+- We didn't try any way of keeping a character the same here. Chapter 2 does.
 
 ## Try it
 

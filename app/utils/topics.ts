@@ -45,6 +45,12 @@ export const TOPICS: Topic[] = [
     description: 'What a fighting game character is made of, and making one with AI: Dalva, the taxi driver from The Last Fare.',
     image: '/research/ikemen/1-inside-a-character/cast.webp',
   },
+  {
+    slug: 'local-models',
+    title: 'Pictures and films at home',
+    description: 'What a laptop with a small graphics card can draw and film, and when it is better to rent a machine.',
+    image: '/research/local-models/2-the-same-clip-at-home/cover.webp',
+  },
 ]
 
 export const chapterLabel = (chapter?: number | null) =>
