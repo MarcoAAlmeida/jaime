@@ -348,6 +348,8 @@ test.describe('reviewing', () => {
     await expect(rows.first()).toHaveText(/Paged 1/)
     await rows.first().click()
     await expect(page).toHaveURL(/e2e-paged-1$/)
+    // The address changes before the session shows, and going back in between can leave the session on screen.
+    await expect(page.getByRole('heading', { name: 'Paged 1' })).toBeVisible()
     await page.goBack()
     await expect(rows.first()).toHaveText(/Paged 1/)
 
