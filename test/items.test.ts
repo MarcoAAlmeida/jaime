@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { FILMS } from '../shared/films'
+import { FILMS, youtubeId } from '../shared/films'
 import { newestNotes, searchItems, searchTags, type SiteItem } from '../shared/items'
 import { tagProblems } from '../shared/tags'
 
@@ -30,6 +30,16 @@ describe('searchItems', () => {
     expect(searchItems(items, 'voice piano')).toEqual([])
     expect(searchItems(items, '  ')).toEqual([])
   })
+})
+
+it('reads the id from any kind of YouTube link', () => {
+  for (const link of ['https://youtu.be/abc-DEF_123?si=x', 'https://www.youtube.com/watch?app=desktop&v=abc-DEF_123', 'https://youtube.com/shorts/abc-DEF_123?feature=share'])
+    expect(youtubeId(link)).toBe('abc-DEF_123')
+  expect(youtubeId('https://www.youtube.com/@someone')).toBeUndefined()
+})
+
+it('every film can be played', () => {
+  for (const film of FILMS) expect(film.src ?? youtubeId(film.youtube ?? ''), film.id).toBeTruthy()
 })
 
 it('films have tags from the list and ids of their own', () => {

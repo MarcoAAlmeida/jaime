@@ -2,7 +2,7 @@
 import type { SiteItem } from '#shared/items'
 
 // The vertical films: tall covers side by side, sliding sideways on a phone.
-// One opens in the full-screen player.
+// One opens in the player.
 defineProps<{ films: SiteItem[] }>()
 const { titleOf, flagsOf, seconds } = useLanguage()
 const shown = ref<string>()

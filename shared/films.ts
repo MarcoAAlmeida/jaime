@@ -1,13 +1,17 @@
-// The films on the site, newest first. Only films Marco has approved for the
-// public go here; the studio's others stay private.
+// The films on the site, newest first, kept by hand: to add one, paste its
+// YouTube link here and put a cover in public/home/. Only films that are
+// public or unlisted on YouTube will play. The clips that belong to a note
+// are our own files instead.
 import type { TagName } from './tags'
 
 export interface Film {
   id: string
   title: string
   text: string
-  /** the video's address */
-  src: string
+  /** its YouTube link, as copied from the Share button */
+  youtube?: string
+  /** or, for a note's clip, the address of our own file */
+  src?: string
   /** its cover: 16:9, or 9:16 for a vertical film */
   image: string
   seconds: number
@@ -15,11 +19,15 @@ export interface Film {
   tags: TagName[]
   /** the page that tells how it was made */
   to?: string
-  /** Taller than wide: shown on the shelf, and played full screen. */
+  /** Taller than wide: shown on the shelf. */
   vertical?: boolean
   /** Spoken or written in Portuguese, without an English version. */
   portuguese?: boolean
 }
+
+/** The id in a YouTube link of any kind: watch, youtu.be, shorts or embed. */
+export const youtubeId = (link: string) =>
+  /(?:youtu\.be\/|[?&]v=|\/(?:shorts|embed|live)\/)([\w-]{11})(?![\w-])/.exec(link)?.[1]
 
 export const FILMS: Film[] = [
   {

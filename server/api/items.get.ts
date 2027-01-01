@@ -1,7 +1,7 @@
 // Everything on the site, for the homepage, the section and tag pages and the
 // search (shared/items.ts). A part that can't be reached is left out.
 import { DEMOS } from '#shared/demos'
-import { FILMS } from '#shared/films'
+import { FILMS, youtubeId } from '#shared/films'
 import type { CatalogGame } from '#shared/games'
 import { siteTags, type SiteItem } from '#shared/items'
 import { queryCollection } from '@nuxt/content/server'
@@ -76,7 +76,7 @@ export default defineEventHandler(async (event): Promise<SiteItem[]> => {
       image: f.image,
       date: f.date,
       portuguese: f.portuguese,
-      film: { src: f.src, seconds: f.seconds, vertical: f.vertical }
+      film: { src: f.src, youtube: f.youtube && youtubeId(f.youtube), seconds: f.seconds, vertical: f.vertical }
     })),
     ...DEMOS.map((d): SiteItem => ({
       id: `demo/${d.id}`,

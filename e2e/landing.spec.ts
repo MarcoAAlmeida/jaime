@@ -44,27 +44,29 @@ test('a film plays in its card', async ({ page }) => {
   await expect.poll(() => film.evaluate(v => (v as HTMLVideoElement).currentTime), { timeout: 15_000 }).toBeGreaterThan(0)
 })
 
-test('vertical films have a shelf and a full-screen player', async ({ page }) => {
-  // Made-up films, so this doesn't depend on which ones are published.
-  const src = '/research/ikemen/6-dalva-learns-the-hadouken/kata.mp4'
+test('vertical films have a shelf, and play in YouTube\'s player once opened', async ({ page }) => {
+  // Made-up films, so this doesn't depend on which ones are listed.
   const tall = ['One', 'Two', 'Three'].map(title => ({
     id: `film/${title}`, kind: 'film', section: 'watch', title, text: '', to: '/watch', tags: ['video'],
-    image: '/home/lead-1.webp', film: { src, seconds: 6, vertical: true }
+    image: '/home/lead-1.webp', film: { youtube: `id-of-${title}`, seconds: 6, vertical: true }
   }))
   await page.route('**/api/items', route => route.fulfill({ json: tall }))
+  await page.route('https://www.youtube-nocookie.com/**', route => route.fulfill({ contentType: 'text/html', body: 'player' }))
   await page.goto('/notes', { waitUntil: 'networkidle' })
   await page.getByRole('navigation', { name: 'Sections' }).getByRole('link', { name: 'Watch' }).click()
+  await expect(page.getByTestId('tall-film')).toHaveCount(3)
+  await expect(page.locator('iframe')).toHaveCount(0)
   await page.getByTestId('tall-film').filter({ hasText: 'Two' }).click()
 
-  const player = page.getByTestId('film-player')
-  const playing = () => player.locator('video').evaluateAll(vs => vs.map(v => !(v as HTMLVideoElement).paused))
-  await expect.poll(playing).toEqual([false, true, false])
-  await page.keyboard.press('ArrowDown')
-  await expect.poll(playing).toEqual([false, false, true])
+  const film = page.getByTestId('film-player').locator('iframe')
+  await expect(film).toHaveAttribute('src', /\/embed\/id-of-Two\?/)
+  await page.getByRole('button', { name: 'Next film' }).click()
+  await expect(film).toHaveAttribute('src', /\/embed\/id-of-Three\?/)
+  await expect(page.getByRole('button', { name: 'Next film' })).toBeDisabled()
   await page.getByRole('button', { name: 'Previous film' }).click()
-  await expect.poll(playing).toEqual([false, true, false])
+  await expect(film).toHaveAttribute('src', /\/embed\/id-of-Two\?/)
   await page.keyboard.press('Escape')
-  await expect(player).toHaveCount(0)
+  await expect(page.locator('iframe')).toHaveCount(0)
 })
 
 test('Portuguese changes the menus, titles and summaries, and is remembered', async ({ page }) => {

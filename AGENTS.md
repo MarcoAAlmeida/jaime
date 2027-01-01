@@ -24,9 +24,11 @@ what the app does today, and this section is orientation. What exists:
   minutes), `shared/films.ts`, `shared/demos.ts` and the patterns. The
   homepage, `/play`, `/watch`, `/listen`, `/tags/<tag>` and the search (the
   button, or `/`) all read it. Games live only in `jaime-games`.
-- **Films** — `shared/films.ts` lists only films Marco approved for the
-  public. One marked `vertical` goes on a shelf of tall covers and plays full
-  screen, one after another (`Shelf.vue`, `Player.vue`).
+- **Films** — `shared/films.ts`, kept by hand: paste a film's YouTube link there
+  (it must be public or unlisted) and add a cover. They play in YouTube's own
+  player, loaded only when a visitor opens one. One marked `vertical` goes on a
+  shelf of tall covers (`Shelf.vue`, `Player.vue`). Clips that belong to a note
+  are our own files.
 - **English and Portuguese** — menus, titles and summaries; the notes stay in
   English (`app/composables/useLanguage.ts`, a cookie, or else the browser's
   language). The Portuguese is in `shared/portuguese.ts`: add a title and
