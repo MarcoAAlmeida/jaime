@@ -1,18 +1,19 @@
 <script setup lang="ts">
 definePageMeta({ layout: 'landing' })
+const { t, topicTitle, topicText } = useLanguage()
 
 const { data: notes } = await useAsyncData('notes-index', () =>
   queryCollection('notes').select('path').all(),
 )
 
 useSeoMeta({
-  title: 'Notes — jaime',
-  description: "What I tried, what worked and what didn't.",
+  title: () => `${t('Notes')} — jaime`,
+  description: () => t('What I tried, what worked and what didn\'t.'),
 })
 
 function status(topic: Topic) {
   const count = notes.value?.filter(n => n.path.startsWith(`/notes/${topic.slug}/`)).length ?? 0
-  return count ? `${count} ${count === 1 ? 'note' : 'notes'}` : 'Coming soon'
+  return count === 1 ? t('1 note') : count ? t('{n} notes', count) : t('Coming soon')
 }
 </script>
 
@@ -20,8 +21,8 @@ function status(topic: Topic) {
   <UContainer>
     <UPage>
       <UPageHeader
-        title="Notes"
-        description="What I tried, what worked and what didn't."
+        :title="t('Notes')"
+        :description="t(`What I tried, what worked and what didn't.`)"
       />
 
       <UPageBody>
@@ -29,8 +30,8 @@ function status(topic: Topic) {
           <UPageCard
             v-for="topic in TOPICS"
             :key="topic.slug"
-            :title="topic.title"
-            :description="topic.description"
+            :title="topicTitle(topic)"
+            :description="topicText(topic)"
             :to="`/notes/${topic.slug}`"
             data-testid="topic-card"
           >

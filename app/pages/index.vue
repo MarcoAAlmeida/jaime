@@ -1,184 +1,178 @@
 <script setup lang="ts">
-import { STATUS_LABELS } from '#shared/games'
+import { newestNotes, SECTION_NAMES, SECTIONS, type SiteItem } from '#shared/items'
+import { TAG_GROUPS, TAGS, type TagGroup, type TagName } from '#shared/tags'
+
+// The front page: one lead story, what is new, and a few picks from each
+// section. The picks are editorial, so they are written here, by item id
+// (shared/items.ts); one that no longer exists is left out.
+const PICKS = {
+  play: ['game/pulp-fight', 'game/attrition', 'game/two-dots-drop', 'game/last-fare'],
+  listen: ['demo/a-cappella', 'demo/gibberish'],
+  read: ['ikemen/10-how-the-computer-decides', 'mir/1-hits', 'local-models/1-four-gigabytes']
+}
+const WORK = [
+  {
+    title: 'Can a program hear a song and write it as code?',
+    text: 'Taking recordings apart: the beat, the bass, the voice, and then playing them back in Strudel.',
+    image: '/research/mir/6-separation/cover.png',
+    items: ['mir/6-separation', 'mir/7-from-sound-to-notes', 'mir/5-sounding-alike']
+  },
+  {
+    title: 'What does it take to build a strategy game with AI?',
+    text: 'Attrition: two invented nations, one desert front, and a 3D world made in code.',
+    image: '/home/work-attrition.webp',
+    items: ['game/attrition', 'attrition/2-miniature-world', 'attrition/1-terrain']
+  },
+  {
+    title: 'How do you teach a model to draw one lion?',
+    text: 'jah, the house lion, from one old drawing to a model trained on a rented GPU.',
+    image: '/research/loras/1-one-jah/sheet-poses.webp',
+    items: ['loras/introduction', 'loras/3-training', 'loras/4-does-it-hold']
+  }
+]
+const LEAD = [
+  { image: '/home/lead-1.webp', label: 'A story', alt: 'Dalva beside her taxi under a street lamp, painted' },
+  { image: '/home/lead-2.webp', label: 'A film', alt: 'Dalva on a pier at night, a frame of a film' },
+  { image: '/home/lead-3.webp', label: 'A game', alt: 'Dalva fighting King in the game' }
+]
+const LEAD_NOTE = '/notes/ikemen/4-a-fighter-in-one-night'
 
 definePageMeta({ layout: 'landing' })
-
+const { t, titleOf, day } = useLanguage()
 useSeoMeta({
-  title: "jaime.stream — what I build when nobody's asking for a feature",
-  description: 'Side projects built with AI: small games, music experiments, and notes on how they came together.'
+  title: 'jaime.stream',
+  description: () => `${t('How one character goes from a story to a film to a fighting game')}. ${t(SECTIONS.play.text)}`
 })
 
-const { data: notes } = await useAsyncData('home-notes', () =>
-  queryCollection('notes').order('publishedAt', 'DESC').order('chapter', 'ASC').all(),
-)
-const latestCover = computed(() => notes.value?.[0]?.coverImage)
+const { data: items } = await useFetch('/api/items', { key: 'items', default: () => [] as SiteItem[] })
+const pick = (ids: string[]) => ids.map(id => items.value.find(i => i.id === id)).filter(i => i !== undefined)
+const count = (kind: SiteItem['kind']) => items.value.filter(i => i.kind === kind).length
 
-// games.jaime.stream's catalog (server/api/games.get.ts); empty if it can't be reached
-const { data: games } = await useFetch('/api/games', { key: 'home-games', default: () => [] })
+const fresh = computed(() => newestNotes(items.value, 5))
+const tall = computed(() => items.value.filter(i => i.film?.vertical))
+const wide = computed(() => items.value.filter(i => i.film && !i.film.vertical).slice(0, 3))
+const tagCounts = computed(() => (Object.keys(TAGS) as TagName[])
+  .map(tag => ({ tag, group: TAGS[tag].group, count: items.value.filter(i => i.tags.includes(tag)).length }))
+  .filter(tag => tag.count))
+const GROUP_COLORS: Record<TagGroup, string> = { subject: 'text-(--mint-text)', world: 'text-(--accent-text)', craft: 'text-(--denim-text)' }
 </script>
 
 <template>
   <div>
-    <section class="mx-auto grid max-w-6xl items-center gap-12 px-4 pt-12 pb-20 sm:px-6 md:grid-cols-12 lg:px-8 lg:pt-16">
-      <div class="flex flex-col gap-7 md:col-span-7">
-        <p class="text-(--mint-text) font-mono text-xs tracking-[0.12em] uppercase">
-          Side projects · built with AI
-        </p>
-        <h1 class="text-highlighted text-5xl leading-[0.95] font-extrabold tracking-[-0.035em] sm:text-6xl lg:text-7xl">
-          What I build when nobody's asking <span class="text-(--brand-text)">for a feature.</span>
+    <div class="mx-auto grid max-w-7xl gap-8 px-4 pt-5 pb-10 sm:px-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] lg:gap-12 lg:px-8 lg:pt-10 lg:pb-16">
+      <div>
+        <NuxtLink :to="LEAD_NOTE" class="sticker grid grid-cols-3 gap-0.5 overflow-hidden rounded-2xl bg-(--color-outline)" data-testid="lead">
+          <span v-for="part in LEAD" :key="part.image" class="relative">
+            <img :src="part.image" :alt="t(part.alt)" width="480" height="720" class="aspect-[4/5] w-full object-cover">
+            <span class="bg-cream absolute bottom-1.5 left-1.5 rounded-full border-2 border-(--color-outline) px-2 text-xs font-bold text-(--color-bark-950) sm:bottom-2.5 sm:left-2.5 sm:px-3 sm:text-base">{{ t(part.label) }}</span>
+          </span>
+        </NuxtLink>
+        <h1 class="text-highlighted mt-6 text-4xl leading-[1.08] font-extrabold tracking-[-0.035em] text-balance lg:text-5xl">
+          {{ t('How one character goes from a story to a film to a fighting game') }}
         </h1>
-        <p class="text-muted max-w-xl text-lg leading-relaxed sm:text-xl">
-          Small games, music experiments, and notes on how they came together.
+        <p class="text-muted mt-3.5 max-w-2xl text-lg">
+          {{ t('Dalva began as a drawing. Getting her to look like herself in hundreds of poses took image editing, video models, and throwing a lot away.') }}
         </p>
-        <div class="flex flex-wrap gap-4">
+        <div class="mt-4 flex flex-wrap gap-3">
+          <UButton :label="t('Read how it was done')" :to="LEAD_NOTE" size="xl" class="sticker rounded-full px-6 font-bold" data-testid="lead-read" />
           <UButton
-            label="Start with the notes"
-            to="/notes"
-            size="xl"
-            class="sticker rounded-full px-6"
-            data-testid="hero-notes"
-          />
-          <UButton
-            label="Play a game"
-            to="https://games.jaime.stream"
+            :label="t('Play Pulp Fight')"
+            to="https://games.jaime.stream/pulp-fight/"
+            target="_self"
             size="xl"
             color="neutral"
             variant="outline"
-            class="rounded-full px-6"
+            class="rounded-full px-6 font-bold"
           />
         </div>
       </div>
-      <div class="relative mx-auto aspect-square w-full max-w-md md:col-span-5">
-        <div class="bg-cream sticker-lg absolute inset-[6%] rounded-full" aria-hidden="true" />
-        <img
-          src="/jah/jah-thumbs-up.webp"
-          alt="jah, the studio's lion, in a denim jacket, giving a thumbs up"
-          class="absolute inset-0 size-full object-contain"
-          width="640"
-          height="871"
-          data-testid="jah-hero"
-        >
-      </div>
-    </section>
-
-    <section class="bg-muted border-default border-y">
-      <div class="mx-auto grid max-w-6xl gap-7 px-4 py-20 sm:px-6 md:grid-cols-3 lg:px-8">
-        <NuxtLink to="/notes" class="bg-elevated sticker-lg group flex flex-col overflow-hidden rounded-2xl" data-testid="door-read">
-          <img
-            v-if="latestCover"
-            :src="latestCover"
-            alt=""
-            class="aspect-[16/10] w-full border-b-2 border-(--color-outline) object-cover"
-          >
-          <span v-else class="flex aspect-[16/10] w-full items-center justify-center border-b-2 border-(--color-outline) bg-(--color-mane-500)">
-            <span class="bg-cream flex size-24 items-center justify-center rounded-full border-2 border-(--color-outline)">
-              <UIcon name="i-lucide-notebook-pen" class="size-9 text-(--color-mane-950)" />
-            </span>
-          </span>
-          <span class="flex flex-col gap-2.5 p-6">
-            <span class="text-(--mint-text) font-mono text-xs tracking-widest uppercase">{{ notes?.length ? `Read · ${notes.length} ${notes.length === 1 ? 'note' : 'notes'}` : 'Read · coming soon' }}</span>
-            <span class="font-display text-highlighted text-2xl font-bold group-hover:underline">Notes</span>
-            <span class="text-muted leading-relaxed">What I tried, what worked and what didn't.</span>
-          </span>
-        </NuxtLink>
-        <NuxtLink to="https://games.jaime.stream" class="bg-elevated sticker-lg group flex flex-col overflow-hidden rounded-2xl" data-testid="door-play">
-          <img src="https://games.jaime.stream/thumbs/dotrioska.png" alt="" class="aspect-[16/10] w-full border-b-2 border-(--color-outline) object-cover">
-          <span class="flex flex-col gap-2.5 p-6">
-            <span class="text-(--accent-text) font-mono text-xs tracking-widest uppercase">Play · in the browser</span>
-            <span class="font-display text-highlighted text-2xl font-bold group-hover:underline">Small games</span>
-            <span class="text-muted leading-relaxed">Alone or with a friend on another phone, at games.jaime.stream.</span>
-          </span>
-        </NuxtLink>
-        <NuxtLink to="/app/patterns" class="bg-elevated sticker-lg group flex flex-col overflow-hidden rounded-2xl" data-testid="door-listen">
-          <span class="flex aspect-[16/10] w-full items-center justify-center border-b-2 border-(--color-outline) bg-(--color-mane-500)">
-            <span class="bg-cream flex size-24 items-center justify-center rounded-full border-2 border-(--color-outline)">
-              <UIcon name="i-lucide-play" class="size-9 text-(--color-mane-950)" />
-            </span>
-          </span>
-          <span class="flex flex-col gap-2.5 p-6">
-            <span class="text-(--denim-text) font-mono text-xs tracking-widest uppercase">Listen · live code</span>
-            <span class="font-display text-highlighted text-2xl font-bold group-hover:underline">The pattern library</span>
-            <span class="text-muted leading-relaxed">Strudel patterns that play right in the page, each one linked to where it came from.</span>
-          </span>
-        </NuxtLink>
-      </div>
-    </section>
-
-    <section v-if="notes?.length" class="mx-auto max-w-6xl px-4 pt-20 sm:px-6 lg:px-8" data-testid="latest-notes">
-      <div class="mb-8 flex flex-wrap items-baseline justify-between gap-4">
-        <h2 class="text-highlighted text-4xl font-extrabold tracking-[-0.03em]">
-          Latest notes
+      <aside v-if="fresh.length" class="border-t-4 border-(--ui-primary) pt-3.5" data-testid="new">
+        <h2 class="text-highlighted text-2xl font-extrabold">
+          {{ t('New') }}
         </h2>
-        <NuxtLink to="/notes" class="text-(--accent-text) font-bold hover:underline">
-          All notes →
-        </NuxtLink>
-      </div>
-      <div class="grid gap-6 md:grid-cols-3">
-        <UPageCard
-          v-for="note in notes.slice(0, 3)"
-          :key="note.path"
-          :title="note.title"
-          :description="note.description"
-          :to="note.path"
-          class="sticker rounded-2xl"
-          data-testid="note-card"
+        <NuxtLink
+          v-for="item in fresh"
+          :key="item.id"
+          :to="item.to"
+          class="group border-default grid grid-cols-[92px_1fr] items-start gap-3.5 border-b py-3 max-lg:nth-[n+5]:hidden"
         >
-          <template #header>
-            <img
-              :src="note.coverImage"
-              :alt="note.title"
-              class="aspect-video w-full rounded-md object-cover"
-            >
-          </template>
-          <template v-if="note.authRequired" #footer>
-            <UBadge color="neutral" variant="subtle" icon="i-lucide-lock">
-              Sign in to read
-            </UBadge>
-          </template>
-        </UPageCard>
-      </div>
-    </section>
-
-    <section class="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:px-8" data-testid="games">
-      <div class="mb-8 flex flex-wrap items-baseline justify-between gap-4">
-        <h2 class="text-highlighted text-4xl font-extrabold tracking-[-0.03em]">
-          Games
-        </h2>
-        <NuxtLink to="https://games.jaime.stream" class="text-(--accent-text) font-bold hover:underline">
-          games.jaime.stream →
+          <SitePicture :item="item" small class="aspect-[4/3] w-full rounded-lg" />
+          <span>
+            <span class="font-display text-highlighted block text-lg leading-tight font-bold group-hover:underline">{{ titleOf(item) }}</span>
+            <span class="text-muted text-sm">{{ t(SECTIONS[item.section].title) }}, {{ day(item.date!) }}</span>
+          </span>
         </NuxtLink>
+      </aside>
+    </div>
+
+    <SiteBand v-if="tall.length || wide.length" alt :title="t('Watch')" :text="t(SECTIONS.watch.text)" :more="t('All films')" to="/watch" data-testid="watch">
+      <SiteShelf v-if="tall.length" :films="tall" class="mb-6" />
+      <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <SiteCard v-for="item in wide" :key="item.id" :item="item" class="sm:max-lg:nth-3:hidden" />
       </div>
-      <ul v-if="games.length" class="grid gap-6 sm:grid-cols-2 md:grid-cols-3">
-        <li v-for="game in games" :key="game.id">
-          <a
-            :href="game.url"
-            class="bg-elevated sticker group flex h-full flex-col overflow-hidden rounded-2xl"
-            data-testid="game-card"
-          >
-            <img
-              :src="game.thumbnail"
-              alt=""
-              loading="lazy"
-              class="aspect-video w-full border-b-2 border-(--color-outline) object-cover"
-            >
-            <span class="flex grow flex-col gap-1.5 p-5">
-              <span class="flex items-start justify-between gap-2">
-                <span class="font-display text-highlighted text-lg font-bold group-hover:underline">{{ game.title }}</span>
-                <span class="mt-0.5 flex shrink-0 gap-1.5">
-                  <UBadge v-if="game.version" :label="`v${game.version}`" color="neutral" variant="soft" />
-                  <UBadge v-if="STATUS_LABELS[game.status]" :label="STATUS_LABELS[game.status]" color="neutral" variant="outline" />
-                </span>
-              </span>
-              <span class="text-muted text-sm leading-relaxed">{{ game.about }}</span>
-              <span class="text-muted mt-auto pt-2 font-mono text-xs">{{ game.how }}</span>
-            </span>
-          </a>
-        </li>
-      </ul>
-      <p v-else class="text-muted" data-testid="games-unavailable">
-        The list of games couldn't be loaded just now. They're all at
-        <a href="https://games.jaime.stream" class="text-(--accent-text) font-bold hover:underline">games.jaime.stream</a>.
-      </p>
-    </section>
+    </SiteBand>
+
+    <SiteBand :title="t('What I\'m working out')" :text="t('Three questions, each with its own series of notes.')">
+      <div class="grid gap-6 lg:grid-cols-3">
+        <article v-for="work in WORK" :key="work.title" class="sticker bg-elevated flex flex-col overflow-hidden rounded-2xl sm:max-lg:flex-row">
+          <img :src="work.image" alt="" loading="lazy" class="aspect-video w-full border-(--color-outline) object-cover max-sm:border-b-2 sm:max-lg:aspect-auto sm:max-lg:w-2/5 sm:max-lg:border-r-2 lg:border-b-2">
+          <div class="flex flex-col gap-2 p-4">
+            <h3 class="text-highlighted text-xl leading-tight font-bold">
+              {{ t(work.title) }}
+            </h3>
+            <p class="text-muted">
+              {{ t(work.text) }}
+            </p>
+            <ul class="mt-1">
+              <li v-for="item in pick(work.items)" :key="item.id" class="border-default border-t">
+                <NuxtLink :to="item.to" class="text-highlighted block py-2.5 leading-snug font-bold hover:underline">
+                  {{ item.kind === 'game' ? `${t('Play')}: ` : '' }}{{ titleOf(item) }}
+                </NuxtLink>
+              </li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </SiteBand>
+
+    <SiteBand
+      alt
+      :title="t('Play')"
+      :text="t(SECTIONS.play.text)"
+      :more="count('game') ? t('All {n} games', count('game')) : undefined"
+      to="/play"
+      data-testid="games"
+    >
+      <div v-if="count('game')" class="grid gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4">
+        <SiteCard v-for="item in pick(PICKS.play)" :key="item.id" :item="item" compact />
+      </div>
+      <SiteNoGames v-else />
+    </SiteBand>
+
+    <SiteBand :title="t('Listen')" :text="t(SECTIONS.listen.text)" :more="t('All of it')" to="/listen">
+      <div class="grid gap-6 sm:grid-cols-2">
+        <SiteCard v-for="item in pick(PICKS.listen)" :key="item.id" :item="item" />
+      </div>
+      <SiteLibrary :count="count('pattern')" class="mt-6" />
+    </SiteBand>
+
+    <SiteBand alt :title="t('Read')" :text="t(SECTIONS.read.text)" :more="t('All {n} notes', count('note'))" to="/notes">
+      <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <SiteCard v-for="item in pick(PICKS.read)" :key="item.id" :item="item" class="sm:max-lg:nth-3:hidden" />
+      </div>
+    </SiteBand>
+
+    <SiteBand :title="t('Find it by tag')" data-testid="tags">
+      <div class="grid gap-7 lg:grid-cols-3">
+        <div v-for="(about, group) in TAG_GROUPS" :key="group">
+          <h3 class="mb-3 text-xl font-bold" :class="GROUP_COLORS[group]">
+            {{ t(about) }}
+          </h3>
+          <div class="flex flex-wrap gap-2.5">
+            <SiteTag v-for="tag in tagCounts.filter(c => c.group === group)" :key="tag.tag" :tag="tag.tag" :count="tag.count" />
+          </div>
+        </div>
+      </div>
+    </SiteBand>
   </div>
 </template>

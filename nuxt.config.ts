@@ -34,6 +34,12 @@ const logosSubset = getIcons(
   LOGOS_IN_USE
 )!
 
+// The header's two language flags, drawn by the server too.
+const flagsSubset = getIcons(
+  JSON.parse(readFileSync(require.resolve('@iconify-json/circle-flags/icons.json'), 'utf8')),
+  ['us', 'br']
+)!
+
 // Folders the site never serves, kept out of dev file watching.
 // A regular expression, because chokidar 4 takes no glob patterns.
 const WATCH_IGNORED = /[\\/](?:refers_to|research[\\/]mir[\\/](?:audio|listen|clips)|research[\\/]loras|tmp)(?:[\\/]|$)/
@@ -113,7 +119,7 @@ export default defineNuxtConfig({
   // NOT bundle it until it is listed here.
   icon: {
     serverBundle: {
-      collections: ['lucide', logosSubset, ...(gameIconsSubset ? [gameIconsSubset] : [])]
+      collections: ['lucide', logosSubset, flagsSubset, ...(gameIconsSubset ? [gameIconsSubset] : [])]
     },
     clientBundle: {
       scan: true,

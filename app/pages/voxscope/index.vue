@@ -2,15 +2,12 @@
 // Voxscope is a series of demos about voices, one page each. Old links to a
 // song (?song=) were to A cappella, when it was the only one.
 import { canRecord } from '#shared/callouts'
+import { DEMOS } from '#shared/demos'
 
 definePageMeta({
   layout: 'landing',
   middleware: to => to.query.song ? navigateTo({ path: '/voxscope/a-cappella', query: to.query }, { replace: true }) : undefined,
 })
-const DEMOS = [
-  { to: '/voxscope/a-cappella', title: 'A cappella', text: 'A song with the voice and the music apart: hear each one alone, and see the melody being sung.', icon: 'i-lucide-mic-vocal' },
-  { to: '/voxscope/gibberish', title: 'Gibberish', text: 'A language as a foreigner hears it: real lines, then made-up words with the same sounds, in 14 languages.', icon: 'i-lucide-languages' },
-]
 // Only for those who record.
 const { user } = useAuth()
 const demos = computed(() => canRecord(user.value)

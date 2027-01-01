@@ -1,6 +1,7 @@
 <script setup lang="ts">
 withDefaults(defineProps<{ block?: boolean }>(), { block: false })
 const { user } = useAuth()
+const { t } = useLanguage()
 </script>
 
 <template>
@@ -21,7 +22,7 @@ const { user } = useAuth()
   </UButton>
   <UButton
     v-else
-    label="Sign in"
+    :label="t('Sign in')"
     icon="i-lucide-log-in"
     color="neutral"
     variant="ghost"

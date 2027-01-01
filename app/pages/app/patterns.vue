@@ -7,10 +7,12 @@ useSeoMeta({ title: 'Pattern library — jaime' })
 
 const PAGE_SIZE = 24
 
-const searchInput = ref('')
-const q = ref('')
+// The site's search links here with ?q=<title>.
+const asked = String(useRoute().query.q ?? '').trim()
+const searchInput = ref(asked)
+const q = ref(asked)
 // A first visit opens on the starters; Clear shows the whole library.
-const activeTags = ref<string[]>(['starter'])
+const activeTags = ref<string[]>(asked ? [] : ['starter'])
 const page = ref(1)
 
 // Debounce the text box → the query param the fetch keys off.

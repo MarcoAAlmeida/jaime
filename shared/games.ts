@@ -14,6 +14,8 @@ export interface CatalogGame {
   version?: string
   started: string
   featured?: boolean
+  /** from shared/tags.ts */
+  tags?: string[]
   kind: 'page' | 'static' | 'link'
   /** absolute */
   url: string

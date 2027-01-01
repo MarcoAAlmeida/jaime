@@ -3,6 +3,7 @@ definePageMeta({ layout: 'landing' })
 
 const route = useRoute()
 const { user } = useAuth()
+const { topicTitle } = useLanguage()
 
 const { data: page } = await useAsyncData(`note-${route.path}`, async () => {
   const note = await queryCollection('notes').path(route.path).first()
@@ -45,11 +46,12 @@ const tocLinks = computed(() => {
 
 <template>
   <UContainer>
-    <UPage v-if="page">
+    <!-- the notes are in English, whatever the menus are in -->
+    <UPage v-if="page" lang="en">
       <UPageHeader :title="page.title" :description="page.description">
         <template v-if="topic" #headline>
           <NuxtLink :to="`/notes/${topic.slug}`" class="hover:underline" data-testid="note-topic">
-            ← {{ topic.title }}
+            ← {{ topicTitle(topic) }}
           </NuxtLink>
         </template>
       </UPageHeader>

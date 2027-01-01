@@ -13,11 +13,25 @@ data, Workers AI for `@jah`). The roadmap is `docs/04-roadmap/index.md`
 (jaime.stream as a creative AI showcase); the code and its tests describe
 what the app does today, and this section is orientation. What exists:
 
-- **Homepage** (`/`) — a studio front door: headline, notes as the
-  primary action, three doors (Notes, Games, Pattern library) and
-  the games from games.jaime.stream's `catalog.json` (`server/api/games.get.ts`,
-  cached five minutes; `shared/games.ts`). Games live only in `jaime-games`:
-  nothing about them is kept here.
+- **Homepage** (`/`) — a front page: a lead story, the newest notes (one a
+  topic, by date), films, three lines of research, then picks from Play,
+  Listen and Read, and all the tags. The lead and the picks are editorial and
+  written in `app/pages/index.vue`, by item id. Its parts are in
+  `app/components/site/`.
+- **One list of everything** — `/api/items` (`server/api/items.get.ts`, shape
+  in `shared/items.ts`) joins the published notes, the games from
+  games.jaime.stream's `catalog.json` (`server/api/games.get.ts`, cached five
+  minutes), `shared/films.ts`, `shared/demos.ts` and the patterns. The
+  homepage, `/play`, `/watch`, `/listen`, `/tags/<tag>` and the search (the
+  button, or `/`) all read it. Games live only in `jaime-games`.
+- **Films** — `shared/films.ts` lists only films Marco approved for the
+  public. One marked `vertical` goes on a shelf of tall covers and plays full
+  screen, one after another (`Shelf.vue`, `Player.vue`).
+- **English and Portuguese** — menus, titles and summaries; the notes stay in
+  English (`app/composables/useLanguage.ts`, a cookie, or else the browser's
+  language). The Portuguese is in `shared/portuguese.ts`: add a title and
+  summary there when you publish a note, game, film or demo. Missing ones show
+  in English.
 - **Chat rooms switched off** — the Composition Room, JAM and @jah
   answer 404 until they are refactored (Trello Backlog). The switch is
   `NUXT_PUBLIC_ROOMS_ENABLED` (off unless `true`, read at build time;
