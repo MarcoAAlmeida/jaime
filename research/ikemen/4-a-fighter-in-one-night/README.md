@@ -1,16 +1,16 @@
 ---
 title: A fighter in one night
-description: Dalva gets all of King's moves, shown moving side by side with the originals, then King and Dalva practise a kata on film. How the drawings and the videos were made, and what went wrong.
+description: How do you draw every move of a fighter? Some 800 pictures, three hours and USD 1.70 of rented graphics card.
 published: true
 publishedAt: "2026-12-26"
-chapter: 4
+chapter: 3
 coverImage: cover.webp
 tags: [animation, pulp-fight, image-editing, video]
 ---
 
 # A fighter in one night
 
-[Chapter 3](../3-from-one-fighter-to-another/README.md) ended with 15 usable
+[Chapter 2](../3-from-one-fighter-to-another/README.md) ended with 15 usable
 drawings and one move that failed every time. By the next morning Dalva was
 in the game with every one of King's moves, and the two of them had a film.
 
@@ -37,7 +37,7 @@ picked from, with the four frames playing in turn.
 
 ![King's heavy kick, the recoloured guide and four tries, moving; the fourth is picked](sheet-heavy-kick-1.webp)
 
-The Tornado Kick failed 12 times out of 12 in chapter 3. This time every try
+The Tornado Kick failed 12 times out of 12 in chapter 2. This time every try
 turned the right way:
 
 ![King's Tornado Kick, the guide and four tries, moving; the second is picked](sheet-tornado-kick-2.webp)

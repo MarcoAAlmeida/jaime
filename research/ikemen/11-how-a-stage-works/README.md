@@ -1,9 +1,9 @@
 ---
 title: How a stage works
-description: A stage is a few pictures and a page of text. How the layers, the camera and the floor fit together, what can move, and what to draw for a new one, using Estela's roof as the example.
+description: What is a stage made of? A few pictures and a page of text, explained with Estela's roof.
 published: true
 publishedAt: "2026-12-30"
-chapter: 11
+chapter: 8
 coverImage: roof.webp
 tags: [fighting, pulp-fight, ikemen]
 ---

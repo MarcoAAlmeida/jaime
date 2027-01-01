@@ -1,14 +1,14 @@
 ---
-title: From one fighter to another
-description: Redrawing King's hardest poses as Dalva with AI. What held the pose, what we kept, what we threw away and why, and a check that fooled us.
+title: Can AI turn one fighter into another?
+description: We asked for nine of King's hardest poses as Dalva and kept 15 of 84 drawings. What worked, and a check that fooled us.
 published: true
 publishedAt: "2026-12-26"
-chapter: 3
+chapter: 2
 coverImage: kept.webp
 tags: [characters, animation, pulp-fight, image-editing]
 ---
 
-# From one fighter to another
+# Can AI turn one fighter into another?
 
 Dalva, our taxi driver, will fight with [King's moves](../1-inside-a-character/README.md):
 255 drawings to make. Before making them all, we tried nine of the hardest.
@@ -115,7 +115,7 @@ body is about 100 pixels tall.
 - **Saying which way she faces**, pose by pose.
 
 After that comes the real question: whether Dalva stays the same from one frame
-to the next once she moves. [Chapter 4](../4-a-fighter-in-one-night/README.md) has
+to the next once she moves. [Chapter 3](../4-a-fighter-in-one-night/README.md) has
 the answer.
 
 ## Credits

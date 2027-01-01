@@ -1,7 +1,7 @@
 """Plays IKEMEN GO animations into animated pictures, with the game's own timing.
 
 Reads a character's sprites and .air file, and draws one or more fighters side by side on one ground line.
-Used by evening_figures.py (note 4) and special_figures.py (note 5). Needs boterie's studio/scripts/ikemen_sff.py.
+Used by evening_figures.py (note 3) and special_figures.py (note 4). Needs boterie's studio/scripts/ikemen_sff.py.
 """
 import re
 import sys

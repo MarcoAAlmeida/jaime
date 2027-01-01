@@ -1,4 +1,4 @@
-"""Draws the figure of note 10: one minute of the dice behind Dalva's fireball rule, at three difficulties.
+"""Draws the figure of note 7: one minute of the dice behind Dalva's fireball rule, at three difficulties.
 
 Usage: python -X utf8 research/ikemen/ai_figures.py
 The dice are the engine's own (Random and Rand in pulp-fight's src/common.go), and the rule is the first trigger of

@@ -1,4 +1,4 @@
-"""Draws the figures of note 5, How a special move is made.
+"""Draws the figures of note 4, How a special move is made.
 
 Usage: python -X utf8 research/ikemen/special_figures.py
 Needs King, Dalva and Ryu (by Phantom.of.the.Server) installed in the game. The two fireball scenes are put together

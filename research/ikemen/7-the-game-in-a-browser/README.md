@@ -1,14 +1,14 @@
 ---
-title: The game in a browser
-description: How IKEMEN GO runs on a web page, where its files live, and what made it load and play faster.
+title: A fighting game in a browser tab
+description: How does a desktop game run on a web page? Where its files live, and what made it load and play faster.
 published: true
 publishedAt: "2026-12-26"
-chapter: 7
+chapter: 6
 coverImage: fight.webp
 tags: [fighting, pulp-fight, ikemen]
 ---
 
-# The game in a browser
+# A fighting game in a browser tab
 
 Dalva and King can now fight on a web page:
 [Pulp Fight](https://games.jaime.stream/pulp-fight/). It is IKEMEN GO itself,

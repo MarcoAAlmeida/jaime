@@ -1,6 +1,6 @@
 ---
 title: Inside a fighting game character
-description: What a character in IKEMEN GO is made of, from drawings and hit boxes to palettes and code, measured across 250 characters made by fans, and what it takes to add a new one.
+description: What is a fighter made of? Drawings, hit boxes, palettes and code, measured across 250 characters made by fans.
 published: true
 publishedAt: "2026-12-25"
 chapter: 1

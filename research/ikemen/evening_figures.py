@@ -1,4 +1,4 @@
-"""Draws the figures and films of note 4, A fighter in one night.
+"""Draws the figures and films of note 3, A fighter in one night.
 
 Usage: python -X utf8 research/ikemen/evening_figures.py [sheets] [moves] [stills] [films]   (all when none is named)
 Needs boterie's studio/outputs/last-fare/, which is not in git, and King and Dalva installed in the game.

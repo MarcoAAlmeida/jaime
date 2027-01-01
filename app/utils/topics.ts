@@ -40,8 +40,8 @@ export const TOPICS: Topic[] = [
   },
   {
     slug: 'ikemen',
-    title: 'A fighter for IKEMEN GO',
-    description: 'What a fighting game character is made of, and making one with AI: Dalva, the taxi driver from The Last Fare.',
+    title: 'Twisting a fighting game into something else, with AI',
+    description: 'New fighters, new stages and a story inside an open fighting game engine, starting with Dalva, the taxi driver from The Last Fare.',
     image: '/research/ikemen/1-inside-a-character/cast.webp',
   },
   {

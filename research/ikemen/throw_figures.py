@@ -1,4 +1,4 @@
-"""Draws the figures of note 6, Dalva learns the Hadouken.
+"""Draws the figures of note 5, Dalva learns the Hadouken.
 
 Usage: python -X utf8 research/ikemen/throw_figures.py
 Needs boterie next to this repo, with its studio/outputs/ (not in git).

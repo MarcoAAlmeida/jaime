@@ -1,4 +1,4 @@
-"""Draws the figures of note 3 from the pictures made in boterie.
+"""Draws the figures of note 2 from the pictures made in boterie.
 
 Usage: python research/ikemen/redraw_figures.py [path to boterie]
 Needs boterie's studio/outputs/last-fare/, which is not in git: the figures are the record.

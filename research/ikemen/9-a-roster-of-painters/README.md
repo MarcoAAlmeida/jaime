@@ -2,7 +2,7 @@
 title: A roster of painters
 description: Eleven pulp artists, and a first idea of the fighter and the issue each could give to Pulp Fight.
 published: false
-chapter: 9
+chapter: 10
 ---
 
 # A roster of painters
@@ -10,7 +10,7 @@ chapter: 9
 **Research, started 2026-12-27.** Characters, canon and story are all work in
 progress, Dalva and Estela included. These notes are the ground for the scenes
 and fighters to come. How a fighter gets made is
-[chapter 8](../8-from-concept-to-sprites/README.md).
+[chapter 9](../8-from-concept-to-sprites/README.md).
 
 ## The idea
 

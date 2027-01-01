@@ -1,16 +1,16 @@
 ---
 title: Dalva learns the Hadouken
-description: Ryu's fireball in Dalva's game, first with his body and then with hers. Why the hands took three attempts, a second Dalva in four suits, and a kata in an abandoned warehouse.
+description: Can Dalva throw Ryu's fireball? First with his body, then with hers, and why the hands took three attempts.
 published: true
 publishedAt: "2026-12-26"
-chapter: 6
+chapter: 5
 coverImage: cover.webp
 tags: [animation, pulp-fight, image-editing, video]
 ---
 
 # Dalva learns the Hadouken
 
-[Chapter 5](../5-how-a-special-move-is-made/README.md) asked if Dalva could borrow
+[Chapter 4](../5-how-a-special-move-is-made/README.md) asked if Dalva could borrow
 Ryu's fireball. She can.
 
 <video src="kata.mp4" autoplay loop muted></video>
@@ -62,7 +62,7 @@ left from the grey background she was drawn on. A script cleaned it off 509 draw
 
 ## Her own drawings
 
-As in [chapter 4](../4-a-fighter-in-one-night/README.md), a script paints the
+As in [chapter 3](../4-a-fighter-in-one-night/README.md), a script paints the
 original fighter in Dalva's colours as a guide, and the model redraws it, four frames on
 one sheet. The throw and the kneeling worked the first time. The charging pose didn't.
 

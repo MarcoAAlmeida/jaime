@@ -1,10 +1,10 @@
 ---
 title: How the computer decides
-description: The computer opponent has no plan. It is a list of rules read 60 times a second, with a roll of the dice on each. How Dalva's rules work, line by line, and the older trick Estela uses.
+description: "Does the computer have a plan? No: a list of rules read 60 times a second, most with a roll of the dice."
 published: true
 publishedAt: "2026-12-29"
-chapter: 10
-coverImage: dice.webp
+chapter: 7
+coverImage: cover.webp
 tags: [fighting, pulp-fight, ikemen]
 ---
 
@@ -19,7 +19,7 @@ times a second. Most rules end with a roll of the dice.**
 
 ## Two players in one file
 
-[Chapter 5](../5-how-a-special-move-is-made/README.md) showed how a move starts: an
+[Chapter 4](../5-how-a-special-move-is-made/README.md) showed how a move starts: an
 entry in the `.cmd` file says "go to state 1600 if these conditions hold". Dalva has
 two entries for each kind of move, one for each kind of player:
 

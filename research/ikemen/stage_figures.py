@@ -1,4 +1,4 @@
-"""Draws the figures of note 11 from Estela's roof in pulp-fight: its layers side by side, and the camera moving over them.
+"""Draws the figures of note 8 from Estela's roof in pulp-fight: its layers side by side, and the camera moving over them.
 
 Usage: python -X utf8 research/ikemen/stage_figures.py [game screenshot for the cover]
 It plays the stage file the way the engine does (backGround.draw in pulp-fight's src/stage.go), for the settings this stage uses:

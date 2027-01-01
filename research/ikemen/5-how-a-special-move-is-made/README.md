@@ -1,10 +1,10 @@
 ---
 title: How a special move is made
-description: What happens between pressing the buttons and the fireball landing, and whether Dalva could borrow Ryu's Hadouken.
+description: What happens between pressing the buttons and the fireball landing, and can one fighter borrow it from another?
 published: true
 publishedAt: "2026-12-26"
-chapter: 5
-coverImage: hadouken.webp
+chapter: 4
+coverImage: cover.webp
 tags: [fighting, animation, pulp-fight, ikemen]
 ---
 
@@ -14,7 +14,7 @@ Dalva has [all of King's moves](../4-a-fighter-in-one-night/README.md). Can she
 borrow one from somebody else, such as Ryu's Hadouken?
 
 **Yes, most of it.** The fireball can be copied as it is, and the throw has to be
-drawn again. [Chapter 6](../6-dalva-learns-the-hadouken/README.md) shows the result.
+drawn again. [Chapter 5](../6-dalva-learns-the-hadouken/README.md) shows the result.
 
 ![Ryu throws a fireball that flies across and hits Dalva](hadouken.webp)
 
@@ -147,7 +147,7 @@ take over the opponent's body.
 
 ## Did it work?
 
-Yes. [Chapter 6](../6-dalva-learns-the-hadouken/README.md) borrows the move with Ryu's
+Yes. [Chapter 5](../6-dalva-learns-the-hadouken/README.md) borrows the move with Ryu's
 own body first, and then draws it for Dalva.
 
 ## Credits
