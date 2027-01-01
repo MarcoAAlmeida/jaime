@@ -41,8 +41,11 @@ export function useLanguage() {
   /** The small line under an item: how a game is played, or a length and a date. */
   function detailOf(item: SiteItem) {
     if (item.how) return portuguese.value ? HOW_WORDS.reduce((text, [en, pt]) => text.replace(en, pt), item.how) : item.how
-    return [item.film && seconds(item.film.seconds), item.date && day(item.date)].filter(Boolean).join(', ')
+    return [item.film?.seconds && seconds(item.film.seconds), item.date && day(item.date)].filter(Boolean).join(', ')
   }
+
+  /** The YouTube video to play: the Portuguese version, if there is one. */
+  const videoOf = (item: SiteItem) => (portuguese.value && item.film?.youtubePt) || item.film?.youtube
 
   /** What a visitor should know before opening it. */
   function flagsOf(item: SiteItem) {
@@ -55,5 +58,5 @@ export function useLanguage() {
     ].filter(flag => flag !== false && flag !== undefined).map(flag => t(flag))
   }
 
-  return { language, portuguese, setLanguage, t, titleOf, textOf, topicTitle, topicText, tagName, tagAbout, day, seconds, detailOf, flagsOf }
+  return { language, portuguese, setLanguage, t, titleOf, textOf, topicTitle, topicText, tagName, tagAbout, day, seconds, detailOf, flagsOf, videoOf }
 }

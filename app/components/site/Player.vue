@@ -7,7 +7,7 @@ import type { SiteItem } from '#shared/items'
 const props = defineProps<{ films: SiteItem[] }>()
 /** The id of the film shown; undefined while closed. */
 const shown = defineModel<string>()
-const { t, titleOf, textOf } = useLanguage()
+const { t, titleOf, textOf, videoOf } = useLanguage()
 const open = computed({ get: () => shown.value !== undefined, set: (to) => { if (!to) shown.value = undefined } })
 
 const at = computed(() => props.films.findIndex(f => f.id === shown.value))
@@ -27,8 +27,8 @@ const BUTTON = 'bg-cream size-12 shrink-0 justify-center rounded-full border-2 b
       <div v-if="film" class="text-cream flex h-dvh flex-col items-center gap-3 p-3 sm:p-4" data-testid="film-player">
         <div class="flex min-h-0 w-full flex-1 items-center justify-center">
           <SiteYouTube
-            v-if="film.film?.youtube"
-            :id="film.film.youtube"
+            v-if="videoOf(film)"
+            :id="videoOf(film)!"
             :key="film.id"
             :title="titleOf(film)"
             class="aspect-[9/16] h-full max-w-full rounded-xl"

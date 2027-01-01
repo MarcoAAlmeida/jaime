@@ -29,7 +29,7 @@ const shown = ref<string>()
         </span>
         <span class="absolute inset-x-0 bottom-0 flex flex-col gap-1 bg-linear-to-t from-black/90 from-45% to-transparent px-4 pt-18 pb-4">
           <span class="font-display text-xl leading-tight font-bold group-hover:underline">{{ titleOf(film) }}</span>
-          <span v-if="film.film" class="text-sm">{{ seconds(film.film.seconds) }}</span>
+          <span v-if="film.film?.seconds" class="text-sm">{{ seconds(film.film.seconds) }}</span>
         </span>
       </button>
     </div>

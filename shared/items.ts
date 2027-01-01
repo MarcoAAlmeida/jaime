@@ -34,8 +34,8 @@ export interface SiteItem {
   /** a note only signed-in visitors can read */
   locked?: boolean
   portuguese?: boolean
-  /** youtube is the video's id here, not its link */
-  film?: Pick<Film, 'src' | 'youtube' | 'seconds' | 'vertical'>
+  /** youtube and youtubePt are the videos' ids here, not their links */
+  film?: Pick<Film, 'src' | 'youtube' | 'youtubePt' | 'seconds' | 'vertical'>
 }
 
 const byDate = (a: SiteItem, b: SiteItem) =>

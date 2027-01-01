@@ -39,7 +39,10 @@ it('reads the id from any kind of YouTube link', () => {
 })
 
 it('every film can be played', () => {
-  for (const film of FILMS) expect(film.src ?? youtubeId(film.youtube ?? ''), film.id).toBeTruthy()
+  for (const film of FILMS) {
+    expect(film.src ?? youtubeId(film.youtube ?? ''), film.id).toBeTruthy()
+    if (film.youtubePt) expect(youtubeId(film.youtubePt), film.id).toBeTruthy()
+  }
 })
 
 it('films have tags from the list and ids of their own', () => {

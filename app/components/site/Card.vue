@@ -3,7 +3,7 @@ import type { SiteItem } from '#shared/items'
 
 // One thing on the site. `compact` lays it on its side on a phone.
 const props = defineProps<{ item: SiteItem, compact?: boolean }>()
-const { t, titleOf, textOf, detailOf, flagsOf } = useLanguage()
+const { t, titleOf, textOf, detailOf, flagsOf, videoOf } = useLanguage()
 const playing = ref(false)
 const flags = computed(() => flagsOf(props.item))
 const detail = computed(() => detailOf(props.item))
@@ -18,7 +18,7 @@ const detail = computed(() => detailOf(props.item))
       class="relative shrink-0 border-(--color-outline) bg-black"
       :class="compact ? 'max-sm:w-[38%] max-sm:border-r-2 sm:border-b-2' : 'border-b-2'"
     >
-      <SiteYouTube v-if="playing && item.film?.youtube" :id="item.film.youtube" :title="titleOf(item)" class="aspect-video w-full" />
+      <SiteYouTube v-if="playing && videoOf(item)" :id="videoOf(item)!" :title="titleOf(item)" class="aspect-video w-full" />
       <NoteVideo v-else-if="playing && item.film?.src" :src="item.film.src" autoplay loop muted class="aspect-video rounded-none object-cover" />
       <template v-else>
         <SitePicture :item="item" class="aspect-video w-full" :class="{ 'max-sm:aspect-auto max-sm:h-full': compact }" />

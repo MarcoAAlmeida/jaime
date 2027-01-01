@@ -10,11 +10,13 @@ export interface Film {
   text: string
   /** its YouTube link, as copied from the Share button */
   youtube?: string
+  /** its Portuguese version's link, when there is one */
+  youtubePt?: string
   /** or, for a note's clip, the address of our own file */
   src?: string
   /** its cover: 16:9, or 9:16 for a vertical film */
   image: string
-  seconds: number
+  seconds?: number
   date: string
   tags: TagName[]
   /** the page that tells how it was made */
@@ -30,6 +32,40 @@ export const youtubeId = (link: string) =>
   /(?:youtu\.be\/|[?&]v=|\/(?:shorts|embed|live)\/)([\w-]{11})(?![\w-])/.exec(link)?.[1]
 
 export const FILMS: Film[] = [
+  {
+    id: 'kicked-me',
+    title: 'At 9:15 he kicked me',
+    text: 'One recorded match, cut in the manner of Wong Kar-wai, with her thoughts in times and numbers.',
+    youtube: 'https://youtu.be/dJSPNjHZ_Yc',
+    youtubePt: 'https://youtu.be/sA5WA2QtUcw',
+    image: '/home/film-wong.webp',
+    seconds: 40,
+    date: '2026-12-31',
+    tags: ['fighting', 'pulp-fight', 'video'],
+    vertical: true
+  },
+  {
+    id: 'bad-day',
+    title: 'Bad day at work',
+    text: 'A recorded match, with a camera that never leaves one fighter. The computer plays both sides.',
+    youtube: 'https://youtu.be/m_JPpT9JpKI',
+    image: '/home/film-bad-day.webp',
+    seconds: 43,
+    date: '2026-12-31',
+    tags: ['fighting', 'pulp-fight', 'video'],
+    vertical: true
+  },
+  {
+    id: 'bootleg-ryo',
+    title: 'Bootleg Dalva vs Ryo Nakamura',
+    text: 'A whole match from the game, as it was played. The computer plays both sides.',
+    youtube: 'https://youtu.be/FqchmpbTMWc',
+    image: '/home/film-door.webp',
+    seconds: 36,
+    date: '2026-12-31',
+    tags: ['fighting', 'pulp-fight', 'ikemen'],
+    vertical: true
+  },
   {
     id: 'kata-king',
     title: 'King teaches Dalva a kata',

@@ -76,7 +76,7 @@ export default defineEventHandler(async (event): Promise<SiteItem[]> => {
       image: f.image,
       date: f.date,
       portuguese: f.portuguese,
-      film: { src: f.src, youtube: f.youtube && youtubeId(f.youtube), seconds: f.seconds, vertical: f.vertical }
+      film: { src: f.src, youtube: f.youtube && youtubeId(f.youtube), youtubePt: f.youtubePt && youtubeId(f.youtubePt), seconds: f.seconds, vertical: f.vertical }
     })),
     ...DEMOS.map((d): SiteItem => ({
       id: `demo/${d.id}`,
