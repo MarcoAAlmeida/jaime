@@ -157,7 +157,7 @@ def size():
     """The pier: King as he was, the swap that kept his size, and the one told to be shorter."""
     p = STUDIO / "outputs/pulp-fight"
     row([(Image.open(LF / "last-fare-ikemen-art-2/v2/b-sifu/b-sifu_00008_.png"), "The old picture"), (Image.open(p / "pier-2/swap/swap/2.png"), "Swapped: as tall as the original"),
-         (Image.open(p / "pier-3/edit/shorter/1.png"), "Asked to be shorter than she is")], "size", 330, w=612)
+         (Image.open(p / "pier-3/edit/shorter/2.png"), "Asked to be shorter than she is")], "size", 330, w=612)
 
 
 if __name__ == "__main__":
