@@ -89,6 +89,10 @@ diorama feel, and 20 hexes across lost the scale):
 
 ## Chapters
 
+Next is the introduction, and only that. The staff as the interface, a front
+that fights by itself, and the match room for two phones get a paragraph in
+it, and a chapter of their own later if they deserve one.
+
 | # | Chapter | Question | Status |
 | --- | --- | --- | --- |
 |  | Introduction | How was a playable game made in a few days, and what did AI do in it? | planned |

@@ -34,22 +34,12 @@ gets built.
 
 Nothing new gets built except what presents the work that already exists.
 
-### 1. Attrition, told properly
+### 1. An introduction to Attrition
 
-[Attrition](https://games.jaime.stream/attrition/) went from an empty folder
-to two people playing on two phones in a few days, and the site barely says
-so: two notes, on terrain and on the look. It gets a full series, its own
-place on the homepage, and pictures that show the 3D world.
-
-| Note | What it tells |
-| --- | --- |
-| Introduction | How the game was made in a few days, slice by slice, and what AI did in it |
-| Your staff is the interface | Two invented nations and a cast of advisors in place of dials: portraits, dossiers, and gibberish voices over the radio |
-| A front that fights by itself | Rules rewritten six times in play: a crew that aims for you, drones as the only way to see, and why matches needed a stalemate |
-| Two phones, one war | The match room on Cloudflare: hidden orders, one clock, pauses, and what happens when someone drops |
-
-They join "How games handle terrain" and "A miniature world", which stay.
-The plan is in `research/attrition/README.md`.
+[Attrition](https://games.jaime.stream/attrition/) has two notes, on terrain
+and on the look, and nothing that says what the game is. One short note comes
+before them: what Attrition is, how it was made in a few days, slice by
+slice, and what AI did in it. The plan is in `research/attrition/README.md`.
 
 ### 2. An editorial pass over the rest
 
@@ -59,18 +49,6 @@ The plan is in `research/attrition/README.md`.
 - **Choose the highlights** of each line, and take out what doesn't hold up.
 - **Marco approves** the choices and the texts.
 
-### 3. The new homepage
-
-- **The method leads**, with highlights from Attrition, MIR and Pulp Fight
-  side by side.
-- **Play, Watch, Listen, Read**, with the films and demos listed.
-- **English and Portuguese** for menus, titles and summaries. The notes
-  themselves stay in English.
-
-### 4. A page per tag
-
-Everything about one subject on one page. First to be cut if time runs short.
-
 ## Later
 
 Nothing here starts before "Now" is done.
@@ -79,9 +57,11 @@ Nothing here starts before "Now" is done.
   progress kept outside IKEMEN, and more games in the same universe.
 - **MIR, the next chapters:** a third attempt at the melody, comparing
   separation models, and switching voices.
+- **Attrition, more notes**, each only if it deserves one: the staff as the
+  interface, a front that fights by itself, and the match room for two phones.
 - **Attrition, the game:** next are its AI and its strategy. It stays
   playable as it is. Concept: `jaime-games/concepts/attrition/README.md`.
-- **The site:** search, sharing by QR code, regular editorial rounds, and
+- **The site:** sharing by QR code, regular editorial rounds, and
   the remaining pages (Pattern Library, account) restyled.
 - **Reach:** LinkedIn articles, Telegram, Patreon.
 - **Sprite Dojo**, and **jah as an IKEMEN GO fighter** with the rest of his
