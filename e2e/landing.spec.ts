@@ -71,7 +71,8 @@ test('vertical films have a shelf, and play in YouTube\'s player once opened', a
 
 test('Portuguese changes the menus, titles and summaries, and is remembered', async ({ page }) => {
   await page.goto('/', { waitUntil: 'networkidle' })
-  await page.getByTestId('language-pt').click()
+  await page.getByTestId('language').click()
+  await page.getByRole('menuitemcheckbox', { name: 'Português' }).click()
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(/^Como uma personagem/)
   await page.reload()
   await expect(page.locator('html')).toHaveAttribute('lang', 'pt-BR')
