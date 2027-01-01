@@ -1,16 +1,21 @@
 ---
-title: One fighter into another
-description: How every drawing of an old fighter is painted again as a new character, in eight steps, with Ryo and Estela as examples. Then the results of the next experiment.
-published: false
-chapter: 12
+title: From King to Óscar
+description: Can we paint every drawing of an old fighter again as someone new, on a laptop? The eight steps that made Ryo and Estela, and a diary of Óscar taking King's place.
+published: true
+publishedAt: "2027-01-01"
+chapter: 9
 coverImage: swap.webp
 tags: [animation, pulp-fight, ikemen, image-editing, lora]
 ---
 
-# One fighter into another
+# From King to Óscar
 
-**Work in progress, started on 2027-01-01.** Part 1 explains the method that made
-Ryo and Estela. Part 2 will hold the results of the next session.
+Óscar Shaeen is the next fighter of Pulp Fight, and he takes the place of King.
+Everything of King's goes: drawings, sounds, stage and music. Can we do the
+drawings at home, on a laptop, and not on a rented graphics card?
+
+**Work in progress, started on 2027-01-01.** Part 1 is the method that made Ryo and
+Estela. Part 2 is the diary of Óscar, and it grows as we go.
 
 We don't edit the old sprites. **Every drawing is painted again**, and the old
 fighter only gives the pose.
@@ -29,8 +34,8 @@ that the game can show. Sparks and fireballs keep the original art. Ryo needed
 
 ![All 556 drawings of the original fighter on one grey page](count.webp)
 
-*All 556. The count comes first, because lists made by hand always missed some:
-[King's missed 235](../4-a-fighter-in-one-night/README.md).*
+*All 556. The count comes first, because our first list, made by hand for Dalva,
+[missed 235](../4-a-fighter-in-one-night/README.md).*
 
 ## 2. Approve the character
 
@@ -145,31 +150,60 @@ It stops if one of the original's body drawings is left.
 
 *The old picture, the swap, and the correction. Only Óscar was asked to change.*
 
-# Part 2: the next session
+# Part 2: Óscar takes King's place
 
-Nothing has been run yet.
+## The plan
 
-## The question
+1. Draw one page of sprites on the laptop, to see if it can do the job.
+2. List every picture of King that must be replaced. A first count of his files
+   says about 467 drawings of his body, and 149 flames, smears and hats.
+3. Draw them all.
+4. Build Óscar as a new fighter in Pulp Fight.
+5. Only then, the sounds, the stage and the music.
 
-To be decided.
+## Session 1: one high kick
 
-## What we change, and what stays the same
+**The question: can the laptop do step 4?** The page has the seven drawings of one of
+King's high kicks, and two of his stance. A whole move can be played beside the
+original, and Óscar fights with his feet.
 
-To be decided.
+![Nine drawings of King's high kick](king-kick.webp)
 
-| Setting | Ryo and Estela | Next session |
+*Picture 1: King's high kick. Picture 2 is Óscar's character sheet.*
+
+| Setting | Ryo and Estela | Óscar, session 1 |
 | --- | --- | --- |
-| Model | MiniMax H3 Image | |
-| Add-on | Character Swap, strength 1.0 | |
-| Steps | 6 | |
-| Drawings in one picture | up to 9 | |
-| Picture size | up to 1536 × 1536 | |
-| Tries | 3 or 4 | |
-| Where | rented A40 | |
+| Model | MiniMax H3 Image | the same |
+| Add-on | Character Swap, strength 1.0 | the same |
+| Steps | 6 | 6 |
+| Drawings in one picture | up to 9 | 9 |
+| Picture size | up to 1536 × 1536 | 1536 × 1536 |
+| Tries | 3 or 4 | 3 |
+| Where | rented A40 | laptop, 4 GB graphics card |
 
-## Results
+### Results
 
-Empty until the session.
+**Yes, the laptop can do it.** The first page took 4 min 42 s, and the next two
+tries under 3 minutes each.
+
+![Óscar in the same nine poses](oscar-kick.webp)
+
+*The first try, as it came out. Nothing was corrected by hand.*
+
+Then we cut the figures out and played them with the game's own timing.
+
+![King and three tries of Óscar, doing the same kick](oscar-plays.webp)
+
+*King, then the three tries, at half speed.*
+
+- **The poses hold**, and he doesn't shake.
+- **The clothes are the same** in all 27 figures. No red came through from King.
+- **The raised foot changes** from try to try. In the first one it is closest to King's.
+- **The face is harder than on his sheet**, and the curved nose is weaker.
+- **He is as big as King.** That can be changed for the whole fighter at once.
+
+King's 467 drawings fit on about 55 such pages. With two tries each, the laptop would
+need about 7 hours, if the other pages take as long as this one.
 
 ## Sources
 
