@@ -2,7 +2,7 @@
 title: From concept to sprites
 description: What the first two fighters cost in rework, and the pipeline proposed for the next ones.
 published: false
-chapter: 9
+chapter: 10
 ---
 
 # From concept to sprites

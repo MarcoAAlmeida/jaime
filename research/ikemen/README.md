@@ -29,8 +29,9 @@ hold. What we learn here applies to him too.
 | 6 | [A fighting game in a browser tab](7-the-game-in-a-browser/README.md) | Can it run on a web page, and load fast enough? | written |
 | 7 | [How the computer decides](10-how-the-computer-decides/README.md) | How does the computer opponent choose its moves? | written |
 | 8 | [How a stage works](11-how-a-stage-works/README.md) | What is a stage made of, and what in it can move? | written |
-| 9 | [From concept to sprites](8-from-concept-to-sprites/README.md) | How do we make the next fighter without the rework of the first two? | proposal (2026-12-27) |
-| 10 | [A roster of painters](9-a-roster-of-painters/README.md) | Which pulp artist paints each issue, and who fights in it? | research (2026-12-27) |
+| 9 | [From King to Óscar](12-one-fighter-into-another/README.md) | How is every drawing of a fighter painted again as someone else, and can a laptop do it for a whole fighter? | the method is written; results are added as we go (since 2027-01-01) |
+| 10 | [From concept to sprites](8-from-concept-to-sprites/README.md) | How do we make the next fighter without the rework of the first two? | proposal (2026-12-27) |
+| 11 | [A roster of painters](9-a-roster-of-painters/README.md) | Which pulp artist paints each issue, and who fights in it? | research (2026-12-27) |
 
 The numbers are the reading order on the site; the folders, and so the
 addresses, keep the numbers they were written with.
@@ -59,6 +60,8 @@ Dalva moves like King, by Jmorphman (chosen on 2026-12-25).
 - `ai_figures.py` rolls the engine's dice for the figure of note 7.
 - `covers.py` draws the covers of notes 4 and 7.
 - `stage_figures.py` plays a stage file for the figures of note 8.
+- `swap_figures.py` draws the figures of note 9, from boterie's outputs and the
+  fighters of Pulp Fight.
 
 The characters are other people's work and are not in this repo. The scripts
 take the path to an installed `chars` folder.

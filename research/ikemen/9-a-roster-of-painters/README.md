@@ -2,7 +2,7 @@
 title: A roster of painters
 description: Eleven pulp artists, and a first idea of the fighter and the issue each could give to Pulp Fight.
 published: false
-chapter: 10
+chapter: 11
 ---
 
 # A roster of painters
