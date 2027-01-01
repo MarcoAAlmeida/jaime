@@ -1,6 +1,6 @@
 ---
 title: The same clip at home
-description: We made one clip of our film again on a laptop with 4 GB of video memory, with the same model and settings as on the rented machine. Can you tell them apart?
+description: Four minutes on a rented machine, or 2 hours and 45 minutes on a laptop. Can you tell the two clips apart?
 published: true
 publishedAt: "2026-12-30"
 chapter: 2

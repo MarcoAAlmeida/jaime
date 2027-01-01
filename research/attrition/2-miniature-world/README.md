@@ -1,6 +1,6 @@
 ---
 title: A miniature world
-description: Two rounds of mocks for Attrition's new look. Flat drawings that lost the scale and never felt like a diorama, then a real 3D scene in Babylon.js with terraced hex tiles, exaggerated pieces, shadows, tilt-shift and a day and night cycle. What each round got wrong, and what was decided.
+description: How do you make a battlefield look like a model on a table? Flat drawings failed; a real 3D scene worked.
 published: true
 publishedAt: "2026-12-25"
 chapter: 2

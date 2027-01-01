@@ -28,7 +28,7 @@ test('notes are grouped by topic and listed in reading order', async ({ page }) 
 })
 
 test('planned notes are shown but lead nowhere; an unknown topic is not found', async ({ page }) => {
-  await page.goto('/notes/loras')
+  await page.goto('/notes/attrition')
   await expect(page.getByTestId('planned-note').first()).toBeVisible()
   await expect(page.getByTestId('planned-note').getByRole('link')).toHaveCount(0)
 

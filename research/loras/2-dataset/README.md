@@ -1,6 +1,6 @@
 ---
-title: The dataset
-description: Seventy pictures of one lion, each with a caption that names everything about the picture except the lion.
+title: What does the model learn from?
+description: Seventy pictures of one lion, each with a caption that names everything except the lion.
 published: true
 publishedAt: "2026-12-21"
 chapter: 2
@@ -8,7 +8,7 @@ coverImage: dataset.webp
 tags: [characters, jah, lora]
 ---
 
-# The dataset
+# What does the model learn from?
 
 Chapter 1 left us 35 pictures that agree on jah. A LoRA learns what its
 pictures have in common, so the dataset has two jobs: show jah in enough

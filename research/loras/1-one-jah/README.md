@@ -1,6 +1,6 @@
 ---
 title: Choosing one jah
-description: From a single crop of old art to a master picture, 35 consistent pictures and a palette, with an image editor and one small change at a time.
+description: How do you settle on one look? 200 pictures made in a day, 35 kept, for USD 0.57.
 published: true
 publishedAt: "2026-12-20"
 chapter: 1

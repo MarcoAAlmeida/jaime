@@ -115,6 +115,19 @@ def introduction():
 
 # --- chapter 1 ----------------------------------------------------------------------------------
 
+def cover():
+    """The introduction's cover: six lions from two prompts, and jah as he is today. Made from pictures in this repo."""
+    here = HERE / "introduction"
+    old = Image.open(here / "prompts-alone.webp").convert("RGB").crop((508, 0, 954, 434))
+    jah = Image.open(ROOT / "public/jah/jah-thumbs-up.webp").convert("RGBA")
+    jah.thumbnail((520, 660), Image.LANCZOS)
+    img = Image.new("RGB", (1280, 720), "#f6ead2")
+    old = old.resize((round(old.width * 720 / old.height), 720), Image.LANCZOS)
+    img.paste(old, (0, 0))
+    img.paste(jah, (old.width + (1280 - old.width - jah.width) // 2, (720 - jah.height) // 2), jah)
+    save(img, here / "cover.webp")
+
+
 def made(batches: list[str]):
     """Images made per batch, from the manifests the batch runner writes."""
     counts = {b: sum(1 for _ in csv.DictReader(open(OUT / b / "manifest.csv", encoding="utf-8"))) for b in batches}
@@ -233,6 +246,7 @@ def does_it_hold():
 if __name__ == "__main__":
     print(f"boterie: {BOTERIE}")
     introduction()
+    cover()
     one_jah()
     dataset()
     training()

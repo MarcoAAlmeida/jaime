@@ -34,13 +34,9 @@ gets built.
 
 Nothing new gets built except what presents the work that already exists.
 
-### An editorial pass over the notes
-
-- **Pulp Fight and IKEMEN, MIR, Attrition, jah and the LoRAs, local models:** clear
-  titles, summaries that say what question each note answers, good covers,
-  and a link to the next note.
-- **Choose the highlights** of each line, and take out what doesn't hold up.
-- **Marco approves** the choices and the texts.
+The editorial pass over the notes is done (1 January 2027): every topic has
+clear titles, summaries that start from a question, and covers. What comes
+next is chosen with Marco, from "Later".
 
 ## Later
 

@@ -1,10 +1,10 @@
 ---
 title: What is a LoRA?
-description: How a small add-on file teaches an image model a new character, and why prompts alone could not draw jah twice the same way.
+description: Why can't words alone draw the same lion twice? A small file that teaches an image model one character.
 published: true
 publishedAt: "2026-12-20"
 chapter: 0
-coverImage: lora-v1.webp
+coverImage: cover.webp
 tags: [characters, jah, lora]
 ---
 

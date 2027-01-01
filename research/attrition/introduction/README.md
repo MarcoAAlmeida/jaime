@@ -1,6 +1,6 @@
 ---
 title: A war game in five days
-description: What Attrition is, how it went from an empty folder to two people playing on two phones in three days, and what AI did in it and what it didn't.
+description: From an empty folder to two people playing on two phones in three days. What AI did in it, and what it didn't.
 published: true
 publishedAt: "2027-01-01"
 chapter: 0

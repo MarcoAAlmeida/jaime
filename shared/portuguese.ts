@@ -80,9 +80,9 @@ export const WORDS: Record<string, string> = {
 
 /** Title and summary, by the item's id (shared/items.ts). */
 export const ITEM_WORDS: Record<string, [title: string, text: string]> = {
-  'attrition/introduction': ['Um jogo de guerra em cinco dias', 'O que é o Attrition, como ele foi de uma pasta vazia a duas pessoas jogando em dois celulares em três dias, e o que a IA fez e não fez nele.'],
-  'attrition/1-terrain': ['Como os jogos lidam com o terreno', 'Quadrados, hexágonos ou mapas de altura, vistos de cima, em ângulo ou em 3D livre. O que alguns jogos de estratégia escolheram, e o que isso significa para o Attrition.'],
-  'attrition/2-miniature-world': ['Um mundo em miniatura', 'Duas rodadas de testes para o novo visual do Attrition: desenhos planos que perderam a escala e, depois, uma cena 3D de verdade, com hexágonos em degraus, sombras, dia e noite.'],
+  'attrition/introduction': ['Um jogo de guerra em cinco dias', 'De uma pasta vazia a duas pessoas jogando em dois celulares em três dias. O que a IA fez nele, e o que não fez.'],
+  'attrition/1-terrain': ['Como os jogos lidam com o terreno', 'Quadrados, hexágonos ou morros? O que Cannon Fodder, Warzone 2100, Wesnoth e outros escolheram, e o que isso significa para o Attrition.'],
+  'attrition/2-miniature-world': ['Um mundo em miniatura', 'Como fazer um campo de batalha parecer uma maquete sobre a mesa? Desenhos planos falharam; uma cena 3D de verdade funcionou.'],
   'ikemen/1-inside-a-character': ['Por dentro de um personagem de jogo de luta', 'Do que é feito um lutador? Desenhos, áreas de acerto, paletas e código, medidos em 250 personagens feitos por fãs.'],
   'ikemen/10-how-the-computer-decides': ['Como o computador decide', 'O computador tem um plano? Não: é uma lista de regras lida 60 vezes por segundo, quase todas com um lance de dados.'],
   'ikemen/11-how-a-stage-works': ['Como funciona um cenário', 'Do que é feito um cenário? Algumas imagens e uma página de texto, explicadas com o telhado de Estela.'],
@@ -91,13 +91,13 @@ export const ITEM_WORDS: Record<string, [title: string, text: string]> = {
   'ikemen/5-how-a-special-move-is-made': ['Como se faz um golpe especial', 'O que acontece entre apertar os botões e a bola de fogo acertar, e um lutador pode pegar o golpe de outro?'],
   'ikemen/6-dalva-learns-the-hadouken': ['Dalva aprende o Hadouken', 'Dalva consegue lançar a bola de fogo de Ryu? Primeiro com o corpo dele, depois com o dela, e por que as mãos levaram três tentativas.'],
   'ikemen/7-the-game-in-a-browser': ['Um jogo de luta em uma aba do navegador', 'Como um jogo de computador roda em uma página web? Onde ficam os arquivos, e o que o fez carregar e rodar mais rápido.'],
-  'local-models/1-four-gigabytes': ['Quatro gigabytes', 'Um notebook com uma placa de vídeo pequena consegue desenhar cenas para Pulp Fight? Dois modelos de imagem, as mesmas três cenas e um cronômetro.'],
-  'local-models/2-the-same-clip-at-home': ['O mesmo clipe em casa', 'Refizemos um clipe do nosso filme em um notebook com 4 GB de memória de vídeo, com o mesmo modelo e os mesmos ajustes da máquina alugada. Dá para notar a diferença?'],
-  'loras/1-one-jah': ['Escolhendo um só jah', 'De um único recorte de arte antiga a uma imagem mestre, 35 imagens consistentes e uma paleta, com um editor de imagens e uma pequena mudança de cada vez.'],
-  'loras/2-dataset': ['O conjunto de imagens', 'Setenta imagens de um leão, cada uma com uma legenda que descreve tudo na imagem, menos o leão.'],
-  'loras/3-training': ['Treinando em uma GPU alugada', '140 imagens, 3000 passos, 2,6 horas em uma A40 alugada e USD 2,56, e o que o modelo desenhou pelo caminho.'],
-  'loras/4-does-it-hold': ['Ainda parece o jah?', 'A LoRA contra o editor de imagens nas mesmas cenas, as folhas que ela fez e os ângulos que nenhum dos dois conseguiu desenhar.'],
-  'loras/introduction': ['O que é uma LoRA?', 'Como um pequeno arquivo ensina um personagem novo a um modelo de imagem, e por que só descrever não bastava para desenhar o mesmo jah duas vezes.'],
+  'local-models/1-four-gigabytes': ['Um notebook simples consegue desenhar?', 'Dois modelos de imagem em uma placa de vídeo com 4 GB de memória: uma imagem em 54 segundos, ou em pouco mais de 2 minutos.'],
+  'local-models/2-the-same-clip-at-home': ['O mesmo clipe em casa', 'Quatro minutos em uma máquina alugada, ou 2 horas e 45 minutos em um notebook. Dá para notar a diferença entre os dois clipes?'],
+  'loras/1-one-jah': ['Escolhendo um só jah', 'Como se chega a uma única aparência? 200 imagens feitas em um dia, 35 guardadas, por USD 0,57.'],
+  'loras/2-dataset': ['Com o que o modelo aprende?', 'Setenta imagens de um leão, cada uma com uma legenda que descreve tudo, menos o leão.'],
+  'loras/3-training': ['Treinando em uma GPU alugada', 'O que é preciso para treinar uma LoRA? 140 imagens, 2,6 horas e USD 2,56.'],
+  'loras/4-does-it-hold': ['Ainda parece o jah?', 'Quinze cenas, cada uma desenhada pela nossa LoRA e por um editor de imagens. E o único ângulo que nenhum dos dois conseguiu.'],
+  'loras/introduction': ['O que é uma LoRA?', 'Por que só palavras não desenham o mesmo leão duas vezes? Um pequeno arquivo que ensina um personagem a um modelo de imagem.'],
   'mir/1-hits': ['Quando algo é tocado?', 'Um programa consegue ouvir cada batida de uma música? Dois deles tentam com as mesmas gravações, e você ouve onde discordam.'],
   'mir/2-tempo': ['Qual é o andamento, e onde começa o compasso?', 'Por que um programa conta 136 batidas onde há 102? Três jeitos de errar o andamento, e os três aconteceram com a gente.'],
   'mir/4-notes': ['O que o baixo está tocando?', 'Um programa consegue escrever uma linha de baixo? Quatro deles tentam, e as notas repetidas somem.'],
@@ -129,16 +129,14 @@ export const ITEM_WORDS: Record<string, [title: string, text: string]> = {
   'demo/gibberish': ['Gibberish', 'Uma língua como um estrangeiro a ouve: frases reais e depois palavras inventadas com os mesmos sons, em 14 idiomas.'],
   'planned/Which model unmixes best?': ['Qual modelo separa melhor?', 'As mesmas músicas instrumentais em vários separadores, avaliados por quais instrumentos saem inteiros.'],
   'planned/Can we switch one voice for another?': ['Dá para trocar uma voz por outra?', 'A música de Fairuz com a voz de Gal Costa, uma camada de cada vez.'],
-  'planned/From a picture to a 3D model': ['De uma imagem a um modelo 3D', 'A IA consegue fazer as peças do jogo em 3D com poucos polígonos, no estilo do elenco?'],
-  'planned/What is a LoRA?': ['O que é uma LoRA?', 'Como um pequeno arquivo ensina um personagem novo a um modelo de imagem.'],
-  'planned/Choosing one jah': ['Escolhendo um só jah', 'A escolha de uma única aparência, e as 35 imagens com que a LoRA vai aprender.']
+  'planned/From a picture to a 3D model': ['De uma imagem a um modelo 3D', 'A IA consegue fazer as peças do jogo em 3D com poucos polígonos, no estilo do elenco?']
 }
 
 /** Title and summary of the topics in app/utils/topics.ts, by slug. */
 export const TOPIC_WORDS: Record<string, [title: string, text: string]> = {
   'mir': ['Desmontando músicas com código', 'De uma gravação à batida, às notas e à voz, e o que é preciso para tocá-la de novo no Strudel.'],
-  'loras': ['LoRAs', 'Ensinar um modelo de imagem a desenhar jah, o mascote do site, sempre do mesmo jeito.'],
-  'attrition': ['Attrition', 'Criar um jogo de estratégia com IA, e adversários de IA para ele: a aparência, como se vence uma partida e como a IA aprende a jogar.'],
+  'loras': ['Ensinando a IA a desenhar um leão', 'Ensinar um modelo de imagem a desenhar jah, o mascote do site, sempre do mesmo jeito.'],
+  'attrition': ['Attrition', 'Um jogo de estratégia feito com IA: como foi criado e que aparência tem. Notas sobre os adversários controlados pelo computador ainda virão.'],
   'ikemen': ['Transformando um jogo de luta em outra coisa, com IA', 'Novos lutadores, novos cenários e uma história dentro de um motor de luta aberto, a começar por Dalva, a taxista de A Última Corrida.'],
   'local-models': ['Imagens e filmes em casa', 'O que um notebook com uma placa de vídeo pequena consegue desenhar e filmar, e quando vale mais alugar uma máquina.']
 }

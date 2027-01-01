@@ -14,7 +14,7 @@ to switch off.
 
 | # | Note | Question | Status |
 | --- | --- | --- | --- |
-| 1 | [Four gigabytes](1-four-gigabytes/README.md) | Can a laptop with 4 GB of video memory draw Pulp Fight scenes? | published (2026-12-30) |
+| 1 | [Can a small laptop draw?](1-four-gigabytes/README.md) | Can a laptop with 4 GB of video memory draw Pulp Fight scenes? | published (2026-12-30) |
 | 2 | [The same clip at home](2-the-same-clip-at-home/README.md) | Can it make a clip of our film as well as a rented machine? | published (2026-12-30) |
 
 ## What we decided (Marco, 2026-12-30)

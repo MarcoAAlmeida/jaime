@@ -1,6 +1,6 @@
 ---
-title: Four gigabytes
-description: Can a laptop with a small graphics card draw scenes for Pulp Fight? Two image models, the same three scenes, and a stopwatch.
+title: Can a small laptop draw?
+description: "Two image models on a graphics card with 4 GB of memory: one picture in 54 seconds, or in just over 2 minutes."
 published: true
 publishedAt: "2026-12-30"
 chapter: 1
@@ -8,7 +8,7 @@ coverImage: street.webp
 tags: [pulp-fight, lora]
 ---
 
-# Four gigabytes
+# Can a small laptop draw?
 
 We draw Pulp Fight's art on rented graphics cards with 24 to 48 GB of memory.
 Marco's laptop has 4. Can it draw anything useful?

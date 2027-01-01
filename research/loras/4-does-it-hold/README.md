@@ -1,6 +1,6 @@
 ---
 title: Does it still look like jah?
-description: The LoRA against the image editor on the same scenes and seeds, the sheets it made, and the views neither could draw.
+description: Fifteen scenes, each drawn by our LoRA and by an image editor. And the one view neither could draw.
 published: true
 publishedAt: "2026-12-21"
 chapter: 4

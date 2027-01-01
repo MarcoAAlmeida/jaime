@@ -27,19 +27,15 @@ export const TOPICS: Topic[] = [
   },
   {
     slug: 'loras',
-    title: 'LoRAs',
+    title: 'Teaching AI to draw one lion',
     description: "Teaching an image model to draw jah, this site's mascot, the same way every time.",
     image: '/jah/jah-thumbs-up.webp',
     contain: true,
-    planned: [
-      { chapter: 0, title: 'What is a LoRA?', description: 'How a small add-on file teaches an image model a new character.' },
-      { chapter: 1, title: 'Choosing one jah', description: 'Settling on a single look, and the 35 pictures the LoRA will learn from.' },
-    ],
   },
   {
     slug: 'attrition',
     title: 'Attrition',
-    description: 'Building a strategy game with AI, and AI opponents for a strategy game: how it looks, how a match is won, and how it learns to play.',
+    description: 'A strategy game made with AI: how it was built and how it looks. Notes on its computer opponents are still to come.',
     image: '/topics/attrition.webp',
     planned: [
       { chapter: 3, title: 'From a picture to a 3D model', description: "Can AI make the game's pieces as low-poly 3D models, in the cast's style?" },
