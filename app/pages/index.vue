@@ -21,7 +21,7 @@ const WORK = [
     title: 'What does it take to build a strategy game with AI?',
     text: 'Attrition: two invented nations, one desert front, and a 3D world made in code.',
     image: '/home/work-attrition.webp',
-    items: ['game/attrition', 'attrition/2-miniature-world', 'attrition/1-terrain']
+    items: ['game/attrition', 'attrition/introduction', 'attrition/2-miniature-world']
   },
   {
     title: 'How do you teach a model to draw one lion?',

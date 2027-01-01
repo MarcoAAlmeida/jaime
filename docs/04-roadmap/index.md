@@ -34,16 +34,9 @@ gets built.
 
 Nothing new gets built except what presents the work that already exists.
 
-### 1. An introduction to Attrition
+### An editorial pass over the notes
 
-[Attrition](https://games.jaime.stream/attrition/) has two notes, on terrain
-and on the look, and nothing that says what the game is. One short note comes
-before them: what Attrition is, how it was made in a few days, slice by
-slice, and what AI did in it. The plan is in `research/attrition/README.md`.
-
-### 2. An editorial pass over the rest
-
-- **Pulp Fight and IKEMEN, MIR, jah and the LoRAs, local models:** clear
+- **Pulp Fight and IKEMEN, MIR, Attrition, jah and the LoRAs, local models:** clear
   titles, summaries that say what question each note answers, good covers,
   and a link to the next note.
 - **Choose the highlights** of each line, and take out what doesn't hold up.

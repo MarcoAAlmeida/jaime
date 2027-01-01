@@ -4,6 +4,7 @@ description: Tiles, hexes or heightmaps, seen from above, at an angle or in free
 published: true
 publishedAt: "2026-12-24"
 chapter: 1
+coverImage: wesnoth.webp
 tags: [strategy, attrition, 3d]
 ---
 

@@ -27,9 +27,9 @@ itself, voices and sound, advisors as the interface, an event log of every
 match, and two people playing on two phones, through a match room on
 Cloudflare. The first match between two people was played on 2026-12-25.
 
-Next is slice 5, the first of track A: surveillance drones as the only way
-to see the enemy, a battery's range and movement made real, and every
-number on a unit card in real units.
+Slices 5 to 7 followed on the same day: drones as the only way to see the
+enemy, ranges and movement in real units, the miniature world, and cameras
+that follow the battle.
 
 ## Roadmap
 
@@ -39,9 +39,9 @@ AI learns to play.
 
 | Track | Question | Status |
 | --- | --- | --- |
-| A · Rules that decide the match | Fog of war from scratch, battery range, and battery movement redesigned around range | slice 5 decided, then tuned by play |
+| A · Rules that decide the match | Fog of war from scratch, battery range, and battery movement redesigned around range | slice 5 built, to be tuned by play |
 | B · AI | Which kinds of opponent are realistic (scripted, search, learning from matches, self-play, language models), and what each teaches | after track A |
-| C · The look | Camera, board, terrain and art: how to make the game attractive | decided ([chapter 2](2-miniature-world/README.md)); built after slice 5 |
+| C · The look | Camera, board, terrain and art: how to make the game attractive | decided ([chapter 2](2-miniature-world/README.md)); built as slice 6 |
 | D · Strategy | Faction choices at setup, new unit types | after A and B |
 
 ### Track A, the rules: slice 5
@@ -89,13 +89,13 @@ diorama feel, and 20 hexes across lost the scale):
 
 ## Chapters
 
-Next is the introduction, and only that. The staff as the interface, a front
-that fights by itself, and the match room for two phones get a paragraph in
-it, and a chapter of their own later if they deserve one.
+The staff as the interface, a front that fights by itself, and the match room
+for two phones have a section each in the introduction, and get a chapter of
+their own only if they deserve one.
 
 | # | Chapter | Question | Status |
 | --- | --- | --- | --- |
-|  | Introduction | How was a playable game made in a few days, and what did AI do in it? | planned |
+| 0 | [A war game in five days](introduction/README.md) | How was a playable game made in a few days, and what did AI do in it? | published |
 | 1 | [How games handle terrain](1-terrain/README.md) | Tiles, hexes or heightmaps; top-down, isometric or free 3D: what do other games do, and why? | published |
 | 2 | [A miniature world](2-miniature-world/README.md) | What does Attrition look like as a 3D world of small tiles, props and light, and what did the first flat mocks get wrong? | published |
 | 3 | From a picture to a 3D model | Can AI make the game's pieces as low-poly 3D models in the cast's style? | planned |

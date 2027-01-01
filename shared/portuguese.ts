@@ -78,6 +78,7 @@ export const WORDS: Record<string, string> = {
 
 /** Title and summary, by the item's id (shared/items.ts). */
 export const ITEM_WORDS: Record<string, [title: string, text: string]> = {
+  'attrition/introduction': ['Um jogo de guerra em cinco dias', 'O que é o Attrition, como ele foi de uma pasta vazia a duas pessoas jogando em dois celulares em três dias, e o que a IA fez e não fez nele.'],
   'attrition/1-terrain': ['Como os jogos lidam com o terreno', 'Quadrados, hexágonos ou mapas de altura, vistos de cima, em ângulo ou em 3D livre. O que alguns jogos de estratégia escolheram, e o que isso significa para o Attrition.'],
   'attrition/2-miniature-world': ['Um mundo em miniatura', 'Duas rodadas de testes para o novo visual do Attrition: desenhos planos que perderam a escala e, depois, uma cena 3D de verdade, com hexágonos em degraus, sombras, dia e noite.'],
   'ikemen/1-inside-a-character': ['Por dentro de um personagem de jogo de luta', 'Do que é feito um personagem no IKEMEN GO, dos desenhos e áreas de acerto às paletas e ao código, medido em 250 personagens feitos por fãs, e o que é preciso para criar mais um.'],

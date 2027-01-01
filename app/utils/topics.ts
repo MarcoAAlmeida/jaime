@@ -35,7 +35,6 @@ export const TOPICS: Topic[] = [
     description: 'Building a strategy game with AI, and AI opponents for a strategy game: how it looks, how a match is won, and how it learns to play.',
     image: '/topics/attrition.webp',
     planned: [
-      { chapter: 0, title: 'Introduction', description: 'How a playable game was made in a few days, and what AI did in it.' },
       { chapter: 3, title: 'From a picture to a 3D model', description: "Can AI make the game's pieces as low-poly 3D models, in the cast's style?" },
     ],
   },

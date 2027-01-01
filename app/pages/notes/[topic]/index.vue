@@ -39,7 +39,7 @@ const chapter = (n?: number | null) => n ? t('Chapter {n}', n) : t(chapterLabel(
               class="bg-elevated sticker group flex flex-col overflow-hidden rounded-2xl sm:flex-row"
               data-testid="note-card"
             >
-              <img :src="note.coverImage" alt="" class="aspect-video w-full object-cover sm:w-56 sm:shrink-0">
+              <img v-if="note.coverImage" :src="note.coverImage" alt="" class="aspect-video w-full object-cover sm:w-56 sm:shrink-0">
               <span class="flex flex-col gap-1.5 p-5">
                 <span class="text-(--mint-text) font-mono text-xs tracking-widest uppercase">{{ chapter(note.chapter) }}</span>
                 <span class="font-display text-highlighted text-xl font-bold group-hover:underline">{{ words(note).title }}</span>
