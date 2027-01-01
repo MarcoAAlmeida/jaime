@@ -1,6 +1,6 @@
 ---
 title: How fast is it, and where does the bar start?
-description: Tempo and beats from librosa and Essentia, and why 15 seconds of a song can mislead one of them.
+description: Why does a program count 136 beats where there are 102? Three ways to get the tempo wrong, and all three happened to us.
 published: true
 publishedAt: "2026-12-19"
 chapter: 2

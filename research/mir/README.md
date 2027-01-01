@@ -8,28 +8,32 @@ the [introduction](introduction/README.md#where-this-is-going).
 ## Goal
 
 Find out which library, **[librosa](https://github.com/librosa/librosa)** or **[Essentia](https://github.com/MTG/essentia)** (Python), serves the
-pipeline better, by running both on the same real music. Chapters 1 to 5 use
-signal processing only. From chapter 6 on, AI models are considered too.
+pipeline better, by running both on the same real music. Chapters 1 to 4 use
+signal processing only. From chapter 5 on, AI models are considered too.
 
 ## Chapters
 
-Each chapter takes one question. Chapters 1 to 4 answer it with both libraries.
+Each chapter takes one question. Chapters 1 to 3, and drums, answer it with both libraries.
 
 | # | Chapter | Question | Did better | Status |
 | --- | --- | --- | --- | --- |
 |  | [Introduction](introduction/README.md) | How does sound become numbers? | | published |
 | 1 | [Hits](1-hits/README.md) | When does something strike? | librosa | published |
 | 2 | [Tempo and beat](2-tempo/README.md) | How fast is it, and where does the bar start? | Essentia | published |
-| 3 | [Drums](3-drums/README.md) | Which hits are kick, snare or hi-hat? | tie, neither good enough | published |
-| 4 | [Notes](4-notes/README.md) | What is the bass playing? | open | published |
-| 5 | [Sounding alike](5-sounding-alike/README.md) | Does the Strudel sound like the recording? | | published |
-| 6 | [Unmixing a song](6-separation/README.md) | What is stem separation, and how does [Demucs](https://github.com/adefossez/demucs) work backwards from the mix? | | published |
-| 7 | [From sound to notes](7-from-sound-to-notes/README.md) | Can Strudel play a singer's melody? | | published |
-| 8 | [Comparing models](8-comparing-models/README.md) | Which model separates instrumental songs best? | | plan published |
-| 9 | [Voices](9-voices/README.md) | How does a voice work? | | plan published |
-| 10 | [Switching voices](10-switching-voices/README.md) | What makes two voices different, and can one replace the other? | | plan published |
+| 3 | [Notes](4-notes/README.md) | What is the bass playing? | open | published |
+| 4 | [Sounding alike](5-sounding-alike/README.md) | Does the Strudel sound like the recording? | | published |
+| 5 | [Unmixing a song](6-separation/README.md) | What is stem separation, and how does [Demucs](https://github.com/adefossez/demucs) work backwards from the mix? | | published |
+| 6 | [From sound to notes](7-from-sound-to-notes/README.md) | Can Strudel play a singer's melody? | | published |
+| 7 | [Voices](9-voices/README.md) | How does a voice work? | | published |
+| 8 | [Comparing models](8-comparing-models/README.md) | Which model separates instrumental songs best? | | plan, not on the site |
+| 9 | [Switching voices](10-switching-voices/README.md) | What makes two voices different, and can one replace the other? | | plan, not on the site |
+| 10 | [Drums](3-drums/README.md) | Which hits are kick, snare or hi-hat? | tie, neither good enough | written, not on the site |
+| 11 | [Gibberish](11-gibberish/README.md) | What does a language sound like to someone who doesn't speak it? | | written, not on the site: [Voxscope](https://jaime.stream/voxscope/gibberish) shows it |
 
-Strudel plays only the instruments. After chapter 8, the best stems become patterns, one instrument at a time: drums, bass, then guitar or piano. Chapters 9 and 10 are
+The numbers are the reading order on the site, with the unpublished ones last. Folders, and so addresses, keep the numbers
+they were written with, and so do the scripts.
+
+Strudel plays only the instruments. After comparing models, the best stems become patterns, one instrument at a time: drums, bass, then guitar or piano. Chapters 7 and 9 are
 about voices for their own sake. The order may still change.
 
 **Both libraries stay** until it is clear which one fits the pipeline best.
@@ -50,7 +54,7 @@ The case for Essentia:
 - It found all 20 notes of the one real bass line we could check. librosa found 16.
 
 Neither library can pull a mix apart well enough for drums. That calls for
-separating the instruments first, whichever we pick: that is chapter 6.
+separating the instruments first, whichever we pick: that is chapter 5.
 
 ## How the chapters are made
 
@@ -92,7 +96,7 @@ There is no right answer to compare with, so:
 
 - **By ear:** each script writes the clips to `listen/` (not in git) with a
   click or tone on everything it detected, and `preview.py` plays the Strudel next to the clip.
-  Done for `audio1-a`, in chapter 5.
+  Done for `audio1-a`, in chapter 4.
 - **Against a known answer:** `synthetic.py` makes a drum and bass loop with
   known times and notes. It checks the code and shows where a method breaks,
   but says little about real music.
@@ -103,7 +107,7 @@ There is no right answer to compare with, so:
 
 ## Running it
 
-Chapters 1 to 4 need Linux or WSL with `uv`, because of Essentia. From the repo root, in order:
+Chapters 1 to 3, and drums, need Linux or WSL with `uv`, because of Essentia. From the repo root, in order:
 
 ```bash
 uv run research/mir/1-hits/hits.py
@@ -125,6 +129,8 @@ uv run research/mir/covers.py
 
 ## Open questions
 
-- How can the pipeline do by itself what was done by hand in chapter 5?
+- How can the pipeline do by itself what was done by hand in chapter 4?
 - Which separation model gives the cleanest instruments? (chapter 8)
-- Can the echo on Fairuz's voice be removed? (chapter 10)
+- Can the echo on Fairuz's voice be removed? (chapter 9)
+- When does a rebuilt voice start to sound like a person? One phrase from a children's song in five steps: a plain buzz on
+  the written notes, then a mouth, then the singer's own pitch, her loudness, and breath. It was to be chapter 7's last lesson.

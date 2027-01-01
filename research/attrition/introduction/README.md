@@ -83,7 +83,7 @@ computer, on the server for a match between two people, and in the tests, with n
 | Concept and plan | Written down with Claude. What the game should be, and when a slice was good enough, was decided by a person playing it |
 | Portraits | Qwen-Image with a comic-book LoRA, then Qwen-Image-Edit for the expressions: 12 characters with 5 faces each, for about USD 2.30 of rented GPU time |
 | The world | Code. The desert, trenches, villages and day and night are computed, not painted |
-| Voices | Code. Each character mumbles at their own pitch ([how that works](/notes/mir/11-gibberish)) |
+| Voices | Code. Each character mumbles at their own pitch. [Voxscope's Gibberish](/voxscope/gibberish) took the idea further, in 14 languages |
 | Shells, explosions and buttons | Recordings by people, with free licences |
 | The opponent | Ordinary rules in code, not a trained model. It sees only what a person in its place would see |
 

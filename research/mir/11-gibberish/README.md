@@ -1,8 +1,7 @@
 ---
 title: Gibberish
 description: "How a language sounds to someone who doesn't speak it: made-up words with a language's own sounds, read by a speech synthesizer, in 14 languages."
-published: true
-publishedAt: "2026-12-25"
+published: false
 chapter: 11
 tags: [voices]
 ---
@@ -26,7 +25,7 @@ The chapter covers three things:
 
 ### By a person
 
-[Chapter 9](/notes/mir/9-voices) explains the voice as a **source** and a **filter**. The vocal folds buzz at the pitch of the voice. The throat, tongue and
+[Chapter 7](/notes/mir/9-voices) explains the voice as a **source** and a **filter**. The vocal folds buzz at the pitch of the voice. The throat, tongue and
 lips then shape that buzz: they make some frequencies louder, the **formants**, and that is how we tell one vowel from another. Consonants are noise and
 stoppages made in the mouth. An "s" is a hiss, a "t" is a short stop and release, and an "m" is a hum through the nose.
 

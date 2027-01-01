@@ -1,9 +1,8 @@
 ---
 title: Can we switch one voice for another?
 description: "The plan: use AI to sing Fairuz's song with Gal Costa's voice, one layer at a time."
-published: true
-publishedAt: "2026-12-20"
-chapter: 10
+published: false
+chapter: 9
 coverImage: voices.png
 tags: [voices, stem-separation]
 ---
@@ -19,7 +18,7 @@ Gal Costa were singing.
 
 ## What we start from
 
-[Chapter 9](/notes/mir/9-voices) profiles three voices, Fairuz, Gal Costa and Gilberto Gil, with only what it could test: their range, their
+[Chapter 7](/notes/mir/9-voices) profiles three voices, Fairuz, Gal Costa and Gilberto Gil, with only what it could test: their range, their
 vibrato, and for Gil his vowels. Those profiles tell us part of what has to change.
 
 We will also need to hear whether a switch worked, beyond our own ears. A neural network can compare voices: it turns a recording into a list of numbers, a

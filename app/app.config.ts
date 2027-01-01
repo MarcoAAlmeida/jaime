@@ -15,6 +15,10 @@ export default defineAppConfig({
       compoundVariants: [
         { color: 'primary', variant: 'solid', class: 'text-white' }
       ]
+    },
+    // A long file name in a note's text wraps instead of widening a phone's page.
+    prose: {
+      code: { base: 'wrap-anywhere' }
     }
   }
 })

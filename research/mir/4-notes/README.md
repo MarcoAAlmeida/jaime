@@ -1,9 +1,9 @@
 ---
 title: What is the bass playing?
-description: Turning a bass line into notes with four pitch trackers, and why repeated notes disappear.
+description: Can a program write down a bass line? Four of them try, and repeated notes disappear.
 published: true
 publishedAt: "2026-12-19"
-chapter: 4
+chapter: 3
 coverImage: notes.png
 tags: [bass, audio-analysis]
 ---
@@ -51,7 +51,7 @@ A few seconds later in the same song the drums come in, and the bass carries on 
 
 *Lady Gaga, “Fashion”, from the* Confessions of a Shopaholic *soundtrack. Excerpt, [0:10.7 to 0:15](https://www.youtube.com/watch?v=9fU60gxNScI&t=10s).*
 
-This is what the bass plays there, according to our measurements in [chapter 5](/notes/mir/5-sounding-alike):
+This is what the bass plays there, according to our measurements in [chapter 4](/notes/mir/5-sounding-alike):
 
 <audio controls src="drums-played.mp3"></audio>
 

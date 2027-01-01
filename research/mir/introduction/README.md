@@ -1,6 +1,6 @@
 ---
 title: From sound to numbers
-description: What a recording contains, and how the Fourier transform turns it into something a program can study.
+description: What is in a recording? Only air pressure, measured thousands of times a second. How that becomes something a program can study.
 published: true
 publishedAt: "2026-12-19"
 chapter: 0
@@ -23,7 +23,7 @@ anything about music.
 ## Where this is going
 
 We want a pipeline: a recording goes in, and a [Strudel](https://codeberg.org/uzu/strudel) pattern for each instrument comes out. Voices are
-left out: Strudel can't sing, as [chapter 7](/notes/mir/7-from-sound-to-notes) shows. In this series we build and test its
+left out: Strudel can't sing, as [chapter 6](/notes/mir/7-from-sound-to-notes) shows. In this series we build and test its
 pieces one by one. This is the whole picture, as we see it today:
 
 ```mermaid
@@ -47,9 +47,9 @@ to be built: today, we are the ones who decide what to change and when to stop.
 
 | Step | Where we work on it |
 | --- | --- |
-| Separate the stems | [Chapter 6](/notes/mir/6-separation), and [chapter 8](/notes/mir/8-comparing-models) will compare models |
-| Write a pattern | Chapters [1](/notes/mir/1-hits) to [4](/notes/mir/4-notes) find the hits, the beat, the drums and the notes |
-| Record Strudel and compare | [Chapter 5](/notes/mir/5-sounding-alike) and [chapter 7](/notes/mir/7-from-sound-to-notes) |
+| Separate the stems | [Chapter 5](/notes/mir/6-separation) |
+| Write a pattern | [Chapter 1](/notes/mir/1-hits) finds the hits, [chapter 2](/notes/mir/2-tempo) the beat, and [chapter 3](/notes/mir/4-notes) the notes |
+| Record Strudel and compare | [Chapter 4](/notes/mir/5-sounding-alike) and [chapter 6](/notes/mir/7-from-sound-to-notes) |
 | Adapt, and stop | Not built yet |
 
 ### When it stops
@@ -75,12 +75,13 @@ helping, a language model could rewrite the pattern itself.
 
 ### What can go wrong
 
-- **The score can be wrong.** In [chapter 5](/notes/mir/5-sounding-alike) and [chapter 7](/notes/mir/7-from-sound-to-notes), our measurement and our ears
+- **The score can be wrong.** In [chapter 4](/notes/mir/5-sounding-alike) and [chapter 6](/notes/mir/7-from-sound-to-notes), our measurement and our ears
   disagreed. A loop would chase that mistake, so a person listens at the end.
 - **It can cheat.** Hundreds of tiny notes might score well, and nobody could read or play with that pattern. Longer code
   has to cost points.
 
-Voices get two chapters of their own: [how they work](/notes/mir/9-voices), and [whether one can be switched for another](/notes/mir/10-switching-voices).
+Voices get a chapter of their own, on [how they work](/notes/mir/9-voices), and a place to play with them: in [Voxscope](/voxscope) you can hear a song
+with the singer and the music apart, and 14 languages as they sound to someone who doesn't speak them.
 
 The first step is the one this introduction covers: turning sound into numbers.
 

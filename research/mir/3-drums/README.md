@@ -1,9 +1,8 @@
 ---
 title: Kick, snare or hi-hat?
 description: Labelling drum hits with one simple rule, and what a bass line does to it.
-published: true
-publishedAt: "2026-12-19"
-chapter: 3
+published: false
+chapter: 10
 coverImage: bars.png
 tags: [rhythm, audio-analysis]
 ---
@@ -153,7 +152,7 @@ backbeat are in the right places, but a few labels that repeat are a long way fr
 
 **A tie, and neither is good enough.** The two libraries give nearly the same labels, because the difficulty
 is not in the library. Drums and bass share the same frequencies, and a rule looking at bands cannot pull them apart.
-This is the point where separating the instruments first, with a trained model such as [Demucs](https://github.com/adefossez/demucs), should help most. [Chapter 6](/notes/mir/6-separation) does the separating.
+This is the point where separating the instruments first, with a trained model such as [Demucs](https://github.com/adefossez/demucs), should help most. [Chapter 5](/notes/mir/6-separation) does the separating.
 
 ## Reproduce
 

@@ -1,17 +1,17 @@
 ---
 title: Can Strudel sing it?
-description: Following a singer's melody, turning it into notes, and giving it to Strudel.
+description: We followed Gal Costa's melody, turned it into notes and gave it to Strudel. What was lost on the way.
 published: true
 publishedAt: "2026-12-19"
-chapter: 7
+chapter: 6
 coverImage: melody.png
 tags: [melody, voices, audio-analysis, strudel]
 ---
 
 # Can Strudel sing it?
 
-In [chapter 6](/notes/mir/6-separation) we took a singer out of her song. Here we did the same with another one: Gal Costa, singing “Azul”. A voice alone is
-one note at a time, which is what the pitch trackers of [chapter 4](/notes/mir/4-notes) need. So we asked one, pYIN [1], to follow the melody.
+In [chapter 5](/notes/mir/6-separation) we took a singer out of her song. Here we did the same with another one: Gal Costa, singing “Azul”. A voice alone is
+one note at a time, which is what the pitch trackers of [chapter 3](/notes/mir/4-notes) need. So we asked one, pYIN [1], to follow the melody.
 
 Play the song, then switch the voice off and one of the other two on:
 
@@ -185,7 +185,7 @@ It also trusts the tracker, which can be wrong about the singer too.
 ## A voice is not a triangle
 
 Both attempts have the singer's notes, and neither sounds like a singer. Part of the reason is the sound we chose, a plain
-triangle wave. A voice starts as a buzz, and the throat and mouth shape it into vowels. [Chapter 9](/notes/mir/9-voices) is about how that works. Here
+triangle wave. A voice starts as a buzz, and the throat and mouth shape it into vowels. [Chapter 7](/notes/mir/9-voices) is about how that works. Here
 we stay with what Strudel can do.
 
 ### The sounds Strudel gives us

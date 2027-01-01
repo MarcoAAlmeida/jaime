@@ -1,9 +1,9 @@
 ---
 title: Can we unmix a song?
-description: Stem separation, or how a neural network works backwards from a finished song to its drums, bass and voice.
+description: A finished song goes in; drums, bass, voice and the rest come out. Switch each part on and off yourself.
 published: true
 publishedAt: "2026-12-20"
-chapter: 6
+chapter: 5
 coverImage: cover.png
 tags: [stem-separation]
 ---
@@ -112,7 +112,7 @@ A disaster.
 Demucs has a place for drums, bass and vocals, and an orchestra is none of them. So 98% of the sound's energy goes to "everything else". **A stem
 separator can only find the stems it was taught.**
 
-Other models know other stems, and work in other ways. [Chapter 8](/notes/mir/8-comparing-models) will compare them.
+Other models know other stems, and work in other ways. We haven't compared them yet.
 
 ## Try it
 
@@ -156,7 +156,7 @@ The whole song is in [Voxscope](/voxscope), with slower speeds, and the melody s
 
 Now do the opposite: switch the music off. What is left is one person singing, with nothing to hide behind. You can hear her breathe, slide
 between notes and change the colour of a vowel. Next, we ask [whether Strudel can play a melody like that](/notes/mir/7-from-sound-to-notes). Then, in
-[chapter 9](/notes/mir/9-voices), we ask what makes a voice a voice.
+[chapter 7](/notes/mir/9-voices), we ask what makes a voice a voice.
 
 ## References
 

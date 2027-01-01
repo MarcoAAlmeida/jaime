@@ -1,8 +1,7 @@
 ---
 title: Which model unmixes best?
 description: "The plan: the same instrumental songs through several stem separators, judged by which instruments come out whole."
-published: true
-publishedAt: "2026-12-20"
+published: false
 chapter: 8
 coverImage: cover.png
 tags: [stem-separation]
@@ -12,7 +11,7 @@ tags: [stem-separation]
 
 **This chapter is a plan.** We have not run the comparison yet, so there are no results here.
 
-In [chapter 6](/notes/mir/6-separation) we used one model, Demucs, on whatever songs we had. Some came out well, and some did not. This is one that did not, a
+In [chapter 5](/notes/mir/6-separation) we used one model, Demucs, on whatever songs we had. Some came out well, and some did not. This is one that did not, a
 piece of synth music:
 
 ![A synth clip and the four stems Demucs made from it, with sound in the vocals stem](cover.png)
@@ -22,7 +21,7 @@ instruments it knows?
 
 ## Why instrumental songs
 
-We want to turn stems into [Strudel](https://codeberg.org/uzu/strudel) patterns, and [chapter 7](/notes/mir/7-from-sound-to-notes) showed that a singer is not something Strudel can
+We want to turn stems into [Strudel](https://codeberg.org/uzu/strudel) patterns, and [chapter 6](/notes/mir/7-from-sound-to-notes) showed that a singer is not something Strudel can
 play. Instruments are another matter. So we will choose songs without a voice, whose instruments match the stems the models know.
 
 They will come from [incompetech.com](https://incompetech.com/music/royalty-free/music.html), by Kevin MacLeod. Their licence

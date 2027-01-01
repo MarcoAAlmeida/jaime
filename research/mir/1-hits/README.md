@@ -1,6 +1,6 @@
 ---
 title: When does something strike?
-description: Finding the hits in a recording, with librosa and Essentia on the same five songs.
+description: Can a program hear each hit in a song? Two of them try on the same music, and you can listen to where they disagree.
 published: true
 publishedAt: "2026-12-19"
 chapter: 1

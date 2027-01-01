@@ -130,6 +130,8 @@ export default defineNuxtConfig({
     fallbackToApi: false
   },
   routeRules: {
+    // the note was taken off the site; Voxscope shows what it was about
+    '/notes/mir/11-gibberish': { redirect: '/voxscope/gibberish' },
     // JAM's active room and the Composition Room are both browser-only
     // (WebSocket, Web Audio, Strudel/CodeMirror) — and both transitively
     // import @kabelsalat/web via @strudel/core, whose broken "main"

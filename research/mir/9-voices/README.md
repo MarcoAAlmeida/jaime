@@ -1,19 +1,19 @@
 ---
 title: How does a voice work?
-description: "The plan: what a voice is made of, taught with recordings of trained singers, then measured on Fairuz, Gal Costa and Gilberto Gil."
+description: What is in a voice, besides the notes? Six lessons with trained singers, then Fairuz, Gal Costa and Gilberto Gil.
 published: true
 publishedAt: "2026-12-20"
-chapter: 9
+chapter: 7
 coverImage: voice.png
 tags: [voices, audio-analysis]
 ---
 
 # How does a voice work?
 
-**This chapter is being written.** Lessons 1 to 6 are done. The rest is the plan, and will change as the lessons are built.
+This is the longest chapter: six lessons, which you can take one at a time.
 
-At the end of [chapter 6](/notes/mir/6-separation) we switched the music off and were left with Fairuz, alone. You can hear her whole song that way in
-[Voxscope's a cappella](/voxscope/a-cappella). In [chapter 7](/notes/mir/7-from-sound-to-notes) we gave a singer's notes to [Strudel](https://codeberg.org/uzu/strudel), and it didn't sound
+At the end of [chapter 5](/notes/mir/6-separation) we switched the music off and were left with Fairuz, alone. You can hear her whole song that way in
+[Voxscope's a cappella](/voxscope/a-cappella). In [chapter 6](/notes/mir/7-from-sound-to-notes) we gave a singer's notes to [Strudel](https://codeberg.org/uzu/strudel), and it didn't sound
 like a singer. So what is in a voice, besides the notes?
 
 ![Spectrogram of eight seconds of Fairuz's voice](voice.png)
@@ -418,7 +418,7 @@ one of them. This lesson is about pulling the lead singer away from the others, 
 
 ### One “voice” part, many voices
 
-Demucs, from chapter 6, splits a song into voice, drums, bass and the rest. It was trained to tell voices from instruments, not one voice from
+Demucs, from chapter 5, splits a song into voice, drums, bass and the rest. It was trained to tell voices from instruments, not one voice from
 another, so every singer goes into the same voice part. In Oslodum, that part holds Gil and the chorus together. That matters for everything we
 measure: a pitch tracker following two voices at once follows neither, and a formant measured on two singers belongs to nobody.
 
@@ -612,14 +612,7 @@ when it can be trusted.
   median of each singer's notes labelled vibrato, from the same test as lesson 1.
 - **Formants:** Praat with a ceiling of 5,000 Hz, as for every man in this chapter, kept only where linear prediction agrees within 10%.
 
-## Still to come
-
-### The end: building a voice
-
-One phrase from a children's song, rebuilt in five steps you can switch between: a plain buzz on the written notes, then a mouth, then the singer's own
-pitch, then her loudness, then breath. Then the real singer. When does it start to sound like a person?
-
-## How we will work
+## How we worked
 
 Every claim in the chapter comes from one of three places, and the text says which:
 
@@ -629,13 +622,14 @@ Every claim in the chapter comes from one of three places, and the text says whi
 
 What fails is reported as a failure.
 
-## What comes next
+## Hear more
 
-[Chapter 10](/notes/mir/10-switching-voices) takes these profiles, and tries to switch one voice for another.
+In [Voxscope](/voxscope) you can switch the voice and the music of whole songs on and off, watch the melody as it is sung, and hear what 14 languages sound
+like to someone who doesn't speak them.
 
 ## Do it yourself
 
-From the root of [our repository](https://github.com/MarcoAAlmeida/jaime), after separating the songs as in [chapter 6](/notes/mir/6-separation),
+From the root of [our repository](https://github.com/MarcoAAlmeida/jaime), after separating the songs as in [chapter 5](/notes/mir/6-separation),
 and with [VocalSet](https://zenodo.org/records/1442513) and the [Children's Song Dataset](https://zenodo.org/records/4916302) unpacked in
 `research/mir/audio/datasets/`:
 

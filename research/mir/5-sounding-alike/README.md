@@ -1,16 +1,16 @@
 ---
 title: Why doesn't it sound alike?
-description: A similarity score said our Strudel matched the recording. Listening said otherwise. What the score missed, and what it took to get closer.
+description: A score said our copy matched the recording. Our ears said no. Three versions, and what the score missed.
 published: true
 publishedAt: "2026-12-19"
-chapter: 5
+chapter: 4
 coverImage: versions.png
 tags: [audio-analysis, strudel]
 ---
 
 # Why doesn't it sound alike?
 
-The last four chapters gave us hits, a tempo, drum labels and notes. That is enough to write a [Strudel](https://codeberg.org/uzu/strudel) pattern,
+So far we have hits, a tempo and notes, and a simple rule that labels the drums. That is enough to write a [Strudel](https://codeberg.org/uzu/strudel) pattern,
 play it, and ask the question that matters: does it sound like the recording? It took us three versions to get closer.
 
 **The recording**
@@ -19,7 +19,7 @@ play it, and ask the question that matters: does it sound like the recording? It
 
 *Lady Gaga, “Fashion”, from the* Confessions of a Shopaholic *soundtrack. Excerpt, [0:02.5 to 0:15](https://www.youtube.com/watch?v=9fU60gxNScI&t=2s).*
 
-**First version:** the notes from [chapter 4](/notes/mir/4-notes), with nothing corrected by hand.
+**First version:** the notes from [chapter 3](/notes/mir/4-notes), with nothing corrected by hand.
 
 <audio controls src="first.mp3"></audio>
 
@@ -72,7 +72,7 @@ bass. Those fragments are the "rushed" melody.
 **But the bass never stops.** We took the riff from before the drums and, at each moment it should play a note, compared nine
 possible pitches by how well their overtones stand out. The expected note came first for 8 of 10, under all the drums.
 
-**The riff itself was wrong.** Every bar ends with the same note struck twice. We had written it once, as [chapter 4](/notes/mir/4-notes)
+**The riff itself was wrong.** Every bar ends with the same note struck twice. We had written it once, as [chapter 3](/notes/mir/4-notes)
 explains.
 
 **The sound can be measured.** These are the first eight overtones of the bass, in decibels below the first:

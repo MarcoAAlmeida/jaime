@@ -10,7 +10,7 @@ const hrefs = (page: import('@playwright/test').Page) =>
 test('notes are grouped by topic and listed in reading order', async ({ page }) => {
   await page.goto('/notes')
   await expect(page.getByRole('heading', { level: 1, name: 'Notes' })).toBeVisible()
-  await page.getByText('Music information retrieval', { exact: true }).click({ force: true })
+  await page.getByText('Taking songs apart with code', { exact: true }).click({ force: true })
 
   await expect(page).toHaveURL(/\/notes\/mir$/)
   await expect(page.getByTestId('note-card').first()).toHaveAttribute('href', '/notes/mir/introduction')

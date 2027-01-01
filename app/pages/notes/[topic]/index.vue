@@ -50,6 +50,17 @@ const chapter = (n?: number | null) => n ? t('Chapter {n}', n) : t(chapterLabel(
               </span>
             </NuxtLink>
           </li>
+          <li v-if="topic!.tryIt">
+            <NuxtLink
+              :to="topic!.tryIt.to"
+              class="bg-elevated sticker group flex flex-col gap-1.5 rounded-2xl p-5"
+              data-testid="try-it"
+            >
+              <span class="text-(--mint-text) font-mono text-xs tracking-widest uppercase">{{ t('Try it') }}</span>
+              <span class="font-display text-highlighted text-xl font-bold group-hover:underline">{{ topic!.tryIt.title }}</span>
+              <span class="text-muted leading-relaxed">{{ t(topic!.tryIt.description) }}</span>
+            </NuxtLink>
+          </li>
           <li
             v-for="note in topic!.planned"
             :key="note.title"
