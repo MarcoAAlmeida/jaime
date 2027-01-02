@@ -5,7 +5,7 @@ published: true
 publishedAt: "2027-01-01"
 chapter: 9
 coverImage: swap.webp
-tags: [animation, pulp-fight, ikemen, image-editing, lora]
+tags: [animation, voices, pulp-fight, ikemen, image-editing, lora]
 ---
 
 # From King to Óscar
@@ -159,7 +159,7 @@ It stops if one of the original's body drawings is left.
    says about 467 drawings of his body, and 149 flames, smears and hats.
 3. Draw them all.
 4. Build Óscar as a new fighter in Pulp Fight.
-5. Only then, the sounds, the stage and the music.
+5. Replace the sounds, starting with his voice. The stage and the music come last.
 
 ## Session 1: one high kick
 
@@ -237,6 +237,87 @@ only the rejected ones are drawn again.
 ### Results
 
 The pages are being drawn.
+
+## Session 3: a voice
+
+**The question: can the laptop also give Óscar a voice, and can that voice shout?**
+
+King's code plays 67 sounds of his own. We listened to all of them and chose **17 to
+replace**: 6 spoken lines, 7 names of moves and 4 shouts. His blows, steps and cries
+of pain stay for now.
+
+Nobody records this voice. Óscar speaks mostly French and Arabic, with some
+Portuguese. His voice is low, a little husky, calm and dry.
+
+### How it should work
+
+[VoxCPM2](https://github.com/OpenBMB/VoxCPM) is a free model that turns text into
+speech in 30 languages. It can also invent a voice from a description. Its makers ask
+for about 8 GB of graphics memory, and the laptop has 4, so we use a
+[smaller version made for 4 GB cards](https://github.com/alexturkey/voxcpm2-turkce-ses-tasarimi).
+
+1. **Describe** the voice in words. The model answers with a short recording.
+2. **Choose** one recording. It is now the **voice sample**, and it never changes. It
+   does for his voice what the character sheet does for his drawings.
+3. **Say every line** from that sample, so that it is always the same person.
+
+### The test
+
+Three candidate voices came from the same description, with three different seeds. Each
+one made two samples, one calm and one shouting. We listened to those six, kept two
+voices, and gave both of them the real lines: 19, in French, Arabic and Portuguese.
+
+We chose by ear. A speech recogniser also wrote down what it heard, which finds wrong or
+extra words but says nothing about the acting.
+
+### Results
+
+**Yes. One voice was chosen, and it has an accepted recording for all 17 sounds**, plus
+one extra entrance. Everything was made on the laptop, with under 3 GB of graphics memory.
+
+| What happened | What we do now |
+| --- | --- |
+| The calm samples went on talking after their text, with words nobody wrote | Cut the sample where its text ends, before using it |
+| Shouted single words often did not stop: some ran for 25 seconds | Set a time limit, and give the model the exact words of the sample |
+| With an acting direction, a recording took about 16 seconds to make | With the sample's words instead, about 4 |
+| Shouts made from the shouting sample were accepted as the same person | Keep two samples: calm for lines, shouting for shouts |
+| Portuguese came out without an accent | Use the French sample with its exact words: the accent comes with it |
+| "Habibti" in Latin letters was mispronounced | Write Arabic words in Arabic script, even inside a French line |
+
+Giving the sample's words means giving up the acting direction. It suits shouts, where
+the sample already has the energy. Most of the accepted calm lines used a direction.
+
+We did not test shouting from the calm sample.
+
+### The final choices
+
+| When | Óscar says | In English | Seconds |
+| --- | --- | --- | --- |
+| Win 1 | « Le bar est fermé. Toi aussi. » | The bar's closed. So are you. | 2.2 |
+| Win 2 | «يا حرام...» (*Ya haram*) | Poor thing... | 2.1 |
+| Before fighting Dalva | « Habibti... encore ce taxi ? » | Darling... still that taxi? | 2.3 |
+| Before fighting Bootleg Dalva | "Gostei da roupa, habibti. Mas esse chute é meu." | Love the outfit, darling. But that kick is mine. | 3.3 |
+| Before fighting anyone else | « Ahla w sahla... maintenant, dégage. » | Welcome... now, get lost. | 3.2 |
+| Taunt | « Tu me fatigues... sérieusement. » | You're tiring me out... seriously. | 2.4 |
+| Full power | «خلص!» (*Khalas*) | Enough! | 1.8 |
+| Venom Strike | « Cul sec ! » | Down in one! | 0.7 |
+| Double Strike | « Un double ! » | Make it a double! | 0.8 |
+| Surprise Rose | «شاهين!» (*Shahin*) | Falcon! | 0.9 |
+| Trap Shot | « L'addition ! » | The bill! | 0.9 |
+| Tornado Kick | « Tourbillon ! » | Whirlwind! | 1.0 |
+| Silent Flash | «برق!» (*Barq*) | Lightning! | 0.8 |
+| Phantom Strike | « Dernière tournée ! » | Last round! | 1.0 |
+| Lighter attacks | « Tiens ! » | Take this! | 0.5 |
+| Heavier attacks | « Dégage ! » | Get lost! | 0.7 |
+| Power charge | « Allez ! » | Come on! | 0.5 |
+| Illusion Dance | «يلا!» (*Yalla*) | Let's go! | 0.6 |
+
+The times are after cutting the silence around each voice. He runs a bar, so several of
+his moves are named after one. His surname, Shaeen, means "falcon".
+
+**Still open:** whether the Arabic sounds Lebanese to a Lebanese speaker, and whether the
+longer lines fit the fight. The two win lines and the taunt last about 2 seconds, and
+King's last 1.2 to 1.6.
 
 ## Sources
 
