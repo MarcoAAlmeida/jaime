@@ -27,6 +27,12 @@ const SHORTCUTS: Shortcut[] = [
     logo: 'youtube',
   },
   {
+    label: 'TikTok app',
+    description: 'The uploader, in Sandbox mode',
+    url: 'https://developers.tiktok.com/app/7725593023555373063/sandbox/7725569244125005842#app-details',
+    logo: 'tiktok',
+  },
+  {
     label: 'Canva',
     description: 'The Pulp Fight folder',
     url: 'https://www.canva.com/folder/FAHfKcoHsqk',
