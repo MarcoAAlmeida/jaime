@@ -32,6 +32,13 @@ const SHORTCUTS: Shortcut[] = [
     url: 'https://www.canva.com/folder/FAHfKcoHsqk',
     logo: 'canva',
   },
+  // Runs on Marco's laptop, so the link works only there, while ComfyUI is open.
+  {
+    label: 'ComfyUI',
+    description: 'On this laptop, port 8199',
+    url: 'http://127.0.0.1:8199',
+    logo: 'comfyui',
+  },
   {
     label: 'jaime',
     description: 'The site and the research notes',
