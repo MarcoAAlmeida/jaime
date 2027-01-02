@@ -86,6 +86,7 @@ export const ITEM_WORDS: Record<string, [title: string, text: string]> = {
   'ikemen/1-inside-a-character': ['Por dentro de um personagem de jogo de luta', 'Do que é feito um lutador? Desenhos, áreas de acerto, paletas e código, medidos em 250 personagens feitos por fãs.'],
   'ikemen/10-how-the-computer-decides': ['Como o computador decide', 'O computador tem um plano? Não: é uma lista de regras lida 60 vezes por segundo, quase todas com um lance de dados.'],
   'ikemen/11-how-a-stage-works': ['Como funciona um cenário', 'Do que é feito um cenário? Algumas imagens e uma página de texto, explicadas com o telhado de Estela.'],
+  'ikemen/12-one-fighter-into-another': ['De King a Óscar', 'Dá para pintar de novo, em um laptop, cada desenho de um lutador antigo como alguém novo? Os oito passos que fizeram Ryo e Estela, e um diário do Óscar tomando o lugar de King.'],
   'ikemen/3-from-one-fighter-to-another': ['A IA consegue transformar um lutador em outro?', 'Pedimos nove das poses mais difíceis de King como Dalva e ficamos com 15 de 84 desenhos. O que funcionou, e uma verificação que nos enganou.'],
   'ikemen/4-a-fighter-in-one-night': ['Uma lutadora em uma noite', 'Como desenhar todos os golpes de uma lutadora? Cerca de 800 imagens, três horas e US$ 1,70 de placa de vídeo alugada.'],
   'ikemen/5-how-a-special-move-is-made': ['Como se faz um golpe especial', 'O que acontece entre apertar os botões e a bola de fogo acertar, e um lutador pode pegar o golpe de outro?'],

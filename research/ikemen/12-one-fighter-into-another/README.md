@@ -167,10 +167,6 @@ It stops if one of the original's body drawings is left.
 King's high kicks, and two of his stance. A whole move can be played beside the
 original, and Óscar fights with his feet.
 
-![Nine drawings of King's high kick](king-kick.webp)
-
-*Picture 1: King's high kick. Picture 2 is Óscar's character sheet.*
-
 | Setting | Ryo and Estela | Óscar, session 1 |
 | --- | --- | --- |
 | Model | MiniMax H3 Image | the same |
@@ -186,9 +182,10 @@ original, and Óscar fights with his feet.
 **Yes, the laptop can do it.** The first page took 4 min 42 s, and the next two
 tries under 3 minutes each.
 
-![Óscar in the same nine poses](oscar-kick.webp)
+![King's nine drawings, and the same nine as Óscar](king-oscar.webp)
 
-*The first try, as it came out. Nothing was corrected by hand.*
+*Left, what the model was shown. Right, the page we accepted: the third try, as it
+came out. Nothing was corrected by hand.*
 
 Then we cut the figures out and played them with the game's own timing.
 
@@ -198,15 +195,51 @@ Then we cut the figures out and played them with the game's own timing.
 
 - **The poses hold**, and he doesn't shake.
 - **The clothes are the same** in all 27 figures. No red came through from King.
-- **The raised foot changes** from try to try. In the first one it is closest to King's.
+- **The raised foot changes** from try to try. The first one is closest to King's, but
+  the third is the better page, so we kept the third.
 - **The face is harder than on his sheet**, and the curved nose is weaker.
 - **He is as big as King.** That can be changed for the whole fighter at once.
 
-King's 467 drawings fit on about 55 such pages. With two tries each, the laptop would
-need about 7 hours, if the other pages take as long as this one.
+### What ComfyUI does
+
+[ComfyUI](https://github.com/comfyanonymous/ComfyUI) is the program that runs the model
+on the laptop. It doesn't draw by itself: it loads the model, gives it our pictures and
+words, and saves what comes out. Each box does one job, and the lines show what goes
+from one to the next. All of it together is a **workflow**.
+
+![Our workflow in ComfyUI, with its boxes, the words and the queue of finished pictures](comfyui.webp)
+
+*Our workflow for this page. On the right, the finished pictures and their times.*
+
+| Box | Its job |
+| --- | --- |
+| Load Diffusion Model | The model that draws, MiniMax H3 Image |
+| Character Swap add-on | Teaches it to put one person in another's place |
+| Load CLIP | Reads the words and looks at the pictures |
+| Load VAE | Turns the model's numbers into a picture, and pictures into numbers |
+| Picture 1, Picture 2 | King's page, and Óscar's sheet |
+| Words, size and pictures | Puts the instructions and the two pictures together |
+| Draws | Paints in six steps. Another seed gives another try |
+
+One page can be started by hand, with the Run button. For many pages, a small script
+sends the same workflow to ComfyUI again and again, with other pictures and words. The
+rest of the method happens outside ComfyUI: our own scripts lay out the guides, cut the
+figures out and play them.
+
+## Session 2: every drawing
+
+King's files have 467 drawings of his body. Two show him in other clothes, so we left
+them out. Óscar needs **465**: the seven of this kick, and 458 more on 51 pages.
+
+Each page is drawn once. Every drawing is then accepted or rejected beside King's, and
+only the rejected ones are drawn again.
+
+### Results
+
+The pages are being drawn.
 
 ## Sources
 
-The figures come from our own runs, drawn by
+The figures come from our own runs, those of Part 1 drawn by
 [`swap_figures.py`](../swap_figures.py). Session logs 2026-12-27 #5 to #7,
 2026-12-28 #5 and 2026-12-29 #1 in boterie have the details.
